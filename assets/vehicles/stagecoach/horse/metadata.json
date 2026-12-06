@@ -1,0 +1,36 @@
+{
+  "group_id": "4b27b783-cf70-4744-8254-fe787bda8403",
+  "states": [
+    {
+      "character": {
+        "id": "b31ef73e-00ba-48f2-98b2-da07fcc59045",
+        "name": "Idle",
+        "prompt": "pixel art, sturdy brown draft horse with dark brown mane and tail, white blaze on the face,\nstrong legs with light feathering above the hooves,\nwearing a simple dark leather harness and padded collar for pulling a coach, no saddle, no rider,\nmedieval rural style, clean dark outline, warm earthy colors",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "horse",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-04T06:19:20.804114+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-04T06:21:17.776331"
+}

@@ -1,0 +1,613 @@
+{
+  "markers": {
+    "main_available": {
+      "symbol": "!",
+      "color": "gold",
+      "size": "large",
+      "glow": true
+    },
+    "main_ready": {
+      "symbol": "?",
+      "color": "gold",
+      "size": "large",
+      "glow": true
+    },
+    "sub_available": {
+      "symbol": "!",
+      "color": "sky_blue",
+      "size": "small"
+    },
+    "sub_ready": {
+      "symbol": "?",
+      "color": "sky_blue",
+      "size": "small"
+    },
+    "in_progress": {
+      "symbol": "?",
+      "color": "gray",
+      "size": "small"
+    },
+    "missable": {
+      "symbol": "!",
+      "color": "sky_blue",
+      "outline": "red",
+      "size": "small"
+    },
+    "note_ko": "색만이 아니라 크기와 빛으로도 메인과 서브를 구분한다. 지도에도 같은 표시"
+  },
+  "true_ending": {
+    "defeat": "boss_kaleb",
+    "before_sunset": true,
+    "letters": 6,
+    "chain_malcolm": [
+      "S13",
+      "S26"
+    ],
+    "note_ko": "동료는 죽지 않으므로 동료 생존 조건은 없다. 엔딩: 새벽의 들판(진), 남겨진 왕(보통), 끝나지 않은 밤(해가 짐)"
+  },
+  "items": [
+    {
+      "id": "M01",
+      "kind": "main",
+      "chapter": 1,
+      "giver_ko": "이장 하몬",
+      "title_ko": "다친 브람을 부축해 교회로 피난하라",
+      "type": "escort",
+      "reward_ko": "첫 밤을 넘김",
+      "unlock_by": "구출"
+    },
+    {
+      "id": "M02",
+      "kind": "main",
+      "chapter": 2,
+      "giver_ko": "브람",
+      "title_ko": "우물에 숨은 아이를 구하고 이장의 지도를 찾아라",
+      "type": "rescue",
+      "reward_ko": "지도, 단서 1, 마을 밖 길",
+      "unlocks": [
+        "has_map"
+      ],
+      "unlock_by": "보스"
+    },
+    {
+      "id": "M03",
+      "kind": "main",
+      "chapter": 3,
+      "giver_ko": "(방앗간)",
+      "title_ko": "방앗간에 갇힌 약초꾼 소녀를 구하라",
+      "type": "rescue",
+      "reward_ko": "동료 핍",
+      "unlocks": [
+        "companion_pip"
+      ],
+      "unlock_by": "잠입"
+    },
+    {
+      "id": "M04",
+      "kind": "main",
+      "chapter": 4,
+      "giver_ko": "종지기 노인",
+      "title_ko": "밤새 교회를 지켜라",
+      "type": "defend",
+      "reward_ko": "성수, 동굴 이야기",
+      "unlock_by": "지키기"
+    },
+    {
+      "id": "M05",
+      "kind": "main",
+      "chapter": 5,
+      "giver_ko": "오크링 아이들의 부모",
+      "title_ko": "보물 동굴에 들어간 아이 셋을 데려와라",
+      "type": "rescue",
+      "reward_ko": "청동 무기, 빛바랜 성수 강철검 (첫 성물), 단서 2, 숲길",
+      "unlock_by": "보스"
+    },
+    {
+      "id": "M06",
+      "kind": "main",
+      "chapter": 6,
+      "giver_ko": "사냥꾼 마을 촌장",
+      "title_ko": "숲에서 돌아오지 않는 사냥꾼들을 찾아라",
+      "type": "investigate",
+      "reward_ko": "어둠숲 입구",
+      "unlock_by": "단서"
+    },
+    {
+      "id": "M07",
+      "kind": "main",
+      "chapter": 7,
+      "giver_ko": "사냥꾼 마을 촌장",
+      "title_ko": "사냥꾼들을 구하고 숲 속에서 밤을 버텨라",
+      "type": "hold_the_night",
+      "reward_ko": "나루로 가는 길",
+      "unlock_by": "지키기"
+    },
+    {
+      "id": "M08",
+      "kind": "main",
+      "chapter": 8,
+      "giver_ko": "선장",
+      "title_ko": "선장의 부탁을 들어주거나 뱃삯을 내라",
+      "type": "rescue",
+      "reward_ko": "배 (리벤)",
+      "alt": {
+        "pay_silver": 15,
+        "wait_days": 1
+      },
+      "unlock_by": "수집"
+    },
+    {
+      "id": "M09",
+      "kind": "main",
+      "chapter": 9,
+      "giver_ko": "리벤 교회",
+      "title_ko": "지하 수로에 갇힌 사제를 구해라",
+      "type": "rescue",
+      "reward_ko": "단서 3, 성수, 북문",
+      "unlock_by": "보스"
+    },
+    {
+      "id": "M10",
+      "kind": "main",
+      "chapter": 10,
+      "giver_ko": "(산길의 상인)",
+      "title_ko": "산적에게 붙잡힌 상인을 구하고 망루를 되찾아라",
+      "type": "rescue",
+      "reward_ko": "동료 잉크, 성채 길",
+      "unlocks": [
+        "companion_ink"
+      ],
+      "unlock_by": "잠입"
+    },
+    {
+      "id": "M11",
+      "kind": "main",
+      "chapter": 11,
+      "giver_ko": "오렐리아 수녀",
+      "title_ko": "오렐리아 수녀를 만나라 → 성채를 탈출하라",
+      "type": "investigate",
+      "reward_ko": "동료 세라, 출생의 비밀",
+      "unlocks": [
+        "companion_sera"
+      ],
+      "unlock_by": "잠입"
+    },
+    {
+      "id": "M12",
+      "kind": "main",
+      "chapter": 12,
+      "giver_ko": "광부 예배당 관리인",
+      "title_ko": "갱도에 갇힌 광부들을 구해라",
+      "type": "rescue",
+      "reward_ko": "미스릴 십자검, 용광로, 산 너머 길",
+      "unlock_by": "보스"
+    },
+    {
+      "id": "M13",
+      "kind": "main",
+      "chapter": 13,
+      "giver_ko": "(늪의 표지)",
+      "title_ko": "마녀 니나의 오두막으로 가는 길을 찾아라",
+      "type": "investigate",
+      "reward_ko": "달의 탑 열쇠",
+      "unlock_by": "보스"
+    },
+    {
+      "id": "M14",
+      "kind": "main",
+      "chapter": 14,
+      "giver_ko": "순례자",
+      "title_ko": "서고에서 수도사들의 기록을 찾아라",
+      "type": "investigate",
+      "reward_ko": "단서 4, 그레이브 화해",
+      "unlock_by": "단서"
+    },
+    {
+      "id": "M15",
+      "kind": "main",
+      "chapter": 15,
+      "giver_ko": "피난민 마을 대표",
+      "title_ko": "왕도 지하 묘지의 열쇠를 구해라",
+      "type": "defend",
+      "reward_ko": "묘지 길",
+      "unlock_by": "수집"
+    },
+    {
+      "id": "M16",
+      "kind": "main",
+      "chapter": 16,
+      "giver_ko": "(묘지 입구)",
+      "title_ko": "묘지에 숨은 왕도 생존자들을 구해라",
+      "type": "rescue",
+      "reward_ko": "미스릴 갑옷, 왕도 안",
+      "unlock_by": "보스"
+    },
+    {
+      "id": "M17",
+      "kind": "main",
+      "chapter": 17,
+      "giver_ko": "니나",
+      "title_ko": "탑 꼭대기의 모르베인에게 가라",
+      "type": "investigate",
+      "reward_ko": "모든 진실",
+      "unlock_by": "장치"
+    },
+    {
+      "id": "M18",
+      "kind": "main",
+      "chapter": 18,
+      "giver_ko": "모르베인",
+      "title_ko": "왕에게 닿아라",
+      "type": "slay",
+      "reward_ko": "미스릴 방패, 칼렙 추격",
+      "unlock_by": "보스"
+    },
+    {
+      "id": "M19",
+      "kind": "main",
+      "chapter": 19,
+      "giver_ko": "모르베인",
+      "title_ko": "끌려가는 사람들을 구해라",
+      "type": "rescue",
+      "reward_ko": "남쪽 길",
+      "counts": "rescued",
+      "unlock_by": "잠입"
+    },
+    {
+      "id": "M20",
+      "kind": "main",
+      "chapter": 20,
+      "giver_ko": "브람",
+      "title_ko": "브람의 대장간을 되찾아라",
+      "type": "slay",
+      "reward_ko": "마지막 담금질, 부족의 천",
+      "unlock_by": "지키기"
+    },
+    {
+      "id": "M21",
+      "kind": "main",
+      "chapter": 21,
+      "giver_ko": "(유적 동굴)",
+      "title_ko": "해 지기 전에 제단에 닿아라",
+      "type": "slay",
+      "reward_ko": "엔딩",
+      "timer": "until_sunset",
+      "unlock_by": "최종 보스"
+    },
+    {
+      "id": "S01",
+      "kind": "sub",
+      "chapter": 0,
+      "giver_ko": "빵집 할머니",
+      "title_ko": "수확제 밀가루를 방앗간에서 받아 와라",
+      "type": "deliver",
+      "reward_ko": "딱딱한 빵 3",
+      "missable": true
+    },
+    {
+      "id": "S02",
+      "kind": "sub",
+      "chapter": 2,
+      "giver_ko": "닭장 주인 아이",
+      "title_ko": "닭장을 노리는 망자 개를 쫓아라",
+      "type": "slay",
+      "reward_ko": "치즈 2"
+    },
+    {
+      "id": "S03",
+      "kind": "sub",
+      "chapter": 2,
+      "giver_ko": "늙은 묘지기",
+      "title_ko": "잠긴 옛 묘실의 열쇠를 찾아 무덤을 열어라",
+      "type": "fetch",
+      "reward_ko": "은화 3, 가죽끈"
+    },
+    {
+      "id": "S04",
+      "kind": "sub",
+      "chapter": 3,
+      "giver_ko": "농부의 아내",
+      "title_ko": "밀밭에 떨어뜨린 결혼 목걸이를 찾아 달라",
+      "type": "fetch",
+      "reward_ko": "사과 5, 은화 2"
+    },
+    {
+      "id": "S05",
+      "kind": "sub",
+      "chapter": 4,
+      "giver_ko": "종지기 노인",
+      "title_ko": "기침약 약초 3개를 핍과 함께 구해 와라",
+      "type": "fetch",
+      "reward_ko": "성수 1"
+    },
+    {
+      "id": "S06",
+      "kind": "sub",
+      "chapter": 4,
+      "giver_ko": "떠돌이 음식 상인",
+      "title_ko": "갈림길 십자가 탑까지 지켜 달라",
+      "type": "escort",
+      "reward_ko": "이후 마을마다 음식 상인",
+      "unlocks": [
+        "food_merchant"
+      ]
+    },
+    {
+      "id": "S07",
+      "kind": "sub",
+      "chapter": 5,
+      "giver_ko": "수도사의 유골",
+      "title_ko": "수도사의 묵주를 입구 십자가에 걸어 줘라",
+      "type": "deliver",
+      "reward_ko": "십자가 목걸이",
+      "reward_item": "cross_necklace"
+    },
+    {
+      "id": "S08",
+      "kind": "sub",
+      "chapter": 6,
+      "giver_ko": "가죽 장인",
+      "title_ko": "변이 여우 가죽 5장을 모아 와라",
+      "type": "fetch",
+      "reward_ko": "가죽 매듭 팔찌",
+      "reward_item": "acc_leather_cord"
+    },
+    {
+      "id": "S09",
+      "kind": "sub",
+      "chapter": 6,
+      "giver_ko": "사냥꾼의 아내",
+      "title_ko": "숲에서 남편의 활을 찾아 와라",
+      "type": "fetch",
+      "reward_ko": "날고기 3, 사냥터 표시"
+    },
+    {
+      "id": "S10",
+      "kind": "sub",
+      "chapter": 8,
+      "giver_ko": "늙은 선원",
+      "title_ko": "물에 빠진 사물함을 건져 와라",
+      "type": "fetch",
+      "reward_ko": "은화 5"
+    },
+    {
+      "id": "S11",
+      "kind": "sub",
+      "chapter": 9,
+      "giver_ko": "여관 주인",
+      "title_ko": "창고의 변이 쥐 떼를 없애라",
+      "type": "slay",
+      "reward_ko": "스튜 3, 여관 하룻밤 무료"
+    },
+    {
+      "id": "S12",
+      "kind": "sub",
+      "chapter": 9,
+      "giver_ko": "시장 상인",
+      "title_ko": "소매치기를 잡아라",
+      "type": "slay",
+      "reward_ko": "훔친 은화, 편지 조각 1",
+      "letter": 1
+    },
+    {
+      "id": "S13",
+      "kind": "sub",
+      "chapter": 9,
+      "giver_ko": "말콤",
+      "title_ko": "동료들의 무덤에 은화를 물려 주고 와라 (속죄 1)",
+      "type": "deliver",
+      "reward_ko": "말콤의 속죄가 이어짐",
+      "chain": "malcolm"
+    },
+    {
+      "id": "S14",
+      "kind": "sub",
+      "chapter": 10,
+      "giver_ko": "구해 준 상인",
+      "title_ko": "흩어진 짐수레 짐 4개를 모아 와라",
+      "type": "fetch",
+      "reward_ko": "상인 할인, 훈제 고기 3"
+    },
+    {
+      "id": "S15",
+      "kind": "sub",
+      "chapter": 11,
+      "giver_ko": "식량 담당 수사",
+      "title_ko": "식량 창고의 쥐와 망자를 몰아내라",
+      "type": "slay",
+      "reward_ko": "훈제 고기 5, 치즈 3",
+      "missable": true
+    },
+    {
+      "id": "S16",
+      "kind": "sub",
+      "chapter": 11,
+      "giver_ko": "늙은 기사",
+      "title_ko": "성벽 밖에서 쓰러진 기사 오르란을 묻어 주어라",
+      "type": "deliver",
+      "reward_ko": "기사 오르란의 대검",
+      "reward_item": "unique_knight_orlan_greatsword"
+    },
+    {
+      "id": "S17",
+      "kind": "sub",
+      "chapter": 12,
+      "giver_ko": "구해 낸 광부",
+      "title_ko": "갱도에 두고 온 동료의 도시락통을 찾아 와라",
+      "type": "fetch",
+      "reward_ko": "은화 4, 광부의 등잔"
+    },
+    {
+      "id": "S18",
+      "kind": "sub",
+      "chapter": 12,
+      "giver_ko": "브람",
+      "title_ko": "미스릴 조각을 모아 나를 용광로로 데려가라",
+      "type": "escort",
+      "reward_ko": "미스릴 장비 만들기",
+      "unlocks": [
+        "mithril_forge"
+      ]
+    },
+    {
+      "id": "S19",
+      "kind": "sub",
+      "chapter": 13,
+      "giver_ko": "니나",
+      "title_ko": "약초 바구니를 채워 와라",
+      "type": "fetch",
+      "reward_ko": "해독 약초 5, 해독약 만드는 법"
+    },
+    {
+      "id": "S20",
+      "kind": "sub",
+      "chapter": 14,
+      "giver_ko": "수녀원장의 망령",
+      "title_ko": "숨겨 둔 편지를 왕도의 사람에게 전해 다오",
+      "type": "deliver",
+      "reward_ko": "편지 조각 2",
+      "letter": 2
+    },
+    {
+      "id": "S21",
+      "kind": "sub",
+      "chapter": 15,
+      "giver_ko": "굶주린 아이들",
+      "title_ko": "음식 3개를 나눠 주어라",
+      "type": "deliver",
+      "reward_ko": "은화 3, 마을의 감사 (엔딩 등장)"
+    },
+    {
+      "id": "S22",
+      "kind": "sub",
+      "chapter": 15,
+      "giver_ko": "딸을 잃은 어머니",
+      "title_ko": "지하 묘지에서 딸을 찾아 데려와라",
+      "type": "rescue",
+      "reward_ko": "편지 조각 3",
+      "letter": 3
+    },
+    {
+      "id": "S23",
+      "kind": "sub",
+      "chapter": 15,
+      "giver_ko": "대장장이 견습",
+      "title_ko": "약탈자 은신처에서 도둑맞은 은을 되찾아라",
+      "type": "slay",
+      "reward_ko": "은화 10"
+    },
+    {
+      "id": "S24",
+      "kind": "sub",
+      "chapter": 16,
+      "giver_ko": "왕실 기록관의 망령",
+      "title_ko": "기록관의 열쇠를 찾아 서랍을 열어라",
+      "type": "fetch",
+      "reward_ko": "편지 조각 4",
+      "letter": 4,
+      "missable": true
+    },
+    {
+      "id": "S25",
+      "kind": "sub",
+      "chapter": 17,
+      "giver_ko": "모르베인",
+      "title_ko": "탑 아래층에 흩어진 연구 노트를 모아라",
+      "type": "fetch",
+      "reward_ko": "편지 조각 5, 망령에 대한 지식",
+      "letter": 5
+    },
+    {
+      "id": "S26",
+      "kind": "sub",
+      "chapter": 18,
+      "giver_ko": "말콤",
+      "title_ko": "왕성 문을 함께 열자 (속죄 2)",
+      "type": "escort",
+      "reward_ko": "말콤의 속죄 완료 (진 엔딩 조건)",
+      "chain": "malcolm"
+    },
+    {
+      "id": "S27",
+      "kind": "sub",
+      "chapter": 19,
+      "giver_ko": "행렬 속 하슬 사람",
+      "title_ko": "행렬에서 하슬 이웃들을 먼저 구해라",
+      "type": "rescue",
+      "reward_ko": "20장에 이웃들이 도움"
+    },
+    {
+      "id": "S28",
+      "kind": "sub",
+      "chapter": 20,
+      "giver_ko": "빵집 할머니",
+      "title_ko": "수확제 빵을 다시 구워 보자",
+      "type": "fetch",
+      "reward_ko": "편지 조각 6, 에필로그 장면 변화",
+      "letter": 6
+    },
+    {
+      "id": "S29",
+      "kind": "sub",
+      "chapter": 9,
+      "giver_ko": "빈민가 교회지기",
+      "title_ko": "리벤 빈민가 사람들의 탈출을 도와라",
+      "type": "hold_the_line",
+      "reward_ko": "경험치 많이, 음식·약초 (이후 2~3일마다 다시 일어나는 습격 사건)"
+    },
+    {
+      "id": "S30",
+      "kind": "sub",
+      "chapter": 15,
+      "giver_ko": "빈민촌 노파",
+      "title_ko": "빈민촌 사람들의 탈출을 도와라",
+      "type": "hold_the_line",
+      "reward_ko": "경험치 많이, 음식·약초 (이후 2~3일마다 다시 일어나는 습격 사건)"
+    },
+    {
+      "id": "C01",
+      "kind": "companion",
+      "chapter": 9,
+      "giver_ko": "핍",
+      "title_ko": "망자가 된 핍의 가족을 쉬게 해 주어라",
+      "type": "slay",
+      "reward_ko": "핍의 회복 약 강화"
+    },
+    {
+      "id": "C02",
+      "kind": "companion",
+      "chapter": 14,
+      "giver_ko": "세라",
+      "title_ko": "세라의 옛 동료 기사들을 찾아라",
+      "type": "investigate",
+      "reward_ko": "방패로 튕겨내기 기술"
+    },
+    {
+      "id": "C03",
+      "kind": "companion",
+      "chapter": 3,
+      "giver_ko": "발리",
+      "title_ko": "발리가 냄새로 찾은 숨은 무덤 셋을 열어라",
+      "type": "fetch",
+      "reward_ko": "발리의 무덤 찾기 강화"
+    },
+    {
+      "id": "C04",
+      "kind": "companion",
+      "chapter": 12,
+      "giver_ko": "잉크",
+      "title_ko": "잉크가 물어 온 열쇠의 주인을 찾아라",
+      "type": "investigate",
+      "reward_ko": "잉크의 지도 밝히기 강화"
+    },
+    {
+      "id": "C05",
+      "kind": "companion",
+      "chapter": 14,
+      "giver_ko": "그레이브",
+      "title_ko": "심문관의 명부를 불태우게 해 달라",
+      "type": "escort",
+      "reward_ko": "21장에 그레이브가 도우러 옴"
+    }
+  ]
+}

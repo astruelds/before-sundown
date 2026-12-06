@@ -1,0 +1,36 @@
+{
+  "group_id": "9633432f-84d1-4159-b89f-5a1230f35704",
+  "states": [
+    {
+      "character": {
+        "id": "ee056015-7068-4409-a01d-dc01defc3c08",
+        "name": "Idle",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm shy face, loose beige linen tunic with a small v-neck, brown leather belt with a small iron buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots, no weapon",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-05T06:18:49.238756+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-05T06:21:33.613031"
+}

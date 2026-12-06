@@ -1,0 +1,1506 @@
+{
+  "energy_start": 100,
+  "energy_max_cap": 200,
+  "prayer_bonus": 10,
+  "walk_speed_mps": 3.2,
+  "sprint": {
+    "key": "Shift",
+    "hold": true,
+    "speed_mult": 1.6,
+    "uses": "breath_gauge",
+    "breath_per_second": 1.0,
+    "on_empty": "walk_and_gasp",
+    "no_attack_block_hide": true,
+    "bag_over_80_speed_mult": 1.3,
+    "bag_full_no_sprint": true,
+    "hunger_drain_mult": 2.0
+  },
+  "keys": {
+    "auto_combat": "Z",
+    "move": "WASD",
+    "sprint": "Shift",
+    "dodge": "Space",
+    "hide": "Ctrl",
+    "attack": "Mouse1",
+    "block": "Mouse2",
+    "swap_weapon": [
+      "MouseWheel",
+      "X"
+    ],
+    "skills": [
+      "Q",
+      "E",
+      "R",
+      "F"
+    ],
+    "interact": "G",
+    "light": "T",
+    "items": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "menus": {
+      "bag": "Tab",
+      "equipment": "U",
+      "status": "P",
+      "skills": "K",
+      "journal": "J",
+      "bestiary": "B",
+      "map": "M"
+    },
+    "settings": "Esc",
+    "never_use": [
+      "Alt"
+    ]
+  },
+  "dodge": {
+    "distance_m": 2.5,
+    "seconds": 0.35,
+    "invincible_seconds": 0.25,
+    "cooldown": 0.8
+  },
+  "slots": [
+    "hand_weapon",
+    "back_weapon",
+    "shield",
+    "armor",
+    "accessory"
+  ],
+  "defense_cap": 0.7,
+  "bags": [
+    {
+      "id": "bag_old",
+      "name_ko": "낡은 가방",
+      "name_en": "Old Satchel",
+      "capacity_kg": 40,
+      "price": 0,
+      "where": "start"
+    },
+    {
+      "id": "bag_leather",
+      "name_ko": "가죽 배낭",
+      "name_en": "Leather Pack",
+      "capacity_kg": 50,
+      "price": 80,
+      "where": "6장 버들목 가죽 장인"
+    },
+    {
+      "id": "bag_travel",
+      "name_ko": "여행 배낭",
+      "name_en": "Traveler's Pack",
+      "capacity_kg": 60,
+      "price": 250,
+      "where": "9장 리벤 상점"
+    },
+    {
+      "id": "bag_explorer",
+      "name_ko": "원정 배낭",
+      "name_en": "Expedition Pack",
+      "capacity_kg": 70,
+      "price": 600,
+      "where": "15장 이후 상점"
+    }
+  ],
+  "bag": {
+    "start": "bag_old",
+    "upgrade_note_ko": "가방은 바꾸는 것 (장비 칸이 아니라 한도만 바뀐다). 산 가방이 바로 쓰이고 옛 가방은 사라진다. 무게 0",
+    "capacity_kg": 40.0,
+    "slow_start": 0.8,
+    "slowest_speed_mult": 0.55,
+    "full_blocks_pickup": true,
+    "counts_equipped": true
+  },
+  "carry": {
+    "hand_weapon": 1,
+    "back_weapon": 1,
+    "swap_seconds": 0.4
+  },
+  "hunger": {
+    "start": 100,
+    "max": 100,
+    "drain_per_minute_active": 1.0,
+    "drain_per_rest": 20,
+    "starving_at_or_below": 10,
+    "starving": {
+      "rest_restores_energy": false,
+      "move_speed_mult": 0.8,
+      "attack_speed_mult": 0.8,
+      "damage_mult": 0.8
+    },
+    "note_ko": "공복률은 높을수록 배부름. 10% 이하면 굶주림: 쉬어도 에너지가 차지 않고 이동·공격 속도·파괴력이 낮아진다",
+    "hud": {
+      "where": "under_hp_bar_bottom_left",
+      "icon": "bread",
+      "color": "amber",
+      "low_at": 30,
+      "low_color": "orange",
+      "low_line_ko": "배가 좀 고프네.",
+      "warn_at": 10,
+      "warn_color": "red_blink",
+      "warn_message_ko": "굶주림 — 무언가 먹어야 한다. (이동·공격 속도와 파괴력이 떨어짐)",
+      "warn_where": "top_center",
+      "warn_repeat_seconds": 60,
+      "status_icon": "starving"
+    },
+    "empty": {
+      "hp_drain_per_minute": 2
+    },
+    "stomach_growl": {
+      "below": 10,
+      "noise_m": {
+        "day": 0,
+        "night": 2
+      },
+      "every_seconds": [
+        20,
+        40
+      ]
+    }
+  },
+  "carriage": {
+    "stations": [
+      {
+        "id": "oakring",
+        "ko": "오크링",
+        "open_ch": 4,
+        "order": 1
+      },
+      {
+        "id": "willowford",
+        "ko": "버들목",
+        "open_ch": 6,
+        "order": 2
+      },
+      {
+        "id": "river_ferry",
+        "ko": "강가 나루",
+        "open_ch": 8,
+        "order": 3,
+        "ferry_to": "riven"
+      },
+      {
+        "id": "riven",
+        "ko": "물의 도시 리벤",
+        "open_ch": 9,
+        "order": 4,
+        "hub": true
+      },
+      {
+        "id": "grey_fortress",
+        "ko": "회색 성채",
+        "open_ch": 11,
+        "order": 5,
+        "open_after_flag": "fortress_reentry"
+      },
+      {
+        "id": "refugee_village",
+        "ko": "피난민 마을",
+        "open_ch": 15,
+        "order": 6
+      },
+      {
+        "id": "hasl_again",
+        "ko": "다시 하슬",
+        "open_ch": 20,
+        "order": 7
+      }
+    ],
+    "unlock": "visit_and_talk_to_driver",
+    "fare_silver": {
+      "near_1": 3,
+      "mid_2": 6,
+      "far_3plus": 10
+    },
+    "time": {
+      "near_1": 0.25,
+      "mid_2": 0.5,
+      "far_3plus": "overnight_inn_arrive_morning"
+    },
+    "day_only": true,
+    "night_option_ko": "여관에서 자고 내일 아침 첫 마차",
+    "warn_if_arrive_after_dusk": true,
+    "veil_stage2_fare_mult": 1.5,
+    "blocked": [
+      "ch11_escape",
+      "ch18_after",
+      "ch19",
+      "ch20_before_recapture",
+      "ch21"
+    ],
+    "companions_ride_free": true,
+    "ride_scene_seconds": 2.0,
+    "note_ko": "이미 가 본 정류장끼리만. 거리 = 정류장 order 차이. 먼 길은 중간 역참 여관에서 자고 다음 날 아침 도착(여관값 포함)"
+  },
+  "prayer": {
+    "ending_ko": "예수님 이름으로 기도합니다. 아멘.",
+    "ending_en": "In Jesus' name I pray. Amen.",
+    "ending_en_group": "In Jesus' name we pray. Amen.",
+    "rule_ko": "모든 기도 대사(쉼터, 컷신, 퀘스트, 사제, 기술 외침)의 마지막 줄. 반드시 붙인다",
+    "anim": "pray"
+  },
+  "experience": {
+    "note_ko": "레벨제(2026-12-04). 경험치가 차면 레벨이 오르고 SP 선물상자 1개가 가방에 들어온다. 다음 레벨까지 필요한 경험치는 50에서 시작해 레벨마다 15씩 늘어난다. 최대 30레벨. 원할 때 열면 S~D 등급으로 능력치 포인트(20~5)가 나오고, 원하는 능력에 직접 나눠 준다. 1포인트 = 고유 +1%",
+    "xp_by_tier": {
+      "veil": 5,
+      "beast": 8,
+      "thrall": 15,
+      "spirit": 12,
+      "human": 8,
+      "boss": 100
+    },
+    "xp_per_down": 1,
+    "gauge": {
+      "first": 50,
+      "increase_per_fill": 15
+    },
+    "level": {
+      "start": 1,
+      "max": 30,
+      "xp_to_next": "50 + 15 * (level - 1)",
+      "total_xp_to_max": 7540,
+      "on_level_up": {
+        "anim": "jump_happy",
+        "sp_box": 1,
+        "toast_ko": "레벨 {n}!",
+        "sound": "level_up"
+      },
+      "at_max_ko": "30레벨이 되면 경험치 줄이 가득 찬 채 멈추고, 더는 상자가 나오지 않는다"
+    },
+    "sp_box": {
+      "item_id": "sp_box",
+      "name_ko": "SP 선물상자",
+      "name_en": "SP Gift Box",
+      "weight": 0,
+      "stack": true,
+      "sell": false,
+      "on_gain": {
+        "no_pause": true,
+        "toast_ko": "SP 선물상자를 얻었다 (가방)",
+        "sound": "soft_chime"
+      },
+      "hud": {
+        "gauge_end_icon": "SP 글자가 쓰인 작은 선물상자, 경험치 줄 오른쪽 끝",
+        "twinkle_from": 0.9,
+        "twinkle_period_s": 0.8,
+        "on_fill": [
+          "icon_pop_and_sparkle_0.2s",
+          "fly_arc_to_bag_button_0.5s",
+          "bag_button_bounce",
+          "badge_plus_one"
+        ],
+        "new_icon_fades_in_at_gauge_end": true,
+        "bag_new_tag": true
+      },
+      "open_from": [
+        "bag_tab",
+        "status_tab"
+      ],
+      "open_all_button": true,
+      "open_anim_seconds": 1.2,
+      "result_decided_on_open": true,
+      "note_ko": "등급은 상자를 여는 순간 정해진다. 열지 않은 상자는 등급이 없으니, 열기 전에 불러오기를 해도 불이익이 없다. 불운 보정 횟수(연속 C·D)는 저장 파일에 함께 남는다",
+      "grades": [
+        {
+          "id": "S",
+          "points": 20,
+          "weight": 5
+        },
+        {
+          "id": "A",
+          "points": 15,
+          "weight": 15
+        },
+        {
+          "id": "B",
+          "points": 10,
+          "weight": 35
+        },
+        {
+          "id": "C",
+          "points": 7,
+          "weight": 30
+        },
+        {
+          "id": "D",
+          "points": 5,
+          "weight": 15
+        }
+      ],
+      "expected_points": 9.6,
+      "pity": {
+        "after_d_or_c_in_row": 3,
+        "guarantee_at_least": "B"
+      },
+      "pity_counter_saved": true
+    },
+    "stats": {
+      "damage": {
+        "ko": "파괴력",
+        "per_point": 0.01,
+        "effect_ko": "무기 공격력 × 고유%"
+      },
+      "attack_speed": {
+        "ko": "공격속도",
+        "per_point": 0.01,
+        "effect_ko": "무기 공격 간격 ÷ 고유% (가장 빨라도 0.2초)"
+      },
+      "evasion": {
+        "ko": "회피율",
+        "per_point": 0.01,
+        "effect_ko": "기본 5% × 고유% (총합 최대 25%)"
+      },
+      "defense": {
+        "ko": "방어력",
+        "per_point": 0.01,
+        "effect_ko": "갑옷 방어 × 고유% (총합 최대 75%)"
+      },
+      "vitality": {
+        "ko": "체력",
+        "per_point": 0.01,
+        "effect_ko": "에너지(HP) 최대치 × 고유%"
+      },
+      "breath": {
+        "ko": "숨",
+        "per_point": 0.01,
+        "effect_ko": "숨 참기 8초 × 고유% (최대 16초)"
+      }
+    },
+    "own_stat_start": 1.0,
+    "own_stat_max": 2.0,
+    "max_points_per_stat": 100,
+    "display": "points (예: 파괴력 24P). 효과는 1P = +1% (마우스를 올리면 '공격력 +24%')",
+    "spend": {
+      "where": "status_tab_anytime",
+      "confirm_button": true,
+      "unconfirmed_can_undo": true,
+      "bank_unspent": true,
+      "notify_ko": "능력치 포인트 +{n} — 상태에서 나눠 주세요",
+      "hud_mark": "status_new_tag_until_spent"
+    },
+    "respec": {
+      "where": "church_priest",
+      "cost_copper": 100,
+      "cost_increase_copper": 50,
+      "note_ko": "교회 사제에게 헌금하고 기도하면 포인트를 모두 돌려받는다. 할 때마다 5은화씩 비싸진다"
+    },
+    "builds_ko": {
+      "싸움꾼": "파괴력·체력",
+      "날쌘 검": "공격속도·회피율",
+      "버티는 자": "방어력·체력",
+      "그림자": "숨·회피율"
+    },
+    "fill_lines_ko": [
+      "이제 좀 손에 익는다.",
+      "몸이 먼저 움직인다.",
+      "망자의 움직임이 읽힌다.",
+      "이제 겁나지 않아."
+    ]
+  },
+  "status": {
+    "note_ko": "상태창은 고유(포인트) / 장비 / 총합 세 줄. 총합 = 장비 값 × 고유 %",
+    "base_evasion": 0.05,
+    "total_caps": {
+      "defense": 0.75,
+      "evasion": 0.25,
+      "attack_interval_min": 0.2
+    }
+  },
+  "prompts": {
+    "note_ko": "단축키를 몰라도 알 수 있게: 할 수 있는 것 가까이 가면 머리 위에 키 모양 안내, HUD 버튼에 마우스를 올리면 이름과 키",
+    "world": {
+      "hide_spot": {
+        "key": "Ctrl",
+        "label_ko": "숨기",
+        "range_m": 1.2
+      },
+      "gear": {
+        "key": "G",
+        "label_ko": "줍기",
+        "range_m": 1.2
+      },
+      "grave": {
+        "key": "G",
+        "label_ko": "파기",
+        "range_m": 1.2
+      },
+      "chest": {
+        "key": "G",
+        "label_ko": "열기",
+        "range_m": 1.2
+      },
+      "plank_src": {
+        "key": "G",
+        "label_ko": "판자 뜯기",
+        "range_m": 1.2
+      },
+      "cross": {
+        "key": "G",
+        "label_ko": "기도",
+        "range_m": 1.5,
+        "anim": "pray"
+      },
+      "npc": {
+        "key": "G",
+        "label_ko": "말 걸기",
+        "range_m": 1.5
+      },
+      "campfire": {
+        "key": "G",
+        "label_ko": "모닥불",
+        "range_m": 2.0
+      }
+    },
+    "look": "작은 키 모양 상자 [G] + 글자, 대상 머리 위에 살짝 위아래로 흔들림. 가장 가까운 하나만",
+    "hide_when": [
+      "enemy_chasing_hide_labels_keep_keys",
+      "cutscene",
+      "menu_open"
+    ],
+    "mouse": {
+      "hover_outline": true,
+      "click_to_interact_in_range": true,
+      "out_of_range_hint_ko": "더 가까이 가야 한다",
+      "cursor_changes": {
+        "pickup": "hand",
+        "talk": "speech",
+        "dig": "shovel"
+      }
+    },
+    "hud_tooltips": {
+      "light": "빛 [T]",
+      "quick": "아이템 [1~4]",
+      "bag": "가방 [Tab]",
+      "xp": "경험치 — 가득 차면 SP 선물상자",
+      "hunger": "공복률",
+      "hp": "에너지",
+      "time": "해 지기까지"
+    },
+    "setting": {
+      "id": "show_key_prompts",
+      "default": true,
+      "label_ko": "행동 안내 보이기"
+    }
+  },
+  "pickup": {
+    "auto": [
+      "coin_silver",
+      "food",
+      "material",
+      "quest_item"
+    ],
+    "prompt": [
+      "weapon",
+      "shield",
+      "armor",
+      "accessory"
+    ],
+    "ground_look": {
+      "light_items": "real_icon_32px",
+      "gear": "silhouette_bundle_by_slot"
+    },
+    "gear_prompt_shows": [
+      "name",
+      "weight",
+      "appraised_or_not",
+      "bag_fill"
+    ],
+    "containers": "list_window_auto_takes_light_items",
+    "glow": {
+      "holy": "white",
+      "unique": "gold",
+      "quest": "sky_blue"
+    },
+    "toast_seconds": 1.5,
+    "full_bag_blocks_auto_pickup_except": [
+      "coin_silver",
+      "quest_item"
+    ],
+    "coins": {
+      "auto_on_touch": true,
+      "magnet_m": 0.8,
+      "fly_seconds": 0.25
+    },
+    "pet_fetch": {
+      "note_ko": "발리가 함께 있으면 주변 동전과 재료가 발리 쪽으로 날아가 물려 들어오듯 모인다 (잉크는 줍지 않는다)",
+      "barley": {
+        "radius_m": 4.0,
+        "takes": [
+          "coin",
+          "material"
+        ],
+        "line_ko": "발리가 물어 왔다!"
+      },
+      "flow": "item_flies_to_pet_0.3s -> pet_hop -> into_bag_toast",
+      "not_while": [
+        "pet_downed",
+        "pet_in_combat"
+      ]
+    }
+  },
+  "shop": {
+    "buy_back_rate": 0.3,
+    "unique_warn": true,
+    "currency": {
+      "copper_per_silver": 10,
+      "unit_in_data": "copper",
+      "won_reference": {
+        "silver": 10000,
+        "copper": 1000
+      },
+      "display_ko": "2은화 5동화",
+      "sell_rate": 0.3,
+      "note_ko": "은화만 은합금 재료가 된다. 동화는 장보기 돈"
+    },
+    "never_traded": [
+      "mithril",
+      "holy_mithril",
+      "unique"
+    ],
+    "services_copper": {
+      "appraise": 5,
+      "ferry_ch8": 150,
+      "inn": "see lodging.json",
+      "bram_fees": "see forge.json"
+    }
+  },
+  "time": {
+    "phases": [
+      "day",
+      "night"
+    ],
+    "day_minutes": 40,
+    "night_minutes": 30,
+    "sky_transition_minutes": 1,
+    "dusk_warning_before_night_minutes": 2,
+    "sleep_at_shelter_at_night": "skip_to_morning",
+    "pauses_in": [
+      "dialogue",
+      "menu",
+      "cutscene"
+    ],
+    "hud": {
+      "time_widget": "mountain_sky_top_right",
+      "size_px": [
+        64,
+        28
+      ],
+      "no_numbers": true,
+      "sun_path": "rise_left_mountain_set_right_mountain",
+      "moon_path": "same_arc_purple_moon",
+      "sky_colors": {
+        "morning": "pale_blue",
+        "day_end": "red_with_small_bell",
+        "night": "dark_purple_stars",
+        "night_end": "ridge_turns_blue"
+      },
+      "dungeon": "dim_inside_stone_frame",
+      "veil_stage2": "sun_tinted_purple",
+      "final_chapter_timer": true
+    },
+    "dusk_warning_line_ko": "해가 진다. 쉼터로 가야 해.",
+    "shelter_rest_options": [
+      "until_morning",
+      "until_night"
+    ],
+    "music": {
+      "day": "region_day_theme",
+      "day_last_2min": "slow_low_with_church_bell",
+      "night": "minimal_wind_heartbeat",
+      "shelter": "warm_theme",
+      "combat": "layered_drums"
+    }
+  },
+  "night_vision": {
+    "no_light": {
+      "radius_m": 3.0,
+      "color": false
+    },
+    "edge_fade_m": 1.5,
+    "outside": "black",
+    "day": "full_color",
+    "applies_to": [
+      "night",
+      "dark_dungeon"
+    ],
+    "companion_ink": {
+      "multiplier": 1.5,
+      "applies_to_all_lights": true,
+      "changes_color": false,
+      "undead_call_radius_unchanged": true,
+      "note_ko": "잉크의 밤눈: 검은 고양이는 밤눈이 밝고 유대가 깊은 주인에게도 영향이 미친다. 잉크가 함께 있으면 시야 반경 1.5배, 흑백/컬러는 그대로"
+    }
+  },
+  "light_slot": {
+    "key": "T",
+    "toggle": true,
+    "held_in_hand": false,
+    "worn_at": "belt",
+    "auto_refill_from_bag": true,
+    "lit_reveals_when_hiding": true,
+    "items": {
+      "torch": {
+        "radius_m": 5.0,
+        "color": true,
+        "attracts_undead_m": 10,
+        "burn_minutes": 8,
+        "fuel": null
+      },
+      "miner_lamp": {
+        "radius_m": 6.0,
+        "color": true,
+        "attracts_undead_m": 8,
+        "burn_minutes": 15,
+        "fuel": "lamp_oil"
+      },
+      "lantern": {
+        "radius_m": 7.0,
+        "color": true,
+        "attracts_undead_m": 9,
+        "burn_minutes": 15,
+        "fuel": "lamp_oil"
+      }
+    }
+  },
+  "item_bar": {
+    "position": "bottom_center",
+    "slots": [
+      "light",
+      "quick_1",
+      "quick_2",
+      "quick_3",
+      "quick_4"
+    ],
+    "bag_button": {
+      "moved_to": "menu_bar",
+      "key": "Tab",
+      "opens": "bag_tab",
+      "badge": "new_tag",
+      "shows_fill_percent": true,
+      "fill_colors": {
+        "normal": "white",
+        "from_80": "yellow",
+        "at_100": "red_blink"
+      },
+      "icon_changes_with_bag": true
+    },
+    "quick_accepts": [
+      "food",
+      "herb_cure",
+      "holy_water"
+    ],
+    "breath_gauge": "above_bar_while_holding",
+    "xp_gauge": "thin_line_above_bar",
+    "xp_gauge_end_icon": "sp_box_small",
+    "boss_hp_bar": "top_center",
+    "time_widget": "top_right",
+    "status_box": "bottom_left_corner (얼굴, 이름, 에너지 빨간 바, 공복률 바)",
+    "top_left": "empty (화면을 넓게)",
+    "settings_button": "top_right_after_time_widget",
+    "edit_in": "bag_tab"
+  },
+  "skill_bar": {
+    "note_ko": "화면 왼쪽 아래, 테오의 상태 바로 오른쪽에 기술 칸 4개. 칸 위에 단축키 글자. 클릭해도 쓴다",
+    "slots": 4,
+    "keys": [
+      "Q",
+      "E",
+      "R",
+      "F"
+    ],
+    "position": "bottom_left_after_status_box",
+    "slot_px": 64,
+    "shows": [
+      "key_label_on_top",
+      "cooldown_dial",
+      "disabled_gray_when_weapon_mismatch",
+      "holy_water_count_for_prayer"
+    ],
+    "assign": {
+      "where": "window_tab:skills",
+      "drag_and_drop": true,
+      "click_swap": "기술을 클릭한 뒤 칸을 클릭 (또는 칸끼리 클릭해 맞바꾸기)",
+      "right_click_slot_clears": true,
+      "change_anytime_window_open": true
+    },
+    "resource": "cooldown_only (기도는 성수 1개)",
+    "naming_ko": "기술 이름은 설명 없이도 알 수 있게 쉬운 말로 (연속 베기, 세게 베기, 막 휘두르기)"
+  },
+  "hide_out": {
+    "note_ko": "수색 버티기: 잠입 퀘스트 중 들키지 않은 채 정해진 시간 동안 숨어서 수색을 버티면 적이 흩어지고 길이 열린다",
+    "used_in": {
+      "M03": {
+        "seconds": 40,
+        "searchers": 3,
+        "place_ko": "방앗간 헛간 (핍을 빼내기 전)"
+      },
+      "M10": {
+        "seconds": 60,
+        "searchers": 4,
+        "place_ko": "산적 야영지 (상인을 빼내기 전)"
+      },
+      "M19": {
+        "seconds": 90,
+        "searchers": 6,
+        "place_ko": "북쪽 가도 검문소 (부하 병사 순찰)"
+      }
+    },
+    "searchers_carry": "lantern_cone (등불 부채꼴 4m, 천천히 좌우로 훑음)",
+    "breath_rule": "숨 게이지 8초 + 숨 포인트. 등불이 지나간 뒤 잠깐 일어나 숨을 고르고 다른 숨을 곳으로 옮기며 버틴다 (숨 0P로도 깰 수 있게 설계, 숨을 올리면 쉬워짐)",
+    "hud": {
+      "timer_top_center": "등불 아이콘 + 남은 시간 (수색 0:40)",
+      "searcher_cone_visible": true
+    },
+    "caught": "들키면 붉은 눈 → 그 구역 처음으로 (체크포인트), 또는 싸워서 뚫기 (어렵게)",
+    "success_line_ko": {
+      "M03": "망자들이 흩어졌다. 지금이다.",
+      "M10": "산적들이 불가로 돌아갔다. 지금이다.",
+      "M19": "순찰이 지나갔다. 지금이다."
+    },
+    "xp_bonus": 40
+  },
+  "auto_combat": {
+    "note_ko": "Z 한 번: 자동 공격 / 두 번: 자동 공격 + 자동 기술 / 세 번: 수동. 기술 칸 왼쪽의 작은 버튼으로도 바꾼다",
+    "key": "Z",
+    "cycle": [
+      "manual",
+      "auto_attack",
+      "auto_attack_and_skills"
+    ],
+    "hud_button": {
+      "position": "left_of_skill_bar",
+      "labels_ko": {
+        "manual": "수동",
+        "auto_attack": "자동",
+        "auto_attack_and_skills": "자동+기술"
+      },
+      "tooltip_ko": "자동 전투 [Z]"
+    },
+    "click_enemy_still_works": true,
+    "auto_attack": {
+      "targets": "nearest_enemy_in_weapon_reach_plus_m",
+      "reach_plus_m": 1.0,
+      "moves_player": false,
+      "note_ko": "이동은 늘 플레이어가 한다. 무기가 닿는 적만 자동으로 친다"
+    },
+    "auto_skills": {
+      "use_when_off_cooldown": true,
+      "area_skills_need_enemies": 2,
+      "skip_costly": [
+        "sk_prayer_light",
+        "sk_snare"
+      ],
+      "per_skill_toggle_in_skills_tab": true
+    },
+    "pauses_when": [
+      "hiding",
+      "sprinting",
+      "blocking",
+      "dodging",
+      "dialogue",
+      "menu_open",
+      "carrying_person"
+    ],
+    "never_breaks_stealth": "숨어 있을 때와 아직 들키지 않은 적에게는 자동으로 치지 않는다 (먼저 치면 들킨다)",
+    "default": "manual",
+    "remember_choice": true
+  },
+  "skills": {
+    "unlock": {
+      "rule_ko": "기술은 스킬서나 수련 없이, 그 능력치에 넣은 포인트가 조건에 닿으면 저절로 풀린다. 화면에는 %가 아니라 포인트(P)로 보여 준다",
+      "on_unlock": {
+        "toast_ko": "새 기술: {name} — 기술 탭에서 칸에 넣으세요",
+        "skills_button_new_tag": true,
+        "sound": "soft_chime"
+      },
+      "mastery": "조건 +30포인트에서 숙련 2, +60포인트에서 숙련 3 (최대 100포인트). 숙련마다 위력 +15% 또는 대기 -10%",
+      "below_requirement": "능력치를 다시 나눠(교회) 조건 아래로 내려가면 그 기술은 회색으로 잠긴다",
+      "show_everywhere": {
+        "status_tab": "능력치마다 0~100P 막대에 기술 아이콘을 조건 자리에 꽂아 둔다 (안 풀림 = 흐림, 풀림 = 밝게, 숙련 2·3 자리는 작은 점)",
+        "preview_on_plus": "[+]로 미리 올리면 '확정하면 새 기술: 연속 베기'를 보여 준다",
+        "skills_tab": "안 풀린 기술도 모두 보이고 '공격속도 20P에서 풀림 (지금 12P)'",
+        "hover": "아이콘에 마우스를 올리면 기술 설명, 쓰려면 필요한 것, 쿨타임"
+      }
+    },
+    "list": [
+      {
+        "id": "sk_combo",
+        "ko": "연속 베기",
+        "needs": [
+          "sword_1h",
+          "axe_1h",
+          "mace"
+        ],
+        "cooldown": 6,
+        "unlock": {
+          "stat": "attack_speed",
+          "points": 20
+        },
+        "desc_ko": "빠르게 세 번 벤다. 마지막 한 번은 ×1.5"
+      },
+      {
+        "id": "sk_whirl",
+        "ko": "막 휘두르기",
+        "needs": [
+          "sword_1h",
+          "greatsword",
+          "axe_2h"
+        ],
+        "cooldown": 10,
+        "unlock": {
+          "stat": "attack_speed",
+          "points": 40
+        },
+        "desc_ko": "제자리에서 한 바퀴 크게 휘두른다, 둘레 1.8m"
+      },
+      {
+        "id": "sk_cleave_armor",
+        "ko": "내려찍기",
+        "needs": [
+          "axe_1h",
+          "axe_2h"
+        ],
+        "cooldown": 8,
+        "unlock": {
+          "stat": "damage",
+          "points": 40
+        },
+        "desc_ko": "내려찍어 8초 동안 그 적의 방어·방패를 없앤다"
+      },
+      {
+        "id": "sk_quake",
+        "ko": "땅 내려치기",
+        "needs": [
+          "mace",
+          "warhammer"
+        ],
+        "cooldown": 12,
+        "unlock": {
+          "stat": "vitality",
+          "points": 30
+        },
+        "desc_ko": "둘레 2.5m 넘어뜨리기. 해골에 두 배"
+      },
+      {
+        "id": "sk_charge_slash",
+        "ko": "세게 베기",
+        "needs": [
+          "greatsword",
+          "axe_2h"
+        ],
+        "cooldown": 9,
+        "unlock": {
+          "stat": "damage",
+          "points": 20
+        },
+        "desc_ko": "누르고 있다 놓기. 최대 1.5초, 최대 피해 ×2.5"
+      },
+      {
+        "id": "sk_reap",
+        "ko": "다리 걸기",
+        "needs": "farm_tool",
+        "cooldown": 5,
+        "unlock": "start",
+        "desc_ko": "다리를 걸어 넘어뜨린다. 첫 기술"
+      },
+      {
+        "id": "sk_shield_bash",
+        "ko": "방패 밀치기",
+        "needs": "shield",
+        "cooldown": 6,
+        "unlock": {
+          "stat": "defense",
+          "points": 15
+        },
+        "desc_ko": "밀치고 1초 기절"
+      },
+      {
+        "id": "sk_parry",
+        "ko": "받아치기",
+        "needs": "shield",
+        "cooldown": 4,
+        "unlock": {
+          "stat": "defense",
+          "points": 35
+        },
+        "desc_ko": "0.3초 안에 막으면 적이 비틀거리고 반격 ×2"
+      },
+      {
+        "id": "sk_prayer_light",
+        "ko": "기도의 빛",
+        "needs": "holy_water",
+        "cooldown": 20,
+        "unlock": {
+          "stat": "breath",
+          "points": 30
+        },
+        "cost": {
+          "holy_water": 1
+        },
+        "desc_ko": "둘레 4m 망자를 밀어내고 5초 동안 일어나지 못하게",
+        "shout_ko": "주여, 지켜 주소서! 예수님 이름으로 기도합니다. 아멘.",
+        "shout_en": "Lord, protect us! In Jesus' name I pray. Amen."
+      },
+      {
+        "id": "sk_throw",
+        "ko": "던지기",
+        "needs": "weapon_in_hand",
+        "cooldown": 3,
+        "unlock": {
+          "stat": "evasion",
+          "points": 10
+        },
+        "desc_ko": "손에 든 무기가 빙글빙글 돌며 날아가 앞의 첫 적을 친다. 칼날 무기는 적에게 박혀 그 적을 쓰러뜨리면 떨어지고, 둔기는 맞고 그 자리에 떨어진다. 못 맞히면 끝에서 바닥에 박힌다",
+        "range_m": {
+          "one_hand": 8,
+          "two_hand": 5,
+          "farm_tool": 7
+        },
+        "damage_mult": {
+          "axe_1h": 1.3,
+          "sword_1h": 1.0,
+          "mace": 1.2,
+          "greatsword": 1.5,
+          "axe_2h": 1.5,
+          "warhammer": 1.4,
+          "farm_tool": 0.9
+        },
+        "after_throw": {
+          "has_back_weapon": "등의 무기를 바로 손에 든다 (0.4초)",
+          "no_other_weapon": "맨손으로 싸운다 (공격력 3, 0.5초, 밤의 망자는 넘어뜨리기만)"
+        },
+        "flight": {
+          "spins": true,
+          "stops_at_first_enemy": true
+        },
+        "on_hit": {
+          "blade_sticks_in_enemy": [
+            "sword_1h",
+            "axe_1h",
+            "greatsword",
+            "axe_2h",
+            "farm_tool"
+          ],
+          "blunt_drops_at_feet": [
+            "mace",
+            "warhammer"
+          ],
+          "stuck_drops_when": [
+            "enemy_dies",
+            "enemy_knocked_down",
+            "after_20s"
+          ],
+          "stuck_marker": "박힌 적 머리 위에 내 무기 아이콘"
+        },
+        "on_miss": "stick_in_ground_at_max_range",
+        "retrieve": {
+          "walk_over_auto_pickup": true,
+          "marker": "떨어진 무기가 은은하게 빛나고, 화면 밖이면 가장자리에 화살표",
+          "weight_counts_while_thrown": false
+        },
+        "holy_counts": true,
+        "noise_at_landing_m": {
+          "day": 3,
+          "night": 6
+        },
+        "lure_ko": "들키지 않았을 때 빈 곳에 던지면 쇠 부딪히는 소리로 망자를 꾀어낼 수 있다 — 대신 무기를 되찾으러 가야 한다",
+        "auto_use": "auto 모드에서는 쓰지 않는다 (무기를 잃을 수 있어서)"
+      },
+      {
+        "id": "sk_snare",
+        "ko": "덫 놓기",
+        "needs": null,
+        "cooldown": 15,
+        "unlock": {
+          "stat": "evasion",
+          "points": 20
+        },
+        "cost": {
+          "plank": 1
+        },
+        "desc_ko": "발밑에 덫. 밟은 적 3초 묶임"
+      },
+      {
+        "id": "sk_holy_edge",
+        "ko": "성스러운 칼날",
+        "needs": "holy_weapon",
+        "cooldown": 15,
+        "unlock": {
+          "stat": "damage",
+          "points": 60
+        },
+        "desc_ko": "8초 동안 신성력 +0.3"
+      }
+    ]
+  },
+  "menu_bar": {
+    "note_ko": "화면 오른쪽 아래 작은 그림 버튼 줄. 클릭해도, 단축키를 눌러도 열린다. 마우스를 올리면 이름과 키",
+    "position": "bottom_right",
+    "button_px": 40,
+    "gap_px": 4,
+    "buttons": [
+      {
+        "id": "bag",
+        "ko": "가방",
+        "key": "Tab",
+        "opens": "window_tab:bag",
+        "extra": [
+          "fill_percent",
+          "new_tag"
+        ]
+      },
+      {
+        "id": "equipment",
+        "ko": "장비",
+        "key": "U",
+        "opens": "window_tab:equipment"
+      },
+      {
+        "id": "status",
+        "ko": "상태",
+        "key": "P",
+        "opens": "window_tab:status",
+        "extra": [
+          "new_tag"
+        ]
+      },
+      {
+        "id": "skills",
+        "ko": "기술",
+        "key": "K",
+        "opens": "window_tab:skills",
+        "extra": [
+          "new_tag"
+        ]
+      },
+      {
+        "id": "journal",
+        "ko": "수첩",
+        "key": "J",
+        "opens": "window_tab:journal",
+        "extra": [
+          "new_tag"
+        ]
+      },
+      {
+        "id": "bestiary",
+        "ko": "망자 도감",
+        "key": "B",
+        "opens": "window_tab:bestiary",
+        "extra": [
+          "new_tag"
+        ]
+      },
+      {
+        "id": "map",
+        "ko": "지도",
+        "key": "M",
+        "opens": "map_screen"
+      }
+    ],
+    "window": {
+      "one_window_six_tabs": [
+        "equipment",
+        "bag",
+        "status",
+        "skills",
+        "journal",
+        "bestiary"
+      ],
+      "tab_labels_show_keys": true,
+      "same_key_closes": true,
+      "esc_closes": true,
+      "pauses_game": true
+    },
+    "new_tag": {
+      "note_ko": "확인 안 한 새 것이 있으면 버튼 귀퉁이에 작은 NEW 글자. 개수는 세지 않는다",
+      "text": "NEW",
+      "color": "gold",
+      "anim": "soft_pulse",
+      "triggers": {
+        "bag": [
+          "sp_box",
+          "quest_reward",
+          "new_item_kind",
+          "bram_order_ready",
+          "appraised_gear"
+        ],
+        "status": [
+          "unspent_points"
+        ],
+        "journal": [
+          "quest_new_or_updated",
+          "bram_news",
+          "clue",
+          "letter_piece"
+        ],
+        "bestiary": [
+          "first_meet_enemy",
+          "new_weakness_learned"
+        ]
+      },
+      "item_level": "가방·수첩·도감 안의 새 칸에도 작은 NEW. 마우스를 올리거나 그 탭을 닫으면 지워진다",
+      "button_clears_when": "all_new_items_in_tab_seen",
+      "status_clears_when": "points_spent_to_zero",
+      "toast_on_gain": true
+    },
+    "esc_order": [
+      "close_open_window",
+      "clear_attack_target",
+      "open_pause_menu"
+    ],
+    "pause_menu": [
+      "계속하기",
+      "환경 설정",
+      "이야기",
+      "저장하고 끄기",
+      "시작 화면으로",
+      "게임 끝내기"
+    ],
+    "settings_button": {
+      "position": "top_right_after_time_widget",
+      "icon": "gear",
+      "key": "Esc",
+      "tooltip_ko": "설정 [Esc]",
+      "opens": "pause_menu",
+      "button_px": 40
+    },
+    "settings_items": {
+      "소리": [
+        "배경음",
+        "효과음",
+        "목소리·환경음"
+      ],
+      "화면": [
+        "창/전체 화면",
+        "화면 흔들림 켜기/끄기",
+        "밝기"
+      ],
+      "조작": [
+        "키 바꾸기",
+        "조작 안내 그림",
+        "행동 안내 보이기"
+      ],
+      "언어": [
+        "한국어",
+        "English"
+      ]
+    },
+    "quit_rules_ko": "저장하고 끄기 = 지금 자리 중단 저장(불러오면 지워짐). 게임 끝내기 = 확인 창 '마지막 이야기 나누기 이후 진행은 사라집니다'",
+    "pause_window": {
+      "opens_as": "화면 가운데 새 창 (게임 멈춤, 뒤 화면은 어둡게)",
+      "items_only_in_window": true,
+      "first_focus": "계속하기",
+      "close_with": [
+        "Esc",
+        "계속하기",
+        "창 밖 클릭"
+      ],
+      "confirm": {
+        "저장하고 끄기": "지금 이 자리를 저장하고 끝낼까요?",
+        "시작 화면으로": "마지막 이야기 나누기 이후의 진행은 사라집니다. 시작 화면으로 갈까요?",
+        "게임 끝내기": "마지막 이야기 나누기 이후의 진행은 사라집니다. 게임을 끝낼까요?"
+      },
+      "confirm_default": "취소",
+      "confirm_enter_does_not_accept": true,
+      "confirm_esc_cancels": true,
+      "danger_buttons_apart": "시작 화면으로·게임 끝내기는 아래쪽에 띄워 놓고 붉은 글씨",
+      "open_delay_in_combat_s": 0.0
+    },
+    "tooltip": {
+      "delay_s": 0.3,
+      "format_ko": "{ko} [{key}]"
+    },
+    "rebind": {
+      "in_settings": true,
+      "reserved": [
+        "W",
+        "A",
+        "S",
+        "D",
+        "Space",
+        "Mouse1",
+        "Mouse2"
+      ]
+    }
+  },
+  "noise_m": {
+    "walk": {
+      "day": 1.0,
+      "night": 5.0
+    },
+    "sprint": {
+      "day": 3.0,
+      "night": 8.0
+    },
+    "hidden": {
+      "day": 0.0,
+      "night": 0.0,
+      "note": "숨을 곳 뒤에 앉으면 저절로 숨을 참는다"
+    },
+    "dodge": {
+      "day": 3.0,
+      "night": 6.0
+    },
+    "attack_block": {
+      "day": 4.0,
+      "night": 8.0
+    },
+    "breathing_still": {
+      "day": 0.0,
+      "night": 1.5
+    },
+    "holding_breath": {
+      "day": 0.0,
+      "night": 0.0
+    },
+    "gasp": {
+      "day": 2.0,
+      "night": 4.0
+    },
+    "armor_mult": {
+      "armor_cloth": 1.0,
+      "armor_leather": 1.0,
+      "armor_cowhide": 1.0,
+      "armor_boar": 1.0,
+      "armor_wolf": 1.0,
+      "armor_mutant": 1.0,
+      "armor_holy": 0.9
+    }
+  },
+  "breath": {
+    "hold_seconds": 8.0,
+    "recover_seconds": 4.0,
+    "auto_when_hidden": true,
+    "key": null,
+    "on_empty": {
+      "force_stand": true,
+      "gasp": true,
+      "nearby_undead_alerted_m": 6,
+      "note_ko": "숨이 다하면 무조건 일어나 헉헉 → 근처 망자가 알아챈다 → 도망쳐야 한다"
+    }
+  },
+  "crouch": {
+    "key": "Ctrl",
+    "only_at_hiding_spot": true,
+    "toggle": true,
+    "stand_on_move": true,
+    "no_attack_or_block": true,
+    "shape_size_mult": 0.5,
+    "note_ko": "숨을 곳 옆에서 Ctrl → 앉아 숨고 저절로 숨을 참는다. 다시 Ctrl이나 움직이면 조용히 일어선다"
+  },
+  "hiding": {
+    "rule_ko": "망자는 움직이는 흐릿한 형체와 소리로만 알아챈다. 사물 뒤에서 가만히 있고 소리를 내지 않으면 들키지 않는다 (밤에는 숨까지 참아야)",
+    "crouch_spots": [
+      "bush",
+      "haystack",
+      "barrel",
+      "cart_under",
+      "wardrobe",
+      "low_wall"
+    ],
+    "cover_spots": [
+      "wall",
+      "pillar",
+      "tree",
+      "crate"
+    ],
+    "torch_lit_reveals": true,
+    "awareness_icons": {
+      "suspicious": "half_open_yellow_eye",
+      "alerted": "red_eye"
+    },
+    "alerted_look": {
+      "note_ko": "알아챈 망자·짐승은 몸에서 눈이 붉게 빛나고 보라 기운이 피어오른다. 그림은 평소 모습만 그리고 나머지는 코드로",
+      "eye_glow_layer": "프레임마다 눈 위치에 붉은 점 2개 (따로 그린 겹침 그림, 흑백 시야 셰이더 위에 그려 밤에도 빨갛게 보임)",
+      "body_tint": "셰이더로 어둡게 + 보라 그늘 (0.3초에 걸쳐)",
+      "aura": "보라 연기 파티클 (몸 둘레, 위로)",
+      "eye_light": "작은 PointLight2D 붉은빛 (반경 0.5m)",
+      "calm_down_s": 1.0
+    }
+  },
+  "save": {
+    "manual": {
+      "where": "shelter_talk",
+      "slots": 3,
+      "auto_to_current_slot": true,
+      "copy_to_other_slot": true
+    },
+    "checkpoints": [
+      "dungeon_entrance",
+      "between_dungeon_floors",
+      "before_boss_door"
+    ],
+    "respawn": "last_checkpoint_or_shelter",
+    "death_penalty": null,
+    "suspend": {
+      "anywhere_from_menu": true,
+      "deleted_on_load": true
+    },
+    "lock_random_on_gain": [
+      "sp_box_grade",
+      "gear_quality"
+    ],
+    "file": "user://save_<slot>.json",
+    "suspend_file": "user://suspend.json"
+  },
+  "hunting_grounds": {
+    "note_ko": "빈민가: 은화 없이 묻힌 사람이 많아 망자가 자주 나오는 경험치 사냥터. 레벨은 없고 경험치 게이지·슬롯만",
+    "places": [
+      {
+        "id": "riven_slum",
+        "name_ko": "리벤 빈민가",
+        "from_chapter": 9
+      },
+      {
+        "id": "refugee_slum",
+        "name_ko": "피난민 마을 바깥 빈민촌",
+        "from_chapter": 15
+      }
+    ],
+    "respawn": "next_day",
+    "bodies": [
+      "adult_male",
+      "adult_female"
+    ],
+    "day": {
+      "count": [
+        4,
+        6
+      ],
+      "xp_mult": 1.0
+    },
+    "night": {
+      "count": [
+        8,
+        12
+      ],
+      "xp_mult": 1.5,
+      "revive_unless_holy": true
+    },
+    "silver_chance": 0.03,
+    "heirloom_chance": 0.01,
+    "outbreak": {
+      "note_ko": "빈민가 습격: 주민들이 교회에서 성문(리벤은 다리)까지 탈출하는 동안 일행이 길목을 막고 버틴다",
+      "first_as_quest": {
+        "riven_slum": "S29",
+        "refugee_slum": "S30"
+      },
+      "repeat_every_days": [
+        2,
+        3
+      ],
+      "announced_by": "bram_news_rumor",
+      "undead_mult": 2.0,
+      "residents": [
+        12,
+        20
+      ],
+      "goal": "hold_chokepoints_while_residents_escape",
+      "chokepoints": [
+        2,
+        3
+      ],
+      "whole_party_joins": true,
+      "assign_before_start": true,
+      "theo_free_to_move": true,
+      "chokepoint_hp_bar": true,
+      "companion_roles": {
+        "sera": "holds_longest",
+        "pip": "heals_and_slows",
+        "bari": "warns_next_wave",
+        "ink": "widens_teo_night_sight",
+        "bram": "leads_the_column_no_fight"
+      },
+      "reward": {
+        "xp_per_escaped": 10,
+        "all_escaped_bonus_xp": 80,
+        "items": [
+          "food",
+          "herb_cure"
+        ],
+        "coins_chance": 0.3
+      },
+      "skip_penalty": null
+    }
+  },
+  "camp": {
+    "note_ko": "노숙: 십자가 없는 임시 야영지. 쉼터가 없는 긴 길(7장 어둠숲, 10장 망루, 19장 가도)에서 밤을 버틴다",
+    "chapters": [
+      7,
+      10,
+      19
+    ],
+    "talk_and_save": true,
+    "sleep_skip_to_morning": false,
+    "goal": "keep_fire_and_slay_until_dawn",
+    "fire_draws_monsters": true,
+    "keep_fire": true,
+    "firewood_per_wave": 1,
+    "barricade_from": "plank",
+    "barricade_gaps": [
+      3,
+      4
+    ],
+    "waves": [
+      3,
+      4
+    ],
+    "fire_out_effect": "night_vision_only_and_party_in_danger",
+    "xp": "per_kill_plus_dawn_bonus",
+    "dawn_bonus_xp": 50,
+    "tip_ko": "밤에 쓰러뜨린 망자는 성물이 아니면 다시 일어나니, 5장에서 얻은 빛바랜 성수 강철검으로 마무리한다",
+    "ends_at": "dawn"
+  },
+  "shelter_menu": {
+    "key": "G (모닥불 앞)",
+    "items": [
+      "talk",
+      "sleep",
+      "load"
+    ],
+    "bram_and_companions": "walk_up_and_press_G",
+    "sleep_without_talk_asks": true
+  },
+  "shelter_talk": {
+    "once_per_day": true,
+    "repeat_same_day": "save_only",
+    "skippable": true,
+    "eat_one_food": true,
+    "no_food_ok": true,
+    "lines": [
+      2,
+      4
+    ],
+    "uses": "GameState.today_log",
+    "bram_news": {
+      "max_lines": 3,
+      "priority": [
+        "main_quest_progress",
+        "missable_warning",
+        "next_main_path",
+        "rumor"
+      ],
+      "rumor_per_day": 1,
+      "rumor_marks_map": true,
+      "logged_in_journal": true,
+      "when_bram_absent": "present_companion_tells",
+      "note_ko": "브람은 낮에 쉼터 근처 생존자·나그네·교회 사람에게 소식을 모으고, 밤에는 맡긴 물건을 만든다"
+    },
+    "companion_story_chance": 0.25,
+    "unique_lines_for": "main_quests",
+    "template_ko": "오늘은 {quest}를 했구나",
+    "inn_variant": "table_scene_meal_included"
+  },
+  "days": {
+    "advance_on": "shelter_rest",
+    "note_ko": "하루는 쉼터에서 쉴 때만 지나간다"
+  },
+  "rest": {
+    "shelter": "full",
+    "camp_per_second": 2,
+    "camp_noise_radius_m": 6,
+    "camp_light_radius_m": 6
+  }
+}

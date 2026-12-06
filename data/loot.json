@@ -1,0 +1,145 @@
+{
+  "combat_drops": {
+    "veil": {
+      "silver_chance": 0.3,
+      "silver": [
+        1,
+        1
+      ],
+      "treasure_chance": 0.05,
+      "gear_chance": 0.02
+    },
+    "beast": {
+      "silver_chance": 0.0,
+      "beast_hide_chance": 0.5,
+      "leather_strap_chance": 0.25,
+      "gear_chance": 0.0
+    },
+    "thrall": {
+      "silver_chance": 0.5,
+      "silver": [
+        1,
+        2
+      ],
+      "treasure_chance": 0.08,
+      "gear_chance": 0.05,
+      "mithril_shard_chance": 0.03
+    },
+    "spirit": {
+      "silver_chance": 0.0,
+      "holy_water_chance": 0.1,
+      "gear_chance": 0.0
+    },
+    "human": {
+      "copper": "drops_copper",
+      "silver_chance": 0.15,
+      "silver": [
+        1,
+        3
+      ],
+      "gear_chance": 0.08,
+      "food_chance": 0.3
+    },
+    "boss": {
+      "silver": [
+        10,
+        20
+      ],
+      "story_reward": true
+    }
+  },
+  "graves": {
+    "recent": {
+      "ko": "최근 망자 (이번 재앙에 죽은 병사)",
+      "silver": [
+        1,
+        3
+      ],
+      "weapon_chance": 0.6,
+      "weapons": [
+        "steel_*"
+      ],
+      "armor": [
+        "heavy_mail"
+      ],
+      "accessory_chance": 0.1,
+      "accessory": [
+        "acc_leather_cord"
+      ]
+    },
+    "old": {
+      "ko": "오래된 망자 (옛 묘지의 기사)",
+      "silver": [
+        1,
+        3
+      ],
+      "weapon_chance": 0.6,
+      "weapons": [
+        "rusted_iron_*"
+      ],
+      "broken_chance": 0.5,
+      "broken_gives": {
+        "iron_scrap": [
+          1,
+          3
+        ],
+        "hilt_chance": 0.3,
+        "leather_strap_chance": 0.3
+      }
+    },
+    "ancient_order": {
+      "ko": "고대 기사단 망자 (후반)",
+      "silver": [
+        2,
+        4
+      ],
+      "mithril_shard": [
+        0,
+        2
+      ],
+      "armor_chance": 0.3,
+      "armor": [
+        "heavy_plate",
+        "heavy_mail"
+      ],
+      "accessory_chance": 0.1,
+      "accessory": [
+        "acc_silver_ring"
+      ],
+      "needs_bram_service": true
+    },
+    "bronze_tribe": {
+      "ko": "청동기 부족 무덤·고대 무기고",
+      "weapons": [
+        "bronze_*"
+      ],
+      "shield": [
+        "shield_wood_leather"
+      ]
+    },
+    "monk": {
+      "ko": "수도사 무덤",
+      "silver": [
+        1,
+        2
+      ],
+      "rare_holy_chance": 0.15,
+      "rare_holy": [
+        "cross_necklace"
+      ]
+    }
+  },
+  "story_rewards": {
+    "boss_1": [
+      "mithril_cross_sword"
+    ],
+    "boss_2": [
+      "shield_mithril"
+    ],
+    "ch16_crypt": {
+      "silver": 150,
+      "mithril_shard": 3
+    },
+    "note_ko": "미스릴은 장소를 정하지 않고 이야기 보상으로 준다. 어느 보스·던전인지는 story.md에서 정한다"
+  }
+}

@@ -1,0 +1,6049 @@
+{
+  "version": "v0.6",
+  "size": [
+    1920,
+    1080
+  ],
+  "background": {
+    "file": "sheets/50_하슬_바닥원화.png",
+    "xy": [
+      0,
+      0
+    ],
+    "sha256": "51d996deb12eee4def8bc13e1162e2849ace61cfd8477b9780fb2f27fe67012c",
+    "scale": 1
+  },
+  "object_order": "foot_world_y ascending; whole sprite Y-sort",
+  "seed": 606,
+  "all_objects_native_1x": true,
+  "placements": [
+    {
+      "file": "sprites/52/004.png",
+      "xy": [
+        744,
+        51
+      ],
+      "foot_world_xy": [
+        768,
+        80
+      ],
+      "foot_anchor_xy": [
+        24,
+        29
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "858758e3ec062b156593c30c2455fdb838c722fdb5cc7fef1f3f8b7895b977f7"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1252,
+        19
+      ],
+      "foot_world_xy": [
+        1276,
+        80
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/011.png",
+      "xy": [
+        1629,
+        -13
+      ],
+      "foot_world_xy": [
+        1693,
+        80
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "8403c7700ff1625d541fd92d6be0d92b0d76c9e251d60f2866a6d7e4a1449ece"
+    },
+    {
+      "file": "sprites/51/008.png",
+      "xy": [
+        1524,
+        18
+      ],
+      "foot_world_xy": [
+        1548,
+        87
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "011b3d2508faffff73eead4a275f786011e9c5d2b8b97c093910677f2c971c1c"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1751,
+        14
+      ],
+      "foot_world_xy": [
+        1783,
+        91
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1416,
+        15
+      ],
+      "foot_world_xy": [
+        1448,
+        92
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1594,
+        31
+      ],
+      "foot_world_xy": [
+        1618,
+        92
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1310,
+        17
+      ],
+      "foot_world_xy": [
+        1342,
+        94
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1472,
+        18
+      ],
+      "foot_world_xy": [
+        1504,
+        95
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1144,
+        22
+      ],
+      "foot_world_xy": [
+        1176,
+        99
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1093,
+        31
+      ],
+      "foot_world_xy": [
+        1125,
+        108
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1824,
+        31
+      ],
+      "foot_world_xy": [
+        1856,
+        108
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1184,
+        38
+      ],
+      "foot_world_xy": [
+        1216,
+        115
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1623,
+        38
+      ],
+      "foot_world_xy": [
+        1655,
+        115
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1713,
+        56
+      ],
+      "foot_world_xy": [
+        1737,
+        117
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1268,
+        47
+      ],
+      "foot_world_xy": [
+        1300,
+        124
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1378,
+        67
+      ],
+      "foot_world_xy": [
+        1402,
+        128
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1323,
+        56
+      ],
+      "foot_world_xy": [
+        1355,
+        133
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/012.png",
+      "xy": [
+        1759,
+        41
+      ],
+      "foot_world_xy": [
+        1823,
+        134
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "15aa190738d76bff90eaae48d71e84f79948fd237cbf1b5da1ace146a065bc6d"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1231,
+        63
+      ],
+      "foot_world_xy": [
+        1263,
+        140
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1653,
+        65
+      ],
+      "foot_world_xy": [
+        1685,
+        142
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        72,
+        83
+      ],
+      "foot_world_xy": [
+        96,
+        144
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1591,
+        67
+      ],
+      "foot_world_xy": [
+        1623,
+        144
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/008.png",
+      "xy": [
+        1438,
+        79
+      ],
+      "foot_world_xy": [
+        1462,
+        148
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "011b3d2508faffff73eead4a275f786011e9c5d2b8b97c093910677f2c971c1c"
+    },
+    {
+      "file": "sprites/31/005.png",
+      "xy": [
+        384,
+        128
+      ],
+      "foot_world_xy": [
+        400,
+        153
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "46130c52c98e167a91279e60390b59d5d782bd7e884f8f5813260b745a19ef2c"
+    },
+    {
+      "file": "sprites/31/001.png",
+      "xy": [
+        416,
+        128
+      ],
+      "foot_world_xy": [
+        432,
+        153
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "152a757a505a568df7f9745a11cf802c6b479e32df595f68a0425c57f71a3413"
+    },
+    {
+      "file": "sprites/31/002.png",
+      "xy": [
+        448,
+        128
+      ],
+      "foot_world_xy": [
+        464,
+        153
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "334e0ae8638fa0b338ce5738c94ddf2c14f5a35b189731bd28e5c3b2ee434b19"
+    },
+    {
+      "file": "sprites/31/001.png",
+      "xy": [
+        480,
+        128
+      ],
+      "foot_world_xy": [
+        496,
+        153
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "152a757a505a568df7f9745a11cf802c6b479e32df595f68a0425c57f71a3413"
+    },
+    {
+      "file": "sprites/31/002.png",
+      "xy": [
+        512,
+        128
+      ],
+      "foot_world_xy": [
+        528,
+        153
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "334e0ae8638fa0b338ce5738c94ddf2c14f5a35b189731bd28e5c3b2ee434b19"
+    },
+    {
+      "file": "sprites/31/001.png",
+      "xy": [
+        544,
+        128
+      ],
+      "foot_world_xy": [
+        560,
+        153
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "152a757a505a568df7f9745a11cf802c6b479e32df595f68a0425c57f71a3413"
+    },
+    {
+      "file": "sprites/31/002.png",
+      "xy": [
+        576,
+        128
+      ],
+      "foot_world_xy": [
+        592,
+        153
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "334e0ae8638fa0b338ce5738c94ddf2c14f5a35b189731bd28e5c3b2ee434b19"
+    },
+    {
+      "file": "sprites/31/001.png",
+      "xy": [
+        608,
+        128
+      ],
+      "foot_world_xy": [
+        624,
+        153
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "152a757a505a568df7f9745a11cf802c6b479e32df595f68a0425c57f71a3413"
+    },
+    {
+      "file": "sprites/31/002.png",
+      "xy": [
+        640,
+        128
+      ],
+      "foot_world_xy": [
+        656,
+        153
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "334e0ae8638fa0b338ce5738c94ddf2c14f5a35b189731bd28e5c3b2ee434b19"
+    },
+    {
+      "file": "sprites/31/001.png",
+      "xy": [
+        672,
+        128
+      ],
+      "foot_world_xy": [
+        688,
+        153
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "152a757a505a568df7f9745a11cf802c6b479e32df595f68a0425c57f71a3413"
+    },
+    {
+      "file": "sprites/31/006.png",
+      "xy": [
+        704,
+        128
+      ],
+      "foot_world_xy": [
+        720,
+        153
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "2e6ebd7d8ee512285d619ac20437925dfbef88bd3f38cc0ec233b9bc3931a55e"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1479,
+        98
+      ],
+      "foot_world_xy": [
+        1503,
+        159
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1831,
+        82
+      ],
+      "foot_world_xy": [
+        1863,
+        159
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        768,
+        83
+      ],
+      "foot_world_xy": [
+        800,
+        160
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1551,
+        118
+      ],
+      "foot_world_xy": [
+        1567,
+        163
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/51/010.png",
+      "xy": [
+        1164,
+        126
+      ],
+      "foot_world_xy": [
+        1180,
+        171
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "6c7bf0ed6885ed24ec3b53509006701511737e1f91f7f9711da4e38f88d2c6e8"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1763,
+        111
+      ],
+      "foot_world_xy": [
+        1787,
+        172
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1690,
+        96
+      ],
+      "foot_world_xy": [
+        1722,
+        173
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1089,
+        97
+      ],
+      "foot_world_xy": [
+        1121,
+        174
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        240,
+        99
+      ],
+      "foot_world_xy": [
+        272,
+        176
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1317,
+        115
+      ],
+      "foot_world_xy": [
+        1341,
+        176
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/31/003.png",
+      "xy": [
+        384,
+        160
+      ],
+      "foot_world_xy": [
+        400,
+        185
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "39908c5e931685ac297aa20d2abdfc9da7365d800c56e28d56f046875d500377"
+    },
+    {
+      "file": "sprites/31/004.png",
+      "xy": [
+        704,
+        160
+      ],
+      "foot_world_xy": [
+        720,
+        185
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "330358df84e7635a7b63c8e0895f56e38c8108fe70824f2791eb8ec6c0e7d707"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1243,
+        128
+      ],
+      "foot_world_xy": [
+        1267,
+        189
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1579,
+        112
+      ],
+      "foot_world_xy": [
+        1611,
+        189
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1646,
+        112
+      ],
+      "foot_world_xy": [
+        1678,
+        189
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/52/004.png",
+      "xy": [
+        1528,
+        163
+      ],
+      "foot_world_xy": [
+        1552,
+        192
+      ],
+      "foot_anchor_xy": [
+        24,
+        29
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "858758e3ec062b156593c30c2455fdb838c722fdb5cc7fef1f3f8b7895b977f7"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1382,
+        118
+      ],
+      "foot_world_xy": [
+        1414,
+        195
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/011.png",
+      "xy": [
+        1163,
+        107
+      ],
+      "foot_world_xy": [
+        1227,
+        200
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "8403c7700ff1625d541fd92d6be0d92b0d76c9e251d60f2866a6d7e4a1449ece"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1473,
+        140
+      ],
+      "foot_world_xy": [
+        1497,
+        201
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1842,
+        133
+      ],
+      "foot_world_xy": [
+        1866,
+        202
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1539,
+        129
+      ],
+      "foot_world_xy": [
+        1571,
+        206
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/52/001.png",
+      "xy": [
+        1048,
+        187
+      ],
+      "foot_world_xy": [
+        1064,
+        208
+      ],
+      "foot_anchor_xy": [
+        16,
+        21
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "0a4e7f7df863d3f858e45f6c9af91a1a1d57ee006dabd8184106f496e1c4d0f9"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1128,
+        155
+      ],
+      "foot_world_xy": [
+        1152,
+        216
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1707,
+        171
+      ],
+      "foot_world_xy": [
+        1723,
+        216
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/31/003.png",
+      "xy": [
+        384,
+        192
+      ],
+      "foot_world_xy": [
+        400,
+        217
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "39908c5e931685ac297aa20d2abdfc9da7365d800c56e28d56f046875d500377"
+    },
+    {
+      "file": "sprites/31/004.png",
+      "xy": [
+        704,
+        192
+      ],
+      "foot_world_xy": [
+        720,
+        217
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "330358df84e7635a7b63c8e0895f56e38c8108fe70824f2791eb8ec6c0e7d707"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1305,
+        142
+      ],
+      "foot_world_xy": [
+        1337,
+        219
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1440,
+        155
+      ],
+      "foot_world_xy": [
+        1464,
+        224
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1158,
+        152
+      ],
+      "foot_world_xy": [
+        1190,
+        229
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1800,
+        155
+      ],
+      "foot_world_xy": [
+        1832,
+        232
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1605,
+        156
+      ],
+      "foot_world_xy": [
+        1637,
+        233
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1750,
+        173
+      ],
+      "foot_world_xy": [
+        1774,
+        234
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1284,
+        197
+      ],
+      "foot_world_xy": [
+        1300,
+        242
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1372,
+        185
+      ],
+      "foot_world_xy": [
+        1396,
+        246
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/31/003.png",
+      "xy": [
+        384,
+        224
+      ],
+      "foot_world_xy": [
+        400,
+        249
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "39908c5e931685ac297aa20d2abdfc9da7365d800c56e28d56f046875d500377"
+    },
+    {
+      "file": "sprites/31/004.png",
+      "xy": [
+        704,
+        224
+      ],
+      "foot_world_xy": [
+        720,
+        249
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "330358df84e7635a7b63c8e0895f56e38c8108fe70824f2791eb8ec6c0e7d707"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1091,
+        173
+      ],
+      "foot_world_xy": [
+        1123,
+        250
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1494,
+        176
+      ],
+      "foot_world_xy": [
+        1526,
+        253
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1412,
+        186
+      ],
+      "foot_world_xy": [
+        1436,
+        255
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/011.png",
+      "xy": [
+        1152,
+        163
+      ],
+      "foot_world_xy": [
+        1216,
+        256
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "8403c7700ff1625d541fd92d6be0d92b0d76c9e251d60f2866a6d7e4a1449ece"
+    },
+    {
+      "file": "sprites/51/012.png",
+      "xy": [
+        1608,
+        167
+      ],
+      "foot_world_xy": [
+        1672,
+        260
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "15aa190738d76bff90eaae48d71e84f79948fd237cbf1b5da1ace146a065bc6d"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1694,
+        184
+      ],
+      "foot_world_xy": [
+        1726,
+        261
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1222,
+        194
+      ],
+      "foot_world_xy": [
+        1246,
+        263
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/30/020.png",
+      "xy": [
+        752,
+        241
+      ],
+      "foot_world_xy": [
+        768,
+        272
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "b2a6f43ec97b725115321083ac364aaff27f500ef35d92383033f30eb40e2444"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1551,
+        211
+      ],
+      "foot_world_xy": [
+        1575,
+        272
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1179,
+        218
+      ],
+      "foot_world_xy": [
+        1203,
+        279
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/31/003.png",
+      "xy": [
+        384,
+        256
+      ],
+      "foot_world_xy": [
+        400,
+        281
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "39908c5e931685ac297aa20d2abdfc9da7365d800c56e28d56f046875d500377"
+    },
+    {
+      "file": "sprites/31/004.png",
+      "xy": [
+        704,
+        256
+      ],
+      "foot_world_xy": [
+        720,
+        281
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "330358df84e7635a7b63c8e0895f56e38c8108fe70824f2791eb8ec6c0e7d707"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1258,
+        204
+      ],
+      "foot_world_xy": [
+        1290,
+        281
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1822,
+        209
+      ],
+      "foot_world_xy": [
+        1854,
+        286
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/010.png",
+      "xy": [
+        1094,
+        245
+      ],
+      "foot_world_xy": [
+        1110,
+        290
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "6c7bf0ed6885ed24ec3b53509006701511737e1f91f7f9711da4e38f88d2c6e8"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1377,
+        230
+      ],
+      "foot_world_xy": [
+        1401,
+        291
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1765,
+        214
+      ],
+      "foot_world_xy": [
+        1797,
+        291
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1334,
+        232
+      ],
+      "foot_world_xy": [
+        1358,
+        293
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1721,
+        237
+      ],
+      "foot_world_xy": [
+        1745,
+        298
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1618,
+        226
+      ],
+      "foot_world_xy": [
+        1650,
+        303
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1667,
+        227
+      ],
+      "foot_world_xy": [
+        1699,
+        304
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1461,
+        245
+      ],
+      "foot_world_xy": [
+        1485,
+        306
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/31/003.png",
+      "xy": [
+        384,
+        288
+      ],
+      "foot_world_xy": [
+        400,
+        313
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "39908c5e931685ac297aa20d2abdfc9da7365d800c56e28d56f046875d500377"
+    },
+    {
+      "file": "sprites/31/004.png",
+      "xy": [
+        704,
+        288
+      ],
+      "foot_world_xy": [
+        720,
+        313
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "330358df84e7635a7b63c8e0895f56e38c8108fe70824f2791eb8ec6c0e7d707"
+    },
+    {
+      "file": "sprites/51/008.png",
+      "xy": [
+        1129,
+        244
+      ],
+      "foot_world_xy": [
+        1153,
+        313
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "011b3d2508faffff73eead4a275f786011e9c5d2b8b97c093910677f2c971c1c"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1415,
+        274
+      ],
+      "foot_world_xy": [
+        1431,
+        319
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/51/011.png",
+      "xy": [
+        1505,
+        230
+      ],
+      "foot_world_xy": [
+        1569,
+        323
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "8403c7700ff1625d541fd92d6be0d92b0d76c9e251d60f2866a6d7e4a1449ece"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1268,
+        247
+      ],
+      "foot_world_xy": [
+        1300,
+        324
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1784,
+        257
+      ],
+      "foot_world_xy": [
+        1816,
+        334
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/010.png",
+      "xy": [
+        1327,
+        290
+      ],
+      "foot_world_xy": [
+        1343,
+        335
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "6c7bf0ed6885ed24ec3b53509006701511737e1f91f7f9711da4e38f88d2c6e8"
+    },
+    {
+      "file": "sprites/02/010.png",
+      "xy": [
+        464,
+        177
+      ],
+      "foot_world_xy": [
+        544,
+        336
+      ],
+      "foot_anchor_xy": [
+        80,
+        159
+      ],
+      "size": [
+        160,
+        160
+      ],
+      "scale": 1,
+      "role": "기존 집 1채;160×160 원본 그대로",
+      "sha256": "d036ea1adf71d4e535a7e059dcba072f75441ec4f42d03b0a5a7b7b0fe5b0a7c"
+    },
+    {
+      "file": "sprites/30/024.png",
+      "xy": [
+        624,
+        321
+      ],
+      "foot_world_xy": [
+        640,
+        336
+      ],
+      "foot_anchor_xy": [
+        16,
+        15
+      ],
+      "size": [
+        32,
+        16
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "7011e2a62a0ba17adcdd8b0f8aed201b7adfd37cefc204f3f661489d048936f1"
+    },
+    {
+      "file": "sprites/30/024.png",
+      "xy": [
+        640,
+        321
+      ],
+      "foot_world_xy": [
+        656,
+        336
+      ],
+      "foot_anchor_xy": [
+        16,
+        15
+      ],
+      "size": [
+        32,
+        16
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "7011e2a62a0ba17adcdd8b0f8aed201b7adfd37cefc204f3f661489d048936f1"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1206,
+        264
+      ],
+      "foot_world_xy": [
+        1238,
+        341
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1850,
+        272
+      ],
+      "foot_world_xy": [
+        1874,
+        341
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1611,
+        297
+      ],
+      "foot_world_xy": [
+        1627,
+        342
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/31/003.png",
+      "xy": [
+        384,
+        320
+      ],
+      "foot_world_xy": [
+        400,
+        345
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "39908c5e931685ac297aa20d2abdfc9da7365d800c56e28d56f046875d500377"
+    },
+    {
+      "file": "sprites/31/004.png",
+      "xy": [
+        704,
+        320
+      ],
+      "foot_world_xy": [
+        720,
+        345
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "330358df84e7635a7b63c8e0895f56e38c8108fe70824f2791eb8ec6c0e7d707"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1659,
+        278
+      ],
+      "foot_world_xy": [
+        1683,
+        347
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1736,
+        270
+      ],
+      "foot_world_xy": [
+        1768,
+        347
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1161,
+        272
+      ],
+      "foot_world_xy": [
+        1193,
+        349
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/30/021.png",
+      "xy": [
+        656,
+        321
+      ],
+      "foot_world_xy": [
+        672,
+        352
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "d682c4e89525aaf5d2de6889434dde7d48687b03998ed327455eff6190c2bb5b"
+    },
+    {
+      "file": "sprites/30/022.png",
+      "xy": [
+        1312,
+        321
+      ],
+      "foot_world_xy": [
+        1328,
+        352
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "e5b9fd56cf4b5ae5fa92fd1c813b7b69e1e34afc15c5e6adad0931a9f1f3b216"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1245,
+        282
+      ],
+      "foot_world_xy": [
+        1277,
+        359
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1076,
+        287
+      ],
+      "foot_world_xy": [
+        1108,
+        364
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1696,
+        287
+      ],
+      "foot_world_xy": [
+        1728,
+        364
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1472,
+        289
+      ],
+      "foot_world_xy": [
+        1504,
+        366
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/30/020.png",
+      "xy": [
+        400,
+        337
+      ],
+      "foot_world_xy": [
+        416,
+        368
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "b2a6f43ec97b725115321083ac364aaff27f500ef35d92383033f30eb40e2444"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1544,
+        294
+      ],
+      "foot_world_xy": [
+        1576,
+        371
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1285,
+        295
+      ],
+      "foot_world_xy": [
+        1317,
+        372
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/31/003.png",
+      "xy": [
+        384,
+        352
+      ],
+      "foot_world_xy": [
+        400,
+        377
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "39908c5e931685ac297aa20d2abdfc9da7365d800c56e28d56f046875d500377"
+    },
+    {
+      "file": "sprites/31/004.png",
+      "xy": [
+        704,
+        352
+      ],
+      "foot_world_xy": [
+        720,
+        377
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "330358df84e7635a7b63c8e0895f56e38c8108fe70824f2791eb8ec6c0e7d707"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1358,
+        308
+      ],
+      "foot_world_xy": [
+        1382,
+        377
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/012.png",
+      "xy": [
+        1794,
+        285
+      ],
+      "foot_world_xy": [
+        1858,
+        378
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "15aa190738d76bff90eaae48d71e84f79948fd237cbf1b5da1ace146a065bc6d"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1615,
+        305
+      ],
+      "foot_world_xy": [
+        1647,
+        382
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        304,
+        307
+      ],
+      "foot_world_xy": [
+        336,
+        384
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1112,
+        307
+      ],
+      "foot_world_xy": [
+        1144,
+        384
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        760,
+        339
+      ],
+      "foot_world_xy": [
+        784,
+        400
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1767,
+        323
+      ],
+      "foot_world_xy": [
+        1799,
+        400
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1706,
+        346
+      ],
+      "foot_world_xy": [
+        1730,
+        407
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/31/007.png",
+      "xy": [
+        384,
+        384
+      ],
+      "foot_world_xy": [
+        400,
+        409
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "1d1549d3cd40b581fcbe5150f41e0106bc6dea5d856e2cf1c3454abd41907d9e"
+    },
+    {
+      "file": "sprites/31/002.png",
+      "xy": [
+        416,
+        384
+      ],
+      "foot_world_xy": [
+        432,
+        409
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "334e0ae8638fa0b338ce5738c94ddf2c14f5a35b189731bd28e5c3b2ee434b19"
+    },
+    {
+      "file": "sprites/31/001.png",
+      "xy": [
+        448,
+        384
+      ],
+      "foot_world_xy": [
+        464,
+        409
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "152a757a505a568df7f9745a11cf802c6b479e32df595f68a0425c57f71a3413"
+    },
+    {
+      "file": "sprites/31/002.png",
+      "xy": [
+        480,
+        384
+      ],
+      "foot_world_xy": [
+        496,
+        409
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "334e0ae8638fa0b338ce5738c94ddf2c14f5a35b189731bd28e5c3b2ee434b19"
+    },
+    {
+      "file": "sprites/31/009.png",
+      "xy": [
+        512,
+        384
+      ],
+      "foot_world_xy": [
+        528,
+        409
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "e3b7fce47698273f08b07bda6a221df5c5bfe01542a2ae2101e49519b3ccfcfb"
+    },
+    {
+      "file": "sprites/31/010.png",
+      "xy": [
+        576,
+        384
+      ],
+      "foot_world_xy": [
+        592,
+        409
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "d24c89b0b297ec7c541bcaa553ba42efd296c6134bea1f74ac33dfca617ee103"
+    },
+    {
+      "file": "sprites/31/002.png",
+      "xy": [
+        608,
+        384
+      ],
+      "foot_world_xy": [
+        624,
+        409
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "334e0ae8638fa0b338ce5738c94ddf2c14f5a35b189731bd28e5c3b2ee434b19"
+    },
+    {
+      "file": "sprites/31/001.png",
+      "xy": [
+        640,
+        384
+      ],
+      "foot_world_xy": [
+        656,
+        409
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "152a757a505a568df7f9745a11cf802c6b479e32df595f68a0425c57f71a3413"
+    },
+    {
+      "file": "sprites/31/002.png",
+      "xy": [
+        672,
+        384
+      ],
+      "foot_world_xy": [
+        688,
+        409
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "334e0ae8638fa0b338ce5738c94ddf2c14f5a35b189731bd28e5c3b2ee434b19"
+    },
+    {
+      "file": "sprites/31/008.png",
+      "xy": [
+        704,
+        384
+      ],
+      "foot_world_xy": [
+        720,
+        409
+      ],
+      "foot_anchor_xy": [
+        16,
+        25
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "마당 낮은돌담",
+      "sha256": "f8ca278971764a296f1e5c644e9832305d199e08d6a0e331119716a689f5ac31"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1219,
+        334
+      ],
+      "foot_world_xy": [
+        1251,
+        411
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1169,
+        335
+      ],
+      "foot_world_xy": [
+        1201,
+        412
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1394,
+        335
+      ],
+      "foot_world_xy": [
+        1426,
+        412
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1313,
+        352
+      ],
+      "foot_world_xy": [
+        1337,
+        413
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1654,
+        354
+      ],
+      "foot_world_xy": [
+        1678,
+        415
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/52/002.png",
+      "xy": [
+        720,
+        395
+      ],
+      "foot_world_xy": [
+        736,
+        416
+      ],
+      "foot_anchor_xy": [
+        16,
+        21
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "6cfed0bcb4ef627637b66b3a1db1bfb9b50e38070f997a69f5ccc582248c16a4"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1588,
+        339
+      ],
+      "foot_world_xy": [
+        1620,
+        416
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1524,
+        356
+      ],
+      "foot_world_xy": [
+        1548,
+        417
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1086,
+        342
+      ],
+      "foot_world_xy": [
+        1118,
+        419
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1451,
+        360
+      ],
+      "foot_world_xy": [
+        1475,
+        421
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1852,
+        355
+      ],
+      "foot_world_xy": [
+        1876,
+        424
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/30/020.png",
+      "xy": [
+        1744,
+        401
+      ],
+      "foot_world_xy": [
+        1760,
+        432
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "b2a6f43ec97b725115321083ac364aaff27f500ef35d92383033f30eb40e2444"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1264,
+        357
+      ],
+      "foot_world_xy": [
+        1296,
+        434
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1354,
+        359
+      ],
+      "foot_world_xy": [
+        1386,
+        436
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/011.png",
+      "xy": [
+        1719,
+        346
+      ],
+      "foot_world_xy": [
+        1783,
+        439
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "8403c7700ff1625d541fd92d6be0d92b0d76c9e251d60f2866a6d7e4a1449ece"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1139,
+        363
+      ],
+      "foot_world_xy": [
+        1171,
+        440
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_위;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/52/001.png",
+      "xy": [
+        288,
+        427
+      ],
+      "foot_world_xy": [
+        304,
+        448
+      ],
+      "foot_anchor_xy": [
+        16,
+        21
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "0a4e7f7df863d3f858e45f6c9af91a1a1d57ee006dabd8184106f496e1c4d0f9"
+    },
+    {
+      "file": "sprites/30/021.png",
+      "xy": [
+        1056,
+        417
+      ],
+      "foot_world_xy": [
+        1072,
+        448
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "d682c4e89525aaf5d2de6889434dde7d48687b03998ed327455eff6190c2bb5b"
+    },
+    {
+      "file": "sprites/52/002.png",
+      "xy": [
+        1776,
+        435
+      ],
+      "foot_world_xy": [
+        1792,
+        456
+      ],
+      "foot_anchor_xy": [
+        16,
+        21
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "6cfed0bcb4ef627637b66b3a1db1bfb9b50e38070f997a69f5ccc582248c16a4"
+    },
+    {
+      "file": "sprites/52/003.png",
+      "xy": [
+        1420,
+        643
+      ],
+      "foot_world_xy": [
+        1440,
+        672
+      ],
+      "foot_anchor_xy": [
+        20,
+        29
+      ],
+      "size": [
+        40,
+        32
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "82c29d940aac94d3a1e4ad5580def24ee00098d21332e6ede7a5d6ac47827a16"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1832,
+        603
+      ],
+      "foot_world_xy": [
+        1856,
+        672
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/30/021.png",
+      "xy": [
+        1872,
+        641
+      ],
+      "foot_world_xy": [
+        1888,
+        672
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "d682c4e89525aaf5d2de6889434dde7d48687b03998ed327455eff6190c2bb5b"
+    },
+    {
+      "file": "sprites/51/010.png",
+      "xy": [
+        80,
+        643
+      ],
+      "foot_world_xy": [
+        96,
+        688
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "6c7bf0ed6885ed24ec3b53509006701511737e1f91f7f9711da4e38f88d2c6e8"
+    },
+    {
+      "file": "sprites/30/020.png",
+      "xy": [
+        1392,
+        673
+      ],
+      "foot_world_xy": [
+        1408,
+        704
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "b2a6f43ec97b725115321083ac364aaff27f500ef35d92383033f30eb40e2444"
+    },
+    {
+      "file": "sprites/30/021.png",
+      "xy": [
+        1104,
+        689
+      ],
+      "foot_world_xy": [
+        1120,
+        720
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "d682c4e89525aaf5d2de6889434dde7d48687b03998ed327455eff6190c2bb5b"
+    },
+    {
+      "file": "sprites/52/003.png",
+      "xy": [
+        844,
+        707
+      ],
+      "foot_world_xy": [
+        864,
+        736
+      ],
+      "foot_anchor_xy": [
+        20,
+        29
+      ],
+      "size": [
+        40,
+        32
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "82c29d940aac94d3a1e4ad5580def24ee00098d21332e6ede7a5d6ac47827a16"
+    },
+    {
+      "file": "sprites/51/011.png",
+      "xy": [
+        1686,
+        651
+      ],
+      "foot_world_xy": [
+        1750,
+        744
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "8403c7700ff1625d541fd92d6be0d92b0d76c9e251d60f2866a6d7e4a1449ece"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1776,
+        688
+      ],
+      "foot_world_xy": [
+        1800,
+        749
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1130,
+        706
+      ],
+      "foot_world_xy": [
+        1146,
+        751
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1540,
+        680
+      ],
+      "foot_world_xy": [
+        1572,
+        757
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/010.png",
+      "xy": [
+        1864,
+        713
+      ],
+      "foot_world_xy": [
+        1880,
+        758
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "6c7bf0ed6885ed24ec3b53509006701511737e1f91f7f9711da4e38f88d2c6e8"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1808,
+        682
+      ],
+      "foot_world_xy": [
+        1840,
+        759
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1627,
+        684
+      ],
+      "foot_world_xy": [
+        1659,
+        761
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1272,
+        688
+      ],
+      "foot_world_xy": [
+        1304,
+        765
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1233,
+        706
+      ],
+      "foot_world_xy": [
+        1257,
+        767
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1401,
+        722
+      ],
+      "foot_world_xy": [
+        1417,
+        767
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1333,
+        692
+      ],
+      "foot_world_xy": [
+        1365,
+        769
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1690,
+        715
+      ],
+      "foot_world_xy": [
+        1714,
+        776
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/51/010.png",
+      "xy": [
+        1591,
+        732
+      ],
+      "foot_world_xy": [
+        1607,
+        777
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "6c7bf0ed6885ed24ec3b53509006701511737e1f91f7f9711da4e38f88d2c6e8"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1180,
+        703
+      ],
+      "foot_world_xy": [
+        1212,
+        780
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1441,
+        704
+      ],
+      "foot_world_xy": [
+        1473,
+        781
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1751,
+        717
+      ],
+      "foot_world_xy": [
+        1775,
+        786
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1102,
+        728
+      ],
+      "foot_world_xy": [
+        1126,
+        789
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/012.png",
+      "xy": [
+        1785,
+        706
+      ],
+      "foot_world_xy": [
+        1849,
+        799
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "15aa190738d76bff90eaae48d71e84f79948fd237cbf1b5da1ace146a065bc6d"
+    },
+    {
+      "file": "sprites/51/008.png",
+      "xy": [
+        1146,
+        738
+      ],
+      "foot_world_xy": [
+        1170,
+        807
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "011b3d2508faffff73eead4a275f786011e9c5d2b8b97c093910677f2c971c1c"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1420,
+        748
+      ],
+      "foot_world_xy": [
+        1444,
+        809
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1501,
+        733
+      ],
+      "foot_world_xy": [
+        1533,
+        810
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1543,
+        733
+      ],
+      "foot_world_xy": [
+        1575,
+        810
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1647,
+        733
+      ],
+      "foot_world_xy": [
+        1679,
+        810
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/010.png",
+      "xy": [
+        1286,
+        767
+      ],
+      "foot_world_xy": [
+        1302,
+        812
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "6c7bf0ed6885ed24ec3b53509006701511737e1f91f7f9711da4e38f88d2c6e8"
+    },
+    {
+      "file": "sprites/52/001.png",
+      "xy": [
+        1824,
+        795
+      ],
+      "foot_world_xy": [
+        1840,
+        816
+      ],
+      "foot_anchor_xy": [
+        16,
+        21
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "0a4e7f7df863d3f858e45f6c9af91a1a1d57ee006dabd8184106f496e1c4d0f9"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1349,
+        740
+      ],
+      "foot_world_xy": [
+        1381,
+        817
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1192,
+        756
+      ],
+      "foot_world_xy": [
+        1216,
+        825
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1700,
+        751
+      ],
+      "foot_world_xy": [
+        1732,
+        828
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1581,
+        754
+      ],
+      "foot_world_xy": [
+        1613,
+        831
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1473,
+        788
+      ],
+      "foot_world_xy": [
+        1489,
+        833
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/51/008.png",
+      "xy": [
+        1237,
+        767
+      ],
+      "foot_world_xy": [
+        1261,
+        836
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "011b3d2508faffff73eead4a275f786011e9c5d2b8b97c093910677f2c971c1c"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1312,
+        775
+      ],
+      "foot_world_xy": [
+        1336,
+        836
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1794,
+        798
+      ],
+      "foot_world_xy": [
+        1810,
+        843
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1392,
+        768
+      ],
+      "foot_world_xy": [
+        1424,
+        845
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1740,
+        787
+      ],
+      "foot_world_xy": [
+        1764,
+        856
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/011.png",
+      "xy": [
+        1059,
+        766
+      ],
+      "foot_world_xy": [
+        1123,
+        859
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "8403c7700ff1625d541fd92d6be0d92b0d76c9e251d60f2866a6d7e4a1449ece"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1643,
+        799
+      ],
+      "foot_world_xy": [
+        1667,
+        868
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1356,
+        796
+      ],
+      "foot_world_xy": [
+        1388,
+        873
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1206,
+        805
+      ],
+      "foot_world_xy": [
+        1230,
+        874
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1493,
+        831
+      ],
+      "foot_world_xy": [
+        1509,
+        876
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/51/010.png",
+      "xy": [
+        1815,
+        834
+      ],
+      "foot_world_xy": [
+        1831,
+        879
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "6c7bf0ed6885ed24ec3b53509006701511737e1f91f7f9711da4e38f88d2c6e8"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1421,
+        804
+      ],
+      "foot_world_xy": [
+        1453,
+        881
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1562,
+        822
+      ],
+      "foot_world_xy": [
+        1586,
+        883
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1132,
+        823
+      ],
+      "foot_world_xy": [
+        1156,
+        884
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1240,
+        809
+      ],
+      "foot_world_xy": [
+        1272,
+        886
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1288,
+        825
+      ],
+      "foot_world_xy": [
+        1312,
+        886
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/51/008.png",
+      "xy": [
+        1032,
+        827
+      ],
+      "foot_world_xy": [
+        1056,
+        896
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "011b3d2508faffff73eead4a275f786011e9c5d2b8b97c093910677f2c971c1c"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1322,
+        819
+      ],
+      "foot_world_xy": [
+        1354,
+        896
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/008.png",
+      "xy": [
+        1768,
+        827
+      ],
+      "foot_world_xy": [
+        1792,
+        896
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "011b3d2508faffff73eead4a275f786011e9c5d2b8b97c093910677f2c971c1c"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1694,
+        840
+      ],
+      "foot_world_xy": [
+        1718,
+        901
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1595,
+        828
+      ],
+      "foot_world_xy": [
+        1627,
+        905
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1638,
+        833
+      ],
+      "foot_world_xy": [
+        1670,
+        910
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1360,
+        836
+      ],
+      "foot_world_xy": [
+        1392,
+        913
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/012.png",
+      "xy": [
+        1062,
+        821
+      ],
+      "foot_world_xy": [
+        1126,
+        914
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "15aa190738d76bff90eaae48d71e84f79948fd237cbf1b5da1ace146a065bc6d"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1154,
+        858
+      ],
+      "foot_world_xy": [
+        1178,
+        919
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/008.png",
+      "xy": [
+        1518,
+        851
+      ],
+      "foot_world_xy": [
+        1542,
+        920
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "011b3d2508faffff73eead4a275f786011e9c5d2b8b97c093910677f2c971c1c"
+    },
+    {
+      "file": "sprites/51/010.png",
+      "xy": [
+        1228,
+        884
+      ],
+      "foot_world_xy": [
+        1244,
+        929
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "6c7bf0ed6885ed24ec3b53509006701511737e1f91f7f9711da4e38f88d2c6e8"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1439,
+        856
+      ],
+      "foot_world_xy": [
+        1471,
+        933
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1726,
+        862
+      ],
+      "foot_world_xy": [
+        1758,
+        939
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1779,
+        863
+      ],
+      "foot_world_xy": [
+        1811,
+        940
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/52/003.png",
+      "xy": [
+        220,
+        915
+      ],
+      "foot_world_xy": [
+        240,
+        944
+      ],
+      "foot_anchor_xy": [
+        20,
+        29
+      ],
+      "size": [
+        40,
+        32
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "82c29d940aac94d3a1e4ad5580def24ee00098d21332e6ede7a5d6ac47827a16"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1563,
+        869
+      ],
+      "foot_world_xy": [
+        1595,
+        946
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1480,
+        871
+      ],
+      "foot_world_xy": [
+        1512,
+        948
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1322,
+        884
+      ],
+      "foot_world_xy": [
+        1346,
+        953
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1395,
+        880
+      ],
+      "foot_world_xy": [
+        1427,
+        957
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1635,
+        880
+      ],
+      "foot_world_xy": [
+        1667,
+        957
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/012.png",
+      "xy": [
+        1520,
+        867
+      ],
+      "foot_world_xy": [
+        1584,
+        960
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "15aa190738d76bff90eaae48d71e84f79948fd237cbf1b5da1ace146a065bc6d"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1830,
+        885
+      ],
+      "foot_world_xy": [
+        1862,
+        962
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/008.png",
+      "xy": [
+        1114,
+        894
+      ],
+      "foot_world_xy": [
+        1138,
+        963
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "011b3d2508faffff73eead4a275f786011e9c5d2b8b97c093910677f2c971c1c"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1188,
+        886
+      ],
+      "foot_world_xy": [
+        1220,
+        963
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1272,
+        910
+      ],
+      "foot_world_xy": [
+        1296,
+        971
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        800,
+        931
+      ],
+      "foot_world_xy": [
+        816,
+        976
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1723,
+        917
+      ],
+      "foot_world_xy": [
+        1747,
+        978
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/011.png",
+      "xy": [
+        1412,
+        886
+      ],
+      "foot_world_xy": [
+        1476,
+        979
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "8403c7700ff1625d541fd92d6be0d92b0d76c9e251d60f2866a6d7e4a1449ece"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1791,
+        904
+      ],
+      "foot_world_xy": [
+        1823,
+        981
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1537,
+        909
+      ],
+      "foot_world_xy": [
+        1569,
+        986
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1664,
+        910
+      ],
+      "foot_world_xy": [
+        1696,
+        987
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        136,
+        931
+      ],
+      "foot_world_xy": [
+        160,
+        992
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "개별 수종·크기 변형 확인",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/005.png",
+      "xy": [
+        1162,
+        931
+      ],
+      "foot_world_xy": [
+        1186,
+        992
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "20f37651194f1c82a23d99158462603e144637e4997d77e57ac3dc1a66d658a0"
+    },
+    {
+      "file": "sprites/51/004.png",
+      "xy": [
+        1223,
+        932
+      ],
+      "foot_world_xy": [
+        1247,
+        993
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "0e742b604308e791c00bc734df688990d29727c967a8f5538a086d2f4ba4f096"
+    },
+    {
+      "file": "sprites/51/008.png",
+      "xy": [
+        1627,
+        928
+      ],
+      "foot_world_xy": [
+        1651,
+        997
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "011b3d2508faffff73eead4a275f786011e9c5d2b8b97c093910677f2c971c1c"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1578,
+        926
+      ],
+      "foot_world_xy": [
+        1610,
+        1003
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/30/020.png",
+      "xy": [
+        80,
+        977
+      ],
+      "foot_world_xy": [
+        96,
+        1008
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "b2a6f43ec97b725115321083ac364aaff27f500ef35d92383033f30eb40e2444"
+    },
+    {
+      "file": "sprites/52/004.png",
+      "xy": [
+        1064,
+        979
+      ],
+      "foot_world_xy": [
+        1088,
+        1008
+      ],
+      "foot_anchor_xy": [
+        24,
+        29
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "858758e3ec062b156593c30c2455fdb838c722fdb5cc7fef1f3f8b7895b977f7"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1349,
+        947
+      ],
+      "foot_world_xy": [
+        1373,
+        1008
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/30/022.png",
+      "xy": [
+        1648,
+        977
+      ],
+      "foot_world_xy": [
+        1664,
+        1008
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "e5b9fd56cf4b5ae5fa92fd1c813b7b69e1e34afc15c5e6adad0931a9f1f3b216"
+    },
+    {
+      "file": "sprites/30/021.png",
+      "xy": [
+        1872,
+        977
+      ],
+      "foot_world_xy": [
+        1888,
+        1008
+      ],
+      "foot_anchor_xy": [
+        16,
+        31
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "role": "별도층 덤불·그루터기·장작",
+      "sha256": "d682c4e89525aaf5d2de6889434dde7d48687b03998ed327455eff6190c2bb5b"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1297,
+        935
+      ],
+      "foot_world_xy": [
+        1329,
+        1012
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1432,
+        968
+      ],
+      "foot_world_xy": [
+        1448,
+        1013
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/51/010.png",
+      "xy": [
+        1484,
+        974
+      ],
+      "foot_world_xy": [
+        1500,
+        1019
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "6c7bf0ed6885ed24ec3b53509006701511737e1f91f7f9711da4e38f88d2c6e8"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1123,
+        953
+      ],
+      "foot_world_xy": [
+        1147,
+        1022
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1784,
+        948
+      ],
+      "foot_world_xy": [
+        1816,
+        1025
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/010.png",
+      "xy": [
+        1734,
+        984
+      ],
+      "foot_world_xy": [
+        1750,
+        1029
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "6c7bf0ed6885ed24ec3b53509006701511737e1f91f7f9711da4e38f88d2c6e8"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1649,
+        971
+      ],
+      "foot_world_xy": [
+        1673,
+        1032
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1192,
+        964
+      ],
+      "foot_world_xy": [
+        1216,
+        1033
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/012.png",
+      "xy": [
+        1225,
+        942
+      ],
+      "foot_world_xy": [
+        1289,
+        1035
+      ],
+      "foot_anchor_xy": [
+        64,
+        93
+      ],
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "15aa190738d76bff90eaae48d71e84f79948fd237cbf1b5da1ace146a065bc6d"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1532,
+        979
+      ],
+      "foot_world_xy": [
+        1556,
+        1040
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1823,
+        967
+      ],
+      "foot_world_xy": [
+        1855,
+        1044
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1687,
+        984
+      ],
+      "foot_world_xy": [
+        1711,
+        1045
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/001.png",
+      "xy": [
+        1330,
+        970
+      ],
+      "foot_world_xy": [
+        1362,
+        1047
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "3656a3097f484ba0eb8ae2893ded5b5f412109e18880405b9b41f29f59f773d0"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1587,
+        1009
+      ],
+      "foot_world_xy": [
+        1603,
+        1054
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/51/003.png",
+      "xy": [
+        1383,
+        979
+      ],
+      "foot_world_xy": [
+        1415,
+        1056
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "a4503ec4200e42aade178999c6dfc0973d523e8c0d2c77454f6b568c7b79ea28"
+    },
+    {
+      "file": "sprites/51/002.png",
+      "xy": [
+        1444,
+        979
+      ],
+      "foot_world_xy": [
+        1476,
+        1056
+      ],
+      "foot_anchor_xy": [
+        32,
+        77
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "c18baec1062142373cd9663e95c9cf9f6cc13b4df2d5de139857a7ad6de267eb"
+    },
+    {
+      "file": "sprites/51/007.png",
+      "xy": [
+        1098,
+        988
+      ],
+      "foot_world_xy": [
+        1122,
+        1057
+      ],
+      "foot_anchor_xy": [
+        24,
+        69
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "57f4269fb28048d0a1236abe9661bb0ecae3f9cf55d6ccc59820a212db770888"
+    },
+    {
+      "file": "sprites/51/006.png",
+      "xy": [
+        1223,
+        998
+      ],
+      "foot_world_xy": [
+        1247,
+        1059
+      ],
+      "foot_anchor_xy": [
+        24,
+        61
+      ],
+      "size": [
+        48,
+        64
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "b6b1fb8b823f47737b10d5ee1d62979443093a4dd5c51e13043f3213c7bed1a5"
+    },
+    {
+      "file": "sprites/51/009.png",
+      "xy": [
+        1502,
+        1016
+      ],
+      "foot_world_xy": [
+        1518,
+        1061
+      ],
+      "foot_anchor_xy": [
+        16,
+        45
+      ],
+      "size": [
+        32,
+        48
+      ],
+      "scale": 1,
+      "role": "나무 구역_아래;불규칙간격·다중수종",
+      "sha256": "0dc1dc54e54791377a343b80cd206c7cdcffcfc654caf6bf17427508bfeadfb6"
+    },
+    {
+      "file": "sprites/52/002.png",
+      "xy": [
+        1264,
+        1043
+      ],
+      "foot_world_xy": [
+        1280,
+        1064
+      ],
+      "foot_anchor_xy": [
+        16,
+        21
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "scale": 1,
+      "role": "독립 큰바위",
+      "sha256": "6cfed0bcb4ef627637b66b3a1db1bfb9b50e38070f997a69f5ccc582248c16a4"
+    }
+  ]
+}

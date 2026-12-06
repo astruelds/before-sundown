@@ -1,0 +1,1883 @@
+{
+  "version": "v0.8",
+  "base_zip": "hasl_bg_assets_v0.7.zip",
+  "godot_runtime_tested": false,
+  "new_groups": {
+    "70": {
+      "sprite_count": 30,
+      "sheet_file": "sheets/70_하슬_풀밭장식.png",
+      "validation": {
+        "size": [
+          576,
+          320
+        ],
+        "opaque_colors": 28,
+        "alpha_values": [
+          0,
+          255
+        ],
+        "palette_verified": true,
+        "binary_alpha_verified": true,
+        "sprite_count": 30,
+        "indices_contiguous_001_030": true,
+        "category_ranges_verified": true,
+        "all_canvas_sizes_in_required_ranges": true,
+        "all_sprite_pixel_hashes_unique": true,
+        "minimum_canvas_gap_px": 40,
+        "spacing_at_least_32px": true,
+        "world_pixel_scale": 1,
+        "original_ai_sources": [
+          {
+            "group": "grass",
+            "file": "/home/ubuntu/pixel_assets/v08_work/raw/70_grass_ai.png",
+            "size": [
+              2304,
+              1536
+            ],
+            "sha256": "8f188f07a8717059fd2ee603a8ff6846c5196fcdd33db18feb15bf6e11a74b23",
+            "grid_columns": 4,
+            "grid_rows": 2,
+            "alpha_min_max": [
+              0,
+              254
+            ],
+            "native_alpha": true,
+            "model": "gpt-image-2.5",
+            "generation_quality": "high",
+            "transparent_background": "#000000"
+          },
+          {
+            "group": "flowers",
+            "file": "/home/ubuntu/pixel_assets/v08_work/raw/70_flowers_ai.png",
+            "size": [
+              2304,
+              1536
+            ],
+            "sha256": "8000f54359d588c669f4155687b68208b892130955d3118fa47f0a92a5e5d6bd",
+            "grid_columns": 3,
+            "grid_rows": 2,
+            "alpha_min_max": [
+              0,
+              255
+            ],
+            "native_alpha": true,
+            "model": "gpt-image-2.5",
+            "generation_quality": "high",
+            "transparent_background": "#000000"
+          },
+          {
+            "group": "small_leaves",
+            "file": "/home/ubuntu/pixel_assets/v08_work/raw/70_small_leaves_ai.png",
+            "size": [
+              2304,
+              1536
+            ],
+            "sha256": "9bce5a4192df488ae2a4eedd0bfe00839c84828ef598faecfe706d234b7ab8aa",
+            "grid_columns": 4,
+            "grid_rows": 2,
+            "alpha_min_max": [
+              0,
+              255
+            ],
+            "native_alpha": true,
+            "model": "gpt-image-2.5",
+            "generation_quality": "high",
+            "transparent_background": "#000000"
+          },
+          {
+            "group": "ground",
+            "file": "/home/ubuntu/pixel_assets/v08_work/raw/70_ground_ai.png",
+            "size": [
+              1920,
+              1920
+            ],
+            "sha256": "7a36a150ca25161cebe3a00adec96ec4d4b75729913369d244d82f3b5de320d9",
+            "grid_columns": 2,
+            "grid_rows": 2,
+            "alpha_min_max": [
+              0,
+              254
+            ],
+            "native_alpha": true,
+            "model": "gpt-image-2.5",
+            "generation_quality": "high",
+            "transparent_background": "#000000"
+          },
+          {
+            "group": "bushes",
+            "file": "/home/ubuntu/pixel_assets/v08_work/raw/70_bushes_ai.png",
+            "size": [
+              1920,
+              1920
+            ],
+            "sha256": "58945de4dafabd06bec24fe4211e78f7f6087df84f96af26e27b0681c54e4c6c",
+            "grid_columns": 2,
+            "grid_rows": 2,
+            "alpha_min_max": [
+              0,
+              254
+            ],
+            "native_alpha": true,
+            "model": "gpt-image-2.5",
+            "generation_quality": "high",
+            "transparent_background": "#000000"
+          }
+        ],
+        "sprites": [
+          {
+            "index": 1,
+            "size": [
+              16,
+              12
+            ],
+            "opaque_colors": 7,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 93,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "0d8d5f784252b8f22c75142cb2bae458ca8f08c43f943d846b92fd1579215ee1"
+          },
+          {
+            "index": 2,
+            "size": [
+              18,
+              14
+            ],
+            "opaque_colors": 9,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 101,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "195c31071e33efc4b5f639f2d67db7a31b5ec3aabcb025dd4201b927edfc2fa5"
+          },
+          {
+            "index": 3,
+            "size": [
+              20,
+              14
+            ],
+            "opaque_colors": 9,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 123,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "d8ca358fdc804d73f88ddfae4a2f49508988f96fc14096a8d7ff2c8cf12e5917"
+          },
+          {
+            "index": 4,
+            "size": [
+              22,
+              16
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 169,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "708de65d1b2bb81ab25dea43416e0b816d18bdd1e696771cdb9735f8ecf2cb6f"
+          },
+          {
+            "index": 5,
+            "size": [
+              24,
+              18
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 224,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "03ec0ced7b21d5413c92d0b45cb70e243b48bc2a737d02069f46538e51a528f2"
+          },
+          {
+            "index": 6,
+            "size": [
+              20,
+              16
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 142,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "728434feb483cd001dad40d078f90b595206111d55d0eca0ea6f523b58f463da"
+          },
+          {
+            "index": 7,
+            "size": [
+              18,
+              12
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 112,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "6a2a4f9689b9265408e4f9a65f760cee5261565f7c5a599b7bae64c287f11934"
+          },
+          {
+            "index": 8,
+            "size": [
+              24,
+              16
+            ],
+            "opaque_colors": 9,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 184,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "da7f4cf152a070ef3379239baaced4cbf3cd47781ea56638eaeddb7605eee394"
+          },
+          {
+            "index": 9,
+            "size": [
+              16,
+              12
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 50,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "aacb9328c1f3e05ab2e460c334ec0ee439207f320b1a2e2e1aba6b8fd2c11b51"
+          },
+          {
+            "index": 10,
+            "size": [
+              18,
+              14
+            ],
+            "opaque_colors": 10,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 71,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "a5cdb72d890557c7de5cc34872008f71c5d2ee0b58640e1cc6c5c99b09246f13"
+          },
+          {
+            "index": 11,
+            "size": [
+              20,
+              14
+            ],
+            "opaque_colors": 9,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 87,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "0a3016954ab2bc9a3b571d8c88ea66df8ea2f624fbcade2276416bc4f612d9e0"
+          },
+          {
+            "index": 12,
+            "size": [
+              24,
+              16
+            ],
+            "opaque_colors": 10,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 120,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "31c8366b6b2ad768283af3daf6eba041e10fc8850cd3bf8d1b58c35a76351616"
+          },
+          {
+            "index": 13,
+            "size": [
+              22,
+              16
+            ],
+            "opaque_colors": 13,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 89,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "057c6a5f1d52668ea91e358953052142518d42e91ad8a2536e0bcf3b720ce49d"
+          },
+          {
+            "index": 14,
+            "size": [
+              24,
+              16
+            ],
+            "opaque_colors": 13,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 90,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "8fe6af9f0e6024f2f9735ee82409dc2bae582a3bf51c8df05460db53a62fc648"
+          },
+          {
+            "index": 15,
+            "size": [
+              6,
+              6
+            ],
+            "opaque_colors": 9,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 15,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "60a0e67901c589b762a9675ef9283f87966363c92454a0b76614ad9179e639b0"
+          },
+          {
+            "index": 16,
+            "size": [
+              8,
+              6
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 19,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "36e446e6edaf2e1d7697c01f8f6e6f953c7595a5f18dc5d240b11eaba785d6d3"
+          },
+          {
+            "index": 17,
+            "size": [
+              8,
+              8
+            ],
+            "opaque_colors": 5,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 13,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "e4a12398d75f99b7897509eea8e00b3e2c0cae09f3cf5b61d4d83a39847ff62c"
+          },
+          {
+            "index": 18,
+            "size": [
+              10,
+              8
+            ],
+            "opaque_colors": 9,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 21,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "f42110bf6f472e60040104ef3e9cfaba2ec5429cb11b9b01e05dd510229b040b"
+          },
+          {
+            "index": 19,
+            "size": [
+              10,
+              8
+            ],
+            "opaque_colors": 9,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 29,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "95e62dbaaff97f5e12589152b46350f59b07411cdde3c7d03663aa8ec479d842"
+          },
+          {
+            "index": 20,
+            "size": [
+              12,
+              10
+            ],
+            "opaque_colors": 7,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 39,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "12b02624f30b3978e4d1799b45e976534c871f4267d8052a7b8dabc71aae204e"
+          },
+          {
+            "index": 21,
+            "size": [
+              24,
+              16
+            ],
+            "opaque_colors": 6,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 154,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "6267cee09237e474ba6370dae14518f013d6d57468f9527693c573d8b508a0ae"
+          },
+          {
+            "index": 22,
+            "size": [
+              32,
+              18
+            ],
+            "opaque_colors": 5,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 205,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "6bd15a9d1cf7983e4b782cc61f30bea44efc293995bbdf4673b2854af52a6471"
+          },
+          {
+            "index": 23,
+            "size": [
+              36,
+              22
+            ],
+            "opaque_colors": 5,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 331,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "0ca7043cb9e5d38cefc07f0bfa8cb78a3f4f326f5fa0f914919d3bd70c52443a"
+          },
+          {
+            "index": 24,
+            "size": [
+              40,
+              24
+            ],
+            "opaque_colors": 5,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 401,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "0bcf77df7ca1e8ec3d3e309b30f6318361b4752ca67d9b2a87341498d4bffa92"
+          },
+          {
+            "index": 25,
+            "size": [
+              32,
+              24
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 388,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "8c5d181a4735b09ac8b66efbacbc2a4ca2e1390c8c63498f8aa0126128cdc593"
+          },
+          {
+            "index": 26,
+            "size": [
+              32,
+              24
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 381,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "9fd8b6b31dade33ebcd2235ab5863d38d8e99a0a2996a7e7963beb85e93265a5"
+          },
+          {
+            "index": 27,
+            "size": [
+              32,
+              24
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 321,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "eb3c6d972ff90a4518965e594f26784473dd6171a0741a2f2c49b5ebb6a7859f"
+          },
+          {
+            "index": 28,
+            "size": [
+              32,
+              24
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 301,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "5bffdd0d3528ba520442f91cb9156aa7effbcf3219f3ea6e1ea731e20250b784"
+          },
+          {
+            "index": 29,
+            "size": [
+              16,
+              12
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 84,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "4d458045374f8c7924e4097016409ed9cba92952b116ed326bb37be2571d4ca2"
+          },
+          {
+            "index": 30,
+            "size": [
+              16,
+              12
+            ],
+            "opaque_colors": 11,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "opaque_pixel_count": 82,
+            "transparent_rgba_zero": true,
+            "sha256_pixel_data": "227eeb88a82856c9cef9cd10ce8c6f422e02a76d88ed2f4cec713014975cfada"
+          }
+        ],
+        "cast_shadow_required_indices": [
+          25,
+          26,
+          27,
+          28
+        ],
+        "no_night_or_shadow_outputs_created": true,
+        "visual_review": {
+          "method": "functions.read, whole final sheet once, native logical pixels",
+          "status": "pass",
+          "completed_at": "2026-12-03T12:07:39+09:00",
+          "observations": "30개 분류와 작은 꽃·낙엽·평면 맨땅·짙고 입체적인 낮은 덤불을 전체 시트에서 확인. 투명영역의 회색 사각 표시를 데이터로 확인했으며 실제 알파 외곽은 불규칙, 투명 RGBA는 모두 0. 치명 수정 없이 완료.",
+          "focused_correction_count": 0,
+          "no_additional_visual_read": true
+        },
+        "source_processing": "native-alpha threshold 128; transparent trim; aspect-preserving NEAREST contain; DAY31 nearest RGB mapping; transparent RGBA zero",
+        "reproduction_script": "/home/ubuntu/pixel_assets/v08_work/scripts/process_70.py"
+      },
+      "limitations": [
+        "AI 원본은 비결정적 생성이며, 보관된 5개 raw PNG와 SHA256을 기준으로 후처리만 정확 재현 가능.",
+        "배치상 그리드 셀을 분리하고 네이티브 알파를 128에서 이진화했다. 미세한 반투명 잎 끝은 일부 소실될 수 있다.",
+        "1:1 월드픽셀 최종 크기로 최근접 축소·31색 매핑하여 원본의 일부 세부 색과 잎 결은 통합되었다.",
+        "밤 변형 및 025~028 외부 투영 그림자는 담당 범위 밖으로 부모가 제작한다.",
+        "앵커는 최하단 불투명 픽셀 행의 중앙값으로 계산했다. Godot 현장 배치·충돌·카메라 합성 검증은 하지 않았다.",
+        "시각 판정은 새 최종 시트 전체 1회로 한정하며, 금지된 첨부와 01/02 원본·지정 조각은 열람하지 않았다."
+      ]
+    },
+    "70_01": {
+      "sprite_count": 30,
+      "sheet_file": "sheets/70_01_하슬_풀밭장식_밤.png",
+      "validation": {
+        "source": "70",
+        "palette": "NIGHT31",
+        "same_shapes_alpha_sizes_rects_anchors": true,
+        "rgb_lut": [
+          15,
+          16,
+          17,
+          4,
+          5,
+          4,
+          5,
+          6,
+          11,
+          12,
+          10,
+          11,
+          19,
+          20,
+          3,
+          5,
+          7,
+          0,
+          8,
+          7,
+          5,
+          8,
+          15,
+          1,
+          10,
+          12,
+          17,
+          14,
+          5,
+          7,
+          2
+        ],
+        "window_light_pixels": 0,
+        "light_pixels_by_sprite": []
+      },
+      "limitations": []
+    },
+    "71": {
+      "sprite_count": 0,
+      "sheet_file": "sheets/71_하슬_바닥원화_v3.png",
+      "validation": {
+        "size": [
+          1920,
+          1080
+        ],
+        "opaque_colors": 23,
+        "alpha_values": [
+          255
+        ],
+        "palette_verified": true,
+        "binary_alpha_verified": true,
+        "actual_png_mode": "RGB",
+        "actual_png_size": [
+          1920,
+          1080
+        ],
+        "opaque_rgb_without_alpha_channel": true,
+        "alpha_interpretation": "RGB PNG: implicitly alpha255 everywhere; no transparency channel",
+        "source_original_mode": "RGB",
+        "original_grass_palette_indices_zero_based": [
+          0,
+          1,
+          2,
+          22,
+          23,
+          26
+        ],
+        "original_grass_palette_hex": [
+          "#6f7d3e",
+          "#8d9a52",
+          "#a9b46a",
+          "#465237",
+          "#36443a",
+          "#a0b666"
+        ],
+        "total_pixels": 2073600,
+        "original_grass_pixels": 1735622,
+        "non_grass_pixels_preserved_exactly": 337978,
+        "protected_non_grass_and_2px_boundary_pixels": 450208,
+        "changed_protected_pixels": 0,
+        "changed_non_grass_pixels": 0,
+        "ai_eligible_copy_pixels": 1618053,
+        "changed_grass_pixels": 161790,
+        "changed_grass_pct": 9.3217,
+        "ai_non_green_pixels_rejected_over_eligible_original_grass": 2950,
+        "ai_large_dark_component_pixels_rejected_over_eligible_original_grass": 2389,
+        "grass_texture_before": {
+          "roi_pixels": 1735622,
+          "dark_green_pixels": 13799,
+          "dark_green_coverage_pct": 0.795,
+          "light_green_pixels": 36080,
+          "light_green_coverage_pct": 2.0788,
+          "dark_components_8_connected": 2867,
+          "isolated_single_dark_pixels_8_connected": 960,
+          "isolated_single_dark_fraction_of_dark_pixels_pct": 6.957,
+          "dark_components_with_2_to_4px_max_extent": 1450,
+          "max_dark_component_area": 483
+        },
+        "grass_texture_after": {
+          "roi_pixels": 1735622,
+          "dark_green_pixels": 98970,
+          "dark_green_coverage_pct": 5.7023,
+          "light_green_pixels": 89300,
+          "light_green_coverage_pct": 5.1451,
+          "dark_components_8_connected": 12070,
+          "isolated_single_dark_pixels_8_connected": 1925,
+          "isolated_single_dark_fraction_of_dark_pixels_pct": 1.945,
+          "dark_components_with_2_to_4px_max_extent": 6809,
+          "max_dark_component_area": 457
+        },
+        "grass_field_grid_6_by_4": [
+          {
+            "rect_xywh": [
+              0,
+              0,
+              320,
+              270
+            ],
+            "original_grass_pixels": 66242,
+            "changed_grass_pixels": 6654,
+            "dark_coverage_pct": 5.5916
+          },
+          {
+            "rect_xywh": [
+              320,
+              0,
+              320,
+              270
+            ],
+            "original_grass_pixels": 44466,
+            "changed_grass_pixels": 4425,
+            "dark_coverage_pct": 4.8846
+          },
+          {
+            "rect_xywh": [
+              640,
+              0,
+              320,
+              270
+            ],
+            "original_grass_pixels": 69017,
+            "changed_grass_pixels": 6601,
+            "dark_coverage_pct": 5.4291
+          },
+          {
+            "rect_xywh": [
+              960,
+              0,
+              320,
+              270
+            ],
+            "original_grass_pixels": 69321,
+            "changed_grass_pixels": 6712,
+            "dark_coverage_pct": 5.8106
+          },
+          {
+            "rect_xywh": [
+              1280,
+              0,
+              320,
+              270
+            ],
+            "original_grass_pixels": 67043,
+            "changed_grass_pixels": 6707,
+            "dark_coverage_pct": 6.3034
+          },
+          {
+            "rect_xywh": [
+              1600,
+              0,
+              320,
+              270
+            ],
+            "original_grass_pixels": 67801,
+            "changed_grass_pixels": 6466,
+            "dark_coverage_pct": 6.5073
+          },
+          {
+            "rect_xywh": [
+              0,
+              270,
+              320,
+              270
+            ],
+            "original_grass_pixels": 70321,
+            "changed_grass_pixels": 6607,
+            "dark_coverage_pct": 5.2275
+          },
+          {
+            "rect_xywh": [
+              320,
+              270,
+              320,
+              270
+            ],
+            "original_grass_pixels": 45131,
+            "changed_grass_pixels": 3907,
+            "dark_coverage_pct": 4.1745
+          },
+          {
+            "rect_xywh": [
+              640,
+              270,
+              320,
+              270
+            ],
+            "original_grass_pixels": 71220,
+            "changed_grass_pixels": 6733,
+            "dark_coverage_pct": 5.5406
+          },
+          {
+            "rect_xywh": [
+              960,
+              270,
+              320,
+              270
+            ],
+            "original_grass_pixels": 70992,
+            "changed_grass_pixels": 6847,
+            "dark_coverage_pct": 6.512
+          },
+          {
+            "rect_xywh": [
+              1280,
+              270,
+              320,
+              270
+            ],
+            "original_grass_pixels": 70287,
+            "changed_grass_pixels": 6718,
+            "dark_coverage_pct": 5.9527
+          },
+          {
+            "rect_xywh": [
+              1600,
+              270,
+              320,
+              270
+            ],
+            "original_grass_pixels": 70888,
+            "changed_grass_pixels": 6824,
+            "dark_coverage_pct": 5.5468
+          },
+          {
+            "rect_xywh": [
+              0,
+              540,
+              320,
+              270
+            ],
+            "original_grass_pixels": 83950,
+            "changed_grass_pixels": 7487,
+            "dark_coverage_pct": 5.3532
+          },
+          {
+            "rect_xywh": [
+              320,
+              540,
+              320,
+              270
+            ],
+            "original_grass_pixels": 54713,
+            "changed_grass_pixels": 4900,
+            "dark_coverage_pct": 5.0536
+          },
+          {
+            "rect_xywh": [
+              640,
+              540,
+              320,
+              270
+            ],
+            "original_grass_pixels": 84236,
+            "changed_grass_pixels": 7462,
+            "dark_coverage_pct": 5.3991
+          },
+          {
+            "rect_xywh": [
+              960,
+              540,
+              320,
+              270
+            ],
+            "original_grass_pixels": 84748,
+            "changed_grass_pixels": 8261,
+            "dark_coverage_pct": 6.1878
+          },
+          {
+            "rect_xywh": [
+              1280,
+              540,
+              320,
+              270
+            ],
+            "original_grass_pixels": 85206,
+            "changed_grass_pixels": 7568,
+            "dark_coverage_pct": 7.2636
+          },
+          {
+            "rect_xywh": [
+              1600,
+              540,
+              320,
+              270
+            ],
+            "original_grass_pixels": 84273,
+            "changed_grass_pixels": 7537,
+            "dark_coverage_pct": 6.0577
+          },
+          {
+            "rect_xywh": [
+              0,
+              810,
+              320,
+              270
+            ],
+            "original_grass_pixels": 84175,
+            "changed_grass_pixels": 7473,
+            "dark_coverage_pct": 5.1832
+          },
+          {
+            "rect_xywh": [
+              320,
+              810,
+              320,
+              270
+            ],
+            "original_grass_pixels": 52227,
+            "changed_grass_pixels": 4682,
+            "dark_coverage_pct": 4.7236
+          },
+          {
+            "rect_xywh": [
+              640,
+              810,
+              320,
+              270
+            ],
+            "original_grass_pixels": 85202,
+            "changed_grass_pixels": 8369,
+            "dark_coverage_pct": 6.224
+          },
+          {
+            "rect_xywh": [
+              960,
+              810,
+              320,
+              270
+            ],
+            "original_grass_pixels": 84469,
+            "changed_grass_pixels": 7336,
+            "dark_coverage_pct": 5.4434
+          },
+          {
+            "rect_xywh": [
+              1280,
+              810,
+              320,
+              270
+            ],
+            "original_grass_pixels": 85238,
+            "changed_grass_pixels": 7884,
+            "dark_coverage_pct": 5.3251
+          },
+          {
+            "rect_xywh": [
+              1600,
+              810,
+              320,
+              270
+            ],
+            "original_grass_pixels": 84456,
+            "changed_grass_pixels": 7630,
+            "dark_coverage_pct": 5.7083
+          }
+        ],
+        "source_sha256_before": "4e3df19bfcce27bcdc1f418b2102e25c04b00a67c1327a6f3e8fcd08272cc107",
+        "source_sha256_after": "4e3df19bfcce27bcdc1f418b2102e25c04b00a67c1327a6f3e8fcd08272cc107",
+        "source_unchanged": true,
+        "output_sha256": "51d4471d0fbfa01686d6fcd63f27c1f65305d36138adc0ee843ef873e8d58a97",
+        "generated_normalization_validation": {
+          "size": [
+            1920,
+            1080
+          ],
+          "opaque_colors": 28,
+          "alpha_values": [
+            255
+          ],
+          "palette_verified": true,
+          "binary_alpha_verified": true
+        },
+        "visual_review": {
+          "status": "passed_full_image_single_review",
+          "full_image_review_count": 1,
+          "correction_count": 0,
+          "method": "functions.read of final full 1920x1080 PNG, no crop or repeated preview",
+          "findings": "넓은 모든 풀밭에 짧은 짙은 풀획과 밝은 끝이 고르게 보이며 빈 올리브 판 상태를 벗어남. 원본 길 교차·흙·자갈·얼룩 배치 유지. 새 건물·나무·바위·담·70 장식·투사그림자 없음. 치명 결함 없어 수정하지 않음."
+        },
+        "status": "passed_with_recorded_limitations"
+      },
+      "limitations": [
+        "AI was asked for opaque RGB1920x1080 but returned RGB(2560, 1440). The result was nearest-neighbor normalized to the required 1920x1080 with the shared utility.",
+        "Grass-only semantic selection is conservative: the six specified DAY greens are eligible; all original non-green pixels and a 2px adjacent ring remain exact. Existing original earthen speckles remain; AI brown/non-green pixels are never copied.",
+        "2-4px stroke count and isolated single-pixel metrics use 8-connected dark-green raster components, not a guarantee of every semantic grass blade length or engine-scale display.",
+        "The supplied RGB floor intentionally has no alpha channel; all pixels are implicitly fully opaque. Night71_01, other assets, engine integration and camera rendering are parent tasks.",
+        "최종 전체1회 시각검수 통과. 고립 짙은 1픽셀 절대수는 960→1925로 증가했으나 전체 짙은 풀픽셀 중 비율은 6.957%→1.945%로 감소했다. 모든 획이 엄밀히2~4px라는 보장은 없으며 2~4px 최대범위 연결요소는 6809개다."
+      ]
+    },
+    "71_01": {
+      "sprite_count": 0,
+      "sheet_file": "sheets/71_01_하슬_바닥원화_v3_밤.png",
+      "validation": {
+        "source": "71",
+        "palette": "NIGHT31",
+        "same_shapes_alpha_sizes_rects_anchors": true,
+        "rgb_lut": [
+          15,
+          16,
+          17,
+          4,
+          5,
+          4,
+          5,
+          6,
+          11,
+          12,
+          10,
+          11,
+          19,
+          20,
+          3,
+          5,
+          7,
+          0,
+          8,
+          7,
+          5,
+          8,
+          15,
+          1,
+          10,
+          12,
+          17,
+          14,
+          5,
+          7,
+          2
+        ],
+        "window_light_pixels": 0,
+        "light_pixels_by_sprite": []
+      },
+      "limitations": []
+    },
+    "72": {
+      "sprite_count": 10,
+      "sheet_file": "sheets/72_하슬_건물_기준스타일.png",
+      "validation": {
+        "sprite_count": 10,
+        "all_day31_binary_alpha": true,
+        "all_individual_sheet_rects_equal": true,
+        "minimum_canvas_gap_px": 32,
+        "source_style": "sprites/67/001.png",
+        "godot_runtime_tested": false,
+        "parent_final_visual_review": {
+          "status": "pass_once",
+          "scope": [
+            "73 전체월드",
+            "73 2배게임화면",
+            "72 낮건물시트",
+            "72_02 밤창불시트"
+          ],
+          "notes": "4채 전체월드와 첫카메라2채,풀밭장식밀도,건물10종역할/구성과창안쪽불빛확인. 명백한 치명 누락 없음. 목표 지각적 완전일치 인증 아님. 첨부 원본 시각 재열람 없음."
+        }
+      },
+      "limitations": [
+        "충돌용 사각형은 초기 배치 안내이며 실제 Godot 이동/문 출입/충돌과 미세한 윤곽을 실행 검증한 결과가 아님.",
+        "우물/종은 출입문 없음: door_front_rect_xywh=null, 상호작용 사각형 별도 제공."
+      ]
+    },
+    "72_01": {
+      "sprite_count": 10,
+      "sheet_file": "sheets/72_01_하슬_건물_기준스타일_밤.png",
+      "validation": {
+        "source": "72",
+        "palette": "NIGHT31",
+        "same_shapes_alpha_sizes_rects_anchors": true,
+        "rgb_lut": [
+          15,
+          16,
+          17,
+          4,
+          5,
+          4,
+          5,
+          6,
+          11,
+          12,
+          10,
+          11,
+          19,
+          20,
+          3,
+          5,
+          7,
+          0,
+          8,
+          7,
+          5,
+          8,
+          15,
+          1,
+          10,
+          12,
+          17,
+          14,
+          5,
+          7,
+          2
+        ],
+        "window_light_pixels": 0,
+        "light_pixels_by_sprite": []
+      },
+      "limitations": []
+    },
+    "72_02": {
+      "sprite_count": 10,
+      "sheet_file": "sheets/72_02_하슬_건물_기준스타일_창불.png",
+      "validation": {
+        "source": "72",
+        "palette": "NIGHT31",
+        "same_shapes_alpha_sizes_rects_anchors": true,
+        "rgb_lut": [
+          15,
+          16,
+          17,
+          4,
+          5,
+          4,
+          5,
+          6,
+          11,
+          12,
+          10,
+          11,
+          19,
+          20,
+          3,
+          5,
+          7,
+          0,
+          8,
+          7,
+          5,
+          8,
+          15,
+          1,
+          10,
+          12,
+          17,
+          14,
+          5,
+          7,
+          2
+        ],
+        "window_light_pixels": 1512,
+        "light_pixels_by_sprite": [
+          {
+            "file": "sprites/72_02/001.png",
+            "light_pixels": 78
+          },
+          {
+            "file": "sprites/72_02/002.png",
+            "light_pixels": 96
+          },
+          {
+            "file": "sprites/72_02/003.png",
+            "light_pixels": 254
+          },
+          {
+            "file": "sprites/72_02/004.png",
+            "light_pixels": 628
+          },
+          {
+            "file": "sprites/72_02/005.png",
+            "light_pixels": 120
+          },
+          {
+            "file": "sprites/72_02/006.png",
+            "light_pixels": 114
+          },
+          {
+            "file": "sprites/72_02/007.png",
+            "light_pixels": 99
+          },
+          {
+            "file": "sprites/72_02/008.png",
+            "light_pixels": 123
+          },
+          {
+            "file": "sprites/72_02/009.png",
+            "light_pixels": 0
+          },
+          {
+            "file": "sprites/72_02/010.png",
+            "light_pixels": 0
+          }
+        ],
+        "parent_final_visual_review": {
+          "status": "pass_once",
+          "scope": [
+            "73 전체월드",
+            "73 2배게임화면",
+            "72 낮건물시트",
+            "72_02 밤창불시트"
+          ],
+          "notes": "4채 전체월드와 첫카메라2채,풀밭장식밀도,건물10종역할/구성과창안쪽불빛확인. 명백한 치명 누락 없음. 목표 지각적 완전일치 인증 아님. 첨부 원본 시각 재열람 없음."
+        }
+      },
+      "limitations": [
+        "창문 없는 우물과 종은 일반 밤 버전과 같은 형상·색상이다."
+      ]
+    },
+    "65_01": {
+      "sprite_count": 14,
+      "sheet_file": "sheets/65_01_하슬_v08_추가그림자.png",
+      "validation": {
+        "status": "pass",
+        "sprite_count": 14,
+        "required_correspondence_count": 14,
+        "target_groups": {
+          "72": 10,
+          "70": 4
+        },
+        "70_cast_shadow_required_indices": [
+          25,
+          26,
+          27,
+          28
+        ],
+        "70_excluded_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          29,
+          30
+        ],
+        "missing_targets": [],
+        "all_nonempty": true,
+        "all_source_canvas_sizes_verified": true,
+        "all_source_and_shadow_foot_anchors_identical": true,
+        "all_offsets_zero": true,
+        "all_png_alpha_binary_0_255": true,
+        "all_png_shadow_rgb_exact": "#1e2a1e",
+        "palette_exception": "explicit 65 shadow color, not DAY31",
+        "world_pixel_scale": 1,
+        "all_transparent_pixels_rgba_zero": true,
+        "all_sheet_rect_rgba_identical": true,
+        "all_pairwise_sheet_canvas_separations_ge_32": true,
+        "minimum_sprite_canvas_separation_px": 32,
+        "same_rgba_groups": [],
+        "fully_occluded_when_source_on_top": [],
+        "source_anchors_on_transparent_pixels": [
+          "70_026_shadow",
+          "70_027_shadow",
+          "70_028_shadow"
+        ],
+        "final_nearest_raster_clipped_pixels_total": 0,
+        "source_files_and_existing65_unchanged": true,
+        "protected_file_sha256": {
+          "/home/ubuntu/pixel_assets/v07_work/scripts/process_65.py": "8d3d6690ae1f13f0c8c6ef3ef155c03ab63ca6766c73adc66c80f815942ce7de",
+          "/home/ubuntu/pixel_assets/v08/sheets/65_하슬_그림자.png": "d294ed743205d3b961de8629e93b5fa72df633d23c967a90ddb8546baa10a106",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/02_001_shadow.png": "945493fe3ba06e5dd7d0d1bb25bc7ae738246b5eff91604d4cfb799d12027d4d",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/02_002_shadow.png": "e8f3976c175f1ff386c5847a811a723887808da419aa55200c0e74142907440c",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/02_003_shadow.png": "a7ceb0fb4bbf2548cfab85f7b67ced97900a3349f3b36b7642ddbaf40a2e9ebf",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/02_004_shadow.png": "3f338c3d245d69cd5e42750d14705da343eca28e8c0c4b0f354148e310bcc64b",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/02_009_shadow.png": "78e3fc4c9582cfeef884b7ea479178154222bf2eb0acce77f12c9d994ca488a4",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/02_010_shadow.png": "43aced43b57f787fb5cefa671d89c944720f80e13675a239defc742db64972ff",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/02_011_shadow.png": "4f6753b28fb3a8f3f669102ebf63bc6c60b3c6737d8fd6828a02c3461add7d9e",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/02_012_shadow.png": "e42f4c031423c9145cc04dd87ca083db219dcadae0a69ac4ba732b980cc68e26",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/30_020_shadow.png": "60561037dcd609dba7a123a8ed0ec8757ba06b8c08b3839e42aa613b1dcf1d8f",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/30_021_shadow.png": "50b8326e853f43f6edf4218301aa666b48489210a7f3dcfb0b44afcf342289cd",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/30_022_shadow.png": "33206623aa00d47d517be32b0e7b65547085366b86f352d41bb651bf506a55d7",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/31_001_shadow.png": "bb075cf93449855fed836063a02db9f5b6a3bc19ed07a7967137b45529369e56",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/31_002_shadow.png": "2978d11a0bc2cc4745a72844955fd2d934fa5dae7c3d6799796ce1aba26d9c91",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/31_003_shadow.png": "eff3bb6fcb5a523ac932684ccb8837cfc7228914e146f86685e3fdc726db1bdc",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/31_004_shadow.png": "756e726288ab6a0ae8a95dca8388df3264619760df626eac5fa0ed5b8ecfb57e",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/31_005_shadow.png": "697d0f9a47d60d8528c117978121b7225f6f7664f6702ae34abaec5afe2dadb4",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/31_006_shadow.png": "d0488066dbac50eb72786e7d2da1c181378d026d35e93eeb9f1f4b95fcb0c479",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/31_007_shadow.png": "cae93d16404e8d02384e6aa169082981e6cf24e34dbd491dc84b0014855fdc17",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/31_008_shadow.png": "ace571df28497453e260d911158f8dd731403ee77042904c65ed3ecb0a3fe492",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/31_009_shadow.png": "c19474cdcaa7ece99af8f1f232ea2b53942b05ab1c9473b46e95e8f8abef97d8",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/31_010_shadow.png": "067aeb638843943fce00dad42ef25274b288158907d443681e67a395f2875966",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_001_shadow.png": "00eaff7f0f711cafebdfdd8a5b94f94af62e6daec1f2a0580791e3066fcca4b2",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_002_shadow.png": "2ac4c443e84cce7dbc3f75e1b3632ed79846541d333bc335450241e012c42b7a",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_003_shadow.png": "a9b15f5e0cdbd9adba273e098acca0feb26fec404d86610289d288220501db70",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_004_shadow.png": "67f37823d8f43656b9f7e221ee98ac97781184f811fbce82610f1f032de0ddd1",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_005_shadow.png": "4b61493d4d1dc7e817aa87ba9c4112205beb5dcb051cb7a7a67d00671716d50f",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_006_shadow.png": "ada6d690403e035e0800cc1c043aa773bf52bfe506e7cad14ff1db11f625aaf3",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_007_shadow.png": "cb398e2918426afd540f9f90a74a136915ae0d5546d09fac6f1f4d205ffdb1d1",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_008_shadow.png": "1d1245be7e1c9f8aefe25146f27877c5b0622a976f7b683067d79eaa324b4a6e",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_009_shadow.png": "1fe2258be27f0714a85cdf57d96bb2e2adc31604ac328a43eb4fa3daff9f5cc8",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_010_shadow.png": "d16acfb9ba706f983fe79eb62d00f5ccd521c9e21adf676b11b0b255826a6f95",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_011_shadow.png": "40aabbf93a1e997e883678485561147aca28cb699cb58097e326570ae9689621",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/61_012_shadow.png": "f8c91809abad64882239bd33da2268c3e81b342f16a82f1c6a10dd13002c7281",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/62_001_shadow.png": "310807e5dd391b92d66635bad58d4a0f9768ead1b73f0d48cab169fde388b9b9",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/62_002_shadow.png": "e3552d22c7539c744728765233477bf97f9286b4cafabbd2568e948726a71a2f",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/62_003_shadow.png": "25988add178bcd2ec4ac18d7760451f42bbf8611d3c5cebc18152e0d803debe1",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/62_004_shadow.png": "b34b079090116d9379c0f75df312f16ee93b3f222000ec053c8f92f4ff8f058f",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_001_shadow.png": "ba9642f4a71f1a48146641652be0726c2687063dcc299713257e11e9ab52c1ae",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_002_shadow.png": "ba9642f4a71f1a48146641652be0726c2687063dcc299713257e11e9ab52c1ae",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_003_shadow.png": "1992f5256a7534bd88e7304572ab4bd4d7c4100f2b84aed9475485f9c6a96f8a",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_004_shadow.png": "1992f5256a7534bd88e7304572ab4bd4d7c4100f2b84aed9475485f9c6a96f8a",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_005_shadow.png": "677baa26af341462feeb2ce8f5b5fa51f6cb3cff77334214e29cc09bf4e16bda",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_006_shadow.png": "1707e8df67cfa7a49e2431a24c06866eb5985a4dec095b58e9758d0f332e9a34",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_007_shadow.png": "2265daccdf935d18c6d59b0c95ce3e09133bee1811eb384361f82dbeb9df8bb8",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_008_shadow.png": "e914497225b65adebfa3c442b5749cc1fb37b579ec7078b8cb755b5ead9077ea",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_009_shadow.png": "b684f60b80983e77bed73576b39acf9fa2c606bd77ec4a3e8da453af8afd49e2",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_010_shadow.png": "0861d1e2ef5a5dc2a4e847e7d3dd7037e1e5d6d6b42a650ad17ced860eb2a3be",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_011_shadow.png": "0c0db4470d7e49b36bb9fec51d4faf60f60337d3f579d0b2321b91c57d431e4d",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/66_012_shadow.png": "4a2be7da6ee46c937fcb04f5dc3dc570a394391e787607b49c4a399b7e291c43",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/67_001_shadow.png": "792cc1e0bbb649f9b86e691bf899467b115e3840bd266fbce6d3c4e9d8db862b",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/67_002_shadow.png": "792cc1e0bbb649f9b86e691bf899467b115e3840bd266fbce6d3c4e9d8db862b",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/67_003_01_shadow.png": "569b2b61d3776580f0f46ce1843cf7ec8853c179856daf7f70e8bce04d34212a",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/67_003_02_shadow.png": "e2601fac2383f6fb1892db79e187f7172bb5b0a468f151293cd7ca56b084c5ae",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/67_003_03_shadow.png": "5a66cd579f5151066f2a9b62bc1342f934dc0e05a4071113abb3896df9c2a9b7",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/67_003_04_shadow.png": "35df9fd6eb650b3d31df995351d00f1b543b26d7e12e3e475615a16697a07213",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/67_003_08_shadow.png": "feff329a24bd7f59a06e37d2110ff13a764302eb17a4c9e54181277486c8eef7",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/67_004_shadow.png": "792cc1e0bbb649f9b86e691bf899467b115e3840bd266fbce6d3c4e9d8db862b",
+          "/home/ubuntu/pixel_assets/v08/sprites/65/teo_shadow.png": "3b300be7ea93bcfb68402cb2a56a220948f79bea28d670738e7c3c156b417407",
+          "/home/ubuntu/pixel_assets/v08/sprites/70/025.png": "1ff14c54431ad8d8b5d589c424a41cfb4ab885ea59a380a099d45071a5308205",
+          "/home/ubuntu/pixel_assets/v08/sprites/70/026.png": "5473387d38dceffa0994ce466cbc9a8d4e79bf44733579bb941b0b341faef3a2",
+          "/home/ubuntu/pixel_assets/v08/sprites/70/027.png": "de88663ef88e77e29f2fa5c7c8c91a75e674240f58207ac6046e0e16eb56154f",
+          "/home/ubuntu/pixel_assets/v08/sprites/70/028.png": "bf4298963249cd7aea9d649c93341bdc7de6598cfb291810facdaa73593805cf",
+          "/home/ubuntu/pixel_assets/v08/sprites/72/001.png": "64f85c75ab8f28efcd15b1ebc69dbf982f4f9f87d4d48c1bab86b33bbf551cd6",
+          "/home/ubuntu/pixel_assets/v08/sprites/72/002.png": "1334c21fa7c2fa51b4751064159fb94c4bdb4c1df28d309d71f578c03916a165",
+          "/home/ubuntu/pixel_assets/v08/sprites/72/003.png": "beb77c39aebc4adab8680e1c5c370018e7976ec12426ec816c2c9aa17ab939d1",
+          "/home/ubuntu/pixel_assets/v08/sprites/72/004.png": "f3cdf1735416259edf077a127edc9bbb95ef2713168c9e050abc88d60fcd8f39",
+          "/home/ubuntu/pixel_assets/v08/sprites/72/005.png": "342d8ab055ddab06dda087355c1258f059ddcdfb1bdb3b885ff16951b4ad664f",
+          "/home/ubuntu/pixel_assets/v08/sprites/72/006.png": "3265aed6441f1bdefce00c08c7930b58db376950326d66579ede9e70695d46cf",
+          "/home/ubuntu/pixel_assets/v08/sprites/72/007.png": "728b6d8157b6cbfcc24324e1bbceb245fdaa0ffbea70916fe31c84906ced2abe",
+          "/home/ubuntu/pixel_assets/v08/sprites/72/008.png": "15d3b155db4e18dad18fafd4bf81c1f853060509dfbe2e5da7c8076528bd635e",
+          "/home/ubuntu/pixel_assets/v08/sprites/72/009.png": "a9a09f8f9b986ad3ba31f330fb4254ce21eb8f1d0ced29d391134482ec565308",
+          "/home/ubuntu/pixel_assets/v08/sprites/72/010.png": "13a8202552d9c2ab93c76898388973c713561bfb7e7808907d3ec34255a67c29",
+          "/home/ubuntu/pixel_assets/v08/낮팔레트.hex": "0c33cdb4522d860772c0f88bd66b351b6aece06979ebb433f8a02ceb3cf45473",
+          "/home/ubuntu/pixel_assets/v08/밤팔레트.hex": "5b6e75c7a0477e371810b7b18a8ee0db5b5681c08db463edcdb135a728ebe6fa",
+          "/home/ubuntu/pixel_assets/v08/사용안내.md": "860109795a9d8e94146772977f2097e14991464dcb84d3f6610842f7ce3155a0",
+          "/home/ubuntu/pixel_assets/v08/에셋목록_좌표.json": "c336b2bdcd370804465585cb5dcb01f2ce9b494b9e8693bdc38431692afb5057",
+          "/home/ubuntu/pixel_assets/v08_work/buildings/001.json": "5ad096bc00fa664fa30b86e78a096188e6c5f2ae08976ecbd6ced9d9586913bb",
+          "/home/ubuntu/pixel_assets/v08_work/buildings/002.json": "b873bb3a47fce1ff873bcf1778b2b931c489135d13ed7db9ca98ab2350968fed",
+          "/home/ubuntu/pixel_assets/v08_work/buildings/003.json": "9c6b055bd6719f3ef560683019af96295d842ffdcba925629fada01bd9e976b7",
+          "/home/ubuntu/pixel_assets/v08_work/buildings/004.json": "b113f0e6c0ce7f1a502c1d94b0e1856d7e86fe4275fd1545e8e34a325497b56f",
+          "/home/ubuntu/pixel_assets/v08_work/buildings/005.json": "9fa23483be4d27f34bc29ebf1d193be9d04b075a136e7f0c50e588cd49753697",
+          "/home/ubuntu/pixel_assets/v08_work/buildings/006.json": "a2187b0f0b4196e3b4d4fbb92b4077f2e78de670b693c016628ca6f03d128353",
+          "/home/ubuntu/pixel_assets/v08_work/buildings/007.json": "ca89000efaa921c999db049abc47e0f05718d65ad82817dcd277425f46e96b62",
+          "/home/ubuntu/pixel_assets/v08_work/buildings/008.json": "8862d833b8795ab244d6098ca50cad47239492aa02cca949596cbc017cca16a0",
+          "/home/ubuntu/pixel_assets/v08_work/buildings/009.json": "de96d678e6f5a64d0e17c0b57b42a41c31e302e78a025d984caea67322dc12f3",
+          "/home/ubuntu/pixel_assets/v08_work/buildings/010.json": "b4bc7bae2780ba1beb9487a0e0848709948dbb315135b9ef40ea54efb0e3f722",
+          "/home/ubuntu/pixel_assets/v08_work/meta/70.json": "3e05512e98124d51d73c706349dd88c78bfe1aab2ff708e6b8b3d969ac0f638a",
+          "/home/ubuntu/pixel_assets/v08_work/production_rules.md": "66900407d99066c4b9191fee7435ff2cf90a038fa749544e0d0c78725a170a8c",
+          "/home/ubuntu/pixel_assets/v08_work/scripts/asset_utils.py": "b5b33304dc1a4daf0cba2f182198a01b3fa9c19809ceec7bb9d44828d2f2b23e",
+          "/home/ubuntu/upload/hasl_v08_prompt.txt": "664db66bebc09a3fd74585a845d64a6345fdc5318bbcad5fd59592136425bc4d"
+        },
+        "sheet_validation": {
+          "size": [
+            1024,
+            488
+          ],
+          "opaque_colors": 1,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "palette_verified": true,
+          "binary_alpha_verified": true
+        },
+        "sheet_sha256": "0d63e6614e1346215abb31881f91e42b52919e5606a72272fa3e1cef07b9520d",
+        "visual_review": {
+          "status": "pass",
+          "count": 1,
+          "focused_correction_count": 0,
+          "method": "functions.read of whole final sheet once; no source or prohibited image visual reads",
+          "reviewed_sheet_sha256": "0d63e6614e1346215abb31881f91e42b52919e5606a72272fa3e1cef07b9520d",
+          "observations": "최종 새 시트 전체 1회 시각 확인. 건물10개와 낮은덤불4개의 짧고 납작한 그림자 및 분리 배치를 확인했다. 소스 전체 높이의 검은 실루엣 복제가 아니며 치명적 결함은 없다. 건물 대부분은 동일캔버스 하단여백 탓에 1~3px 띠이고 대장간8px·우물4px 아래투영이 보인다. 덤불은 하단여백0px라 밑동위3~4px 압축띠로 제한된다. 검은 뷰어 배경은 투명 영역이며 실제 RGBA0는 데이터 검증했다. 집중수정0회; 원본·금지이미지 재열람 없음."
+        },
+        "godot_runtime_tested": false,
+        "ai_generation_count_for_this_scope": 0,
+        "creative_route": "source final native AI alpha nearest-neighbor affine transformation only; user-authorized deterministic projection",
+        "legacy_process_65_executed": false,
+        "existing65_sheet_modified": false,
+        "reproduction_script": "/home/ubuntu/pixel_assets/v08_work/scripts/process_65_01.py",
+        "reproduction_script_sha256": "24a2373677c97946f0d61d3a2e02b9e8c003222194706a1ed3450483ac29d928"
+      },
+      "limitations": [
+        "원본과 같은 캔버스만 사용하므로 긴 오른아래 그림자는 하단에서 잘릴 수 있다. 이번 결과는 기존65처럼 원본 밑동을 고정한 채 투영계수만 축소해 캔버스 초과를 줄였다. 개별 초기 초과 샘플·최종 실제 래스터 클리핑·밑동 아래 길이를 기록했다.",
+        "70/025~028은 밑동 아래 여백 0px로 아래 방향의 외부 투영을 담을 수 없다. 원본 알파를 밑동 위의 낮은 띠로 압축하고 오른쪽 높이전단을 유지한다. 이를 충분한 아래쪽 투영으로 주장하지 않는다.",
+        "70/026·027·028의 제공 앵커는 최하단 실루엣의 투명 간격에 위치한다. 동일 source_foot_anchor/foot_anchor와 offset[0,0]를 우선해 원본 메타를 수정하거나 앵커를 보정하지 않았다.",
+        "짧은 그래픽 알파 투영이며 광학적/물리적 3D 그림자 정확도와 Godot 실행·가림·배치 테스트는 검증하지 않았다. PNG는 단색 #1e2a1e 및 알파0/255이고 runtime opacity0.35는 권장값이며 굽지 않았다.",
+        "이번 범위는 원본 AI 최종 PNG 알파의 기하변환이므로 신규 창작 AI 호출은 요청상 불필요하며 실행하지 않았다. AI 생성 도구 검색·전체 정의만 확인했다. 금지 이미지·브라우저는 열람하지 않았다."
+      ]
+    },
+    "73": {
+      "sprite_count": 0,
+      "sheet_file": "sheets/73_하슬_v08_조합예시.png",
+      "validation": {
+        "world_size": [
+          1920,
+          1080
+        ],
+        "camera_rect_xywh": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "display_size": [
+          1920,
+          1080
+        ],
+        "exact_nearest_2x": true,
+        "actual_assets_replay_exact_match": true,
+        "original_actor_canvas": [
+          64,
+          64
+        ],
+        "actor_count": 2,
+        "building_count_world": 4,
+        "building_count_camera": 2,
+        "building_files_camera": [
+          "sprites/72/002.png",
+          "sprites/72/008.png"
+        ],
+        "decorations_by_quadrant": [
+          {
+            "camera_rect_xywh": [
+              0,
+              0,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 383
+          },
+          {
+            "camera_rect_xywh": [
+              960,
+              0,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 292
+          },
+          {
+            "camera_rect_xywh": [
+              0,
+              540,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 158
+          },
+          {
+            "camera_rect_xywh": [
+              960,
+              540,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 163
+          }
+        ],
+        "all_camera_deco_within_40_to_70": true,
+        "shadow_color": "#1e2a1e",
+        "shadow_opacity": 0.35,
+        "real_float35_blend": true,
+        "standing_sprite_resampling": false,
+        "comparison_exact_source_half_panels": true,
+        "attachments_visually_reopened": false,
+        "godot_runtime_tested": false,
+        "reference_perceptual_identity_certified": false,
+        "parent_final_visual_review": {
+          "status": "pass_once",
+          "scope": [
+            "73 전체월드",
+            "73 2배게임화면",
+            "72 낮건물시트",
+            "72_02 밤창불시트"
+          ],
+          "notes": "4채 전체월드와 첫카메라2채,풀밭장식밀도,건물10종역할/구성과창안쪽불빛확인. 명백한 치명 누락 없음. 목표 지각적 완전일치 인증 아님. 첨부 원본 시각 재열람 없음."
+        }
+      },
+      "limitations": [
+        "실제35% 그림자와 원본 테오/첨부 비교색을 보존하므로 확인그림은31색검증에서 제외. 에셋 자체의31색규칙과 구별함.",
+        "Godot 실제 이동·충돌·Y정렬·카메라 동작 미검증."
+      ]
+    },
+    "73_game": {
+      "sprite_count": 0,
+      "sheet_file": "sheets/73_확인_게임화면.png",
+      "validation": {
+        "world_size": [
+          1920,
+          1080
+        ],
+        "camera_rect_xywh": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "display_size": [
+          1920,
+          1080
+        ],
+        "exact_nearest_2x": true,
+        "actual_assets_replay_exact_match": true,
+        "original_actor_canvas": [
+          64,
+          64
+        ],
+        "actor_count": 2,
+        "building_count_world": 4,
+        "building_count_camera": 2,
+        "building_files_camera": [
+          "sprites/72/002.png",
+          "sprites/72/008.png"
+        ],
+        "decorations_by_quadrant": [
+          {
+            "camera_rect_xywh": [
+              0,
+              0,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 383
+          },
+          {
+            "camera_rect_xywh": [
+              960,
+              0,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 292
+          },
+          {
+            "camera_rect_xywh": [
+              0,
+              540,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 158
+          },
+          {
+            "camera_rect_xywh": [
+              960,
+              540,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 163
+          }
+        ],
+        "all_camera_deco_within_40_to_70": true,
+        "shadow_color": "#1e2a1e",
+        "shadow_opacity": 0.35,
+        "real_float35_blend": true,
+        "standing_sprite_resampling": false,
+        "comparison_exact_source_half_panels": true,
+        "attachments_visually_reopened": false,
+        "godot_runtime_tested": false,
+        "reference_perceptual_identity_certified": false,
+        "parent_final_visual_review": {
+          "status": "pass_once",
+          "scope": [
+            "73 전체월드",
+            "73 2배게임화면",
+            "72 낮건물시트",
+            "72_02 밤창불시트"
+          ],
+          "notes": "4채 전체월드와 첫카메라2채,풀밭장식밀도,건물10종역할/구성과창안쪽불빛확인. 명백한 치명 누락 없음. 목표 지각적 완전일치 인증 아님. 첨부 원본 시각 재열람 없음."
+        }
+      },
+      "limitations": [
+        "실제35% 그림자와 원본 테오/첨부 비교색을 보존하므로 확인그림은31색검증에서 제외. 에셋 자체의31색규칙과 구별함.",
+        "Godot 실제 이동·충돌·Y정렬·카메라 동작 미검증."
+      ]
+    },
+    "73_compare": {
+      "sprite_count": 0,
+      "sheet_file": "sheets/73_확인_비교.png",
+      "validation": {
+        "world_size": [
+          1920,
+          1080
+        ],
+        "camera_rect_xywh": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "display_size": [
+          1920,
+          1080
+        ],
+        "exact_nearest_2x": true,
+        "actual_assets_replay_exact_match": true,
+        "original_actor_canvas": [
+          64,
+          64
+        ],
+        "actor_count": 2,
+        "building_count_world": 4,
+        "building_count_camera": 2,
+        "building_files_camera": [
+          "sprites/72/002.png",
+          "sprites/72/008.png"
+        ],
+        "decorations_by_quadrant": [
+          {
+            "camera_rect_xywh": [
+              0,
+              0,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 383
+          },
+          {
+            "camera_rect_xywh": [
+              960,
+              0,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 292
+          },
+          {
+            "camera_rect_xywh": [
+              0,
+              540,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 158
+          },
+          {
+            "camera_rect_xywh": [
+              960,
+              540,
+              960,
+              540
+            ],
+            "decoration_count": 60,
+            "placement_attempts": 163
+          }
+        ],
+        "all_camera_deco_within_40_to_70": true,
+        "shadow_color": "#1e2a1e",
+        "shadow_opacity": 0.35,
+        "real_float35_blend": true,
+        "standing_sprite_resampling": false,
+        "comparison_exact_source_half_panels": true,
+        "attachments_visually_reopened": false,
+        "godot_runtime_tested": false,
+        "reference_perceptual_identity_certified": false
+      },
+      "limitations": [
+        "실제35% 그림자와 원본 테오/첨부 비교색을 보존하므로 확인그림은31색검증에서 제외. 에셋 자체의31색규칙과 구별함.",
+        "Godot 실제 이동·충돌·Y정렬·카메라 동작 미검증."
+      ]
+    }
+  },
+  "render_exceptions": {
+    "shadow_color": "#1e2a1e user requested, outside DAY31",
+    "preview_colors": "real .35 blended colours + original Theo and provided comparison reference remain unchanged"
+  },
+  "composition": {
+    "world_size": [
+      1920,
+      1080
+    ],
+    "camera_rect_xywh": [
+      0,
+      0,
+      960,
+      540
+    ],
+    "display_size": [
+      1920,
+      1080
+    ],
+    "exact_nearest_2x": true,
+    "actual_assets_replay_exact_match": true,
+    "original_actor_canvas": [
+      64,
+      64
+    ],
+    "actor_count": 2,
+    "building_count_world": 4,
+    "building_count_camera": 2,
+    "building_files_camera": [
+      "sprites/72/002.png",
+      "sprites/72/008.png"
+    ],
+    "decorations_by_quadrant": [
+      {
+        "camera_rect_xywh": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "decoration_count": 60,
+        "placement_attempts": 383
+      },
+      {
+        "camera_rect_xywh": [
+          960,
+          0,
+          960,
+          540
+        ],
+        "decoration_count": 60,
+        "placement_attempts": 292
+      },
+      {
+        "camera_rect_xywh": [
+          0,
+          540,
+          960,
+          540
+        ],
+        "decoration_count": 60,
+        "placement_attempts": 158
+      },
+      {
+        "camera_rect_xywh": [
+          960,
+          540,
+          960,
+          540
+        ],
+        "decoration_count": 60,
+        "placement_attempts": 163
+      }
+    ],
+    "all_camera_deco_within_40_to_70": true,
+    "shadow_color": "#1e2a1e",
+    "shadow_opacity": 0.35,
+    "real_float35_blend": true,
+    "standing_sprite_resampling": false,
+    "comparison_exact_source_half_panels": true,
+    "attachments_visually_reopened": false,
+    "godot_runtime_tested": false,
+    "reference_perceptual_identity_certified": false,
+    "parent_final_visual_review": {
+      "status": "pass_once",
+      "scope": [
+        "73 전체월드",
+        "73 2배게임화면",
+        "72 낮건물시트",
+        "72_02 밤창불시트"
+      ],
+      "notes": "4채 전체월드와 첫카메라2채,풀밭장식밀도,건물10종역할/구성과창안쪽불빛확인. 명백한 치명 누락 없음. 목표 지각적 완전일치 인증 아님. 첨부 원본 시각 재열람 없음."
+    }
+  },
+  "existing_files_byte_preserved": 1064,
+  "existing_png_byte_preserved": 1054,
+  "existing_sheet_records_preserved": 71,
+  "totals": {
+    "files": 1183,
+    "sheets": 82,
+    "sprites": 1087,
+    "png": 1169
+  }
+}

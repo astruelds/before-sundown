@@ -1,0 +1,27 @@
+{
+  "shelter": {
+    "cost": 0,
+    "companions_feed_themselves": true
+  },
+  "inn": {
+    "room": 30,
+    "meal_per_person": 8,
+    "meal_per_animal": 3,
+    "show_total_only": true,
+    "morning_buff": {
+      "id": "inn_hearty",
+      "name_ko": "든든함",
+      "duration": "half_day",
+      "game_minutes": 20,
+      "damage_mult": 1.05,
+      "attack_speed_mult": 1.05,
+      "icon": "bread_next_to_item_bar"
+    },
+    "towns": [
+      9,
+      11,
+      15
+    ],
+    "example_ko": "일행 다섯(사람 셋, 짐승 둘): 30 + 8x3 + 3x2 = 60동화 = 6은화"
+  }
+}

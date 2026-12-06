@@ -1,0 +1,271 @@
+{
+  "durability_rules": {
+    "hit": 1,
+    "bite_blocked": "bite * 5",
+    "at_zero": {
+      "name_suffix_ko": " (찢어짐)",
+      "defense_mult": 0.5,
+      "blocks_bite": false
+    },
+    "repair_bram": {
+      "leather_hide": 1,
+      "leather_strap": 1,
+      "fee_copper": 20,
+      "restores": "full",
+      "overnight": true
+    },
+    "patch_field": {
+      "leather_strap": 1,
+      "restores": 0.25,
+      "seconds": 3,
+      "not_in_combat": true
+    },
+    "warn_at": 0.25
+  },
+  "items": [
+    {
+      "id": "armor_cloth",
+      "name_ko": "천옷",
+      "tier": 0,
+      "defense": 0.0,
+      "weight": 0.5,
+      "durability": null,
+      "holy": false,
+      "sources": [
+        "start"
+      ],
+      "price": 0,
+      "value": 0,
+      "tint": {
+        "shirt": null,
+        "belt": null,
+        "pants": null
+      }
+    },
+    {
+      "id": "armor_leather",
+      "name_ko": "가죽옷",
+      "tier": 1,
+      "defense": 0.08,
+      "weight": 2.0,
+      "durability": 30,
+      "holy": false,
+      "sources": [
+        "story",
+        "shop"
+      ],
+      "price": 30,
+      "value": 30,
+      "sold_at": [
+        "village"
+      ],
+      "tint": {
+        "shirt": [
+          "d8a878",
+          "c08a5a",
+          "9a6a40"
+        ],
+        "belt": null,
+        "pants": null
+      },
+      "note_ko": "프롤로그에서 브람이 준다. 시골 상점에서도 판다"
+    },
+    {
+      "id": "armor_cowhide",
+      "name_ko": "소가죽 갑옷",
+      "tier": 2,
+      "defense": 0.15,
+      "weight": 3.0,
+      "durability": 50,
+      "holy": false,
+      "sources": [
+        "shop",
+        "loot"
+      ],
+      "price": 80,
+      "value": 80,
+      "sold_at": [
+        "village"
+      ],
+      "tint": {
+        "shirt": [
+          "caa060",
+          "a87a3a",
+          "7e5626"
+        ],
+        "belt": null,
+        "pants": null
+      },
+      "note_ko": "1부. 오크링 상점"
+    },
+    {
+      "id": "armor_boar",
+      "name_ko": "멧돼지 가죽 갑옷",
+      "tier": 3,
+      "defense": 0.22,
+      "weight": 3.5,
+      "durability": 70,
+      "holy": false,
+      "sources": [
+        "quest",
+        "shop",
+        "craft"
+      ],
+      "price": 200,
+      "value": 200,
+      "sold_at": [
+        "village",
+        "riven",
+        "fortress"
+      ],
+      "tint": {
+        "shirt": [
+          "c2704a",
+          "9a4c30",
+          "6e3220"
+        ],
+        "belt": null,
+        "pants": null
+      },
+      "note_ko": "2부. 7장 사냥꾼 보상, 버들목 가죽 장인(멧돼지 가죽 3)"
+    },
+    {
+      "id": "armor_wolf",
+      "name_ko": "늑대 가죽 갑옷",
+      "tier": 4,
+      "defense": 0.3,
+      "weight": 3.5,
+      "durability": 90,
+      "holy": false,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 500,
+      "value": 500,
+      "sold_at": [
+        "fortress",
+        "refugee_village"
+      ],
+      "tint": {
+        "shirt": [
+          "a69a8a",
+          "7e7266",
+          "5a5048"
+        ],
+        "belt": [
+          "3a3640",
+          "26232c",
+          "16141a"
+        ],
+        "pants": "black"
+      },
+      "note_ko": "3부. 10장 늑대 가죽, 성채"
+    },
+    {
+      "id": "armor_mutant",
+      "name_ko": "변이 짐승 가죽 갑옷",
+      "tier": 5,
+      "defense": 0.38,
+      "weight": 4.0,
+      "durability": 110,
+      "holy": false,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 1200,
+      "value": 1200,
+      "sold_at": [
+        "refugee_village"
+      ],
+      "tint": {
+        "shirt": [
+          "8a62a8",
+          "64447e",
+          "442c58"
+        ],
+        "belt": [
+          "3a3640",
+          "26232c",
+          "16141a"
+        ],
+        "pants": "black"
+      },
+      "note_ko": "4부. 장막에 오염된 짐승의 질긴 가죽(보랏빛). 피난민 마을"
+    },
+    {
+      "id": "armor_holy",
+      "name_ko": "성수 가죽 갑옷",
+      "tier": 6,
+      "defense": 0.46,
+      "weight": 3.5,
+      "durability": 140,
+      "holy": true,
+      "sources": [
+        "shop"
+      ],
+      "price": 2500,
+      "value": 2500,
+      "sold_at": [
+        "monastery_ch14",
+        "refugee_church_ch15"
+      ],
+      "tint": {
+        "shirt": [
+          "55525e",
+          "3a3742",
+          "25222c"
+        ],
+        "belt": [
+          "f0d070",
+          "c89a38",
+          "8a6420"
+        ],
+        "pants": "black"
+      },
+      "bite_wear_mult": 0.7,
+      "spirit_drain_mult": 0.7,
+      "note_ko": "변이 짐승 가죽을 성수에 사흘 담가 무두질하면 보라 기운이 빠지고 검게 굳는다 (더러운 것이 빠져나간 자리). 금색 허리끈은 수도사의 묵주 띠(작은 십자가 매듭). 14장 수도원에서 판다(수도사들이 미리 사흘 무두질해 둔 것, 250은화). 15장 피난민 마을 교회에서도 판다"
+    }
+  ],
+  "defense_cap": 0.7,
+  "heavy_armor_loot": [
+    {
+      "id": "heavy_mail",
+      "name_ko": "사슬 갑옷",
+      "weight": 11.0,
+      "wearable": false,
+      "sell_copper": 0,
+      "melt": {
+        "iron_ingot": 2
+      },
+      "note_ko": "무릎까지 오는 긴 사슬 갑옷. 너무 무거워 입고는 구를 수 없다"
+    },
+    {
+      "id": "heavy_plate",
+      "name_ko": "판금 갑옷",
+      "weight": 20.0,
+      "wearable": false,
+      "sell_copper": 0,
+      "melt": {
+        "iron_ingot": 4
+      },
+      "note_ko": "통으로 된 판금. 테오가 입으면 걷기도 버겁다"
+    },
+    {
+      "id": "heavy_silver",
+      "name_ko": "은합금 갑옷",
+      "weight": 16.0,
+      "wearable": false,
+      "sell_copper": 0,
+      "melt": {
+        "iron_ingot": 2,
+        "coin_silver": 30
+      },
+      "note_ko": "왕실 근위대의 갑옷. 녹이면 은화를 되찾는다"
+    }
+  ],
+  "shop_rule_ko": "가죽 갑옷은 상점에서 산다: 시골 마을 = 가죽옷·소가죽, 리벤 = +멧돼지, 회색 성채 = 늑대 가죽까지, 피난민 마을 = +변이 짐승, 14장 수도원·15장 피난민 교회 = 성수 가죽(250은화). 멧돼지·늑대·변이 짐승은 가죽 장인에게 가죽을 가져가 만들 수도 있다. 쇠 갑옷은 기사의 전유물이라 어디서도 팔지 않고 사지도 않는다",
+  "note_ko": "테오는 가죽 갑옷만. 쇠 갑옷은 남의 몸에 맞춘 크기·무게·고쳐 맞추는 시간 때문에 입지 못하고 팔거나 녹인다"
+}

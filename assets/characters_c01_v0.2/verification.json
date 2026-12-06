@@ -1,0 +1,1763 @@
+{
+  "version": "v0.2",
+  "scope": "teo step1 only",
+  "status": "technical_limits_passed_review_build",
+  "frame_count": 60,
+  "animation_count": 12,
+  "all_sprites_64x64_rgba": true,
+  "all_sprite_alpha_0_255": true,
+  "all_sprite_rgb_in_approved47": true,
+  "foot_origin": [
+    32,
+    63
+  ],
+  "original_idle_down_01_byte_exact": true,
+  "v01_zip_unchanged": true,
+  "v01_zip_sha256": "e9e19f9d5d5a2114e1b2eaa5fab6b0073092f5e816430a6e32c1090bbd1b93d9",
+  "measurement": {
+    "pixel_difference": "count of xy pixels where any RGBA channel differs, exact values, no threshold",
+    "compensation": "Subtract only declared integer dx/dy of the whole sprite. No head-only/limb-only/scale/rotation/affine compensation and no best-fit registration.",
+    "padding": "64x64 sprite pasted at8,8 in80x80, inverse integer shift applied, full80x80 compared including edge losses.",
+    "wrap_comparison": "Last frame to first included for loops and reported for attack preview.",
+    "per_part_pose_motion": "All local joint motion, shading, occlusion and foot edits remain in residual count."
+  },
+  "sequences": [
+    {
+      "name": "idle_down",
+      "action": "idle",
+      "direction": "down",
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "row": 0,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 0,
+          "dy": 1,
+          "inverse_dx": 0,
+          "inverse_dy": -1
+        },
+        {
+          "frame": 3,
+          "dx": 0,
+          "dy": 1,
+          "inverse_dx": 0,
+          "inverse_dy": -1
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        845,
+        34,
+        813,
+        0
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        21,
+        34,
+        55,
+        0
+      ],
+      "maximum_raw": 845,
+      "maximum_compensated": 55,
+      "compensated_limit": 60,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true
+    },
+    {
+      "name": "idle_up",
+      "action": "idle",
+      "direction": "up",
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "row": 1,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 0,
+          "dy": 1,
+          "inverse_dx": 0,
+          "inverse_dy": -1
+        },
+        {
+          "frame": 3,
+          "dx": 0,
+          "dy": 1,
+          "inverse_dx": 0,
+          "inverse_dy": -1
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        918,
+        32,
+        886,
+        0
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        28,
+        32,
+        60,
+        0
+      ],
+      "maximum_raw": 918,
+      "maximum_compensated": 60,
+      "compensated_limit": 60,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true
+    },
+    {
+      "name": "idle_right",
+      "action": "idle",
+      "direction": "right",
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "row": 2,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 0,
+          "dy": 1,
+          "inverse_dx": 0,
+          "inverse_dy": -1
+        },
+        {
+          "frame": 3,
+          "dx": 0,
+          "dy": 1,
+          "inverse_dx": 0,
+          "inverse_dy": -1
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        719,
+        34,
+        694,
+        0
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        19,
+        34,
+        53,
+        0
+      ],
+      "maximum_raw": 719,
+      "maximum_compensated": 53,
+      "compensated_limit": 60,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true
+    },
+    {
+      "name": "walk_down",
+      "action": "walk",
+      "direction": "down",
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "row": 3,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        },
+        {
+          "frame": 3,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 5,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        },
+        {
+          "frame": 6,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        857,
+        809,
+        215,
+        860,
+        806,
+        214
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        114,
+        61,
+        215,
+        114,
+        64,
+        214
+      ],
+      "maximum_raw": 860,
+      "maximum_compensated": 215,
+      "compensated_limit": 250,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true,
+      "leg_states": [
+        {
+          "frame": 1,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "contact",
+          "right_foot_lowest_y": 63,
+          "left_foot_lowest_y": 60,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 2,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "passing",
+          "right_foot_lowest_y": 63,
+          "left_foot_lowest_y": 61,
+          "whole_body_dy": -1,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 3,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "landing",
+          "right_foot_lowest_y": 63,
+          "left_foot_lowest_y": 61,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 4,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "contact",
+          "right_foot_lowest_y": 60,
+          "left_foot_lowest_y": 63,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 5,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "passing",
+          "right_foot_lowest_y": 61,
+          "left_foot_lowest_y": 63,
+          "whole_body_dy": -1,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 6,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "landing",
+          "right_foot_lowest_y": 61,
+          "left_foot_lowest_y": 63,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        }
+      ]
+    },
+    {
+      "name": "walk_up",
+      "action": "walk",
+      "direction": "up",
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "row": 4,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        },
+        {
+          "frame": 3,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 5,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        },
+        {
+          "frame": 6,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        931,
+        866,
+        233,
+        914,
+        864,
+        238
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        125,
+        79,
+        233,
+        132,
+        82,
+        238
+      ],
+      "maximum_raw": 931,
+      "maximum_compensated": 238,
+      "compensated_limit": 250,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true,
+      "leg_states": [
+        {
+          "frame": 1,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "contact",
+          "right_foot_lowest_y": 63,
+          "left_foot_lowest_y": 60,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 2,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "passing",
+          "right_foot_lowest_y": 63,
+          "left_foot_lowest_y": 61,
+          "whole_body_dy": -1,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 3,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "landing",
+          "right_foot_lowest_y": 63,
+          "left_foot_lowest_y": 61,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 4,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "contact",
+          "right_foot_lowest_y": 60,
+          "left_foot_lowest_y": 63,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 5,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "passing",
+          "right_foot_lowest_y": 61,
+          "left_foot_lowest_y": 63,
+          "whole_body_dy": -1,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 6,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "landing",
+          "right_foot_lowest_y": 61,
+          "left_foot_lowest_y": 63,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        }
+      ]
+    },
+    {
+      "name": "walk_right",
+      "action": "walk",
+      "direction": "right",
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "row": 5,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 0,
+          "dy": 1,
+          "inverse_dx": 0,
+          "inverse_dy": -1
+        },
+        {
+          "frame": 3,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 5,
+          "dx": 0,
+          "dy": 1,
+          "inverse_dx": 0,
+          "inverse_dy": -1
+        },
+        {
+          "frame": 6,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        711,
+        942,
+        846,
+        709,
+        949,
+        832
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        107,
+        241,
+        231,
+        148,
+        237,
+        212
+      ],
+      "maximum_raw": 949,
+      "maximum_compensated": 241,
+      "compensated_limit": 250,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true,
+      "leg_states": [
+        {
+          "frame": 1,
+          "front_leg": "near_front",
+          "phase": "contact",
+          "near_geometry": "front",
+          "far_geometry": "back",
+          "near_foot_lowest_y": 63,
+          "far_foot_lowest_y": 63,
+          "whole_body_dy": 0,
+          "near_hand_seed": [
+            29,
+            46
+          ],
+          "far_hand_seed": [
+            37,
+            45
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 2,
+          "front_leg": "near_front",
+          "phase": "weight",
+          "near_geometry": "front",
+          "far_geometry": "back",
+          "near_foot_lowest_y": 63,
+          "far_foot_lowest_y": 63,
+          "whole_body_dy": 1,
+          "near_hand_seed": [
+            31,
+            47
+          ],
+          "far_hand_seed": [
+            35,
+            46
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 3,
+          "front_leg": "passing",
+          "phase": "passing_far_advances",
+          "near_geometry": "back",
+          "far_geometry": "front",
+          "near_foot_lowest_y": 63,
+          "far_foot_lowest_y": 61,
+          "whole_body_dy": -1,
+          "near_hand_seed": [
+            36,
+            45
+          ],
+          "far_hand_seed": [
+            30,
+            44
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 4,
+          "front_leg": "far_front",
+          "phase": "contact",
+          "near_geometry": "back",
+          "far_geometry": "front",
+          "near_foot_lowest_y": 63,
+          "far_foot_lowest_y": 63,
+          "whole_body_dy": 0,
+          "near_hand_seed": [
+            37,
+            46
+          ],
+          "far_hand_seed": [
+            28,
+            45
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 5,
+          "front_leg": "far_front",
+          "phase": "weight",
+          "near_geometry": "back",
+          "far_geometry": "front",
+          "near_foot_lowest_y": 63,
+          "far_foot_lowest_y": 63,
+          "whole_body_dy": 1,
+          "near_hand_seed": [
+            35,
+            47
+          ],
+          "far_hand_seed": [
+            30,
+            46
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 6,
+          "front_leg": "passing",
+          "phase": "passing_near_advances",
+          "near_geometry": "front",
+          "far_geometry": "back",
+          "near_foot_lowest_y": 61,
+          "far_foot_lowest_y": 63,
+          "whole_body_dy": -1,
+          "near_hand_seed": [
+            31,
+            45
+          ],
+          "far_hand_seed": [
+            35,
+            44
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": false
+        }
+      ]
+    },
+    {
+      "name": "run_down",
+      "action": "run",
+      "direction": "down",
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "row": 6,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        },
+        {
+          "frame": 3,
+          "dx": 0,
+          "dy": -2,
+          "inverse_dx": 0,
+          "inverse_dy": 2
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 5,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        },
+        {
+          "frame": 6,
+          "dx": 0,
+          "dy": -2,
+          "inverse_dx": 0,
+          "inverse_dy": 2
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        886,
+        822,
+        1121,
+        886,
+        817,
+        1120
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        81,
+        61,
+        285,
+        84,
+        65,
+        286
+      ],
+      "maximum_raw": 1121,
+      "maximum_compensated": 286,
+      "compensated_limit": 400,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true,
+      "leg_states": [
+        {
+          "frame": 1,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "contact",
+          "right_foot_lowest_y": 63,
+          "left_foot_lowest_y": 59,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 2,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "push",
+          "right_foot_lowest_y": 61,
+          "left_foot_lowest_y": 57,
+          "whole_body_dy": -1,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 3,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "airborne",
+          "right_foot_lowest_y": 61,
+          "left_foot_lowest_y": 55,
+          "whole_body_dy": -2,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": true
+        },
+        {
+          "frame": 4,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "contact",
+          "right_foot_lowest_y": 59,
+          "left_foot_lowest_y": 63,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 5,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "push",
+          "right_foot_lowest_y": 57,
+          "left_foot_lowest_y": 61,
+          "whole_body_dy": -1,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 6,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "airborne",
+          "right_foot_lowest_y": 55,
+          "left_foot_lowest_y": 61,
+          "whole_body_dy": -2,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": true
+        }
+      ]
+    },
+    {
+      "name": "run_up",
+      "action": "run",
+      "direction": "up",
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "row": 7,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        },
+        {
+          "frame": 3,
+          "dx": 0,
+          "dy": -2,
+          "inverse_dx": 0,
+          "inverse_dy": 2
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 5,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        },
+        {
+          "frame": 6,
+          "dx": 0,
+          "dy": -2,
+          "inverse_dx": 0,
+          "inverse_dy": 2
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        938,
+        875,
+        1176,
+        937,
+        874,
+        1178
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        90,
+        73,
+        296,
+        94,
+        77,
+        298
+      ],
+      "maximum_raw": 1178,
+      "maximum_compensated": 298,
+      "compensated_limit": 400,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true,
+      "leg_states": [
+        {
+          "frame": 1,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "contact",
+          "right_foot_lowest_y": 63,
+          "left_foot_lowest_y": 59,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 2,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "push",
+          "right_foot_lowest_y": 61,
+          "left_foot_lowest_y": 57,
+          "whole_body_dy": -1,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 3,
+          "front_leg": "near_front",
+          "anatomical_front": "right",
+          "phase": "airborne",
+          "right_foot_lowest_y": 61,
+          "left_foot_lowest_y": 55,
+          "whole_body_dy": -2,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": true
+        },
+        {
+          "frame": 4,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "contact",
+          "right_foot_lowest_y": 59,
+          "left_foot_lowest_y": 63,
+          "whole_body_dy": 0,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 5,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "push",
+          "right_foot_lowest_y": 57,
+          "left_foot_lowest_y": 61,
+          "whole_body_dy": -1,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 6,
+          "front_leg": "far_front",
+          "anatomical_front": "left",
+          "phase": "airborne",
+          "right_foot_lowest_y": 55,
+          "left_foot_lowest_y": 61,
+          "whole_body_dy": -2,
+          "back_leg_vertically_shortened": true,
+          "both_feet_airborne": true
+        }
+      ]
+    },
+    {
+      "name": "run_right",
+      "action": "run",
+      "direction": "right",
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "row": 8,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        },
+        {
+          "frame": 3,
+          "dx": 0,
+          "dy": -2,
+          "inverse_dx": 0,
+          "inverse_dy": 2
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 5,
+          "dx": 0,
+          "dy": -1,
+          "inverse_dx": 0,
+          "inverse_dy": 1
+        },
+        {
+          "frame": 6,
+          "dx": 0,
+          "dy": -2,
+          "inverse_dx": 0,
+          "inverse_dy": 2
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        973,
+        863,
+        1027,
+        966,
+        889,
+        1018
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        384,
+        294,
+        205,
+        394,
+        324,
+        162
+      ],
+      "maximum_raw": 1027,
+      "maximum_compensated": 394,
+      "compensated_limit": 400,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true,
+      "leg_states": [
+        {
+          "frame": 1,
+          "front_leg": "near_front",
+          "phase": "contact",
+          "near_geometry": "front",
+          "far_geometry": "back",
+          "near_foot_lowest_y": 63,
+          "far_foot_lowest_y": 58,
+          "whole_body_dy": 0,
+          "near_hand_seed": [
+            28,
+            44
+          ],
+          "far_hand_seed": [
+            44,
+            41
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 2,
+          "front_leg": "far_front",
+          "phase": "push_near",
+          "near_geometry": "straight",
+          "far_geometry": "front",
+          "near_foot_lowest_y": 63,
+          "far_foot_lowest_y": 58,
+          "whole_body_dy": -1,
+          "near_hand_seed": [
+            33,
+            40
+          ],
+          "far_hand_seed": [
+            40,
+            38
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 3,
+          "front_leg": "far_front",
+          "phase": "airborne",
+          "near_geometry": "back",
+          "far_geometry": "front",
+          "near_foot_lowest_y": 54,
+          "far_foot_lowest_y": 60,
+          "whole_body_dy": -2,
+          "near_hand_seed": [
+            43,
+            38
+          ],
+          "far_hand_seed": [
+            29,
+            41
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": true
+        },
+        {
+          "frame": 4,
+          "front_leg": "far_front",
+          "phase": "contact",
+          "near_geometry": "back",
+          "far_geometry": "front",
+          "near_foot_lowest_y": 59,
+          "far_foot_lowest_y": 63,
+          "whole_body_dy": 0,
+          "near_hand_seed": [
+            46,
+            41
+          ],
+          "far_hand_seed": [
+            28,
+            44
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 5,
+          "front_leg": "near_front",
+          "phase": "push_far",
+          "near_geometry": "front",
+          "far_geometry": "straight",
+          "near_foot_lowest_y": 58,
+          "far_foot_lowest_y": 63,
+          "whole_body_dy": -1,
+          "near_hand_seed": [
+            38,
+            41
+          ],
+          "far_hand_seed": [
+            33,
+            39
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": false
+        },
+        {
+          "frame": 6,
+          "front_leg": "near_front",
+          "phase": "airborne",
+          "near_geometry": "front",
+          "far_geometry": "back",
+          "near_foot_lowest_y": 60,
+          "far_foot_lowest_y": 53,
+          "whole_body_dy": -2,
+          "near_hand_seed": [
+            29,
+            42
+          ],
+          "far_hand_seed": [
+            43,
+            38
+          ],
+          "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+          "far_one_step_darker": true,
+          "both_feet_airborne": true
+        }
+      ]
+    },
+    {
+      "name": "attack_one_down",
+      "action": "attack_one",
+      "direction": "down",
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "row": 9,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 0,
+          "dy": 2,
+          "inverse_dx": 0,
+          "inverse_dy": -2
+        },
+        {
+          "frame": 3,
+          "dx": 0,
+          "dy": 3,
+          "inverse_dx": 0,
+          "inverse_dy": -3
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 1,
+          "inverse_dx": 0,
+          "inverse_dy": -1
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        1369,
+        969,
+        1255,
+        1343
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        821,
+        449,
+        637,
+        733
+      ],
+      "maximum_raw": 1369,
+      "maximum_compensated": 821,
+      "compensated_limit": null,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true
+    },
+    {
+      "name": "attack_one_up",
+      "action": "attack_one",
+      "direction": "up",
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "row": 10,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 0,
+          "dy": -2,
+          "inverse_dx": 0,
+          "inverse_dy": 2
+        },
+        {
+          "frame": 3,
+          "dx": 0,
+          "dy": 1,
+          "inverse_dx": 0,
+          "inverse_dy": -1
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        1406,
+        1377,
+        1250,
+        755
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        759,
+        669,
+        709,
+        755
+      ],
+      "maximum_raw": 1406,
+      "maximum_compensated": 759,
+      "compensated_limit": null,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true
+    },
+    {
+      "name": "attack_one_right",
+      "action": "attack_one",
+      "direction": "right",
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "row": 11,
+      "whole_sprite_integer_translations": [
+        {
+          "frame": 1,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        },
+        {
+          "frame": 2,
+          "dx": 3,
+          "dy": 1,
+          "inverse_dx": -3,
+          "inverse_dy": -1
+        },
+        {
+          "frame": 3,
+          "dx": 2,
+          "dy": 2,
+          "inverse_dx": -2,
+          "inverse_dy": -2
+        },
+        {
+          "frame": 4,
+          "dx": 0,
+          "dy": 0,
+          "inverse_dx": 0,
+          "inverse_dy": 0
+        }
+      ],
+      "adjacent_raw_rgba_pixels": [
+        1329,
+        1218,
+        1287,
+        709
+      ],
+      "adjacent_compensated_rgba_pixels": [
+        800,
+        617,
+        633,
+        709
+      ],
+      "maximum_raw": 1329,
+      "maximum_compensated": 800,
+      "compensated_limit": null,
+      "limit_pass": true,
+      "last_to_first_included": true,
+      "comparison_canvas": [
+        80,
+        80
+      ],
+      "registered_affine_matrix": "identity linear part; integer translation only",
+      "no_part_registration": true
+    }
+  ],
+  "maximum_compensated_by_action": {
+    "idle": 60,
+    "walk": 241,
+    "run": 394,
+    "attack_one": 821
+  },
+  "protected_head_after_whole_shift_adjacent_differences": {
+    "idle_down": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "idle_up": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "idle_right": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "walk_down": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "walk_up": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "walk_right": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "run_down": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "run_up": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "run_right": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "run_head_top_range": {
+    "down": {
+      "min": 2,
+      "max": 4,
+      "range": 2
+    },
+    "up": {
+      "min": 2,
+      "max": 4,
+      "range": 2
+    },
+    "right": {
+      "min": 2,
+      "max": 4,
+      "range": 2
+    }
+  },
+  "right_walk_body_dy": [
+    0,
+    1,
+    -1,
+    0,
+    1,
+    -1
+  ],
+  "right_walk_alternating_near_far": true,
+  "right_walk_passing_frames": [
+    3,
+    6
+  ],
+  "right_run_alternating_near_far": true,
+  "right_run_airborne_frames": [
+    3,
+    6
+  ],
+  "right_run_leg_states": [
+    {
+      "frame": 1,
+      "front_leg": "near_front",
+      "phase": "contact",
+      "near_geometry": "front",
+      "far_geometry": "back",
+      "near_foot_lowest_y": 63,
+      "far_foot_lowest_y": 58,
+      "whole_body_dy": 0,
+      "near_hand_seed": [
+        28,
+        44
+      ],
+      "far_hand_seed": [
+        44,
+        41
+      ],
+      "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+      "far_one_step_darker": true,
+      "both_feet_airborne": false
+    },
+    {
+      "frame": 2,
+      "front_leg": "far_front",
+      "phase": "push_near",
+      "near_geometry": "straight",
+      "far_geometry": "front",
+      "near_foot_lowest_y": 63,
+      "far_foot_lowest_y": 58,
+      "whole_body_dy": -1,
+      "near_hand_seed": [
+        33,
+        40
+      ],
+      "far_hand_seed": [
+        40,
+        38
+      ],
+      "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+      "far_one_step_darker": true,
+      "both_feet_airborne": false
+    },
+    {
+      "frame": 3,
+      "front_leg": "far_front",
+      "phase": "airborne",
+      "near_geometry": "back",
+      "far_geometry": "front",
+      "near_foot_lowest_y": 54,
+      "far_foot_lowest_y": 60,
+      "whole_body_dy": -2,
+      "near_hand_seed": [
+        43,
+        38
+      ],
+      "far_hand_seed": [
+        29,
+        41
+      ],
+      "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+      "far_one_step_darker": true,
+      "both_feet_airborne": true
+    },
+    {
+      "frame": 4,
+      "front_leg": "far_front",
+      "phase": "contact",
+      "near_geometry": "back",
+      "far_geometry": "front",
+      "near_foot_lowest_y": 59,
+      "far_foot_lowest_y": 63,
+      "whole_body_dy": 0,
+      "near_hand_seed": [
+        46,
+        41
+      ],
+      "far_hand_seed": [
+        28,
+        44
+      ],
+      "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+      "far_one_step_darker": true,
+      "both_feet_airborne": false
+    },
+    {
+      "frame": 5,
+      "front_leg": "near_front",
+      "phase": "push_far",
+      "near_geometry": "front",
+      "far_geometry": "straight",
+      "near_foot_lowest_y": 58,
+      "far_foot_lowest_y": 63,
+      "whole_body_dy": -1,
+      "near_hand_seed": [
+        38,
+        41
+      ],
+      "far_hand_seed": [
+        33,
+        39
+      ],
+      "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+      "far_one_step_darker": true,
+      "both_feet_airborne": false
+    },
+    {
+      "frame": 6,
+      "front_leg": "near_front",
+      "phase": "airborne",
+      "near_geometry": "front",
+      "far_geometry": "back",
+      "near_foot_lowest_y": 60,
+      "far_foot_lowest_y": 53,
+      "whole_body_dy": -2,
+      "near_hand_seed": [
+        29,
+        42
+      ],
+      "far_hand_seed": [
+        43,
+        38
+      ],
+      "depth_order": "far_arm, far_leg, fixed_body, near_leg, near_arm, fixed_pelvis",
+      "far_one_step_darker": true,
+      "both_feet_airborne": true
+    }
+  ],
+  "frontal_first_half_right_leg_second_half_left_leg": true,
+  "onion_count": 12,
+  "legs_sheet_count": 6,
+  "preview": {
+    "file": "sheets/c01_anim_preview.gif",
+    "size": [
+      256,
+      3456
+    ],
+    "sprite_scale": 4,
+    "row_pitch": 288,
+    "rows": [
+      {
+        "row": 0,
+        "action": "idle",
+        "direction": "down",
+        "fps": 5,
+        "frames": 4
+      },
+      {
+        "row": 1,
+        "action": "idle",
+        "direction": "up",
+        "fps": 5,
+        "frames": 4
+      },
+      {
+        "row": 2,
+        "action": "idle",
+        "direction": "right",
+        "fps": 5,
+        "frames": 4
+      },
+      {
+        "row": 3,
+        "action": "walk",
+        "direction": "down",
+        "fps": 9,
+        "frames": 6
+      },
+      {
+        "row": 4,
+        "action": "walk",
+        "direction": "up",
+        "fps": 9,
+        "frames": 6
+      },
+      {
+        "row": 5,
+        "action": "walk",
+        "direction": "right",
+        "fps": 9,
+        "frames": 6
+      },
+      {
+        "row": 6,
+        "action": "run",
+        "direction": "down",
+        "fps": 12,
+        "frames": 6
+      },
+      {
+        "row": 7,
+        "action": "run",
+        "direction": "up",
+        "fps": 12,
+        "frames": 6
+      },
+      {
+        "row": 8,
+        "action": "run",
+        "direction": "right",
+        "fps": 12,
+        "frames": 6
+      },
+      {
+        "row": 9,
+        "action": "attack_one",
+        "direction": "down",
+        "fps": 9,
+        "frames": 4
+      },
+      {
+        "row": 10,
+        "action": "attack_one",
+        "direction": "up",
+        "fps": 9,
+        "frames": 4
+      },
+      {
+        "row": 11,
+        "action": "attack_one",
+        "direction": "right",
+        "fps": 9,
+        "frames": 4
+      }
+    ],
+    "loop_ms": 4000,
+    "gif_timing_quantum_ms": 10,
+    "total_encoded_frames": 84,
+    "total_duration_ms": 4000,
+    "nominal_rates": {
+      "idle": 5,
+      "walk": 9,
+      "run": 12,
+      "attack_one": 9
+    },
+    "timing_note": "GIF has 10ms timing; each row nominal rate is sampled to that grid, within10ms. Four seconds is a shared loop boundary.",
+    "onion_method": "Arithmetic mean of premultiplied RGBA, all uncorrected rendered frames; static areas opaque, moving edges translucent.",
+    "onion_size": [
+      256,
+      256
+    ],
+    "internal_review_video": "/home/ubuntu/character_assets/c01_v02_work/qa/animation_review.mp4"
+  },
+  "all_sheet_rects_equal_individuals": true,
+  "game_exact_nearest2x": true,
+  "shadow_float_opacity": 0.35,
+  "godot_runtime_tested": false,
+  "visual_review": "Frame sheets plus slow per-pose review. Fast video sampling is not used as pixel/attachment ground truth. Smoothness and real weapon attachment remain user/engine review."
+}

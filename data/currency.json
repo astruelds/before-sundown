@@ -1,0 +1,11 @@
+{
+  "copper_per_silver": 10,
+  "unit_in_data": "copper",
+  "won_reference": {
+    "silver": 10000,
+    "copper": 1000
+  },
+  "display_ko": "2은화 5동화",
+  "sell_rate": 0.3,
+  "note_ko": "은화만 은합금 재료가 된다. 동화는 장보기 돈"
+}

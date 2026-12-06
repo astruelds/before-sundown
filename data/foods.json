@@ -1,0 +1,114 @@
+{
+  "items": [
+    {
+      "id": "food_berry",
+      "name_ko": "산딸기",
+      "energy": 5,
+      "fullness": 5,
+      "weight": 0.1,
+      "cooked": false,
+      "sources": [
+        "forage"
+      ]
+    },
+    {
+      "id": "food_apple",
+      "name_ko": "사과",
+      "energy": 8,
+      "fullness": 8,
+      "weight": 0.2,
+      "cooked": false,
+      "sources": [
+        "forage",
+        "shop"
+      ],
+      "price": 1
+    },
+    {
+      "id": "food_bread",
+      "name_ko": "딱딱한 빵",
+      "energy": 15,
+      "fullness": 20,
+      "weight": 0.3,
+      "cooked": true,
+      "sources": [
+        "loot",
+        "shop"
+      ],
+      "price": 1
+    },
+    {
+      "id": "food_cheese",
+      "name_ko": "치즈",
+      "energy": 25,
+      "fullness": 20,
+      "weight": 0.4,
+      "cooked": true,
+      "sources": [
+        "loot",
+        "grave_offering",
+        "shop"
+      ],
+      "price": 5
+    },
+    {
+      "id": "food_smoked_meat",
+      "name_ko": "훈제 고기",
+      "energy": 25,
+      "fullness": 25,
+      "weight": 0.4,
+      "cooked": true,
+      "sources": [
+        "loot",
+        "grave_offering",
+        "shop"
+      ],
+      "price": 7
+    },
+    {
+      "id": "food_raw_meat",
+      "name_ko": "날고기",
+      "energy": 10,
+      "fullness": 15,
+      "weight": 0.5,
+      "cooked": false,
+      "sources": [
+        "hunt"
+      ],
+      "cook_into": "food_roast_meat"
+    },
+    {
+      "id": "food_roast_meat",
+      "name_ko": "구운 고기",
+      "energy": 30,
+      "fullness": 30,
+      "weight": 0.4,
+      "cooked": true,
+      "sources": [
+        "campfire"
+      ]
+    },
+    {
+      "id": "food_stew",
+      "name_ko": "스튜",
+      "energy": 50,
+      "fullness": 45,
+      "weight": 0.6,
+      "cooked": true,
+      "sources": [
+        "campfire"
+      ],
+      "buff": {
+        "id": "well_fed",
+        "seconds": 120,
+        "dodge_cooldown_mult": 0.5
+      },
+      "recipe": [
+        "food_raw_meat",
+        "food_apple",
+        "food_bread"
+      ],
+      "inn_price": 8
+    }
+  ]
+}

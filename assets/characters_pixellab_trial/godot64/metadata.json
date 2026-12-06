@@ -1,0 +1,272 @@
+{
+  "character": "teo",
+  "action": "walk",
+  "direction": "right",
+  "size": [
+    64,
+    64
+  ],
+  "foot": [
+    32,
+    63
+  ],
+  "fps": 9,
+  "loop": true,
+  "frames": [
+    {
+      "raw_file": "Idle/animations/Walking/east/frame_000.png",
+      "raw_size": [
+        96,
+        96
+      ],
+      "raw_bbox_xyxy": [
+        33,
+        18,
+        64,
+        80
+      ],
+      "raw_sha256": "f2960f0c6954aeb804a6ec55475c2b7f1928f935e97312d13f3a74426895794d",
+      "raw_alpha_values": [
+        0,
+        255
+      ],
+      "rgb_count": 15,
+      "rgb_subset_source16": true,
+      "converted_file": "sprites/c01/teo/walk_right_01.png",
+      "converted_size": [
+        64,
+        64
+      ],
+      "crop_xywh": [
+        16,
+        16,
+        64,
+        64
+      ],
+      "lossless_restoration_to96": true,
+      "foot": [
+        32,
+        63
+      ],
+      "sheet_rect_xywh": [
+        0,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "raw_file": "Idle/animations/Walking/east/frame_001.png",
+      "raw_size": [
+        96,
+        96
+      ],
+      "raw_bbox_xyxy": [
+        33,
+        18,
+        64,
+        80
+      ],
+      "raw_sha256": "f9f2cecf64c2bdb2f69b6ad7b8e24a98386cbbc2e74569a46159bc46fb23c94f",
+      "raw_alpha_values": [
+        0,
+        255
+      ],
+      "rgb_count": 15,
+      "rgb_subset_source16": true,
+      "converted_file": "sprites/c01/teo/walk_right_02.png",
+      "converted_size": [
+        64,
+        64
+      ],
+      "crop_xywh": [
+        16,
+        16,
+        64,
+        64
+      ],
+      "lossless_restoration_to96": true,
+      "foot": [
+        32,
+        63
+      ],
+      "sheet_rect_xywh": [
+        72,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "raw_file": "Idle/animations/Walking/east/frame_002.png",
+      "raw_size": [
+        96,
+        96
+      ],
+      "raw_bbox_xyxy": [
+        33,
+        18,
+        64,
+        80
+      ],
+      "raw_sha256": "257d1898ab51e131ab6bb34776938225bd909e216fd8a3be17df0731b2bb65d9",
+      "raw_alpha_values": [
+        0,
+        255
+      ],
+      "rgb_count": 15,
+      "rgb_subset_source16": true,
+      "converted_file": "sprites/c01/teo/walk_right_03.png",
+      "converted_size": [
+        64,
+        64
+      ],
+      "crop_xywh": [
+        16,
+        16,
+        64,
+        64
+      ],
+      "lossless_restoration_to96": true,
+      "foot": [
+        32,
+        63
+      ],
+      "sheet_rect_xywh": [
+        144,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "raw_file": "Idle/animations/Walking/east/frame_003.png",
+      "raw_size": [
+        96,
+        96
+      ],
+      "raw_bbox_xyxy": [
+        33,
+        18,
+        64,
+        80
+      ],
+      "raw_sha256": "af52c3f7cfa60dc0d5af7e6ffa0d5b709cd5b0212f5f31d1d94d6fe1f824cf78",
+      "raw_alpha_values": [
+        0,
+        255
+      ],
+      "rgb_count": 15,
+      "rgb_subset_source16": true,
+      "converted_file": "sprites/c01/teo/walk_right_04.png",
+      "converted_size": [
+        64,
+        64
+      ],
+      "crop_xywh": [
+        16,
+        16,
+        64,
+        64
+      ],
+      "lossless_restoration_to96": true,
+      "foot": [
+        32,
+        63
+      ],
+      "sheet_rect_xywh": [
+        216,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "raw_file": "Idle/animations/Walking/east/frame_004.png",
+      "raw_size": [
+        96,
+        96
+      ],
+      "raw_bbox_xyxy": [
+        33,
+        18,
+        64,
+        80
+      ],
+      "raw_sha256": "215c578d61697c6f985c1102997984b5d663c41abc43c0cb0829b139d18ffd74",
+      "raw_alpha_values": [
+        0,
+        255
+      ],
+      "rgb_count": 15,
+      "rgb_subset_source16": true,
+      "converted_file": "sprites/c01/teo/walk_right_05.png",
+      "converted_size": [
+        64,
+        64
+      ],
+      "crop_xywh": [
+        16,
+        16,
+        64,
+        64
+      ],
+      "lossless_restoration_to96": true,
+      "foot": [
+        32,
+        63
+      ],
+      "sheet_rect_xywh": [
+        288,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "raw_file": "Idle/animations/Walking/east/frame_005.png",
+      "raw_size": [
+        96,
+        96
+      ],
+      "raw_bbox_xyxy": [
+        33,
+        18,
+        64,
+        80
+      ],
+      "raw_sha256": "bf38da0c103156daaefabeeac7e43263c924b7010d6e69c3a32da5c155a60ec6",
+      "raw_alpha_values": [
+        0,
+        255
+      ],
+      "rgb_count": 15,
+      "rgb_subset_source16": true,
+      "converted_file": "sprites/c01/teo/walk_right_06.png",
+      "converted_size": [
+        64,
+        64
+      ],
+      "crop_xywh": [
+        16,
+        16,
+        64,
+        64
+      ],
+      "lossless_restoration_to96": true,
+      "foot": [
+        32,
+        63
+      ],
+      "sheet_rect_xywh": [
+        360,
+        0,
+        64,
+        64
+      ]
+    }
+  ],
+  "sprite_sheet": "c01_teo_walk_right.png",
+  "provisional": true,
+  "engine_attachment_tested": false
+}

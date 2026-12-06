@@ -1,0 +1,1124 @@
+{
+  "version": "v0.6",
+  "base_zip": "hasl_bg_assets_v0.5.zip",
+  "new_groups": {
+    "50": {
+      "sprite_count": 0,
+      "validation": {
+        "size": [
+          1920,
+          1080
+        ],
+        "opaque_colors": 30,
+        "alpha_values": [
+          255
+        ],
+        "palette_verified": true,
+        "binary_alpha_verified": true,
+        "stored_mode": "RGB",
+        "has_alpha_channel": false,
+        "continuous_single_image": true,
+        "tile_slicing_used": false,
+        "pixel_resampling": "nearest",
+        "standing_objects_visual_check": "passed: 새 최종 원화에서 입체 물건·투영 그림자 없음 확인",
+        "runtime_tested": false,
+        "vertical_road_sample_widths": [
+          {
+            "row_y": 32,
+            "dense_soil_span_x": [
+              910,
+              969
+            ],
+            "dense_soil_width": 60
+          },
+          {
+            "row_y": 160,
+            "dense_soil_span_x": [
+              918,
+              981
+            ],
+            "dense_soil_width": 64
+          },
+          {
+            "row_y": 320,
+            "dense_soil_span_x": [
+              913,
+              1002
+            ],
+            "dense_soil_width": 90
+          },
+          {
+            "row_y": 720,
+            "dense_soil_span_x": [
+              932,
+              989
+            ],
+            "dense_soil_width": 58
+          },
+          {
+            "row_y": 880,
+            "dense_soil_span_x": [
+              904,
+              986
+            ],
+            "dense_soil_width": 83
+          },
+          {
+            "row_y": 1040,
+            "dense_soil_span_x": [
+              932,
+              1002
+            ],
+            "dense_soil_width": 71
+          }
+        ],
+        "width_measurement_method": "17행 평균·9픽셀 이동평균의 흙색 점유율55% 초과 중앙 연속 구간. 풀 끝과 성긴 흙은 제외."
+      },
+      "limitations": [
+        "큰길96px·골목64px는원화설계기준이며불규칙경계의모든단면을정확한고정폭으로인증한것은아님.",
+        "대략영역좌표는배치안내이지충돌/네비게이션폴리곤이아님."
+      ]
+    },
+    "51": {
+      "sprite_count": 12,
+      "validation": {
+        "script": "scripts/process_51.py",
+        "generation_model": "gpt-image-2.5",
+        "native_transparency_parameter": "#000000",
+        "references": [
+          {
+            "file": "sheets/26_하슬_바닥_기준화면.png",
+            "sha256": "69c36d19fbf3c3bc639ec2b1cd57e033ec4a44814e85daab25fc81269e961551"
+          },
+          {
+            "file": "sheets/50_하슬_바닥원화.png",
+            "sha256": "51d996deb12eee4def8bc13e1162e2849ace61cfd8477b9780fb2f27fe67012c"
+          }
+        ],
+        "source_grid_measurements": [
+          {
+            "file": "raw/51_large_raw.png",
+            "sha256": "5e39106639dbd354c3e0c253c9a21c758d6c92b665cc6407c96e6608917de871",
+            "raw_size": [
+              2304,
+              1536
+            ],
+            "native_alpha": true,
+            "alpha_threshold": 128,
+            "expected_object_count": 3,
+            "detected_main_component_count": 3,
+            "main_component_bboxes_xywh": [
+              [
+                18,
+                339,
+                861,
+                923
+              ],
+              [
+                853,
+                224,
+                675,
+                1038
+              ],
+              [
+                1529,
+                297,
+                767,
+                965
+              ]
+            ],
+            "main_component_opaque_pixels": [
+              454659,
+              347826,
+              390647
+            ],
+            "clear_column_runs_x0_x1": [
+              [
+                0,
+                18
+              ],
+              [
+                2296,
+                2304
+              ]
+            ],
+            "actual_grid": "실제 단일 행을 알파 연결요소로 확인. 등분 셀을 가정하지 않음.",
+            "raw_bbox_overlap_handling": "큰나무 1·2의 bbox가 일부 겹치므로 각 독립 연결요소를 추출함. 다른 나무 픽셀 혼입 없음."
+          },
+          {
+            "file": "raw/51_medium_raw.png",
+            "sha256": "deba4289f02f9d1d0459788f07e7abec92a901257f8574f93d197abe6d965b5f",
+            "raw_size": [
+              2304,
+              1536
+            ],
+            "native_alpha": true,
+            "alpha_threshold": 128,
+            "expected_object_count": 3,
+            "detected_main_component_count": 3,
+            "main_component_bboxes_xywh": [
+              [
+                89,
+                393,
+                725,
+                820
+              ],
+              [
+                893,
+                367,
+                569,
+                846
+              ],
+              [
+                1563,
+                374,
+                681,
+                839
+              ]
+            ],
+            "main_component_opaque_pixels": [
+              313167,
+              284512,
+              288800
+            ],
+            "clear_column_runs_x0_x1": [
+              [
+                0,
+                89
+              ],
+              [
+                814,
+                893
+              ],
+              [
+                1462,
+                1563
+              ],
+              [
+                2244,
+                2304
+              ]
+            ],
+            "actual_grid": "실제 단일 행을 알파 연결요소로 확인. 등분 셀을 가정하지 않음.",
+            "raw_bbox_overlap_handling": "큰나무 1·2의 bbox가 일부 겹치므로 각 독립 연결요소를 추출함. 다른 나무 픽셀 혼입 없음."
+          },
+          {
+            "file": "raw/51_conifers_young_raw.png",
+            "sha256": "c8e59376487561b9f71070ebbce33951f50adb5c07e68f31cf419b39828caecd",
+            "raw_size": [
+              2304,
+              1536
+            ],
+            "native_alpha": true,
+            "alpha_threshold": 128,
+            "expected_object_count": 4,
+            "detected_main_component_count": 4,
+            "main_component_bboxes_xywh": [
+              [
+                92,
+                326,
+                497,
+                956
+              ],
+              [
+                651,
+                343,
+                659,
+                939
+              ],
+              [
+                1384,
+                697,
+                325,
+                578
+              ],
+              [
+                1829,
+                819,
+                421,
+                456
+              ]
+            ],
+            "main_component_opaque_pixels": [
+              232981,
+              276928,
+              87579,
+              94006
+            ],
+            "clear_column_runs_x0_x1": [
+              [
+                0,
+                92
+              ],
+              [
+                589,
+                651
+              ],
+              [
+                1310,
+                1384
+              ],
+              [
+                1709,
+                1829
+              ],
+              [
+                2250,
+                2304
+              ]
+            ],
+            "actual_grid": "실제 단일 행을 알파 연결요소로 확인. 등분 셀을 가정하지 않음.",
+            "raw_bbox_overlap_handling": "큰나무 1·2의 bbox가 일부 겹치므로 각 독립 연결요소를 추출함. 다른 나무 픽셀 혼입 없음."
+          },
+          {
+            "file": "raw/51_clusters_raw.png",
+            "sha256": "0cbe4ecb22c7af523b12d3ea2186b5e28b37c82a87f792028959fbb7492b27a9",
+            "raw_size": [
+              2304,
+              1536
+            ],
+            "native_alpha": true,
+            "alpha_threshold": 128,
+            "expected_object_count": 2,
+            "detected_main_component_count": 2,
+            "main_component_bboxes_xywh": [
+              [
+                42,
+                269,
+                1083,
+                1042
+              ],
+              [
+                1279,
+                224,
+                995,
+                1087
+              ]
+            ],
+            "main_component_opaque_pixels": [
+              672329,
+              632601
+            ],
+            "clear_column_runs_x0_x1": [
+              [
+                0,
+                42
+              ],
+              [
+                1125,
+                1279
+              ],
+              [
+                2274,
+                2304
+              ]
+            ],
+            "actual_grid": "실제 단일 행을 알파 연결요소로 확인. 등분 셀을 가정하지 않음.",
+            "raw_bbox_overlap_handling": "큰나무 1·2의 bbox가 일부 겹치므로 각 독립 연결요소를 추출함. 다른 나무 픽셀 혼입 없음."
+          }
+        ],
+        "sprite_count": 12,
+        "exact_explicit_sizes_verified": true,
+        "binary_alpha_verified": true,
+        "day_palette_31_only_verified": true,
+        "unique_rgba_file_hashes": 12,
+        "unique_alpha_silhouette_hashes": 12,
+        "sheet_rgba_matches_all_sprites": true,
+        "sheet_validation": {
+          "size": [
+            640,
+            384
+          ],
+          "opaque_colors": 23,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "palette_verified": true,
+          "binary_alpha_verified": true
+        },
+        "minimum_canvas_gap_px": 32,
+        "minimum_outer_margin_px": 16,
+        "foot_anchors_measured": 12,
+        "all_anchors_on_opaque_wood_pixels": true,
+        "all_measured_anchors_match_recommended": true,
+        "original_png_hashes_checked": 859,
+        "sprites": [
+          {
+            "size": [
+              64,
+              80
+            ],
+            "opaque_colors": 12,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 1,
+            "foot_anchor_xy": [
+              32,
+              77
+            ],
+            "foot_pixel_rgba": [
+              90,
+              59,
+              38,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              31,
+              32
+            ],
+            "opaque_bbox_xywh": [
+              3,
+              2,
+              59,
+              76
+            ],
+            "sheet_rgba_exact_match": true
+          },
+          {
+            "size": [
+              64,
+              80
+            ],
+            "opaque_colors": 13,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 2,
+            "foot_anchor_xy": [
+              32,
+              77
+            ],
+            "foot_pixel_rgba": [
+              42,
+              30,
+              22,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              30,
+              34
+            ],
+            "opaque_bbox_xywh": [
+              2,
+              2,
+              52,
+              76
+            ],
+            "sheet_rgba_exact_match": true
+          },
+          {
+            "size": [
+              64,
+              80
+            ],
+            "opaque_colors": 16,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 3,
+            "foot_anchor_xy": [
+              32,
+              77
+            ],
+            "foot_pixel_rgba": [
+              90,
+              59,
+              38,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              31,
+              33
+            ],
+            "opaque_bbox_xywh": [
+              2,
+              2,
+              53,
+              76
+            ],
+            "sheet_rgba_exact_match": true
+          },
+          {
+            "size": [
+              48,
+              64
+            ],
+            "opaque_colors": 11,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 4,
+            "foot_anchor_xy": [
+              24,
+              61
+            ],
+            "foot_pixel_rgba": [
+              42,
+              30,
+              22,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              23,
+              24
+            ],
+            "opaque_bbox_xywh": [
+              2,
+              3,
+              43,
+              59
+            ],
+            "sheet_rgba_exact_match": true
+          },
+          {
+            "size": [
+              48,
+              64
+            ],
+            "opaque_colors": 15,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 5,
+            "foot_anchor_xy": [
+              24,
+              61
+            ],
+            "foot_pixel_rgba": [
+              42,
+              30,
+              22,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              23,
+              24
+            ],
+            "opaque_bbox_xywh": [
+              2,
+              2,
+              42,
+              60
+            ],
+            "sheet_rgba_exact_match": true
+          },
+          {
+            "size": [
+              48,
+              64
+            ],
+            "opaque_colors": 13,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 6,
+            "foot_anchor_xy": [
+              24,
+              61
+            ],
+            "foot_pixel_rgba": [
+              90,
+              59,
+              38,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              24,
+              24
+            ],
+            "opaque_bbox_xywh": [
+              2,
+              2,
+              43,
+              60
+            ],
+            "sheet_rgba_exact_match": true
+          },
+          {
+            "size": [
+              48,
+              72
+            ],
+            "opaque_colors": 10,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 7,
+            "foot_anchor_xy": [
+              24,
+              69
+            ],
+            "foot_pixel_rgba": [
+              176,
+              88,
+              62,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              23,
+              24
+            ],
+            "opaque_bbox_xywh": [
+              3,
+              2,
+              43,
+              68
+            ],
+            "sheet_rgba_exact_match": true
+          },
+          {
+            "size": [
+              48,
+              72
+            ],
+            "opaque_colors": 11,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 8,
+            "foot_anchor_xy": [
+              24,
+              69
+            ],
+            "foot_pixel_rgba": [
+              90,
+              59,
+              38,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              23,
+              24
+            ],
+            "opaque_bbox_xywh": [
+              4,
+              3,
+              42,
+              67
+            ],
+            "sheet_rgba_exact_match": true
+          },
+          {
+            "size": [
+              32,
+              48
+            ],
+            "opaque_colors": 16,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 9,
+            "foot_anchor_xy": [
+              16,
+              45
+            ],
+            "foot_pixel_rgba": [
+              42,
+              30,
+              22,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              15,
+              17
+            ],
+            "opaque_bbox_xywh": [
+              2,
+              2,
+              27,
+              44
+            ],
+            "sheet_rgba_exact_match": true
+          },
+          {
+            "size": [
+              32,
+              48
+            ],
+            "opaque_colors": 14,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 10,
+            "foot_anchor_xy": [
+              16,
+              45
+            ],
+            "foot_pixel_rgba": [
+              42,
+              30,
+              22,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              15,
+              17
+            ],
+            "opaque_bbox_xywh": [
+              2,
+              3,
+              27,
+              43
+            ],
+            "sheet_rgba_exact_match": true
+          },
+          {
+            "size": [
+              128,
+              96
+            ],
+            "opaque_colors": 17,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 11,
+            "foot_anchor_xy": [
+              64,
+              93
+            ],
+            "foot_pixel_rgba": [
+              42,
+              30,
+              22,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              63,
+              64
+            ],
+            "opaque_bbox_xywh": [
+              2,
+              2,
+              120,
+              92
+            ],
+            "sheet_rgba_exact_match": true
+          },
+          {
+            "size": [
+              128,
+              96
+            ],
+            "opaque_colors": 22,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 12,
+            "foot_anchor_xy": [
+              64,
+              93
+            ],
+            "foot_pixel_rgba": [
+              90,
+              59,
+              38,
+              255
+            ],
+            "foot_is_opaque": true,
+            "foot_is_wood_palette_color": true,
+            "bottom_scanline_occupied_run_x_inclusive": [
+              63,
+              65
+            ],
+            "opaque_bbox_xywh": [
+              2,
+              2,
+              113,
+              92
+            ],
+            "sheet_rgba_exact_match": true
+          }
+        ],
+        "visual_review": {
+          "status": "passed",
+          "scope": "신규 최종 시트 1회 시각확인 완료",
+          "result": "활엽수 6종, 서로 다른 침엽수 2종, 어린나무 2종, 3그루·4그루 무리 확인. 실루엣과 수관색이 다르며 글자·바닥 사각형 없음.",
+          "alpha_display_investigation": "미리보기의 회색 외곽처럼 보인 투명영역은 실제 RGBA 샘플에서 [0,0,0,0]으로 확인. 실제 불투명 회색 배경은 없으므로 알파를 추가 삭제하거나 새 그림을 만들지 않음.",
+          "critical_defects_remaining": false,
+          "additional_generation_or_pixel_drawing": false
+        }
+      },
+      "limitations": [
+        "Godot 실행 검증은 수행하지 않음.",
+        "수종명은 AI 생성 시 지정한 디자인 식별명이며 식물학적 정확성을 보증하지 않음.",
+        "개별 명시 크기에 맞춰 AI 원본을 최근접 정규화했으며 일부 가로·세로 비율이 조정됨."
+      ]
+    },
+    "52": {
+      "sprite_count": 4,
+      "validation": {
+        "sprites": [
+          {
+            "size": [
+              32,
+              24
+            ],
+            "opaque_colors": 9,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 1,
+            "foot_anchor_opaque_verified": true,
+            "rgba_matches_sheet_rect": true,
+            "sha256": "0a4e7f7df863d3f858e45f6c9af91a1a1d57ee006dabd8184106f496e1c4d0f9",
+            "silhouette_sha256": "845892fee72a7499df4f426af848a6bd247124fb546b763f79dd13024cf5f817"
+          },
+          {
+            "size": [
+              32,
+              24
+            ],
+            "opaque_colors": 8,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 2,
+            "foot_anchor_opaque_verified": true,
+            "rgba_matches_sheet_rect": true,
+            "sha256": "6cfed0bcb4ef627637b66b3a1db1bfb9b50e38070f997a69f5ccc582248c16a4",
+            "silhouette_sha256": "9c1202e848c8f2470641dd60ea9889ac17986a1293fa53246b0e64aaff0f01ca"
+          },
+          {
+            "size": [
+              40,
+              32
+            ],
+            "opaque_colors": 9,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 3,
+            "foot_anchor_opaque_verified": true,
+            "rgba_matches_sheet_rect": true,
+            "sha256": "82c29d940aac94d3a1e4ad5580def24ee00098d21332e6ede7a5d6ac47827a16",
+            "silhouette_sha256": "5cd9049f72316804bae7d4487ce95ce37709386e09ffb0f5a4dedb496e109f3f"
+          },
+          {
+            "size": [
+              48,
+              32
+            ],
+            "opaque_colors": 10,
+            "alpha_values": [
+              0,
+              255
+            ],
+            "palette_verified": true,
+            "binary_alpha_verified": true,
+            "index": 4,
+            "foot_anchor_opaque_verified": true,
+            "rgba_matches_sheet_rect": true,
+            "sha256": "858758e3ec062b156593c30c2455fdb838c722fdb5cc7fef1f3f8b7895b977f7",
+            "silhouette_sha256": "6575aeac13e4aece361b4c0644edcc877114312537122705662eb17379d138f1"
+          }
+        ],
+        "sheet": {
+          "size": [
+            384,
+            64
+          ],
+          "opaque_colors": 10,
+          "alpha_values": [
+            0,
+            255
+          ],
+          "palette_verified": true,
+          "binary_alpha_verified": true
+        },
+        "exact_sizes_verified": [
+          [
+            32,
+            24
+          ],
+          [
+            32,
+            24
+          ],
+          [
+            40,
+            32
+          ],
+          [
+            48,
+            32
+          ]
+        ],
+        "no_32_multiple_expansion": true,
+        "sprite_count": 4,
+        "unique_sprite_hashes": 4,
+        "unique_silhouette_hashes": 4,
+        "all_rgba_sheet_rect_matches": true,
+        "minimum_rectangle_gap_px": 56,
+        "required_minimum_gap_px": 32,
+        "sheet_edge_margin_at_least_16_px": true,
+        "day_palette_entries": 31,
+        "binary_alpha_values": [
+          0,
+          255
+        ],
+        "all_foot_anchor_pixels_opaque": true,
+        "visual_review": {
+          "status": "passed",
+          "scope": "신규 최종 52 시트 1회 시각 확인",
+          "review_count": 1,
+          "reviewed_sheet_sha256": "d87f4c65124c67abe6490a7683274d907af98e61ca3d4c7e03009d2d709018c4",
+          "observations": "서로 다른 네 실루엣, 밝은 윗면/짙은 앞면, 독립 투명 외곽을 확인. 바닥 사각형·별도 땅그림자·클리핑 등 치명적 결함 없음."
+        },
+        "godot_runtime_tested": false
+      },
+      "limitations": [
+        "Godot 런타임 배치와 충돌·가림 동작은 실행 검증하지 않음.",
+        "밤 버전·전체 메타·README·ZIP·53 합성은 부모 담당으로 작성하지 않음."
+      ]
+    }
+  },
+  "night_groups": {
+    "50_01": {
+      "same_shapes_sizes_alpha_rects_anchors": true,
+      "rgb_only_fixed_lut": [
+        15,
+        16,
+        17,
+        4,
+        5,
+        4,
+        5,
+        6,
+        11,
+        12,
+        10,
+        11,
+        19,
+        20,
+        3,
+        5,
+        7,
+        0,
+        8,
+        7,
+        5,
+        8,
+        15,
+        1,
+        10,
+        12,
+        17,
+        14,
+        5,
+        7,
+        2
+      ],
+      "sprite_count": 0,
+      "mode": "RGB",
+      "no_added_lights": true
+    },
+    "51_01": {
+      "same_shapes_sizes_alpha_rects_anchors": true,
+      "rgb_only_fixed_lut": [
+        15,
+        16,
+        17,
+        4,
+        5,
+        4,
+        5,
+        6,
+        11,
+        12,
+        10,
+        11,
+        19,
+        20,
+        3,
+        5,
+        7,
+        0,
+        8,
+        7,
+        5,
+        8,
+        15,
+        1,
+        10,
+        12,
+        17,
+        14,
+        5,
+        7,
+        2
+      ],
+      "sprite_count": 12,
+      "mode": "RGBA",
+      "no_added_lights": true
+    },
+    "52_01": {
+      "same_shapes_sizes_alpha_rects_anchors": true,
+      "rgb_only_fixed_lut": [
+        15,
+        16,
+        17,
+        4,
+        5,
+        4,
+        5,
+        6,
+        11,
+        12,
+        10,
+        11,
+        19,
+        20,
+        3,
+        5,
+        7,
+        0,
+        8,
+        7,
+        5,
+        8,
+        15,
+        1,
+        10,
+        12,
+        17,
+        14,
+        5,
+        7,
+        2
+      ],
+      "sprite_count": 4,
+      "mode": "RGBA",
+      "no_added_lights": true
+    }
+  },
+  "godot_runtime_tested": false,
+  "composition": {
+    "size": [
+      1920,
+      1080
+    ],
+    "actual_composite_from_final_png": true,
+    "separate_generated_scene_used": false,
+    "background_50_unmodified": true,
+    "outside_sprite_alpha_exactly_matches_50": true,
+    "source_hashes_verified": true,
+    "source_replay_exact_pixel_match": true,
+    "standing_sprite_scale": 1,
+    "standing_sprite_count": 274,
+    "tree_species_indices_used": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "allowed_groups_only": [
+      "02",
+      "30",
+      "31",
+      "51",
+      "52"
+    ],
+    "comparison_panel_order": [
+      "26",
+      "34",
+      "53 half-size"
+    ],
+    "comparison_size": [
+      960,
+      1620
+    ],
+    "runtime_tested": false,
+    "limitations": [
+      "Godot 실제Y정렬·충돌·이동은게임프로젝트가없어실행하지않음.",
+      "011~012나무무리는한장스프라이트이므로내부각줄기별Y정렬은불가능하며세밀한통행에는개별나무사용권장.",
+      "53은1920×1080을1배율픽셀규격으로배치.비교그림의53만50%로줄이므로집과나무의표시크기는26/34패널보다작게보인다."
+    ]
+  },
+  "existing_files_byte_preserved": 865,
+  "existing_png_byte_preserved": 859,
+  "existing_sheet_records_preserved": 48,
+  "all_new_rects_match_source_png": true,
+  "totals": {
+    "files": 909,
+    "sheets": 56,
+    "sprites": 843,
+    "png": 899
+  }
+}

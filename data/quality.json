@@ -1,0 +1,42 @@
+{
+  "grades": [
+    {
+      "id": "worn",
+      "name_ko": "낡은",
+      "mult": 0.8,
+      "weight": 30
+    },
+    {
+      "id": "normal",
+      "name_ko": "보통",
+      "mult": 1.0,
+      "weight": 45
+    },
+    {
+      "id": "good",
+      "name_ko": "좋은",
+      "mult": 1.1,
+      "weight": 18
+    },
+    {
+      "id": "fine",
+      "name_ko": "뛰어난",
+      "mult": 1.2,
+      "weight": 7
+    }
+  ],
+  "applies_to": [
+    "damage",
+    "block",
+    "defense"
+  ],
+  "item_weight_jitter": 0.1,
+  "unappraised_label_ko": "감정 안 됨",
+  "appraise_at": [
+    "shelter",
+    "forge"
+  ],
+  "appraise_seconds": 2.0,
+  "shop_items_grade": "normal",
+  "note_ko": "주운 무기·방패·갑옷·장신구는 감정해야 품질과 수치가 보이고, 장착한 것과 ▲▼로 비교된다"
+}

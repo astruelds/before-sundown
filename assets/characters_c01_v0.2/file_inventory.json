@@ -1,0 +1,779 @@
+{
+  "files": [
+    {
+      "file": "character_palette.hex",
+      "bytes": 376,
+      "sha256": "90cdad3f15fa2ac2c8cb98dda5380da5acfb7387ee67243608feb73c7b7cd7c8",
+      "size": null
+    },
+    {
+      "file": "production_log.json",
+      "bytes": 2076,
+      "sha256": "a38b3eeda2e10cb6d3c6f114fe4a1500aa76db67105d3b42105c5f969f278bde",
+      "size": null
+    },
+    {
+      "file": "sheets/c01_anim_preview.gif",
+      "bytes": 2231565,
+      "sha256": "9ce9be2134c4e2b3063aa2558ecee2df7684c8065215db6542ff672c96860897",
+      "size": [
+        256,
+        3456
+      ]
+    },
+    {
+      "file": "sheets/c01_check_game.png",
+      "bytes": 318788,
+      "sha256": "4844ea8a342a1a34832f423f34268eb594512139aec557cd0d5ee1ebf7c0268a",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "sheets/c01_legs_run_down.png",
+      "bytes": 2538,
+      "sha256": "3aece374c8014fbd093f3c835b9877cb945b3e5c15fc7613ec4ddac3078088b5",
+      "size": [
+        1728,
+        64
+      ]
+    },
+    {
+      "file": "sheets/c01_legs_run_right.png",
+      "bytes": 3361,
+      "sha256": "a2202fa8f4076a1e4ae2ca262a3517aafa0b2c0d9c7b96ef6eedb4c38bf360dd",
+      "size": [
+        1728,
+        64
+      ]
+    },
+    {
+      "file": "sheets/c01_legs_run_up.png",
+      "bytes": 3084,
+      "sha256": "272cd26f9d9b286ce17d8499ce44dbacdd27574d9f5fbd6739cb927f661588f0",
+      "size": [
+        1728,
+        64
+      ]
+    },
+    {
+      "file": "sheets/c01_legs_walk_down.png",
+      "bytes": 2397,
+      "sha256": "79195e9e8ac21413093c553979e40a011f2a37e952eec15cdd0693a0c1bcfadc",
+      "size": [
+        1728,
+        64
+      ]
+    },
+    {
+      "file": "sheets/c01_legs_walk_right.png",
+      "bytes": 2703,
+      "sha256": "b04f74ae2392fcfccb24086d1197d027390dc978de4bee3b8711ea83ae42dda8",
+      "size": [
+        1728,
+        64
+      ]
+    },
+    {
+      "file": "sheets/c01_legs_walk_up.png",
+      "bytes": 2809,
+      "sha256": "3cdbb0f5dedcf8597d5f51f443978bcc9ca57e9034ff512b5750f978df621b53",
+      "size": [
+        1728,
+        64
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_attack_one_down.png",
+      "bytes": 7649,
+      "sha256": "cc21c8b8f44b1760231f806f2ff409f11ab42d31c309349f74b2b43b2dca0a11",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_attack_one_right.png",
+      "bytes": 8130,
+      "sha256": "b515ef0a03401ea19410d279ca69df00405c205caa3eae5eaebe7d4a51495833",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_attack_one_up.png",
+      "bytes": 8408,
+      "sha256": "fee873948fd42b28ca753396ba43cd32dea80bf513217f0c7530a71b71105679",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_idle_down.png",
+      "bytes": 5263,
+      "sha256": "782b726a922558196f22a33b6d048d5b5a2fdd4152f488af18ff96496b88cf8c",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_idle_right.png",
+      "bytes": 4832,
+      "sha256": "4b601cadd0d50f5827e26566b00e4d2aefe0c66f6b71b1bacdc868b2392daffb",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_idle_up.png",
+      "bytes": 5747,
+      "sha256": "e892d2da912b6de656287eca2cdc8966abc27ee48cd1b94499ffc1615ac6b25c",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_run_down.png",
+      "bytes": 5992,
+      "sha256": "69eb27ee1b628c03febb3ded0d1c71fc1a967375654d175e8dd0d4d8df45dd60",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_run_right.png",
+      "bytes": 6088,
+      "sha256": "4a380de8274fee4fcaacdbdf321519110b9237181ea464b1eb78832eb27085b5",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_run_up.png",
+      "bytes": 6444,
+      "sha256": "9f8d167b97beb27d0ad776922d4636b8893a483ce6fbe979241f72389595f11f",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_walk_down.png",
+      "bytes": 5939,
+      "sha256": "ae2e1f27a8eb7ef558b5240ecd58003d2f453360483314706a508be0f2e23279",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_walk_right.png",
+      "bytes": 5443,
+      "sha256": "9354ff0202526031c2f66e1254ccf4537e8016290e8f82402c1d671bcb029b00",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_onion_walk_up.png",
+      "bytes": 6329,
+      "sha256": "e3a032bd6586851802cb5dc7e51313d5248fd953179a52a0db6f23adcb24539d",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "file": "sheets/c01_teo.png",
+      "bytes": 67328,
+      "sha256": "924ff4daf73ddda9dfd48103826c80591b2938deedc473624cd23bf0fb7d6561",
+      "size": [
+        432,
+        864
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_down_01.png",
+      "bytes": 3198,
+      "sha256": "c0841dc1fa06cc866c8020c63c9d31370102e528dd745abf28bae2bd726910b0",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_down_02.png",
+      "bytes": 2772,
+      "sha256": "4922fcfc90d6b4828c622eda0cba8fac0fd432b0c125972a60ac2c6824c96a67",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_down_03.png",
+      "bytes": 2715,
+      "sha256": "159731e8094f1fd14c30bdba807f3fbf71ea3e76e80d0e30d68e03d5e7b5c973",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_down_04.png",
+      "bytes": 2464,
+      "sha256": "e4f64c8effbe7943e589824638fb24e7a20e7235499914f9f219811e060cf3a7",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_right_01.png",
+      "bytes": 2769,
+      "sha256": "df014f44993a19ad9a05ab28440dc2f3d470d188bdd85ba10e8d1782d641506f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_right_02.png",
+      "bytes": 2850,
+      "sha256": "5cf5eb3e06313c20b3bb7554e3448417ff16bda62b70708311edc6989574eb71",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_right_03.png",
+      "bytes": 2715,
+      "sha256": "81b40d540095a4c12e6236c2309cecb356fdbd14cd035de804bcb461b44db25a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_right_04.png",
+      "bytes": 2361,
+      "sha256": "769feed86294fb620d63237182b8d34f0635c3ef4ba436947546bf6301d169ea",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_up_01.png",
+      "bytes": 3137,
+      "sha256": "bc10bf3551e6b2fb03103c14803757d6f7489347a967df4d709178e6b7735977",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_up_02.png",
+      "bytes": 2768,
+      "sha256": "8fde6d726f03543fe7be0da4b26f9cbb2cf33d3f460e4187e5b27295c32dc9a7",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_up_03.png",
+      "bytes": 2848,
+      "sha256": "6a7af615ae57ca2a5f0c2971761b2fa8c3fadbb05811190a116a9c37c701032e",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_up_04.png",
+      "bytes": 2731,
+      "sha256": "3c9017f66eaa1e017ef6c53ce0764ba2c0c158d1c1b2e40fbf015a3e4a57f5d6",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_down_01.png",
+      "bytes": 2227,
+      "sha256": "01fdc8ac3339dea69f3109c5de8342f97d6960afd000708f91488d56ccc4b10d",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_down_02.png",
+      "bytes": 2432,
+      "sha256": "e59ac41067eb93f6169bb28740e09ecda9c6f65335606864316c73733ed38507",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_down_03.png",
+      "bytes": 2446,
+      "sha256": "ad0f75ece13e64f06da2fa652947c5c8f588941c967bde0ccef15a9a5051a794",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_down_04.png",
+      "bytes": 2463,
+      "sha256": "29fde89cac214a1b5e5a9f5cb4b967cafdb955c7727a2b1be4dc86cb8025bbe3",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_right_01.png",
+      "bytes": 2333,
+      "sha256": "bf097607f954b23fcb8e5c13d4fadef47a3f61562f1b8a17cbddc08d811ac10b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_right_02.png",
+      "bytes": 2319,
+      "sha256": "9fa694de2e99a1a97afaf9fa812252ba47e768f55e1ec3cf6dd77c4551ed3455",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_right_03.png",
+      "bytes": 2339,
+      "sha256": "320d7b387dae119ee5ae1c7cebb1a597fae1804e2cafe551d5094eb74f984f4c",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_right_04.png",
+      "bytes": 2333,
+      "sha256": "bf097607f954b23fcb8e5c13d4fadef47a3f61562f1b8a17cbddc08d811ac10b",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_up_01.png",
+      "bytes": 2727,
+      "sha256": "25fa44a65b1a40ef0e03120aac38a644aa339b63f9574190ef3ed5d646793c85",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_up_02.png",
+      "bytes": 2694,
+      "sha256": "dc95668c03ea0a7dd2cf61d78ada2c4684ae0aa342e422a1af4df57571b9fad9",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_up_03.png",
+      "bytes": 2673,
+      "sha256": "856624ad4c21f09a51827f3078b5ccbdc737ce18e32ffa1942050bde2e959407",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/idle_up_04.png",
+      "bytes": 2727,
+      "sha256": "25fa44a65b1a40ef0e03120aac38a644aa339b63f9574190ef3ed5d646793c85",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_down_01.png",
+      "bytes": 2493,
+      "sha256": "9967432d2dc171623d649db82565d808c6322d9ad2ff277a8265fd8ebf6eb258",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_down_02.png",
+      "bytes": 2457,
+      "sha256": "acb329a8a8fed34c48b8d83adfac604a41cc6debbe16aea1158913b7e54d5e65",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_down_03.png",
+      "bytes": 2474,
+      "sha256": "ec0131b32b21afb8d67dd794d61d5c95d122da03aa9c7674f801bab09f089930",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_down_04.png",
+      "bytes": 2501,
+      "sha256": "4ddf8d0cdb2650b4c01c600c9d6b84159356acc757cb977fc59e0eb1638c58d2",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_down_05.png",
+      "bytes": 2465,
+      "sha256": "5594ff31f884228ae25067ad9e12d3357ed33acd5c732f46219727dd9947c6e4",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_down_06.png",
+      "bytes": 2473,
+      "sha256": "50fd8b95a88918e3aaae2052cd209fd04d05baf35ac4ded8329e5eab7f7495a8",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_right_01.png",
+      "bytes": 2522,
+      "sha256": "bce07e813c5d18f974a1548833a322e944f07c3518f7336010b2edd23f28de6e",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_right_02.png",
+      "bytes": 2362,
+      "sha256": "e92a1eddbcae98636860865f1e871b2e3358cf0450861ab8fe5b5420a4f60ef0",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_right_03.png",
+      "bytes": 2349,
+      "sha256": "fc3b79765db01aeab2426e37453edc7d0ffaf9a2c4df6f2f20978b3ab089dcfe",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_right_04.png",
+      "bytes": 2475,
+      "sha256": "419b88b24660ac56375226e86e8c1f12e7e40b0a1c99e4bd19f4fe01ec7701e8",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_right_05.png",
+      "bytes": 2353,
+      "sha256": "0af938755f4357ca8d032db660ad0a38360aaef4e3409e316a6782265bbaab48",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_right_06.png",
+      "bytes": 2368,
+      "sha256": "2666e94293533f4e17009ca0b7ed54f1e91b3a95043b307803120a5c2b7895fc",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_up_01.png",
+      "bytes": 2666,
+      "sha256": "d99932529ef0eb8db0610544cddaf346241af9d2223391bef0650425b5c3f4f8",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_up_02.png",
+      "bytes": 2660,
+      "sha256": "514b6c45ebee1760aeee8159cbac222d35b4443b4832f581dbae83c0e995e95c",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_up_03.png",
+      "bytes": 2676,
+      "sha256": "63bca73ba016d7542e3d58d4743b3eb974b3e48558813aec04897302677ce8da",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_up_04.png",
+      "bytes": 2757,
+      "sha256": "15786ada3aab88d66613183976fbddb3893694c7d18a1466b2c2d17192234bb8",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_up_05.png",
+      "bytes": 2721,
+      "sha256": "b09f4c45f29bd9ac9a82b759beaf1a39420913ccf6dba2e7b72522274f62a525",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/run_up_06.png",
+      "bytes": 2721,
+      "sha256": "09bb4b5bda3ee45e0ab305b77d65496b8381ade94d7166e6b273882b5cba6114",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_01.png",
+      "bytes": 2469,
+      "sha256": "892a2a5f9f151b565ad3ec1d87b994f76805aa7b9478d1af236b1305f9fe72a8",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_02.png",
+      "bytes": 2486,
+      "sha256": "3aa93df151a7236d9da422f9172fdeee6a72358bea0a2ca6418479e55e84e1db",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_03.png",
+      "bytes": 2479,
+      "sha256": "18cfbe51bc0b0e39c93fe9722d3c767bba58e1d04cc6c97ec453276a22184a9f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_04.png",
+      "bytes": 2457,
+      "sha256": "90e80d47c32a2669ea09304263c2d7cc719327df1a8dbafbde83d31d231b7d96",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_05.png",
+      "bytes": 2471,
+      "sha256": "46d2886fb1f433ce9df72090144b0583143e69cb76e57a34b06240f8b67adcbc",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_06.png",
+      "bytes": 2463,
+      "sha256": "ef8ce102dcc7dfee2594929a2da62c4e9c5303a6248433e2dcdc53b19fa014a6",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_01.png",
+      "bytes": 2351,
+      "sha256": "034979757f43fab6e4b45524df838bbfaa7b81ba6de981d756b71c5ace74b37d",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_02.png",
+      "bytes": 2336,
+      "sha256": "55a8dff151999fba14bd1b2519de819a3a02bb0615e926344bc712a35a1be210",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_03.png",
+      "bytes": 2370,
+      "sha256": "11debfd20dce4508a31f937609a44b8f8d830d4b404c6d29f5b1113e434c7682",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_04.png",
+      "bytes": 2415,
+      "sha256": "ea98f121d3acb9276241430e30f4820fc98ae92fab0582b5f3f7c6f869cfc197",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_05.png",
+      "bytes": 2353,
+      "sha256": "d976aa8dbf4ac499f7e1c4531451eb164ffd95dff8baa09a888c2608044b6008",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_06.png",
+      "bytes": 2358,
+      "sha256": "e8fca7fba4913df235f9358a966f035274e44b724527615039e4d0ab4c13f368",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_01.png",
+      "bytes": 2732,
+      "sha256": "16a4e9e73194fd6bcfdda26baa7e3b39ab9dd7e70d24f57aa834e09371077b99",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_02.png",
+      "bytes": 2756,
+      "sha256": "83cd705c3beff53d6546568b1e22b6a0d31a45982190895054ec8a65eafcedd7",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_03.png",
+      "bytes": 2731,
+      "sha256": "28cb4db841d9f6f96b8bbe7a29b67ffc83c8e97c44f4124a8c090f2185f720d9",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_04.png",
+      "bytes": 2705,
+      "sha256": "eb82c4fa093c5e3c1838dfe2cc4d617099fe21f05bed6bf76706d2af40080432",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_05.png",
+      "bytes": 2717,
+      "sha256": "9e543d7ac7e6ddcf8778ddf3746eeefca36d3baf732b3cf9e048d3a6030b2315",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_06.png",
+      "bytes": 2712,
+      "sha256": "8c0f3e04ccd02bc2343ed35dc6e738d7b40d7b186be1428e08fb9e7f351acb33",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "sprites/shadows/shadow_m.png",
+      "bytes": 127,
+      "sha256": "3b300be7ea93bcfb68402cb2a56a220948f79bea28d670738e7c3c156b417407",
+      "size": [
+        28,
+        8
+      ]
+    },
+    {
+      "file": "teo_original_palette.hex",
+      "bytes": 128,
+      "sha256": "441332fdf065b12e5c8f922e63674288fc330e2024354b05f3ddc29a033d255c",
+      "size": null
+    },
+    {
+      "file": "verification.json",
+      "bytes": 41322,
+      "sha256": "55070aaa05276430f395e8cc69dec6def72cce28c28e26379f19e962aa62bba9",
+      "size": null
+    },
+    {
+      "file": "사용안내.md",
+      "bytes": 8202,
+      "sha256": "227a440ae582b683d6fae4a8bab449f52fb00710ede97eb5967900f7e0d000be",
+      "size": null
+    },
+    {
+      "file": "에셋목록.json",
+      "bytes": 192639,
+      "sha256": "e79174351a8ffdec09b0533cf1a34066749baa8bad4f4dd30857f78d2568be94",
+      "size": null
+    }
+  ],
+  "note": "Frame/leg sheet coordinates are in 에셋목록.json. Self bytes excluded to avoid recursion."
+}

@@ -1,0 +1,3207 @@
+{
+ "walk_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_down_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_down_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_up_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_up_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_right_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "walk_right_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 9,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_down_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_down_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_up_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_up_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_right_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "run_right_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "idle_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 5,
+  "loop": true,
+  "off_palette_or_semi": 0
+ },
+ "crouch_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 0
+ },
+ "crouch_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 0
+ },
+ "crouch_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 0
+ },
+ "crouch_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 1
+ },
+ "crouch_down_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 4,
+  "also_used_as": [
+   "hide_hold (숨기·숨 참기: 마지막 프레임 유지)",
+   "rest_sit (모닥불·쉼터에서 앉아 쉬기)"
+  ]
+ },
+ "crouch_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 0
+ },
+ "crouch_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 0
+ },
+ "crouch_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 0
+ },
+ "crouch_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 1
+ },
+ "crouch_up_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 4,
+  "also_used_as": [
+   "hide_hold (숨기·숨 참기: 마지막 프레임 유지)",
+   "rest_sit (모닥불·쉼터에서 앉아 쉬기)"
+  ]
+ },
+ "crouch_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 0
+ },
+ "crouch_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 0
+ },
+ "crouch_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 0
+ },
+ "crouch_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 0
+ },
+ "crouch_right_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "feet_aligned_dy": 4,
+  "also_used_as": [
+   "hide_hold (숨기·숨 참기: 마지막 프레임 유지)",
+   "rest_sit (모닥불·쉼터에서 앉아 쉬기)"
+  ]
+ },
+ "hurt_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_down_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_down_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_up_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_up_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "hurt_right_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "light_hit_frames": [
+   1,
+   2
+  ],
+  "source": "PixelLab Reactions/taking-punch"
+ },
+ "down_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 0
+ },
+ "down_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 0
+ },
+ "down_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 0
+ },
+ "down_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 0
+ },
+ "down_down_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 0
+ },
+ "down_down_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 0
+ },
+ "down_down_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 0
+ },
+ "down_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 118
+ },
+ "down_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 130
+ },
+ "down_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 89
+ },
+ "down_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 110
+ },
+ "down_up_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 85
+ },
+ "down_up_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 33
+ },
+ "down_up_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 88
+ },
+ "down_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 132
+ },
+ "down_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 125
+ },
+ "down_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 89
+ },
+ "down_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 121
+ },
+ "down_right_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 106
+ },
+ "down_right_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 145
+ },
+ "down_right_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "hold_last_frame": true,
+  "source": "PixelLab Reactions/falling-back-death",
+  "removed_px": 0,
+  "recolored_px": 117
+ },
+ "get_up_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_down_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_up_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "get_up_right_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 10,
+  "loop": false,
+  "source": "PixelLab Getting Up"
+ },
+ "attack_upswing_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_down_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_down_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_down_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_up_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_up_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_up_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_right_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_right_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "attack_upswing_right_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Punching/surprise-uppercut",
+  "use": "무기를 아래에서 위로 올려 베기 (내려베기와 이어 2연타)",
+  "hand_anchor": "TODO 무기 붙일 때 주먹 위치 기록"
+ },
+ "dodge_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 2",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 4",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 6",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 7",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_down_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 5",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_down_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 3",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 2",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 4",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 6",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 7",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_up_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 5",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_up_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 3",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 2",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 3",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 4",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 5",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_right_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 6",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "dodge_right_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 15,
+  "loop": false,
+  "source": "PixelLab custom tactical combat roll frame 7",
+  "invulnerable_frames": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "hop_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_down_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_down_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_down_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_down_08.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_down_09.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_up_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_up_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_up_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_up_08.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_up_09.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_right_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_right_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_right_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_right_08.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "hop_right_09.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab Jumping",
+  "use": "짧게 뛰어넘기·놀람·기쁨(레벨 업)"
+ },
+ "throw_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_down_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_down_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_down_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_up_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_up_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_up_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_right_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_right_06.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "throw_right_07.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 14,
+  "loop": false,
+  "source": "PixelLab Throw Object",
+  "use": "던지기 + 내려베기(무기를 손에 붙여 끝까지 재생). 손 놓는 프레임: 4"
+ },
+ "attack_overhead_down_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_down_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_down_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_down_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_down_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_up_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_up_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_up_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_up_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_up_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_right_01.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_right_02.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_right_03.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_right_04.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ },
+ "attack_overhead_right_05.png": {
+  "size": [
+   96,
+   96
+  ],
+  "foot": [
+   48,
+   79
+  ],
+  "fps": 12,
+  "loop": false,
+  "source": "PixelLab custom one-handed overhead slash (그려진 칼날·궤적 픽셀 제거)",
+  "use": "머리 위에서 내려치는 공격. 손에 무기를 붙인다."
+ }
+}

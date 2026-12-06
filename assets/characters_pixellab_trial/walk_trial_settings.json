@@ -1,0 +1,51 @@
+{
+  "character_id": "7f2aa3cf-5e6a-4545-a548-ef67879b2bac",
+  "mode": "Templates",
+  "template": "Walking",
+  "model": "Skeleton v3",
+  "direction": "East",
+  "frame_count": 6,
+  "reference_character_canvas": [
+    64,
+    64
+  ],
+  "animation_canvas_ui": [
+    92,
+    92
+  ],
+  "arm_swing_multiplier": 1,
+  "stride_multiplier": 1,
+  "leg_extension": "Off",
+  "posture": "Own",
+  "action_description_actual": "Walking",
+  "action_description_note": "Template field reverts to Walking when edited. Extra English motion description was not retained. Original identity preservation is in the saved character description.",
+  "palette_ui": "Your colours (16)",
+  "palette": [
+    "#000000",
+    "#020000",
+    "#030101",
+    "#080404",
+    "#1b0e0e",
+    "#251514",
+    "#37221f",
+    "#432925",
+    "#4a2e27",
+    "#563a33",
+    "#6c4234",
+    "#905f4b",
+    "#c09875",
+    "#ead0af",
+    "#ecc6a0",
+    "#faba8e"
+  ],
+  "ui_cost": "3 generations",
+  "generate_clicked_at": "2026-12-03T14:32:59+09:00",
+  "status": "complete_exported",
+  "other_walk_directions_started": false,
+  "other_actions_started": false,
+  "subscription_or_payment": false,
+  "actual_export_canvas": [
+    96,
+    96
+  ]
+}

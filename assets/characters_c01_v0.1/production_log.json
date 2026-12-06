@@ -1,0 +1,134 @@
+{
+  "scope": "C01 step1 only",
+  "sequential": true,
+  "parallel_agents_started": 0,
+  "workflow_rejected_before_start": "422111674037",
+  "stages": [
+    {
+      "order": 1,
+      "action": "idle",
+      "media_job": "job_m_9c05f6850b43",
+      "completed_at": "2026-12-03T13:15:16+09:00",
+      "raw_source_sha256": "6117ce25bcf48d9a5ab70295bdcbb157fb63bff13c8a4d9c614350b9eb59b2e4",
+      "references": [
+        {
+          "file": "/home/ubuntu/upload/theo_64(1).png",
+          "sha256": "01fdc8ac3339dea69f3109c5de8342f97d6960afd000708f91488d56ccc4b10d"
+        },
+        {
+          "file": "/home/ubuntu/upload/theo_key_art.png",
+          "sha256": "5676268db85ce5a37906cbf2fc3e792f40af6ba585a18e84bd79a8dcb64efe74"
+        }
+      ],
+      "model": "gpt-image-2.5",
+      "quality": "high",
+      "native_alpha": true,
+      "visual_check": "whole directional sheet reviewed; down original-head preservation focused correction"
+    },
+    {
+      "order": 2,
+      "action": "walk",
+      "media_job": "job_m_a1118598b707",
+      "completed_at": "2026-12-03T13:19:07+09:00",
+      "raw_source_sha256": "958678294678507c30f9f98d4f16b15c17834212c9991bcd2c7e4f486749703a",
+      "references": [
+        {
+          "file": "/home/ubuntu/upload/theo_64(1).png",
+          "sha256": "01fdc8ac3339dea69f3109c5de8342f97d6960afd000708f91488d56ccc4b10d"
+        },
+        {
+          "file": "/home/ubuntu/character_assets/c01_step1_work/qa/idle_check2x.png",
+          "sha256": "10b28d6c25e835e0c538e339696aeb2f7dca1125841956790b2145154dde0baf"
+        },
+        {
+          "file": "/home/ubuntu/upload/theo_key_art.png",
+          "sha256": "5676268db85ce5a37906cbf2fc3e792f40af6ba585a18e84bd79a8dcb64efe74"
+        }
+      ],
+      "model": "gpt-image-2.5",
+      "quality": "high",
+      "native_alpha": true,
+      "visual_check": "whole directional sheet reviewed; down original-head preservation focused correction"
+    },
+    {
+      "order": 3,
+      "action": "run",
+      "media_job": "job_m_476cde50adae",
+      "completed_at": "2026-12-03T13:22:25+09:00",
+      "raw_source_sha256": "8786db7c47700026beeb6be822b4fa072767b271fafd35d117fc74a4025ca75e",
+      "references": [
+        {
+          "file": "/home/ubuntu/upload/theo_64(1).png",
+          "sha256": "01fdc8ac3339dea69f3109c5de8342f97d6960afd000708f91488d56ccc4b10d"
+        },
+        {
+          "file": "/home/ubuntu/character_assets/c01_step1_work/qa/idle_check2x.png",
+          "sha256": "10b28d6c25e835e0c538e339696aeb2f7dca1125841956790b2145154dde0baf"
+        },
+        {
+          "file": "/home/ubuntu/character_assets/c01_step1_work/qa/walk_check2x.png",
+          "sha256": "23ffc463f52213faa77fa6dbebdc88a85457601618f5dbad0617b6ce6951c2b0"
+        }
+      ],
+      "model": "gpt-image-2.5",
+      "quality": "high",
+      "native_alpha": true,
+      "visual_check": "whole directional sheet reviewed; down original-head preservation focused correction"
+    },
+    {
+      "order": 4,
+      "action": "attack_one",
+      "media_job": "job_m_87a85a88e519",
+      "completed_at": "2026-12-03T13:25:39+09:00",
+      "raw_source_sha256": "8bcfbd7037b69c56ce95fa3c4f4864128114f5218fe67102b31ee0cd82ddf381",
+      "references": [
+        {
+          "file": "/home/ubuntu/upload/theo_64(1).png",
+          "sha256": "01fdc8ac3339dea69f3109c5de8342f97d6960afd000708f91488d56ccc4b10d"
+        },
+        {
+          "file": "/home/ubuntu/character_assets/c01_step1_work/qa/idle_check2x.png",
+          "sha256": "10b28d6c25e835e0c538e339696aeb2f7dca1125841956790b2145154dde0baf"
+        },
+        {
+          "file": "/home/ubuntu/character_assets/c01_step1_work/qa/walk_check2x.png",
+          "sha256": "23ffc463f52213faa77fa6dbebdc88a85457601618f5dbad0617b6ce6951c2b0"
+        },
+        {
+          "file": "/home/ubuntu/character_assets/c01_step1_work/qa/run_check2x.png",
+          "sha256": "1d24b1932e6dc1f052a5e17dfba31b3fcd4291be0069500b67011ec3d9bb81af"
+        }
+      ],
+      "model": "gpt-image-2.5",
+      "quality": "high",
+      "native_alpha": true,
+      "visual_check": "whole directional sheet reviewed; down original-head preservation focused correction"
+    }
+  ],
+  "original_idle_byte_preserved": true,
+  "no_other_character_actions_or_armor_created": true,
+  "user_attachments_visual_reopened": false,
+  "processing": "AI native-alpha grid extraction, per-sequence common NEAREST scale, original16 color normalization, original head pixel preservation for down",
+  "final_visual_review": {
+    "reviewed_at": "2026-12-03T13:27:19+09:00",
+    "method": "최종 통합 2배 시트와 게임 확인 그림을 전체 이미지로 각 1회 시각 확인",
+    "reviewed_images": [
+      "/home/ubuntu/character_assets/c01_step1_work/qa/c01_teo_check2x.png",
+      "/home/ubuntu/character_assets/c01_step1/sheets/c01_check_game.png"
+    ],
+    "status": "usable_step1_review_build_with_identity_limitations",
+    "observations": [
+      "통합 시트에서 idle4/walk6/run6/attack_one4의 down/up/right 전체 12행과 60프레임을 확인했다.",
+      "정면 원본 머리·얼굴 픽셀 보존으로 동작 사이 얼굴 교체 문제를 줄였다.",
+      "walk에서 보행 자세, run 오른쪽에서 전방 기울기와 넓은 다리 동작, attack_one에서 준비/휘두름/끝/복귀가 보인다.",
+      "게임 확인 그림에는 길 위에 원본 및 네 동작 포즈가 놓이고 건물·나무 대비 크기를 비교할 수 있다.",
+      "치명적 누락·장비 혼입·프레임 간 겹침·방향 행 누락은 보이지 않는다."
+    ],
+    "limitations": [
+      "up/right 머리 윤곽과 옷 주름은 AI 생성으로 원본 정면의 완전한 픽셀 동일성을 인증하지 않는다.",
+      "달리기 자세의 압축과 보이는 높이 변화가 있으며 실제 애니메이션 재생과 손 장비 부착은 Godot에서 검증하지 않았다."
+    ],
+    "user_attachments_visual_reopened": false,
+    "further_generation_after_step1": false
+  }
+}

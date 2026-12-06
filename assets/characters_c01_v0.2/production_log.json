@@ -1,0 +1,48 @@
+{
+  "version": "v0.2",
+  "scope": "step1 teo60 only",
+  "base_v01_preserved": true,
+  "approval": {
+    "base_v01_zip_sha256": "e9e19f9d5d5a2114e1b2eaa5fab6b0073092f5e816430a6e32c1090bbd1b93d9",
+    "approved_measurement": "Only a single integer dx/dy translation of the entire head and body is compensated; no per-part or affine registration. Raw and compensated RGBA pixel differences are both recorded.",
+    "limits": {
+      "idle": 60,
+      "walk": 250,
+      "run": 400
+    },
+    "scope": "teo idle4 walk6 run6 attack_one4 x down/up/right =60",
+    "foot": [
+      32,
+      63
+    ]
+  },
+  "source_prompt": "c01_v02_prompt.txt plus user additional leg instructions",
+  "direction_bases": "v0.1 idle_01 for each direction; original down byte exact",
+  "workflow": "idle -> walk -> run -> attack_one, then latest user leg-cycle correction without adding actions",
+  "agents_started": 0,
+  "attack_media_jobs": [
+    "job_m_71e3e6861edd",
+    "job_m_bcf41ff11bc0"
+  ],
+  "attack_ai_sources": [
+    {
+      "file": "/home/ubuntu/character_assets/c01_v02_work/raw/attack_strong_ai.png",
+      "sha256": "809d174d7b141af3bc934187959a5af8a331c2d85e5397a880132caf981906f3"
+    },
+    {
+      "file": "/home/ubuntu/character_assets/c01_v02_work/raw/attack_up_followthrough_ai.png",
+      "sha256": "39c0ffe11c6341f36142366c29665c994970f5dbd38dd2eaa6e2b79ddc5fcfd1"
+    }
+  ],
+  "reencoding": "Existing reference/AI pixels selected, NEAREST joint transformations, palette shade LUT, fixed canonical body. No compensation of any local transformations.",
+  "visual_checks": [
+    "Whole final sprite/leg sheets",
+    "Slow6-pose right walk/run review; qualitative only",
+    "Normal-speed GIF provided for user inspection"
+  ],
+  "limitations": [
+    "No Godot playback/collision/equipped-item test.",
+    "Pixel-difference budgets measure residual change and include legitimate limb motion; they are not perceptual smoothness certificates.",
+    "Large attack uses articulated source limb pixels; full3D torso twisting is limited to protect the fixed linen/belt design."
+  ]
+}

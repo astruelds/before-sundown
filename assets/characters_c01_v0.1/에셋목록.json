@@ -1,0 +1,6256 @@
+{
+  "pack": "c01",
+  "version": "v0.1",
+  "scope": "step1_only",
+  "character": "teo",
+  "actions": [
+    "idle",
+    "walk",
+    "run",
+    "attack_one"
+  ],
+  "directions": [
+    "down",
+    "up",
+    "right"
+  ],
+  "canvas": [
+    64,
+    64
+  ],
+  "foot": [
+    32,
+    63
+  ],
+  "pixel_scale": 1,
+  "standalone_frame_count": 60,
+  "palette": {
+    "approved": "DAY31 + original16 union, 47 colours",
+    "used_teo": "original16 only",
+    "file": "character_palette.hex",
+    "original16_file": "teo_original_palette.hex",
+    "original_rgb": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        8,
+        4,
+        4
+      ],
+      [
+        27,
+        14,
+        14
+      ],
+      [
+        37,
+        21,
+        20
+      ],
+      [
+        55,
+        34,
+        31
+      ],
+      [
+        67,
+        41,
+        37
+      ],
+      [
+        74,
+        46,
+        39
+      ],
+      [
+        86,
+        58,
+        51
+      ],
+      [
+        108,
+        66,
+        52
+      ],
+      [
+        144,
+        95,
+        75
+      ],
+      [
+        192,
+        152,
+        117
+      ],
+      [
+        234,
+        208,
+        175
+      ],
+      [
+        236,
+        198,
+        160
+      ],
+      [
+        250,
+        186,
+        142
+      ]
+    ],
+    "shadow_exception": "#1e2a1e"
+  },
+  "angle_convention": {
+    "zero": "screen right +x",
+    "positive": "clockwise, +y down",
+    "unit": "degrees",
+    "hidden_hand": "xy and angle_deg are null; do not infer an observed grasp",
+    "angles_status": "initial placement, not verified with equipped items"
+  },
+  "source": {
+    "file": "/home/ubuntu/upload/theo_64(1).png",
+    "sha256": "01fdc8ac3339dea69f3109c5de8342f97d6960afd000708f91488d56ccc4b10d",
+    "approved_foot": [
+      32,
+      63
+    ],
+    "palette": "DAY31 union original16 =47 colors",
+    "scope": "step1 teo only, idle4 walk6 run6 attack_one4, down up right. No other actions, armor or characters.",
+    "cancelled_workflow": "422111674037 rejected before agents started"
+  },
+  "sheets": [
+    {
+      "file": "sheets/c01_teo.png",
+      "size": [
+        432,
+        864
+      ],
+      "cell_size": [
+        64,
+        64
+      ],
+      "pitch": [
+        72,
+        72
+      ],
+      "gap": 8,
+      "rows": [
+        {
+          "row": 0,
+          "y": 0,
+          "action": "idle",
+          "direction": "down",
+          "frame_count": 4
+        },
+        {
+          "row": 1,
+          "y": 72,
+          "action": "idle",
+          "direction": "up",
+          "frame_count": 4
+        },
+        {
+          "row": 2,
+          "y": 144,
+          "action": "idle",
+          "direction": "right",
+          "frame_count": 4
+        },
+        {
+          "row": 3,
+          "y": 216,
+          "action": "walk",
+          "direction": "down",
+          "frame_count": 6
+        },
+        {
+          "row": 4,
+          "y": 288,
+          "action": "walk",
+          "direction": "up",
+          "frame_count": 6
+        },
+        {
+          "row": 5,
+          "y": 360,
+          "action": "walk",
+          "direction": "right",
+          "frame_count": 6
+        },
+        {
+          "row": 6,
+          "y": 432,
+          "action": "run",
+          "direction": "down",
+          "frame_count": 6
+        },
+        {
+          "row": 7,
+          "y": 504,
+          "action": "run",
+          "direction": "up",
+          "frame_count": 6
+        },
+        {
+          "row": 8,
+          "y": 576,
+          "action": "run",
+          "direction": "right",
+          "frame_count": 6
+        },
+        {
+          "row": 9,
+          "y": 648,
+          "action": "attack_one",
+          "direction": "down",
+          "frame_count": 4
+        },
+        {
+          "row": 10,
+          "y": 720,
+          "action": "attack_one",
+          "direction": "up",
+          "frame_count": 4
+        },
+        {
+          "row": 11,
+          "y": 792,
+          "action": "attack_one",
+          "direction": "right",
+          "frame_count": 4
+        }
+      ]
+    },
+    {
+      "file": "sheets/c01_check_game.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "kind": "static_composite_not_engine_screenshot"
+    }
+  ],
+  "shadow": {
+    "file": "sprites/shadows/shadow_m.png",
+    "size": [
+      28,
+      8
+    ],
+    "foot": [
+      14,
+      4
+    ],
+    "color": "#1e2a1e",
+    "png_alpha": [
+      0,
+      255
+    ],
+    "runtime_opacity": 0.35,
+    "reused_from": "v0.8 sprites/65/teo_shadow.png"
+  },
+  "animations": [
+    {
+      "name": "idle_down",
+      "action": "idle",
+      "direction": "down",
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true,
+      "files": [
+        "sprites/c01/teo/idle_down_01.png",
+        "sprites/c01/teo/idle_down_02.png",
+        "sprites/c01/teo/idle_down_03.png",
+        "sprites/c01/teo/idle_down_04.png"
+      ]
+    },
+    {
+      "name": "idle_up",
+      "action": "idle",
+      "direction": "up",
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true,
+      "files": [
+        "sprites/c01/teo/idle_up_01.png",
+        "sprites/c01/teo/idle_up_02.png",
+        "sprites/c01/teo/idle_up_03.png",
+        "sprites/c01/teo/idle_up_04.png"
+      ]
+    },
+    {
+      "name": "idle_right",
+      "action": "idle",
+      "direction": "right",
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true,
+      "files": [
+        "sprites/c01/teo/idle_right_01.png",
+        "sprites/c01/teo/idle_right_02.png",
+        "sprites/c01/teo/idle_right_03.png",
+        "sprites/c01/teo/idle_right_04.png"
+      ]
+    },
+    {
+      "name": "walk_down",
+      "action": "walk",
+      "direction": "down",
+      "frame_count": 6,
+      "fps": 9,
+      "loop": true,
+      "files": [
+        "sprites/c01/teo/walk_down_01.png",
+        "sprites/c01/teo/walk_down_02.png",
+        "sprites/c01/teo/walk_down_03.png",
+        "sprites/c01/teo/walk_down_04.png",
+        "sprites/c01/teo/walk_down_05.png",
+        "sprites/c01/teo/walk_down_06.png"
+      ]
+    },
+    {
+      "name": "walk_up",
+      "action": "walk",
+      "direction": "up",
+      "frame_count": 6,
+      "fps": 9,
+      "loop": true,
+      "files": [
+        "sprites/c01/teo/walk_up_01.png",
+        "sprites/c01/teo/walk_up_02.png",
+        "sprites/c01/teo/walk_up_03.png",
+        "sprites/c01/teo/walk_up_04.png",
+        "sprites/c01/teo/walk_up_05.png",
+        "sprites/c01/teo/walk_up_06.png"
+      ]
+    },
+    {
+      "name": "walk_right",
+      "action": "walk",
+      "direction": "right",
+      "frame_count": 6,
+      "fps": 9,
+      "loop": true,
+      "files": [
+        "sprites/c01/teo/walk_right_01.png",
+        "sprites/c01/teo/walk_right_02.png",
+        "sprites/c01/teo/walk_right_03.png",
+        "sprites/c01/teo/walk_right_04.png",
+        "sprites/c01/teo/walk_right_05.png",
+        "sprites/c01/teo/walk_right_06.png"
+      ]
+    },
+    {
+      "name": "run_down",
+      "action": "run",
+      "direction": "down",
+      "frame_count": 6,
+      "fps": 12,
+      "loop": true,
+      "files": [
+        "sprites/c01/teo/run_down_01.png",
+        "sprites/c01/teo/run_down_02.png",
+        "sprites/c01/teo/run_down_03.png",
+        "sprites/c01/teo/run_down_04.png",
+        "sprites/c01/teo/run_down_05.png",
+        "sprites/c01/teo/run_down_06.png"
+      ]
+    },
+    {
+      "name": "run_up",
+      "action": "run",
+      "direction": "up",
+      "frame_count": 6,
+      "fps": 12,
+      "loop": true,
+      "files": [
+        "sprites/c01/teo/run_up_01.png",
+        "sprites/c01/teo/run_up_02.png",
+        "sprites/c01/teo/run_up_03.png",
+        "sprites/c01/teo/run_up_04.png",
+        "sprites/c01/teo/run_up_05.png",
+        "sprites/c01/teo/run_up_06.png"
+      ]
+    },
+    {
+      "name": "run_right",
+      "action": "run",
+      "direction": "right",
+      "frame_count": 6,
+      "fps": 12,
+      "loop": true,
+      "files": [
+        "sprites/c01/teo/run_right_01.png",
+        "sprites/c01/teo/run_right_02.png",
+        "sprites/c01/teo/run_right_03.png",
+        "sprites/c01/teo/run_right_04.png",
+        "sprites/c01/teo/run_right_05.png",
+        "sprites/c01/teo/run_right_06.png"
+      ]
+    },
+    {
+      "name": "attack_one_down",
+      "action": "attack_one",
+      "direction": "down",
+      "frame_count": 4,
+      "fps": 9,
+      "loop": false,
+      "files": [
+        "sprites/c01/teo/attack_one_down_01.png",
+        "sprites/c01/teo/attack_one_down_02.png",
+        "sprites/c01/teo/attack_one_down_03.png",
+        "sprites/c01/teo/attack_one_down_04.png"
+      ]
+    },
+    {
+      "name": "attack_one_up",
+      "action": "attack_one",
+      "direction": "up",
+      "frame_count": 4,
+      "fps": 9,
+      "loop": false,
+      "files": [
+        "sprites/c01/teo/attack_one_up_01.png",
+        "sprites/c01/teo/attack_one_up_02.png",
+        "sprites/c01/teo/attack_one_up_03.png",
+        "sprites/c01/teo/attack_one_up_04.png"
+      ]
+    },
+    {
+      "name": "attack_one_right",
+      "action": "attack_one",
+      "direction": "right",
+      "frame_count": 4,
+      "fps": 9,
+      "loop": false,
+      "files": [
+        "sprites/c01/teo/attack_one_right_01.png",
+        "sprites/c01/teo/attack_one_right_02.png",
+        "sprites/c01/teo/attack_one_right_03.png",
+        "sprites/c01/teo/attack_one_right_04.png"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "file": "sprites/c01/teo/idle_down_01.png",
+      "action": "idle",
+      "direction": "down",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        290,
+        63,
+        233,
+        442
+      ],
+      "source_scale": 0.13574660633484162,
+      "source_normalized_size": [
+        32,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "01fdc8ac3339dea69f3109c5de8342f97d6960afd000708f91488d56ccc4b10d",
+      "action_sheet_rect_xywh": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            21,
+            47
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            43,
+            47
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "a311b44d7c5ed079471ebe7d5c6373c58494a0dba33c320688d5484e4a7d6f59",
+      "original_exact": true
+    },
+    {
+      "file": "sprites/c01/teo/idle_down_02.png",
+      "action": "idle",
+      "direction": "down",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        740,
+        63,
+        238,
+        442
+      ],
+      "source_scale": 0.13574660633484162,
+      "source_normalized_size": [
+        32,
+        60
+      ],
+      "placement_xy": [
+        16,
+        4
+      ],
+      "sha256": "a8d1012fc900e5f77cbc616a088c4366e7b346e8b7d68bfc9194ddf4343aec66",
+      "action_sheet_rect_xywh": [
+        72,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        0,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            20,
+            47
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            44,
+            47
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "370764259e64316ab6131cdd5e5a2cffa1f58689b55b574c3a84ced8281a182e",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/idle_down_03.png",
+      "action": "idle",
+      "direction": "down",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1183,
+        63,
+        231,
+        441
+      ],
+      "source_scale": 0.13574660633484162,
+      "source_normalized_size": [
+        31,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "0acdec1e465b925de31a87d719bfdb9eab82ad5585c8b31617a7eb8e4b48b75d",
+      "action_sheet_rect_xywh": [
+        144,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        0,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            20,
+            47
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            44,
+            47
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "4fbfcdde86c5693649577abd264b1bf2d61c262043ae412e1d8928d0f3cd5eca",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/idle_down_04.png",
+      "action": "idle",
+      "direction": "down",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1632,
+        63,
+        230,
+        442
+      ],
+      "source_scale": 0.13574660633484162,
+      "source_normalized_size": [
+        31,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "21e1d01fd858a6e8c3a70e05c5a937eaddee206c7f0457a5ec27e44586de2784",
+      "action_sheet_rect_xywh": [
+        216,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        0,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            20,
+            47
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            44,
+            47
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "db4d60ed018b2d017b615641e13c1abefedcd50b5d50a244d9918b07a834b2a5",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/idle_up_01.png",
+      "action": "idle",
+      "direction": "up",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        291,
+        584,
+        234,
+        444
+      ],
+      "source_scale": 0.13498312710911137,
+      "source_normalized_size": [
+        32,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "25fa44a65b1a40ef0e03120aac38a644aa339b63f9574190ef3ed5d646793c85",
+      "action_sheet_rect_xywh": [
+        0,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        72,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        17,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            21,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "0733df85f68bf135eb97f7ef203d0a7e5b1967dfdf16c016545e0df5fe572cb7",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/idle_up_02.png",
+      "action": "idle",
+      "direction": "up",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        746,
+        582,
+        239,
+        446
+      ],
+      "source_scale": 0.13498312710911137,
+      "source_normalized_size": [
+        32,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "0f6cb90054a69205f00badc1450c99a8f808b1bca9927d257e7e344ced6ab7c3",
+      "action_sheet_rect_xywh": [
+        72,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        72,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        17,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            21,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "061c28f41a2dc18014443d80f6def16f1632161e90e30d7f8a4cd40cdd33251e",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/idle_up_03.png",
+      "action": "idle",
+      "direction": "up",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1182,
+        583,
+        238,
+        445
+      ],
+      "source_scale": 0.13498312710911137,
+      "source_normalized_size": [
+        32,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "88a6b0bce3627ae44f44c085f9b36beec93c4559a8a41b40985123951462268a",
+      "action_sheet_rect_xywh": [
+        144,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        72,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        17,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            21,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "a01ca2db0087c4b0dec2f1bb3cc1408e2aa00f55eca519ad56087adcfd3d1fb2",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/idle_up_04.png",
+      "action": "idle",
+      "direction": "up",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1632,
+        584,
+        236,
+        444
+      ],
+      "source_scale": 0.13498312710911137,
+      "source_normalized_size": [
+        32,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "a1ff4bd7b6356440b61445c3ef18e9f78a48bc4fc80a73304d3d7d5517fd06b2",
+      "action_sheet_rect_xywh": [
+        216,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        72,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        17,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            20,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "4732edd9024945fa0b5a2cf64bb548f182335ebbb081a82b34cf6448c3aea1c7",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/idle_right_01.png",
+      "action": "idle",
+      "direction": "right",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        305,
+        1097,
+        225,
+        451
+      ],
+      "source_scale": 0.13303769401330376,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "bf097607f954b23fcb8e5c13d4fadef47a3f61562f1b8a17cbddc08d811ac10b",
+      "action_sheet_rect_xywh": [
+        0,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        144,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        17,
+        4,
+        30,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            35,
+            48
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "5e65429f6758de36004ff9186b90c263f746d2d3d4bd1ded6c1b01e6c854619c",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/idle_right_02.png",
+      "action": "idle",
+      "direction": "right",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        760,
+        1097,
+        226,
+        451
+      ],
+      "source_scale": 0.13303769401330376,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "43d713d214bd15c2de6bbe42a94c4ee23669ad81ec071341f390a9f05c49ae0d",
+      "action_sheet_rect_xywh": [
+        72,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        144,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        17,
+        4,
+        30,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            35,
+            48
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "17307e5c3a09038031ea1f5889bc288673bc61da39062b6779ddd7bd9e0cdeb8",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/idle_right_03.png",
+      "action": "idle",
+      "direction": "right",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1194,
+        1096,
+        226,
+        452
+      ],
+      "source_scale": 0.13303769401330376,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "c74a49282768a9ea29bd937d8b834367bb4fc5a2d9a748cafef8b6ca2eb0f854",
+      "action_sheet_rect_xywh": [
+        144,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        144,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        17,
+        4,
+        30,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            35,
+            48
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "426dbb2fd5ed4f49a47a2990fbb60032648e038ba26b3fbca6cf614be818e363",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/idle_right_04.png",
+      "action": "idle",
+      "direction": "right",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1642,
+        1099,
+        226,
+        449
+      ],
+      "source_scale": 0.13303769401330376,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "a7b045667790ab8bc504207e91a3e3ea0a6169358335f82dfc8b3dab0d78624c",
+      "action_sheet_rect_xywh": [
+        216,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        144,
+        64,
+        64
+      ],
+      "fps": 5,
+      "loop": true,
+      "frame_count": 4,
+      "bbox_xywh": [
+        17,
+        4,
+        30,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            34,
+            47
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "489b1c14bf374055f6dc3ad9d3c7f0e60dcb65b640fb72d9d6d6548a6145ff56",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_01.png",
+      "action": "walk",
+      "direction": "down",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        112,
+        45,
+        205,
+        424
+      ],
+      "source_scale": 0.14354066985645933,
+      "source_normalized_size": [
+        29,
+        61
+      ],
+      "placement_xy": [
+        18,
+        3
+      ],
+      "sha256": "c95e6057d9e460600a408c3c438ad5250f3126f74ec350c35dbfe7de2d8eb15a",
+      "action_sheet_rect_xywh": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        216,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        3,
+        32,
+        61
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            21,
+            44
+          ],
+          "angle_deg": 75,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            44,
+            45
+          ],
+          "angle_deg": 100,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            3
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "2fcdb3c3842d19d804d29a3509382c0e0c1bd5169a224f4b0ebbe95ab7a194f7",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_02.png",
+      "action": "walk",
+      "direction": "down",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        491,
+        52,
+        201,
+        418
+      ],
+      "source_scale": 0.14354066985645933,
+      "source_normalized_size": [
+        29,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "e7c787b4c973e8cfdf6eb8ed60d0d04a24d9899f1b64defc71e247e68edc1766",
+      "action_sheet_rect_xywh": [
+        72,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        216,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            21,
+            44
+          ],
+          "angle_deg": 80,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            44,
+            43
+          ],
+          "angle_deg": 100,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "3d7ef5bb3a57ff5561f2f6a87da42edcf4c1f5a4a35e762f9c65c2243e222f48",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_03.png",
+      "action": "walk",
+      "direction": "down",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        867,
+        51,
+        204,
+        418
+      ],
+      "source_scale": 0.14354066985645933,
+      "source_normalized_size": [
+        29,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "4701861a53eb27221bd21dc05e33aa64ea83c2d6f674ff327caea8a77935dfbc",
+      "action_sheet_rect_xywh": [
+        144,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        216,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            23,
+            45
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            43,
+            45
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "91aee45054507f8ae88d631fce942e73672432117668863d482f13acdd49a1ce",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_04.png",
+      "action": "walk",
+      "direction": "down",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1236,
+        51,
+        205,
+        419
+      ],
+      "source_scale": 0.14354066985645933,
+      "source_normalized_size": [
+        29,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "e1b685e6d944e69866bb5d662b6f0fb4e5d9f1c764a06386a63f8640c9973d6f",
+      "action_sheet_rect_xywh": [
+        216,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        216,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            22,
+            45
+          ],
+          "angle_deg": 110,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            44,
+            44
+          ],
+          "angle_deg": 70,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "b6c25264a77327704431a42748059a8262f496d08d68527634aacc9ac9815800",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_05.png",
+      "action": "walk",
+      "direction": "down",
+      "frame": 5,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1616,
+        51,
+        203,
+        418
+      ],
+      "source_scale": 0.14354066985645933,
+      "source_normalized_size": [
+        29,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "fc00522a14af1e47cdf4746f67fb10b83717e69a9254abc4688bbaaafc1622eb",
+      "action_sheet_rect_xywh": [
+        288,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        288,
+        216,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            21,
+            43
+          ],
+          "angle_deg": 105,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            42,
+            46
+          ],
+          "angle_deg": 75,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "549fb09b6a91cf88a49438da3a65f987f3a610e44c7a6c69e605748f89014324",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_down_06.png",
+      "action": "walk",
+      "direction": "down",
+      "frame": 6,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1984,
+        51,
+        205,
+        418
+      ],
+      "source_scale": 0.14354066985645933,
+      "source_normalized_size": [
+        29,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "60a4af6fb8c87c9608d6ac763fcc0548ce4fb50d770da0b5f12da261fcbce6fd",
+      "action_sheet_rect_xywh": [
+        360,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        360,
+        216,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            21,
+            44
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            43,
+            44
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "56202be4c841cf0044f7c5323b9609682dd8ba6fac6b4d5bcf06306af8990b52",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_01.png",
+      "action": "walk",
+      "direction": "up",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        106,
+        546,
+        221,
+        428
+      ],
+      "source_scale": 0.13986013986013987,
+      "source_normalized_size": [
+        31,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "2f7c03dde83e4817a55540b30c1bb7460e2a4b40b819a706fa633b5fbaa35d00",
+      "action_sheet_rect_xywh": [
+        0,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        288,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        17,
+        4,
+        31,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            44
+          ],
+          "angle_deg": 105,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            20,
+            45
+          ],
+          "angle_deg": 75,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "ce973b8668bb1cbbae7f53f7d7563a370759cc8f8a6d4f1bf744f3773a5be20e",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_02.png",
+      "action": "walk",
+      "direction": "up",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        483,
+        545,
+        220,
+        429
+      ],
+      "source_scale": 0.13986013986013987,
+      "source_normalized_size": [
+        31,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "70c3a1075908862049d38756df0d20acfa0abcd76c44367d447edc2ded00db72",
+      "action_sheet_rect_xywh": [
+        72,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        288,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        17,
+        4,
+        31,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            43,
+            44
+          ],
+          "angle_deg": 100,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            20,
+            44
+          ],
+          "angle_deg": 80,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "aff2b16446ca34ace3a7e4d76d42f78961555af25a8adc1e51735295903741dc",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_03.png",
+      "action": "walk",
+      "direction": "up",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        864,
+        545,
+        219,
+        424
+      ],
+      "source_scale": 0.13986013986013987,
+      "source_normalized_size": [
+        31,
+        59
+      ],
+      "placement_xy": [
+        18,
+        5
+      ],
+      "sha256": "133105903da58ff89454d840d59c80cdd9c579785095fa96892f7fcecf0cc23b",
+      "action_sheet_rect_xywh": [
+        144,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        288,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        18,
+        5,
+        31,
+        59
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            43,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            21,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            5
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            42
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "f8cc80f886b8acb539bb76cfd3c2fecc285d35e7a36fe8ba1f49220553d5450b",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_04.png",
+      "action": "walk",
+      "direction": "up",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1235,
+        545,
+        219,
+        429
+      ],
+      "source_scale": 0.13986013986013987,
+      "source_normalized_size": [
+        31,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "03e6b1bdbe6505a08a8c2c9895282b2303914d37dbe0ced718b7183b8bde66d1",
+      "action_sheet_rect_xywh": [
+        216,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        288,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        18,
+        4,
+        31,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            44
+          ],
+          "angle_deg": 75,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            20,
+            44
+          ],
+          "angle_deg": 105,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "01e5cb336dabb05965e6cecd58269fb617f353fd76c32543bcd3379dac850106",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_05.png",
+      "action": "walk",
+      "direction": "up",
+      "frame": 5,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1611,
+        545,
+        219,
+        429
+      ],
+      "source_scale": 0.13986013986013987,
+      "source_normalized_size": [
+        31,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "031d5d09711bbd69572b935ed4efcfd5f6d08fe1dc728d93125de6d83d2d084c",
+      "action_sheet_rect_xywh": [
+        288,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        288,
+        288,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        18,
+        4,
+        31,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            45
+          ],
+          "angle_deg": 80,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            21,
+            45
+          ],
+          "angle_deg": 100,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "741954cca8401fc4be7deef9cc88ae329de2d9ba5bea688330de811ed807b183",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_up_06.png",
+      "action": "walk",
+      "direction": "up",
+      "frame": 6,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1985,
+        545,
+        218,
+        429
+      ],
+      "source_scale": 0.13986013986013987,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "996f4dcb14c756d6b20a6a03dc603c84163d0b69cce21c5034e362bda2e4621e",
+      "action_sheet_rect_xywh": [
+        360,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        360,
+        288,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        18,
+        4,
+        30,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            45
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            20,
+            44
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "3740e1e3f1263f9a17dcd7470e86865768ac3bbdd2d085b94ed3dba48a1e039f",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_01.png",
+      "action": "walk",
+      "direction": "right",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        104,
+        1035,
+        211,
+        422
+      ],
+      "source_scale": 0.14218009478672985,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        19,
+        4
+      ],
+      "sha256": "9911e915272bfb8e9a440ffaa48509aacedb9a53fd302e5218f1e6cc2aa97911",
+      "action_sheet_rect_xywh": [
+        0,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        360,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        19,
+        4,
+        30,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            36,
+            47
+          ],
+          "angle_deg": 70,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "ad3c8675ec18284e6d5f0db66dc2229f7b414b449db4da8b99625719b6747e0b",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_02.png",
+      "action": "walk",
+      "direction": "right",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        495,
+        1039,
+        209,
+        419
+      ],
+      "source_scale": 0.14218009478672985,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "f00b6315a7fb0c4e1a42cccdb613b24c1cb8a947e7aecb2a7bf405d74e84def8",
+      "action_sheet_rect_xywh": [
+        72,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        360,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        17,
+        4,
+        30,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            40,
+            44
+          ],
+          "angle_deg": 45,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "1bef58292fac947442c4d036d42014cf71e39b3be469567443876dc42106fb14",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_03.png",
+      "action": "walk",
+      "direction": "right",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        866,
+        1035,
+        208,
+        423
+      ],
+      "source_scale": 0.14218009478672985,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "2a083001f24c663b9a83e21213f99df71c5768d5d158ca1e29440b9307118770",
+      "action_sheet_rect_xywh": [
+        144,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        360,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        18,
+        4,
+        30,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            36,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "f81085b4cdaeb8cbb1c604b548e1c24cd874b36f2a14f3c4c9c7e4c00dbf8cf7",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_04.png",
+      "action": "walk",
+      "direction": "right",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1241,
+        1037,
+        215,
+        420
+      ],
+      "source_scale": 0.14218009478672985,
+      "source_normalized_size": [
+        31,
+        60
+      ],
+      "placement_xy": [
+        16,
+        4
+      ],
+      "sha256": "1a4fa895f560e2048871b62a651eaf997efaf84c5ce3658cb64961c2f5671e4a",
+      "action_sheet_rect_xywh": [
+        216,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        360,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        4,
+        31,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            40,
+            45
+          ],
+          "angle_deg": 60,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "13e8f067724e42028d62a9045fd6d4496f93c02e9ffd9098745a5f1b7c25b057",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_05.png",
+      "action": "walk",
+      "direction": "right",
+      "frame": 5,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1622,
+        1036,
+        208,
+        422
+      ],
+      "source_scale": 0.14218009478672985,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "f750386c0878acc46c202f5a23765480556a3a3e6df4b56aa523139204b5d583",
+      "action_sheet_rect_xywh": [
+        288,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        288,
+        360,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        18,
+        4,
+        30,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            36,
+            46
+          ],
+          "angle_deg": 100,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "8b84b0883a9a047a9e58f717517b17762b601366836b33ef3de3023fe8d66ebd",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/walk_right_06.png",
+      "action": "walk",
+      "direction": "right",
+      "frame": 6,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1999,
+        1036,
+        213,
+        422
+      ],
+      "source_scale": 0.14218009478672985,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "ceee82093365942170a2a6fe1186624d7812e783abe32c27563a96a0068807ab",
+      "action_sheet_rect_xywh": [
+        360,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        360,
+        360,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        18,
+        4,
+        30,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            40,
+            44
+          ],
+          "angle_deg": 50,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "e306d5751370cebf8071b707bb9135ca764e235d05c397989ec48bccf62531de",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_down_01.png",
+      "action": "run",
+      "direction": "down",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        104,
+        89,
+        204,
+        403
+      ],
+      "source_scale": 0.14777070063694267,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "39d722e8083541c0f85ef1290925a0c5c36c44d86e59d55b3efad48f7fbbff36",
+      "action_sheet_rect_xywh": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        432,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            22,
+            40
+          ],
+          "angle_deg": 65,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            45,
+            42
+          ],
+          "angle_deg": 115,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "527450492d504821582ade6706d1a5e0c98897575ec7691c1bcf0dcc2cf3b3e9",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_down_02.png",
+      "action": "run",
+      "direction": "down",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        483,
+        100,
+        208,
+        382
+      ],
+      "source_scale": 0.14777070063694267,
+      "source_normalized_size": [
+        31,
+        56
+      ],
+      "placement_xy": [
+        18,
+        8
+      ],
+      "sha256": "e739a6754c260098f4cfe1775e2bbc50d16e88dd53d6ca17e598923cffbf2172",
+      "action_sheet_rect_xywh": [
+        72,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        432,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        8,
+        33,
+        56
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            20,
+            46
+          ],
+          "angle_deg": 110,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            45,
+            42
+          ],
+          "angle_deg": 55,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            8
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            43
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "9f39eeb48534a0cba18dea6fa5835edd2c9c242fb2f515771e6da860254e191c",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_down_03.png",
+      "action": "run",
+      "direction": "down",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        858,
+        89,
+        208,
+        391
+      ],
+      "source_scale": 0.14777070063694267,
+      "source_normalized_size": [
+        31,
+        58
+      ],
+      "placement_xy": [
+        16,
+        6
+      ],
+      "sha256": "6ff16460f1725a8c7d2d5f48df8f77929021316885e7cfc5080f540ca6554969",
+      "action_sheet_rect_xywh": [
+        144,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        432,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        6,
+        32,
+        58
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            20,
+            40
+          ],
+          "angle_deg": 65,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            40,
+            40
+          ],
+          "angle_deg": 100,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            6
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            42
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "56bca814704e0ab9bf9501149be9c2b8cd5ba1fad7a00608ae63a607ed686247",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_down_04.png",
+      "action": "run",
+      "direction": "down",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1239,
+        92,
+        201,
+        403
+      ],
+      "source_scale": 0.14777070063694267,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "0977b2001fde8650f5cfa101b8595c0eb4103a2a85b432961ce15f364acc1ec0",
+      "action_sheet_rect_xywh": [
+        216,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        432,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            26,
+            44
+          ],
+          "angle_deg": 110,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            40,
+            41
+          ],
+          "angle_deg": 55,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "2e9a0dd4e1ec0dea5a08b38b98b58d07c16bbed1b26f48dc94a956862fdf875f",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_down_05.png",
+      "action": "run",
+      "direction": "down",
+      "frame": 5,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1633,
+        100,
+        207,
+        373
+      ],
+      "source_scale": 0.14777070063694267,
+      "source_normalized_size": [
+        31,
+        55
+      ],
+      "placement_xy": [
+        16,
+        9
+      ],
+      "sha256": "996b88620e0a2f141802ac32a1eb59c36f8de2a31a3d25e3c146d0922f0bd289",
+      "action_sheet_rect_xywh": [
+        288,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        288,
+        432,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        9,
+        32,
+        55
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            20,
+            43
+          ],
+          "angle_deg": 65,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            42,
+            45
+          ],
+          "angle_deg": 110,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            9
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            43
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "a1c2de6892a2e8f9a5a198d0837e8f7b97cafe941f681faeafc915f029024f25",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_down_06.png",
+      "action": "run",
+      "direction": "down",
+      "frame": 6,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        2001,
+        92,
+        206,
+        394
+      ],
+      "source_scale": 0.14777070063694267,
+      "source_normalized_size": [
+        30,
+        58
+      ],
+      "placement_xy": [
+        17,
+        6
+      ],
+      "sha256": "b59d38666e44333e3ab4e1b0d778c27db43b4b3cb5ceb58e207412b1289781b1",
+      "action_sheet_rect_xywh": [
+        360,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        360,
+        432,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        6,
+        32,
+        58
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            24,
+            45
+          ],
+          "angle_deg": 110,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            42,
+            40
+          ],
+          "angle_deg": 55,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            6
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            42
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "ed57b00b00d69a61a862c39a1495f0ecbbdf8f9ed245e9bc072ea07bf4869766",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_up_01.png",
+      "action": "run",
+      "direction": "up",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        103,
+        572,
+        209,
+        400
+      ],
+      "source_scale": 0.14518147684605756,
+      "source_normalized_size": [
+        30,
+        58
+      ],
+      "placement_xy": [
+        18,
+        6
+      ],
+      "sha256": "7af0ed625ba7c6e0da13cc96e8d10e3e176f64a979ad7814447db59ea285fb96",
+      "action_sheet_rect_xywh": [
+        0,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        504,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        18,
+        6,
+        30,
+        58
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            38
+          ],
+          "angle_deg": 65,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            20,
+            43
+          ],
+          "angle_deg": 115,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            6
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            42
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "b5ceb75b48957a12eebdbaf7a562f0d0fcf866c1e42d8cbe032b153699531d93",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_up_02.png",
+      "action": "run",
+      "direction": "up",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        484,
+        582,
+        205,
+        374
+      ],
+      "source_scale": 0.14518147684605756,
+      "source_normalized_size": [
+        30,
+        54
+      ],
+      "placement_xy": [
+        18,
+        10
+      ],
+      "sha256": "355381a43c65714c137d34f1780e24eab3b8946902f14f2de57de30e6300accc",
+      "action_sheet_rect_xywh": [
+        72,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        504,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        18,
+        10,
+        30,
+        54
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            45
+          ],
+          "angle_deg": 110,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            20,
+            42
+          ],
+          "angle_deg": 55,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            10
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            43
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "93dfdbf40b512c18404a53fe0c1b6089bf79e8cbb29bc26f5dd297e1b9182755",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_up_03.png",
+      "action": "run",
+      "direction": "up",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        870,
+        567,
+        206,
+        399
+      ],
+      "source_scale": 0.14518147684605756,
+      "source_normalized_size": [
+        30,
+        58
+      ],
+      "placement_xy": [
+        19,
+        6
+      ],
+      "sha256": "390216784394c399be7f2b0555530280fb69d41553aff228a1dafa10ea67e1c0",
+      "action_sheet_rect_xywh": [
+        144,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        504,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        19,
+        6,
+        30,
+        58
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            38
+          ],
+          "angle_deg": 65,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            20,
+            42
+          ],
+          "angle_deg": 100,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            6
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            42
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "b26426309b459c66320643ee59455ff9da528c387c713f41f5fa7dcf38b7ec4f",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_up_04.png",
+      "action": "run",
+      "direction": "up",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1248,
+        574,
+        212,
+        418
+      ],
+      "source_scale": 0.14518147684605756,
+      "source_normalized_size": [
+        31,
+        61
+      ],
+      "placement_xy": [
+        19,
+        3
+      ],
+      "sha256": "5fbd6218a3e75032de3282f74b5c1fdfad5e7a8ff5ae5f54f77bef94b450e0ec",
+      "action_sheet_rect_xywh": [
+        216,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        504,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        19,
+        3,
+        31,
+        61
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            40,
+            44
+          ],
+          "angle_deg": 110,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            21,
+            42
+          ],
+          "angle_deg": 55,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            3
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "cd07c2c718ba550fc59d09a51d0d43709a1bdd97539e09f3f80b1cccf2e2d7a4",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_up_05.png",
+      "action": "run",
+      "direction": "up",
+      "frame": 5,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1634,
+        582,
+        209,
+        385
+      ],
+      "source_scale": 0.14518147684605756,
+      "source_normalized_size": [
+        30,
+        56
+      ],
+      "placement_xy": [
+        18,
+        8
+      ],
+      "sha256": "a0b61d083ac39dd5421306077eb3b6f22bacc4e633f6424430a7bb2739197d29",
+      "action_sheet_rect_xywh": [
+        288,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        288,
+        504,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        18,
+        8,
+        30,
+        56
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            42
+          ],
+          "angle_deg": 65,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            21,
+            44
+          ],
+          "angle_deg": 110,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            8
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            43
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "52e8387ad081d04e7aa009e5dbd1302b04df563cf24e6a572a7bcb8db06b5374",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_up_06.png",
+      "action": "run",
+      "direction": "up",
+      "frame": 6,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        2008,
+        570,
+        212,
+        409
+      ],
+      "source_scale": 0.14518147684605756,
+      "source_normalized_size": [
+        31,
+        59
+      ],
+      "placement_xy": [
+        18,
+        5
+      ],
+      "sha256": "44bd99203eaf445b51ab99c0f05048ada36ddfcd5c10aa555cc4345035490a03",
+      "action_sheet_rect_xywh": [
+        360,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        360,
+        504,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        18,
+        5,
+        31,
+        59
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            40,
+            45
+          ],
+          "angle_deg": 110,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            20,
+            41
+          ],
+          "angle_deg": 55,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            5
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            42
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "3104a7869946acdc003bc9ed33c26ebe6235053b3fea050bf166ba9a8652ad31",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_right_01.png",
+      "action": "run",
+      "direction": "right",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        96,
+        1084,
+        254,
+        394
+      ],
+      "source_scale": 0.15570469798657718,
+      "source_normalized_size": [
+        40,
+        61
+      ],
+      "placement_xy": [
+        16,
+        3
+      ],
+      "sha256": "bbdb63ad45b791d5bbe7973c249980818815ba67fa8f30f1fd37f105cff86c7c",
+      "action_sheet_rect_xywh": [
+        0,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        576,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        16,
+        3,
+        40,
+        61
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            43,
+            38
+          ],
+          "angle_deg": 0,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            3
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "c48d35c86b31b1d1ed5d1ea513a50b70a37d8571182c13e85a5b1a7f0ec9d872",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_right_02.png",
+      "action": "run",
+      "direction": "right",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        484,
+        1093,
+        254,
+        370
+      ],
+      "source_scale": 0.15570469798657718,
+      "source_normalized_size": [
+        40,
+        58
+      ],
+      "placement_xy": [
+        15,
+        6
+      ],
+      "sha256": "41f7ace5240582049afea266a74dfb56ddcbb57aaa8877ec91284436bac37413",
+      "action_sheet_rect_xywh": [
+        72,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        576,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        15,
+        6,
+        40,
+        58
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            43,
+            41
+          ],
+          "angle_deg": 0,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            6
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            42
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "0e1cc19a58cc00e026b195ce7b863615c8ce2e07667132caa916d6ab67e31bc2",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_right_03.png",
+      "action": "run",
+      "direction": "right",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        850,
+        1086,
+        260,
+        350
+      ],
+      "source_scale": 0.15570469798657718,
+      "source_normalized_size": [
+        40,
+        54
+      ],
+      "placement_xy": [
+        13,
+        10
+      ],
+      "sha256": "286e92687b217e6f337f07869cfee4c2bfe9ffae4db9bceb68e0126537e0d8e6",
+      "action_sheet_rect_xywh": [
+        144,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        576,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        13,
+        10,
+        40,
+        54
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            43,
+            44
+          ],
+          "angle_deg": 20,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            10
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            43
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "2d0b19f010bff175f00b70f60a6b9f9558d8fe59ebc1122dfa57bc2c34d4511d",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_right_04.png",
+      "action": "run",
+      "direction": "right",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1228,
+        1087,
+        262,
+        377
+      ],
+      "source_scale": 0.15570469798657718,
+      "source_normalized_size": [
+        41,
+        59
+      ],
+      "placement_xy": [
+        14,
+        5
+      ],
+      "sha256": "1e1a60917328ace35a287eb0a28289d901dd4fcbdbd23bfe4c786727878e9702",
+      "action_sheet_rect_xywh": [
+        216,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        576,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        14,
+        5,
+        41,
+        59
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            47,
+            41
+          ],
+          "angle_deg": 0,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            5
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            42
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "f9ba4dab040b398018f7c15ebc5f461916b7a967bd60b918c8d62ea9296ca24c",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_right_05.png",
+      "action": "run",
+      "direction": "right",
+      "frame": 5,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1650,
+        1089,
+        236,
+        375
+      ],
+      "source_scale": 0.15570469798657718,
+      "source_normalized_size": [
+        37,
+        58
+      ],
+      "placement_xy": [
+        19,
+        6
+      ],
+      "sha256": "729ccb7ade6e2dd21a2bf9c88dca75d6a52d1bedceeb2a24b3ba29dd262a23d7",
+      "action_sheet_rect_xywh": [
+        288,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        288,
+        576,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        19,
+        6,
+        37,
+        58
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            39,
+            46
+          ],
+          "angle_deg": 25,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            6
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            42
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "e0027b12d3c01bc62251e788b8cc4f789edcad221d330064acf8aceb91ff1d5b",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/run_right_06.png",
+      "action": "run",
+      "direction": "right",
+      "frame": 6,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        2001,
+        1090,
+        249,
+        359
+      ],
+      "source_scale": 0.15570469798657718,
+      "source_normalized_size": [
+        39,
+        56
+      ],
+      "placement_xy": [
+        15,
+        8
+      ],
+      "sha256": "681b52ce141c9cbf8332598899829173243c10b2d552702bb670fe8245ab5f8c",
+      "action_sheet_rect_xywh": [
+        360,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        360,
+        576,
+        64,
+        64
+      ],
+      "fps": 12,
+      "loop": true,
+      "frame_count": 6,
+      "bbox_xywh": [
+        15,
+        8,
+        39,
+        56
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            43,
+            43
+          ],
+          "angle_deg": 15,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            8
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            43
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "274b27c24adc6152c8d3227fa8c75bb1a180481c4e35c59e24f9162cdeba6f50",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_down_01.png",
+      "action": "attack_one",
+      "direction": "down",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        152,
+        83,
+        240,
+        430
+      ],
+      "source_scale": 0.13953488372093023,
+      "source_normalized_size": [
+        33,
+        60
+      ],
+      "placement_xy": [
+        13,
+        4
+      ],
+      "sha256": "35c4d91cd41b1231aca367d79a30b8e048bf86dc36105680bc51b07967489a70",
+      "action_sheet_rect_xywh": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        648,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        13,
+        4,
+        35,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            16,
+            30
+          ],
+          "angle_deg": -90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            44,
+            48
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "e63c96aa8402dcefe062f768181743697247424ac5f6329b7d02d66c547a2939",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_down_02.png",
+      "action": "attack_one",
+      "direction": "down",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        729,
+        83,
+        215,
+        430
+      ],
+      "source_scale": 0.13953488372093023,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        16,
+        4
+      ],
+      "sha256": "1e8bf83ccb9a148da59ed322275def3ff80120dd9d1b0a29e67a012e6b011024",
+      "action_sheet_rect_xywh": [
+        72,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        648,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            42,
+            40
+          ],
+          "angle_deg": 35,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            31,
+            40
+          ],
+          "angle_deg": 135,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "851cf1964798715878d34723e20525abcdb1152b6b69603184b47fa9c66186b8",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_down_03.png",
+      "action": "attack_one",
+      "direction": "down",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1231,
+        87,
+        223,
+        426
+      ],
+      "source_scale": 0.13953488372093023,
+      "source_normalized_size": [
+        31,
+        59
+      ],
+      "placement_xy": [
+        15,
+        5
+      ],
+      "sha256": "26a2eeb27ddc65fbe245ea30f7123ccbe077c613c48eb8456027c538c8c3b31a",
+      "action_sheet_rect_xywh": [
+        144,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        648,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            41,
+            51
+          ],
+          "angle_deg": 70,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            43,
+            43
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "a01cb2e501107a1f7648e6efa5f313f65f298a993568461307b9c0749316b028",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_down_04.png",
+      "action": "attack_one",
+      "direction": "down",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1795,
+        83,
+        214,
+        430
+      ],
+      "source_scale": 0.13953488372093023,
+      "source_normalized_size": [
+        30,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "368e5e2109d434f8cb8bc238375994cde488534fcad66bfec5466bae117f96f1",
+      "action_sheet_rect_xywh": [
+        216,
+        0,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        648,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            20,
+            47
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            45,
+            47
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "da3316af9742288e34be93304d277532e3316c2843e4f47ca9a518bbdbc55418",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_up_01.png",
+      "action": "attack_one",
+      "direction": "up",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        155,
+        607,
+        245,
+        426
+      ],
+      "source_scale": 0.1410105757931845,
+      "source_normalized_size": [
+        35,
+        60
+      ],
+      "placement_xy": [
+        19,
+        4
+      ],
+      "sha256": "1c876aed20bec006489c87832953aa79f40f8c20e574e64818bbbbd57e7dbce3",
+      "action_sheet_rect_xywh": [
+        0,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        720,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        19,
+        4,
+        35,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            50,
+            27
+          ],
+          "angle_deg": -90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            22,
+            45
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "a47d227c054483423071aaf64d3a5d8b3384819bc62b5b2008e5c90049eb4d77",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_up_02.png",
+      "action": "attack_one",
+      "direction": "up",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        726,
+        608,
+        217,
+        425
+      ],
+      "source_scale": 0.1410105757931845,
+      "source_normalized_size": [
+        31,
+        60
+      ],
+      "placement_xy": [
+        19,
+        4
+      ],
+      "sha256": "30a1e1e0babe492a97cc589a0bc3f261d2981ad4806bcf818af0fd6989e88151",
+      "action_sheet_rect_xywh": [
+        72,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        720,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        19,
+        4,
+        31,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            44,
+            35
+          ],
+          "angle_deg": -45,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            24,
+            45
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "668fd3f47e0bc9b84f2349af0023f7e152ce39ee17ffe484d8d239a902a4a932",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_up_03.png",
+      "action": "attack_one",
+      "direction": "up",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1242,
+        612,
+        248,
+        421
+      ],
+      "source_scale": 0.1410105757931845,
+      "source_normalized_size": [
+        35,
+        59
+      ],
+      "placement_xy": [
+        15,
+        5
+      ],
+      "sha256": "995c22d0e9b89532b60c18e4ec834aa2accf64eafad87e64a78ac4b008f04966",
+      "action_sheet_rect_xywh": [
+        144,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        720,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        15,
+        5,
+        35,
+        59
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            48,
+            48
+          ],
+          "angle_deg": 45,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            27,
+            44
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            5
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            42
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "26d86207b6f0e78270736c823ea97352019b7c7f5f73761c88c3a0a0faa79e92",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_up_04.png",
+      "action": "attack_one",
+      "direction": "up",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1789,
+        607,
+        226,
+        426
+      ],
+      "source_scale": 0.1410105757931845,
+      "source_normalized_size": [
+        32,
+        60
+      ],
+      "placement_xy": [
+        16,
+        4
+      ],
+      "sha256": "b2080d3c2b60200b594a1303a977f47cbceaa5906a2750d43be2fb0da4e05e98",
+      "action_sheet_rect_xywh": [
+        216,
+        72,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        720,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        16,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            45,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": [
+            20,
+            46
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": true,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "395a5a02184884fdfea430f97873b5c491b374ea3328b1c43e6d8aa70a0ea79c",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_right_01.png",
+      "action": "attack_one",
+      "direction": "right",
+      "frame": 1,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        164,
+        1132,
+        233,
+        436
+      ],
+      "source_scale": 0.1382488479262673,
+      "source_normalized_size": [
+        32,
+        60
+      ],
+      "placement_xy": [
+        18,
+        4
+      ],
+      "sha256": "8cbc83e4e97f343bc07336a74ee1aca7d04a47a942152357c5b4b93a6c182f61",
+      "action_sheet_rect_xywh": [
+        0,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        0,
+        792,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        18,
+        4,
+        32,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            31,
+            26
+          ],
+          "angle_deg": -45,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "35ac8d960508f53f9bb90f453c5a91475a222f330eabbcb774080d8f2739ec27",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_right_02.png",
+      "action": "attack_one",
+      "direction": "right",
+      "frame": 2,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        705,
+        1137,
+        263,
+        431
+      ],
+      "source_scale": 0.1382488479262673,
+      "source_normalized_size": [
+        36,
+        60
+      ],
+      "placement_xy": [
+        17,
+        4
+      ],
+      "sha256": "a3dbc9dce2395dd6142de0e25806591e1bd3e4b4b33e06b22a66c3adfc2e2da8",
+      "action_sheet_rect_xywh": [
+        72,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        72,
+        792,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        17,
+        4,
+        36,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            48,
+            34
+          ],
+          "angle_deg": 0,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "4e8170b0ccff367abd3faac2f9d4f01bc416ee3b9ffb3b8fa0235cb1a14436f8",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_right_03.png",
+      "action": "attack_one",
+      "direction": "right",
+      "frame": 3,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1231,
+        1136,
+        239,
+        432
+      ],
+      "source_scale": 0.1382488479262673,
+      "source_normalized_size": [
+        33,
+        60
+      ],
+      "placement_xy": [
+        15,
+        4
+      ],
+      "sha256": "25c957d3f8ee1126fdd4738d95af00ae29a14ed0b4cbc83cea12859310bc157a",
+      "action_sheet_rect_xywh": [
+        144,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        144,
+        792,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        15,
+        4,
+        33,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            43,
+            47
+          ],
+          "angle_deg": 50,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "e84967875f6998775db744db9841a6b44fce6fc1486a5d6cdb62aee0101a408b",
+      "original_exact": false
+    },
+    {
+      "file": "sprites/c01/teo/attack_one_right_04.png",
+      "action": "attack_one",
+      "direction": "right",
+      "frame": 4,
+      "size": [
+        64,
+        64
+      ],
+      "foot": [
+        32,
+        63
+      ],
+      "source_cell_crop_xywh": [
+        1798,
+        1132,
+        227,
+        436
+      ],
+      "source_scale": 0.1382488479262673,
+      "source_normalized_size": [
+        31,
+        60
+      ],
+      "placement_xy": [
+        16,
+        4
+      ],
+      "sha256": "4a18470542b30d6bd04f1f47ba05dc15013f2d0b58d7152960b30b800b0eb853",
+      "action_sheet_rect_xywh": [
+        216,
+        144,
+        64,
+        64
+      ],
+      "sheet_file": "sheets/c01_teo.png",
+      "sheet_rect_xywh": [
+        216,
+        792,
+        64,
+        64
+      ],
+      "fps": 9,
+      "loop": false,
+      "frame_count": 4,
+      "bbox_xywh": [
+        16,
+        4,
+        31,
+        60
+      ],
+      "anchors": {
+        "hand_main": {
+          "xy": [
+            36,
+            48
+          ],
+          "angle_deg": 90,
+          "visible": true,
+          "method": "visual_seed_snapped_to_existing_warm_skin_pixel",
+          "confidence": "initial_visual_estimate_engine_unverified"
+        },
+        "hand_off": {
+          "xy": null,
+          "angle_deg": null,
+          "visible": false,
+          "note": "가려진 손: 관측 기준점 미기록"
+        },
+        "head": {
+          "xy": [
+            32,
+            4
+          ],
+          "visible": true,
+          "method": "top_of_head_initial_center_axis"
+        },
+        "back": {
+          "xy": [
+            32,
+            41
+          ],
+          "visible": false,
+          "method": "structural_body_attachment_initial_estimate"
+        },
+        "foot": [
+          32,
+          63
+        ],
+        "status": "visual_initial_placement_engine_unverified"
+      },
+      "pixel_sha256": "dd4545a4bb0ea430b1bfc25d5e8d2972ad27a0de7ffc9e9777efb52c3aaddcf7",
+      "original_exact": false
+    }
+  ],
+  "game_check": {
+    "background": "v0.8 sheets/73_하슬_v08_조합예시.png, actor-free world",
+    "camera_rect_xywh": [
+      0,
+      0,
+      960,
+      540
+    ],
+    "scale": 2,
+    "resampling": "NEAREST",
+    "actors": [
+      {
+        "label": "original_teo",
+        "file": "sprites/c01/teo/idle_down_01.png",
+        "foot_world": [
+          80,
+          300
+        ]
+      },
+      {
+        "label": "idle",
+        "file": "sprites/c01/teo/idle_down_02.png",
+        "foot_world": [
+          240,
+          300
+        ]
+      },
+      {
+        "label": "walk",
+        "file": "sprites/c01/teo/walk_up_04.png",
+        "foot_world": [
+          480,
+          300
+        ]
+      },
+      {
+        "label": "run",
+        "file": "sprites/c01/teo/run_right_04.png",
+        "foot_world": [
+          640,
+          300
+        ]
+      },
+      {
+        "label": "attack_one",
+        "file": "sprites/c01/teo/attack_one_down_02.png",
+        "foot_world": [
+          800,
+          300
+        ]
+      }
+    ],
+    "shadow_blend": 0.35
+  },
+  "production_order": [
+    "idle",
+    "walk",
+    "run",
+    "attack_one"
+  ],
+  "godot_runtime_tested": false,
+  "identity_exact_all_pixels": false,
+  "limitations": [
+    "원본 idle_down_01은 바이트 그대로 보존. 새 방향과 새 몸동작 전체가 원본과 픽셀 단위로 완전히 같다는 뜻은 아님.",
+    "프레임별 손 좌표와 각도는 시각적 초기값이며 실제 무기·방패 부착 검증 전. 가려진 손은 null.",
+    "충돌·Y정렬·애니메이션 전환·실제 이동을 Godot에서 실행 검증하지 않음.",
+    "다른 동작·lantern·crouch·갑옷·다른 캐릭터팩은 이번 ZIP에 없음."
+  ]
+}

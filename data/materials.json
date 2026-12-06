@@ -1,0 +1,165 @@
+{
+  "items": [
+    {
+      "id": "coin_silver",
+      "name_ko": "은화",
+      "weight": 0.0,
+      "note_ko": "돈 (동화 10). 신이 내린 금속이라 정화의 힘이 있어 은합금의 재료도 된다"
+    },
+    {
+      "id": "coin_copper",
+      "name_ko": "동화",
+      "weight": 0.0,
+      "note_ko": "장보기 돈. 은화 1 = 동화 10. 재료는 되지 않는다"
+    },
+    {
+      "id": "plank",
+      "name_ko": "나무 판자",
+      "weight": 0.8,
+      "note_ko": "부서진 울타리·문·통에서 G로. 나무 방패·판자 갑옷 재료",
+      "value": 1
+    },
+    {
+      "id": "beast_hide",
+      "name_ko": "짐승 가죽",
+      "weight": 0.5,
+      "note_ko": "들개 등 짐승에게서. 나무+가죽 방패·가죽 갑옷 고치기 재료",
+      "value": 5
+    },
+    {
+      "id": "boar_hide",
+      "name_ko": "멧돼지 가죽",
+      "weight": 0.8,
+      "note_ko": "변이 멧돼지에게서. 멧돼지 가죽 갑옷 재료 (3장)",
+      "value": 10
+    },
+    {
+      "id": "wolf_hide",
+      "name_ko": "늑대 가죽",
+      "weight": 0.6,
+      "note_ko": "늑대(보통·변이)에게서. 늑대 가죽 갑옷 재료 (4장)",
+      "value": 15
+    },
+    {
+      "id": "mutant_hide",
+      "name_ko": "변이 짐승의 질긴 가죽",
+      "weight": 0.7,
+      "note_ko": "4부 이후 변이 짐승에게서 드물게. 보랏빛. 변이 짐승 가죽 갑옷 재료 (4장)",
+      "value": 30
+    },
+    {
+      "id": "iron_scrap",
+      "name_ko": "쇳조각",
+      "weight": 0.5,
+      "note_ko": "부러진 무기를 분해해서 얻는다"
+    },
+    {
+      "id": "hilt",
+      "name_ko": "칼자루",
+      "weight": 0.3,
+      "note_ko": "무기 만들 때 더하면 공격력 +1"
+    },
+    {
+      "id": "leather_strap",
+      "name_ko": "가죽끈",
+      "weight": 0.1,
+      "note_ko": "풀무 고치기, 방패·갑옷 만들기. 변이 짐승 가죽에서도",
+      "price": 5
+    },
+    {
+      "id": "gem",
+      "name_ko": "보석",
+      "weight": 0.05,
+      "note_ko": "무기 만들 때 더하면 공격력 +2, 또는 상점에 판다",
+      "value": 100
+    },
+    {
+      "id": "iron_ingot",
+      "name_ko": "쇳덩이",
+      "weight": 1.0,
+      "note_ko": "대장간에서 녹여 만든다. 강철·은합금의 바탕",
+      "value": 30
+    },
+    {
+      "id": "mithril_shard",
+      "name_ko": "미스릴 조각",
+      "weight": 0.2,
+      "note_ko": "직속 부하·보스·던전에서 드물게. 모아서 옛 광산 용광로에서"
+    },
+    {
+      "id": "holy_water",
+      "name_ko": "성수",
+      "weight": 0.5,
+      "note_ko": "교회 성수반, 사제, 퀘스트. 강철·미스릴 담금질. 교회 헌금 5은화",
+      "price": 50
+    },
+    {
+      "id": "firewood",
+      "name_ko": "장작",
+      "weight": 1.0,
+      "note_ko": "모닥불, 대장간 화로",
+      "price": 2
+    },
+    {
+      "id": "charcoal",
+      "name_ko": "숯",
+      "weight": 0.5,
+      "note_ko": "대장간 화로 (장작 3개와 같다)",
+      "price": 5
+    },
+    {
+      "id": "torch",
+      "name_ko": "횃불",
+      "weight": 0.5,
+      "slot": "light",
+      "note_ko": "빛 칸에 단다. 시야 5m 컬러. 약 8분 탄다. 장작 1 + 천 1로 만들거나 상점에서",
+      "price": 3
+    },
+    {
+      "id": "lantern",
+      "name_ko": "등불",
+      "weight": 1.0,
+      "slot": "light",
+      "note_ko": "3부부터 상점. 기름 한 병에 약 15분. 시야 7m 컬러",
+      "price": 40
+    },
+    {
+      "id": "miner_lamp",
+      "name_ko": "광부의 등잔",
+      "weight": 0.6,
+      "slot": "light",
+      "note_ko": "12장 서브 퀘스트(S17) 보상. 불빛을 가려 망자를 덜 부른다. 시야 6m 컬러",
+      "value": 0
+    },
+    {
+      "id": "lamp_oil",
+      "name_ko": "등잔 기름",
+      "weight": 0.3,
+      "note_ko": "등불·등잔 약 15분",
+      "price": 5
+    },
+    {
+      "id": "cloth",
+      "name_ko": "천",
+      "weight": 0.1,
+      "note_ko": "횃불 재료",
+      "price": 1
+    },
+    {
+      "id": "herb_cure",
+      "name_ko": "해독 약초",
+      "weight": 0.1,
+      "note_ko": "물린 동료의 보라 상처를 치료한다",
+      "price": 20
+    }
+  ],
+  "rare_holy": [
+    {
+      "id": "cross_necklace",
+      "name_ko": "십자가 목걸이",
+      "weight": 0.1,
+      "holy_power_to_weapon": 0.3,
+      "note_ko": "장신구 칸에 차면 손에 든 성물이 아닌 무기에 신성력 0.3을 빌려준다 (성물 무기가 더 세면 그쪽을 쓴다). accessories.json에도 있다"
+    }
+  ]
+}

@@ -1,0 +1,4244 @@
+{
+  "png_count": 385,
+  "sheet_count": 14,
+  "sprite_count": 371,
+  "all_foreground_preserved": true,
+  "all_dimensions_preserved": true,
+  "files": [
+    {
+      "file": "sheets/01_하슬_땅타일.png",
+      "size": [
+        512,
+        320
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 127252,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/02_하슬_건물_분리지붕.png",
+      "size": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1051512,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/03_하슬_파손_상태변화.png",
+      "size": [
+        512,
+        576
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 216578,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/04_공통_소품.png",
+      "size": [
+        576,
+        384
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 204028,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/05_경계_울타리.png",
+      "size": [
+        864,
+        640
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 520601,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/06_자연물_절벽.png",
+      "size": [
+        768,
+        640
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 444691,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/07_물_물가_다리.png",
+      "size": [
+        512,
+        384
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 149173,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/08_13장_안개늪.png",
+      "size": [
+        576,
+        512
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 274501,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/09_7장_어두운숲.png",
+      "size": [
+        1024,
+        384
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 365613,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/10_리벤_왕성_도시.png",
+      "size": [
+        1024,
+        1600
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1352708,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/11_동굴_광산_지하묘지.png",
+      "size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 510943,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/12_01_하슬_땅타일_밤.png",
+      "size": [
+        512,
+        320
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 127252,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/12_02_하슬_건물_분리지붕_밤.png",
+      "size": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1051512,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sheets/12_03_하슬_파손_상태변화_밤.png",
+      "size": [
+        512,
+        576
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 216578,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/001.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 25,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/002.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 26,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/003.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 21,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/004.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 18,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/005.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/006.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/007.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/008.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/009.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/010.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/011.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/012.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/013.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/014.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/015.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/016.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/017.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/018.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/019.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/020.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/021.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/022.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/023.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/024.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/025.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/026.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/027.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/028.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/029.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 30,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/030.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/031.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/032.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/033.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/034.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/035.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/01/036.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/001.png",
+      "size": [
+        192,
+        256
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 20397,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/002.png",
+      "size": [
+        160,
+        192
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 11389,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/003.png",
+      "size": [
+        224,
+        288
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 21951,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/004.png",
+      "size": [
+        192,
+        224
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 14525,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/005.png",
+      "size": [
+        192,
+        256
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 33938,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/006.png",
+      "size": [
+        160,
+        192
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 20746,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/007.png",
+      "size": [
+        224,
+        288
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 47655,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/008.png",
+      "size": [
+        192,
+        224
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 28945,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/009.png",
+      "size": [
+        128,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 8026,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/010.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 11230,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/011.png",
+      "size": [
+        128,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 8535,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/012.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 9772,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/013.png",
+      "size": [
+        128,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 14066,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/014.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 17398,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/015.png",
+      "size": [
+        128,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 14106,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/02/016.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 17217,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/03/001.png",
+      "size": [
+        160,
+        128
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 12527,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/03/002.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 12519,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/03/003.png",
+      "size": [
+        224,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 17010,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/03/004.png",
+      "size": [
+        224,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 19157,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/03/005.png",
+      "size": [
+        192,
+        128
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 11792,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/03/006.png",
+      "size": [
+        160,
+        128
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 11477,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/001.png",
+      "size": [
+        32,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1050,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/002.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 388,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/003.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 126,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/004.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 459,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/005.png",
+      "size": [
+        64,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1455,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/006.png",
+      "size": [
+        32,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1406,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/007.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 440,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/008.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 366,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/009.png",
+      "size": [
+        32,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1321,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/010.png",
+      "size": [
+        64,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1473,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/011.png",
+      "size": [
+        32,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1614,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/012.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 344,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/013.png",
+      "size": [
+        64,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 471,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/014.png",
+      "size": [
+        64,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 692,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/015.png",
+      "size": [
+        32,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1288,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/016.png",
+      "size": [
+        32,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1524,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/017.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 363,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/018.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 349,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/019.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 426,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/020.png",
+      "size": [
+        32,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 776,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/021.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 710,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/022.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 589,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/023.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 754,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/04/024.png",
+      "size": [
+        32,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1324,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/001.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 208,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/002.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 19,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/003.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 339,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/004.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 329,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/005.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 325,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/006.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 352,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/007.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 322,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/008.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 285,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/009.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 149,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/010.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 133,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/011.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 152,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/012.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 296,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/013.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 326,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/014.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 346,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/015.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 341,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/016.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 234,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/017.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 269,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/018.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 204,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/019.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 210,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/020.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 259,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/021.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 378,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/022.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 381,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/023.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 404,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/024.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 431,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/025.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 275,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/026.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 290,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/027.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 278,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/028.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 88,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/029.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 132,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/030.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 238,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/031.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 249,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/032.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 328,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/033.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 308,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/034.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 212,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/035.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 203,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/036.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 149,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/05/037.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1207,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/001.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 3300,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/002.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 3092,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/003.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 4750,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/004.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 3297,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/005.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 4397,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/006.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 4271,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/007.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 4679,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/008.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 4768,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/009.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 3505,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/010.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 3335,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/011.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 5123,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/012.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 3487,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/013.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 328,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/014.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 497,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/015.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 397,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/016.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 474,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/017.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 487,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/018.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 319,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/019.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1527,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/020.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 435,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/021.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 443,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/022.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 466,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/023.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 72,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/024.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 73,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/025.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 200,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/026.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 223,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/027.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 258,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/028.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 271,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/029.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 330,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/030.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 300,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/031.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 234,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/032.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 232,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/033.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 281,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/034.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 278,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/035.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 159,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/036.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 158,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/037.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 71,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/06/038.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 78,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/001.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/002.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/003.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 11,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/004.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/005.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/006.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 460,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/007.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 473,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/008.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 468,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/009.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/010.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/011.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/012.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/013.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 29,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/014.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 32,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/015.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/016.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/017.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/018.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/019.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/020.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/021.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/022.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/023.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/024.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/025.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/026.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/027.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/028.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 2,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/029.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/030.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/031.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/032.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/033.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/034.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 57,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/035.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/036.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/037.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/038.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/039.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/040.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 12,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/041.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/042.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/043.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 16,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/044.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/045.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/046.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/047.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/07/048.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/001.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 60,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/002.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 62,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/003.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 442,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/004.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 109,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/005.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 85,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/006.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 66,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/007.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 50,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/008.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 118,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/009.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 120,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/010.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 114,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/011.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 137,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/012.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 286,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/013.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 263,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/014.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 582,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/015.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 365,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/016.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 4452,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/017.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 4475,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/018.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 3604,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/019.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 482,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/020.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 574,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/021.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 508,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/08/022.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 523,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/001.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/002.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/003.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/004.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/005.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 5,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/006.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/007.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/008.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/009.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/010.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/011.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/012.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/013.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/014.png",
+      "size": [
+        96,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1516,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/015.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 456,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/016.png",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 4579,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/017.png",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 4429,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/018.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1870,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/09/019.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 502,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/001.png",
+      "size": [
+        192,
+        288
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 12405,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/002.png",
+      "size": [
+        192,
+        288
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 20777,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/003.png",
+      "size": [
+        192,
+        288
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 18208,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/004.png",
+      "size": [
+        192,
+        288
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 24079,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/005.png",
+      "size": [
+        192,
+        288
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 29582,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/006.png",
+      "size": [
+        192,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 10934,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/007.png",
+      "size": [
+        224,
+        224
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 14671,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/008.png",
+      "size": [
+        224,
+        224
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 12419,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/009.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/010.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/011.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/012.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/013.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/014.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/015.png",
+      "size": [
+        32,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 923,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/016.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 3492,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/017.png",
+      "size": [
+        96,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 2730,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/018.png",
+      "size": [
+        96,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 2716,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/10/019.png",
+      "size": [
+        96,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 2716,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/001.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 46,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/002.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 174,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/003.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 184,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/004.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 72,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/005.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 2,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/006.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 10,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/007.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 8,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/008.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 5,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/009.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1765,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/010.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1252,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/011.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 557,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/012.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 610,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/013.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 295,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/014.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 80,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/015.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 27,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/016.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/017.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/018.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 23,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/019.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/020.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 3765,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/021.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 2964,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/022.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 3386,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/023.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/024.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 87,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/025.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/026.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 23,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/027.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/028.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 22,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/029.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 888,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/030.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 570,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/031.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1536,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/032.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/033.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 27,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/034.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 140,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/035.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 137,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/036.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 29,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/037.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/038.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/039.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 8,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/040.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/041.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 2536,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/042.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 421,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/043.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 4729,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/044.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 4101,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/045.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1864,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/046.png",
+      "size": [
+        64,
+        96
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 360,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/047.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/11/048.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/001.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 25,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/002.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 26,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/003.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 21,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/004.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 18,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/005.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/006.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/007.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/008.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/009.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/010.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/011.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/012.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/013.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/014.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/015.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/016.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/017.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/018.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/019.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/020.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/021.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 31,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/022.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/023.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/024.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/025.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/026.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/027.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/028.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/029.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 30,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/030.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/031.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/032.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/033.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/034.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/035.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_01/036.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 0,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/001.png",
+      "size": [
+        192,
+        256
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 20397,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/002.png",
+      "size": [
+        160,
+        192
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 11389,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/003.png",
+      "size": [
+        224,
+        288
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 21951,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/004.png",
+      "size": [
+        192,
+        224
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 14525,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/005.png",
+      "size": [
+        192,
+        256
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 33938,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/006.png",
+      "size": [
+        160,
+        192
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 20746,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/007.png",
+      "size": [
+        224,
+        288
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 47655,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/008.png",
+      "size": [
+        192,
+        224
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 28945,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/009.png",
+      "size": [
+        128,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 8026,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/010.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 11230,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/011.png",
+      "size": [
+        128,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 8535,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/012.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 9772,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/013.png",
+      "size": [
+        128,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 14066,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/014.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 17398,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/015.png",
+      "size": [
+        128,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 14106,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_02/016.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 17217,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_03/001.png",
+      "size": [
+        160,
+        128
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 12527,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_03/002.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 12519,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_03/003.png",
+      "size": [
+        224,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 17010,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_03/004.png",
+      "size": [
+        224,
+        160
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 19157,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_03/005.png",
+      "size": [
+        192,
+        128
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 11792,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    },
+    {
+      "file": "sprites/12_03/006.png",
+      "size": [
+        160,
+        128
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 11477,
+      "foreground_rgb_unchanged": true,
+      "dimensions_unchanged": true
+    }
+  ]
+}

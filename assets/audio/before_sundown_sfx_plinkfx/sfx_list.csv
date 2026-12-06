@@ -1,0 +1,197 @@
+﻿파일,게임에서 쓰는 곳,판정,plinkfx 원본
+ui/sfx_ui_select.wav,메뉴 커서 이동,사용,sounds/ui/select.wav
+ui/sfx_ui_select_soft.wav,목록 넘기기(가볍게),사용,sounds/ui/select-soft.wav
+ui/sfx_ui_confirm.wav,결정,사용,sounds/ui/confirm.wav
+ui/sfx_ui_cancel.wav,취소·뒤로,사용,sounds/ui/cancel.wav
+ui/sfx_ui_click.wav,버튼 클릭,사용,sounds/ui/click.wav
+ui/sfx_ui_hover.wav,마우스 올림,사용,sounds/ui/hover.wav
+ui/sfx_ui_menu_open.wav,메뉴 열기(가방·장비·일지),사용,sounds/ui/menu-open.wav
+ui/sfx_ui_menu_close.wav,메뉴 닫기,사용,sounds/ui/menu-close.wav
+ui/sfx_ui_page_turn.wav,일지·편지·도감 넘기기,사용,sounds/ui/page-turn.wav
+ui/sfx_ui_error.wav,할 수 없는 행동,사용,sounds/ui/error.wav
+ui/sfx_ui_deny.wav,구매 불가·잠김,사용,sounds/ui/deny.wav
+ui/sfx_ui_notify.wav,알림(NEW 표시),사용,sounds/ui/notify.wav
+ui/sfx_ui_toggle_on.wav,설정 켜기,사용,sounds/ui/toggle-on.wav
+ui/sfx_ui_toggle_off.wav,설정 끄기,사용,sounds/ui/toggle-off.wav
+ui/sfx_ui_text_blip.wav,대화 글자 출력,후보,sounds/ui/type.wav
+ui/sfx_ui_drag.wav,아이템 집기(가방),사용,sounds/ui/drag-start.wav
+ui/sfx_ui_drop.wav,아이템 놓기(가방),사용,sounds/ui/drop.wav
+ui/sfx_ui_discard.wav,아이템 버리기,사용,sounds/ui/trash.wav
+ui/sfx_ui_success.wav,제작·의뢰 완료,사용,sounds/ui/success.wav
+jingle/sfx_quest_new.wav,새 퀘스트,사용,sounds/alert/quest-new.wav
+jingle/sfx_quest_complete.wav,퀘스트 완료,사용,sounds/jingle/level-complete.wav
+jingle/sfx_save.wav,저장(모닥불·쉼터),사용,sounds/jingle/checkpoint.wav
+jingle/sfx_secret_found.wav,숨은 물건·편지 발견,사용,sounds/jingle/secret-found.wav
+jingle/sfx_bestiary_new.wav,도감 새 항목,후보,sounds/jingle/achievement.wav
+jingle/sfx_game_over.wav,게임 오버,후보,sounds/jingle/game-over.wav
+jingle/sfx_boss_intro.wav,보스 등장,후보,sounds/jingle/boss-intro.wav
+jingle/sfx_boss_defeated.wav,보스 처치,후보,sounds/jingle/victory.wav
+alert/sfx_low_health.wav,체력 낮음 경고,사용,sounds/alert/low-health.wav
+alert/sfx_heartbeat.wav,숨 참기·수색 버티기 긴장,사용,sounds/alert/heartbeat.wav
+alert/sfx_warning.wav,해 질 녘 경고,후보,sounds/alert/warning.wav
+alert/sfx_puzzle_correct.wav,별자리판·문양 맞춤(17·5장),사용,sounds/alert/ding-correct.wav
+alert/sfx_puzzle_wrong.wav,퍼즐 틀림,사용,sounds/alert/buzzer-wrong.wav
+pickup/sfx_pickup_item.wav,물건 줍기,사용,sounds/pickup/pickup-item.wav
+pickup/sfx_pickup_soft.wav,약초·작은 물건 줍기,사용,sounds/pickup/pickup-soft.wav
+pickup/sfx_coin.wav,은화 1개,사용,sounds/pickup/coin.wav
+pickup/sfx_coin_bag.wav,은화 여러 개,사용,sounds/pickup/coin-bag.wav
+pickup/sfx_key.wav,열쇠 얻음,사용,sounds/pickup/key.wav
+pickup/sfx_eat.wav,음식 먹기,사용,sounds/pickup/eat.wav
+pickup/sfx_drink.wav,물약·성수 마시기,사용,sounds/pickup/potion-drink.wav
+pickup/sfx_equip.wav,장비 착용,사용,sounds/pickup/equip.wav
+pickup/sfx_loot_rare.wav,미스릴·고급 장비 획득,사용,sounds/pickup/loot-rare.wav
+pickup/sfx_xp.wav,경험치,후보,sounds/pickup/xp-orb.wav
+growth/sfx_level_up.wav,레벨 업,사용,sounds/powerup/level-up.wav
+growth/sfx_heal.wav,회복(핍 치료·쉼터),사용,sounds/powerup/heal.wav
+growth/sfx_skill_unlock.wav,기술 배움,사용,sounds/powerup/unlock.wav
+growth/sfx_buff_on.wav,기도·보호 시작,후보,sounds/powerup/shield-on.wav
+growth/sfx_buff_off.wav,보호 끝,후보,sounds/powerup/shield-off.wav
+object/sfx_chest_open.wav,상자 열기,사용,sounds/mechanic/chest-open.wav
+object/sfx_door_open.wav,문 열기,임시,sounds/mechanic/door-open.wav
+object/sfx_door_close.wav,문 닫기,임시,sounds/mechanic/door-close.wav
+object/sfx_door_heavy.wav,성문·쇠문,임시,sounds/mechanic/door-heavy.wav
+object/sfx_lock_open.wav,자물쇠 풀림,사용,sounds/mechanic/lock-open.wav
+object/sfx_locked.wav,잠긴 문,사용,sounds/mechanic/locked.wav
+object/sfx_lever.wav,수문·장치 손잡이(9·12장),사용,sounds/mechanic/lever.wav
+object/sfx_crate_break.wav,상자 부서짐,임시,sounds/world/crate-break.wav
+object/sfx_pot_break.wav,항아리 깨짐,임시,sounds/world/pot-break.wav
+object/sfx_glass_break.wav,거울·유리 깨짐,임시,sounds/world/glass-break.wav
+object/sfx_rock_crumble.wav,낙석·무너짐(10·12장),임시,sounds/world/rock-crumble.wav
+object/sfx_metal_clang.wav,대장간 망치·쇠 부딪힘,임시,sounds/world/metal-clang.wav
+object/sfx_fire_crackle.wav,모닥불·화덕(반복),임시,sounds/world/fire-crackle.wav
+object/sfx_ignite.wav,등불·화로 켜기,사용,sounds/world/ignite.wav
+object/sfx_thud.wav,무거운 것 떨어짐,임시,sounds/world/thud.wav
+object/sfx_water_drop.wav,동굴 물방울,임시,sounds/world/water-drop.wav
+object/sfx_splash.wav,물에 빠짐·물웅덩이,임시,sounds/world/splash.wav
+object/sfx_bubble.wav,늪 거품(13장),후보,sounds/world/bubble.wav
+footstep/sfx_step_grass.wav,풀밭,임시,sounds/footstep/step-grass.wav
+footstep/sfx_step_gravel.wav,자갈길,임시,sounds/footstep/step-gravel.wav
+footstep/sfx_step_stone.wav,돌바닥·성채,임시,sounds/footstep/step-stone.wav
+footstep/sfx_step_wood.wav,나무 바닥·다리,임시,sounds/footstep/step-wood.wav
+footstep/sfx_step_water.wav,얕은 물·늪,임시,sounds/footstep/step-water.wav
+footstep/sfx_step_mud.wav,진흙,임시,sounds/footstep/step-mud.wav
+footstep/sfx_step_dirt.wav,흙길(모래 소리로 대신),임시,sounds/footstep/step-sand.wav
+footstep/sfx_step_metal.wav,철판 바닥(12장),임시,sounds/footstep/step-metal.wav
+footstep/sfx_step_heavy.wav,보스·거대 망자 발소리,임시,sounds/footstep/step-heavy.wav
+combat/sfx_swing.wav,휘두르기(한손),임시,sounds/world/swing.wav
+combat/sfx_swing_heavy.wav,휘두르기(양손),임시,sounds/world/whoosh.wav
+combat/sfx_throw.wav,던지기,임시,sounds/world/toss.wav
+combat/sfx_roll.wav,구르기,후보,sounds/world/dash.wav
+combat/sfx_sword_draw.wav,칼 뽑기,임시,sounds/hit/sword-draw.wav
+combat/sfx_hit_blade.wav,칼날 명중,임시,sounds/hit/sword-hit.wav
+combat/sfx_parry.wav,받아치기·칼 부딪힘,임시,sounds/hit/sword-clash.wav
+combat/sfx_block.wav,방패 막기,임시,sounds/hit/block.wav
+combat/sfx_hit_light.wav,가벼운 타격,임시,sounds/hit/hit-light.wav
+combat/sfx_hit_heavy.wav,무거운 타격(망치·도끼),임시,sounds/hit/hit-heavy.wav
+combat/sfx_hit_stab.wav,찌르기(핍 단검),임시,sounds/hit/stab.wav
+combat/sfx_hit_crit.wav,치명타,후보,sounds/hit/crit.wav
+combat/sfx_player_hurt.wav,테오 맞음,임시,sounds/hit/hurt.wav
+combat/sfx_body_fall.wav,쓰러짐,임시,sounds/hit/body-fall.wav
+combat/sfx_enemy_hit.wav,적 맞음,임시,sounds/hit/enemy-hit.wav
+combat/sfx_enemy_die.wav,적 쓰러짐,임시,sounds/hit/enemy-die.wav
+combat/sfx_arrow_hit.wav,화살 명중,임시,sounds/hit/arrow-hit.wav
+combat/sfx_bow_shoot.wav,활 쏘기(산적 궁수),임시,sounds/shoot/bow-twang.wav
+combat/sfx_stomp.wav,보스 내려찍기,임시,sounds/hit/stomp.wav
+combat/sfx_kick.wav,발차기·방패 밀기,임시,sounds/hit/kick.wav
+combat/sfx_land_heavy.wav,보스 착지·도약 후,임시,sounds/jump/land-heavy.wav
+creature/sfx_undead_groan.wav,망자 신음,임시,sounds/creature/zombie-groan.wav
+creature/sfx_spirit_moan.wav,망령,임시,sounds/creature/ghost-moan.wav
+creature/sfx_creature_hurt.wav,짐승 맞음,임시,sounds/creature/creature-hurt.wav
+creature/sfx_creature_die.wav,짐승 쓰러짐,임시,sounds/creature/creature-die.wav
+creature/sfx_growl.wav,"들개·늑대 으르렁, 발리 경고",임시,sounds/creature/growl-small.wav
+creature/sfx_dog_bark.wav,발리 짖기,임시,sounds/creature/dog-bark.wav
+creature/sfx_cat_meow.wav,잉크,임시,sounds/creature/cat-meow.wav
+creature/sfx_bat_flap.wav,박쥐,임시,sounds/creature/bat-flap.wav
+creature/sfx_roar.wav,보스 포효,임시,sounds/creature/roar.wav
+creature/sfx_ooze.wav,늪 진흙덩이,임시,sounds/creature/slime-blob.wav
+creature/sfx_toad.wav,변이 두꺼비,임시,sounds/nature/frog-croak.wav
+creature/sfx_crow.wav,까마귀(대신),후보,sounds/creature/chirp.wav
+horror/sfx_chains.wav,그레이브 쇠사슬,임시,sounds/horror/chains-rattle.wav
+horror/sfx_dread_drone.wav,보라 장막·불길한 기운(반복),후보,sounds/horror/dread-drone.wav
+horror/sfx_whisper.wav,거울·칼렙의 속삭임,후보,sounds/horror/whisper.wav
+horror/sfx_horror_sting.wav,놀람 연출,후보,sounds/horror/horror-sting.wav
+horror/sfx_music_box.wav,회상·왕비 장면,후보,sounds/horror/music-box.wav
+magic/sfx_purify.wav,성수·기도로 망자를 쉬게 함,후보,sounds/magic/dispel.wav
+magic/sfx_veil.wav,보라 장막 생김,후보,sounds/magic/curse.wav
+magic/sfx_summon.wav,망자 소환(사제·칼렙),후보,sounds/magic/summon.wav
+magic/sfx_spell_cast.wav,주문(모르베인·사제),후보,sounds/magic/spell-cast.wav
+magic/sfx_sparkle.wav,반짝이는 물건,사용,sounds/magic/sparkle.wav
+magic/sfx_prayer_light.wav,기도의 빛,후보,sounds/magic/harp.wav
+magic/sfx_mirror.wav,거울 작동,후보,sounds/magic/portal.wav
+magic/sfx_fire_line.wav,검은 기사 불길,후보,sounds/magic/fireball.wav
+work/sfx_dig.wav,삽으로 파기(무덤),임시,sounds/farm/dig.wav
+work/sfx_axe_chop.wav,도끼질·장작,임시,sounds/farm/axe-chop.wav
+work/sfx_pickaxe.wav,곡괭이(12장),임시,sounds/farm/pickaxe-mine.wav
+work/sfx_tree_fall.wav,나무 쓰러짐,후보,sounds/farm/tree-fall.wav
+work/sfx_harvest.wav,약초 캐기,후보,sounds/farm/harvest.wav
+ambient/sfx_amb_birds.wav,낮 새소리,후보,sounds/nature/bird-chirp.wav
+ambient/sfx_leaf_rustle.wav,덤불 스침·숨기,임시,sounds/nature/leaf-rustle.wav
+ambient/sfx_amb_rain.wav,비(반복),후보,sounds/nature/rain-loop.wav
+ambient/sfx_thunder.wav,천둥,후보,sounds/nature/thunder-crack.wav
+ambient/sfx_thunder_far.wav,먼 천둥,후보,sounds/nature/thunder-far.wav
+ambient/sfx_amb_wind.wav,바람(반복),후보,sounds/nature/wind-loop.wav
+ambient/sfx_wind_gust.wav,돌풍,후보,sounds/world/wind.wav
+ambient/sfx_stone_drop.wav,돌 떨어짐,후보,sounds/nature/stone-drop.wav
+ambient/sfx_dive_splash.wav,물에 뛰어듦,후보,sounds/nature/dive-splash.wav
+combat/sfx_fuse.wav,화약 광부 심지(12장),임시,sounds/explosion/bomb-fuse.wav
+combat/sfx_explosion.wav,화약 광부 폭발,임시,sounds/explosion/explosion-small.wav
+combat/sfx_debris.wav,파편,후보,sounds/explosion/debris.wav
+vehicle/sfx_horse_walk.wav,역마차 말 걷는 발굽 (반복),후보,freesound 184949 mmacneil horse.wav
+vehicle/sfx_carriage_roll.wav,역마차 굴러가는 소리 (반복 재생),후보,freesound 363018 j_o_j horse-carriage-2-edited.mp3
+creature/sfx_dog_whine.wav,발리 다쳐서 물러나기·낑낑,후보,freesound 462660 Breviceps whining-dog.wav
+creature/sfx_ink_greet.wav,잉크: 인사할 때 (테오를 만나거나 쉼터로 돌아왔을 때),사용,freesound 674952 mpooman cat sounds SE501 (0.5~1.1초)
+creature/sfx_cat_02.wav,고양이 소리 후보 (용도 정할 것),후보,freesound 674952 mpooman cat sounds SE501 (4.4~5.2초)
+creature/sfx_cat_03.wav,고양이 소리 후보 (용도 정할 것),후보,freesound 674952 mpooman cat sounds SE501 (8.4~9.8초)
+creature/sfx_cat_04.wav,고양이 소리 후보 (용도 정할 것),후보,freesound 674952 mpooman cat sounds SE501 (12.5~13.7초)
+creature/sfx_ink_stretch.wav,잉크: 기지개 펼 때 (하품 동작과 함께),사용,freesound 674952 mpooman cat sounds SE501 (16.5~17.6초)
+creature/sfx_cat_06.wav,고양이 소리 후보 (용도 정할 것),후보,freesound 674952 mpooman cat sounds SE501 (22.7~24.2초)
+creature/sfx_cat_07.wav,고양이 소리 후보 (용도 정할 것),후보,freesound 674952 mpooman cat sounds SE501 (24.6~25.8초)
+creature/sfx_cat_08.wav,고양이 소리 후보 (용도 정할 것),후보,freesound 674952 mpooman cat sounds SE501 (31.1~32.6초)
+creature/sfx_cat_09.wav,고양이 소리 후보 (용도 정할 것),후보,freesound 674952 mpooman cat sounds SE501 (36.6~37.0초)
+creature/sfx_ink_purr.wav,잉크: 가르릉 (테오 곁에 앉을 때 ·  웅크려 잘 때 ·  10장 새벽),사용,freesound 674952 mpooman cat sounds SE501 (40.6~41.3초)
+creature/sfx_cat_11.wav,고양이 소리 후보 (용도 정할 것),후보,freesound 674952 mpooman cat sounds SE501 (45.1~46.1초)
+creature/sfx_cat_12.wav,고양이 소리 후보 (용도 정할 것),후보,freesound 674952 mpooman cat sounds SE501 (50.5~51.4초)
+creature/sfx_cat_13.wav,고양이 소리 후보 (용도 정할 것),후보,freesound 674952 mpooman cat sounds SE501 (51.9~52.8초)
+creature/sfx_cat_14.wav,고양이 소리 후보 (용도 정할 것),후보,freesound 674952 mpooman cat sounds SE501 (53.4~54.2초)
+object/sfx_door_01.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (1.6~3.6초)
+object/sfx_door_02.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (9.6~11.1초)
+object/sfx_door_03.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (15.8~18.1초)
+object/sfx_door_04.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (23.9~25.8초)
+object/sfx_door_05.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (31.4~33.6초)
+object/sfx_door_06.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (39.1~40.2초)
+object/sfx_door_07.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (43.8~44.8초)
+object/sfx_door_08.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (49.0~50.5초)
+object/sfx_door_09.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (55.1~56.2초)
+object/sfx_door_10.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (62.0~63.3초)
+object/sfx_door_11.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (64.9~65.9초)
+object/sfx_door_12.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (71.0~71.9초)
+object/sfx_door_13.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (76.0~77.3초)
+object/sfx_door_14.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (81.6~82.6초)
+object/sfx_door_15.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (89.2~91.0초)
+object/sfx_door_16.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (91.8~92.9초)
+object/sfx_door_17.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (97.2~98.6초)
+object/sfx_door_18.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (100.3~102.0초)
+object/sfx_door_19.wav,문 소리 후보 (용도 정할 것),후보,freesound 677431 mpooman door sounds SE507 (107.1~108.4초)
+creature/sfx_horse_depart.wav,역마차 말: 출발 전 소리,사용,freesound 681727 mpooman horse sounds SE515 (1.5~3.5초)
+creature/sfx_horse_02.wav,말 소리 후보 (용도 정할 것),후보,freesound 681727 mpooman horse sounds SE515 (5.5~8.2초)
+creature/sfx_horse_03.wav,말 소리 후보 (용도 정할 것),후보,freesound 681727 mpooman horse sounds SE515 (11.6~13.5초)
+creature/sfx_horse_snort.wav,역마차 말: 투레질 (대기 중 가끔 · 역참 울타리 안 말들),사용,freesound 681727 mpooman horse sounds SE515 (17.4~19.0초)
+creature/sfx_horse_05.wav,말 소리 후보 (용도 정할 것),후보,freesound 681727 mpooman horse sounds SE515 (23.7~25.4초)
+creature/sfx_horse_06.wav,말 소리 후보 (용도 정할 것),후보,freesound 681727 mpooman horse sounds SE515 (29.7~31.3초)
+creature/sfx_horse_07.wav,말 소리 후보 (용도 정할 것),후보,freesound 681727 mpooman horse sounds SE515 (35.5~36.3초)
+creature/sfx_horse_08.wav,말 소리 후보 (용도 정할 것),후보,freesound 681727 mpooman horse sounds SE515 (36.7~38.0초)
+creature/sfx_horse_09.wav,말 소리 후보 (용도 정할 것),후보,freesound 681727 mpooman horse sounds SE515 (43.4~44.5초)
+creature/sfx_horse_tired.wav,역마차 말: 도착하고 힘들어하는 소리 (땀 흘리는 대기 장면),사용,freesound 681727 mpooman horse sounds SE515 (49.4~50.7초)
+creature/sfx_horse_11.wav,말 소리 후보 (용도 정할 것),후보,freesound 681727 mpooman horse sounds SE515 (55.4~56.3초)
+creature/sfx_horse_12.wav,말 소리 후보 (용도 정할 것),후보,freesound 681727 mpooman horse sounds SE515 (61.4~62.4초)
+creature/sfx_ink_hiss.wav,잉크: 밤에 망자가 근처에 있을 때 하악질,사용,freesound 146963 zabuhailo cathisses1.wav
+creature/sfx_ink_meow.wav,잉크: 애교 부릴 때 야옹 + 짧게 "냥?" (멈춰서 테오를 돌아볼 때 ·  테오가 오래 멈춰 있을 때),사용,freesound 763906 countrygirls13 cat_meow.wav
+creature/sfx_ink_cry_tree_01.wav,잉크: 10장 나무 위에서 늑대에게 둘러싸여 우는 소리 (1),사용,freesound 518171 drummy angry_cats.flac (0.0~2.3초)
+creature/sfx_cat_angry_02.wav,화난 고양이 후보 (용도 정할 것),후보,freesound 518171 drummy angry_cats.flac (2.6~5.1초)
+creature/sfx_ink_cry_tree_02.wav,잉크: 10장 나무 위에서 늑대에게 둘러싸여 우는 소리 (2 ·  번갈아 재생),사용,freesound 518171 drummy angry_cats.flac (5.7~7.8초)
+creature/sfx_cat_angry_04.wav,화난 고양이 후보 (용도 정할 것),후보,freesound 518171 drummy angry_cats.flac (8.1~10.0초)
+creature/sfx_cat_angry_05.wav,화난 고양이 후보 (용도 정할 것),후보,freesound 518171 drummy angry_cats.flac (10.4~13.6초)
+creature/sfx_cat_angry_06.wav,화난 고양이 후보 (용도 정할 것),후보,freesound 518171 drummy angry_cats.flac (14.3~17.4초)
+creature/sfx_cat_angry_07.wav,화난 고양이 후보 (용도 정할 것),후보,freesound 518171 drummy angry_cats.flac (17.9~24.0초)
+creature/sfx_cat_angry_08.wav,화난 고양이 후보 (용도 정할 것),후보,freesound 518171 drummy angry_cats.flac (24.7~27.6초)
+creature/sfx_cat_angry_09.wav,화난 고양이 후보 (용도 정할 것),후보,freesound 518171 drummy angry_cats.flac (28.4~34.3초)

@@ -1,0 +1,299 @@
+{
+ "72_002": {
+  "name": "빵집",
+  "source": "sprites/72/002.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   98,
+   104,
+   23,
+   41
+  ]
+ },
+ "72_01_002": {
+  "name": "빵집",
+  "source": "sprites/72_01/002.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   98,
+   104,
+   23,
+   41
+  ]
+ },
+ "72_02_002": {
+  "name": "빵집",
+  "source": "sprites/72_02/002.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   98,
+   104,
+   23,
+   41
+  ]
+ },
+ "72_003": {
+  "name": "마을 교회",
+  "source": "sprites/72/003.png",
+  "double_door": true,
+  "door_rect_xywh": [
+   86,
+   165,
+   26,
+   44
+  ]
+ },
+ "72_01_003": {
+  "name": "마을 교회",
+  "source": "sprites/72_01/003.png",
+  "double_door": true,
+  "door_rect_xywh": [
+   86,
+   165,
+   26,
+   44
+  ]
+ },
+ "72_02_003": {
+  "name": "마을 교회",
+  "source": "sprites/72_02/003.png",
+  "double_door": true,
+  "door_rect_xywh": [
+   86,
+   165,
+   26,
+   44
+  ]
+ },
+ "72_004": {
+  "name": "이장 하몬의 집",
+  "source": "sprites/72/004.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   91,
+   148,
+   26,
+   31
+  ]
+ },
+ "72_01_004": {
+  "name": "이장 하몬의 집",
+  "source": "sprites/72_01/004.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   91,
+   148,
+   26,
+   31
+  ]
+ },
+ "72_02_004": {
+  "name": "이장 하몬의 집",
+  "source": "sprites/72_02/004.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   91,
+   148,
+   26,
+   31
+  ]
+ },
+ "72_005": {
+  "name": "너와 지붕 작은 집",
+  "source": "sprites/72/005.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   61,
+   86,
+   20,
+   33
+  ]
+ },
+ "72_01_005": {
+  "name": "너와 지붕 작은 집",
+  "source": "sprites/72_01/005.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   61,
+   86,
+   20,
+   33
+  ]
+ },
+ "72_02_005": {
+  "name": "너와 지붕 작은 집",
+  "source": "sprites/72_02/005.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   61,
+   86,
+   20,
+   33
+  ]
+ },
+ "72_006": {
+  "name": "붉은 기와 집",
+  "source": "sprites/72/006.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   64,
+   95,
+   19,
+   34
+  ]
+ },
+ "72_01_006": {
+  "name": "붉은 기와 집",
+  "source": "sprites/72_01/006.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   64,
+   95,
+   19,
+   34
+  ]
+ },
+ "72_02_006": {
+  "name": "붉은 기와 집",
+  "source": "sprites/72_02/006.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   64,
+   95,
+   19,
+   34
+  ]
+ },
+ "72_007": {
+  "name": "일반주택 초가집",
+  "source": "sprites/72/007.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   74,
+   94,
+   23,
+   35
+  ]
+ },
+ "72_01_007": {
+  "name": "일반주택 초가집",
+  "source": "sprites/72_01/007.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   74,
+   94,
+   23,
+   35
+  ]
+ },
+ "72_02_007": {
+  "name": "일반주택 초가집",
+  "source": "sprites/72_02/007.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   74,
+   94,
+   23,
+   35
+  ]
+ },
+ "72_008": {
+  "name": "테오의 집",
+  "source": "sprites/72/008.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   64,
+   99,
+   19,
+   33
+  ]
+ },
+ "72_01_008": {
+  "name": "테오의 집",
+  "source": "sprites/72_01/008.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   64,
+   99,
+   19,
+   33
+  ]
+ },
+ "72_02_008": {
+  "name": "테오의 집",
+  "source": "sprites/72_02/008.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   64,
+   99,
+   19,
+   33
+  ]
+ },
+ "67_001": {
+  "name": "하슬 기준집",
+  "source": "sprites/67/001.png",
+  "double_door": true,
+  "door_rect_xywh": [
+   70,
+   91,
+   28,
+   33
+  ]
+ },
+ "67_01_001": {
+  "name": "하슬 기준집",
+  "source": "sprites/67_01/001.png",
+  "double_door": true,
+  "door_rect_xywh": [
+   70,
+   91,
+   28,
+   33
+  ]
+ },
+ "10_001": {
+  "name": "도시 주택 A",
+  "source": "sprites/10/001.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   80,
+   232,
+   31,
+   44
+  ]
+ },
+ "10_002": {
+  "name": "도시 주택 B",
+  "source": "sprites/10/002.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   83,
+   234,
+   25,
+   43
+  ]
+ },
+ "10_003": {
+  "name": "도시 주택 C",
+  "source": "sprites/10/003.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   52,
+   236,
+   21,
+   39
+  ]
+ },
+ "10_004": {
+  "name": "선술집",
+  "source": "sprites/10/004.png",
+  "double_door": false,
+  "door_rect_xywh": [
+   76,
+   236,
+   23,
+   41
+  ]
+ }
+}

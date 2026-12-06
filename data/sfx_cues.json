@@ -1,0 +1,48 @@
+{
+  "note_ko": "효과음 사용법 (2026-12-06). 경로는 assets/audio/before_sundown_sfx_plinkfx/ 기준. 시간 단위 초. Godot에서는 이 표대로 AudioStreamPlayer를 켜고 끈다. 미리듣기: pack_tools/sfx_cue_preview.py <cue>",
+  "base_dir": "assets/audio/before_sundown_sfx_plinkfx",
+  "cues": {
+    "coach_depart": {
+      "ko": "역마차 출발 (탈 때). 말이 먼저 당기고 마차가 따라온다",
+      "trigger": "테오가 사다리를 다 올라 차체가 1px 출렁인 뒤",
+      "steps": [
+        {"sfx": "creature/sfx_horse_depart.wav", "at": 0.0},
+        {"sfx": "vehicle/sfx_horse_walk.wav", "at": 1.2, "loop": true, "fade_in": 0.3, "note_ko": "말이 움직이기 시작할 때 먼저"},
+        {"sfx": "vehicle/sfx_carriage_roll.wav", "at": 1.6, "loop": true, "fade_in": 0.5, "volume_db": -2, "note_ko": "말발굽보다 0.4초 늦게, 바퀴가 구르기 시작할 때"}
+      ],
+      "end": "마차가 화면 밖으로 나가며 두 반복음을 1.5초에 걸쳐 줄인다"
+    },
+    "coach_arrive": {
+      "ko": "역마차 도착 (내릴 때). 같이 들리다가 말발굽이 먼저 멈추고 마차 소리가 늦게 멈춘다",
+      "trigger": "마차가 화면 밖에서 들어오기 시작할 때",
+      "steps": [
+        {"sfx": "vehicle/sfx_horse_walk.wav", "at": 0.0, "loop": true, "fade_in": 1.5},
+        {"sfx": "vehicle/sfx_carriage_roll.wav", "at": 0.0, "loop": true, "fade_in": 1.5, "volume_db": -2}
+      ],
+      "on_stop": [
+        {"sfx": "vehicle/sfx_horse_walk.wav", "stop_after": 0.0, "fade_out": 0.3, "note_ko": "마차가 멈추는 순간 말발굽 먼저"},
+        {"sfx": "vehicle/sfx_carriage_roll.wav", "stop_after": 0.6, "fade_out": 0.5, "note_ko": "말발굽이 멈추고 0.6초 뒤 (0.4/0.6/0.8 중 선택, 사용자 확정 전 기본 0.6). 차체 1px 출렁과 맞춤"},
+        {"sfx": "creature/sfx_horse_tired.wav", "play_after": 1.5, "note_ko": "숨차며 땀 흘리는 대기 시작"}
+      ]
+    },
+    "horse_idle_snort": {
+      "ko": "대기 중 말 투레질 (역참 울타리 안 말, 출발 전 마차 말)",
+      "sfx": "creature/sfx_horse_snort.wav", "random_every": [5, 12], "volume_db": -4
+    },
+    "ink": {
+      "ko": "잉크 소리. 평소엔 조용하다",
+      "greet": {"sfx": "creature/sfx_ink_greet.wav", "when_ko": "테오를 만나거나 쉼터로 돌아왔을 때"},
+      "affection": {"sfx": "creature/sfx_ink_meow.wav", "when_ko": "애교 부릴 때"},
+      "question": {"sfx": "creature/sfx_ink_meow.wav", "pitch": 1.12, "when_ko": "짧게 \"냥?\": 멈춰서 테오를 돌아볼 때, 테오가 오래 멈춰 있을 때 (같은 파일, 음 높이만 올림)"},
+      "stretch": {"sfx": "creature/sfx_ink_stretch.wav", "when_ko": "기지개 (하품 동작과 함께)"},
+      "purr": {"sfx": "creature/sfx_ink_purr.wav", "loop": true, "when_ko": "테오 곁에 앉을 때, 웅크려 잘 때, 10장 새벽 (0.6초짜리라 반복)"},
+      "undead_near": {"sfx": "creature/sfx_ink_hiss.wav", "when_ko": "밤에 망자가 근처에 오면 몸을 낮추고 하악질. 위치는 알려 주지 않음", "cooldown": 15},
+      "tree_cry": {"sfx": ["creature/sfx_ink_cry_tree_01.wav", "creature/sfx_ink_cry_tree_02.wav"], "alternate": true, "random_every": [2, 4], "when_ko": "10장 나무 위에서 늑대에게 둘러싸였을 때, 두 소리를 번갈아"}
+    },
+    "barley": {
+      "hurt_back": {"sfx": "creature/sfx_dog_whine.wav", "when_ko": "발리 다쳐서 물러나기"},
+      "bark_charge": {"sfx": "creature/sfx_dog_bark.wav", "when_ko": "짖기 돌진의 짖는 순간 (충격표시와 함께)"},
+      "growl": {"sfx": "creature/sfx_growl.wav", "when_ko": "낮게 으르렁 (경고)"}
+    }
+  }
+}

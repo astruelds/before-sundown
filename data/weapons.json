@@ -1,0 +1,1280 @@
+{
+  "types": {
+    "sword_1h": {
+      "ko": "한손검",
+      "en": "Sword",
+      "hands": 1,
+      "cooldown": 0.45,
+      "dmg": 1.0,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "weight": 1.0,
+      "knockdown": 0.0,
+      "special": [],
+      "note_ko": "균형이 좋다. 방패와 함께 쓴다"
+    },
+    "axe_1h": {
+      "ko": "도끼",
+      "en": "Axe",
+      "hands": 1,
+      "cooldown": 0.6,
+      "dmg": 1.25,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "weight": 1.2,
+      "knockdown": 0.1,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "note_ko": "망자의 방패와 나무 문을 잘 부순다"
+    },
+    "mace": {
+      "ko": "메이스",
+      "en": "Mace",
+      "hands": 1,
+      "cooldown": 0.6,
+      "dmg": 1.1,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "weight": 1.3,
+      "knockdown": 0.2,
+      "special": [
+        "armor_pierce"
+      ],
+      "note_ko": "갑옷 입은 기사 망자에게 강하다"
+    },
+    "greatsword": {
+      "ko": "대검",
+      "en": "Greatsword",
+      "hands": 2,
+      "cooldown": 0.85,
+      "dmg": 1.4,
+      "range_m": 1.7,
+      "arc_deg": 160,
+      "weight": 2.0,
+      "knockdown": 0.2,
+      "special": [
+        "cleave"
+      ],
+      "note_ko": "넓게 베어 여러 마리를 한꺼번에 친다"
+    },
+    "greataxe": {
+      "ko": "양손도끼",
+      "en": "Great Axe",
+      "hands": 2,
+      "cooldown": 0.95,
+      "dmg": 1.8,
+      "range_m": 1.4,
+      "arc_deg": 80,
+      "weight": 2.2,
+      "knockdown": 0.3,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "note_ko": "한 마리를 크게 벤다"
+    },
+    "warhammer": {
+      "ko": "워해머",
+      "en": "Warhammer",
+      "hands": 2,
+      "cooldown": 1.15,
+      "dmg": 2.1,
+      "range_m": 1.3,
+      "arc_deg": 80,
+      "weight": 2.6,
+      "knockdown": 0.8,
+      "special": [
+        "armor_pierce"
+      ],
+      "note_ko": "가장 느리고 가장 강하다. 망자를 넘어뜨리고 판금도 뚫는다"
+    }
+  },
+  "materials": {
+    "farm": {
+      "tier": 0,
+      "ko": "농기구",
+      "base_dmg": 6,
+      "base_weight": 1.5,
+      "holy_power": 0.0,
+      "holy": false,
+      "value": 2
+    },
+    "bronze": {
+      "tier": 1,
+      "ko": "청동",
+      "base_dmg": 9,
+      "base_weight": 1.8,
+      "holy_power": 0.0,
+      "holy": false,
+      "value": 8
+    },
+    "rusted_iron": {
+      "tier": 2,
+      "ko": "녹슨 철",
+      "base_dmg": 11,
+      "base_weight": 1.7,
+      "holy_power": 0.0,
+      "holy": false,
+      "value": 10
+    },
+    "steel": {
+      "tier": 3,
+      "ko": "강철",
+      "base_dmg": 15,
+      "base_weight": 1.6,
+      "holy_power": 0.0,
+      "holy": false,
+      "value": 12
+    },
+    "holy_steel": {
+      "tier": 3,
+      "ko": "성수 강철",
+      "base_dmg": 18,
+      "base_weight": 1.6,
+      "holy_power": 0.6,
+      "holy": true,
+      "value": 26
+    },
+    "silver": {
+      "tier": 4,
+      "ko": "은합금",
+      "base_dmg": 18,
+      "base_weight": 1.5,
+      "holy_power": 1.0,
+      "holy": true,
+      "value": 40
+    },
+    "mithril": {
+      "tier": 5,
+      "ko": "미스릴",
+      "base_dmg": 24,
+      "base_weight": 1.0,
+      "holy_power": 1.3,
+      "holy": true,
+      "value": 0
+    },
+    "holy_mithril": {
+      "tier": 5,
+      "ko": "성수 미스릴",
+      "base_dmg": 26,
+      "base_weight": 1.0,
+      "holy_power": 1.6,
+      "holy": true,
+      "value": 0
+    }
+  },
+  "weapon_guard_block": 0.25,
+  "items": [
+    {
+      "id": "farm_sickle",
+      "name_ko": "낫",
+      "name_en": "Sickle",
+      "type": "sword_1h",
+      "material": "farm",
+      "tier": 0,
+      "hands": 1,
+      "damage": 6,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.5,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "start",
+        "loot"
+      ],
+      "price": 0,
+      "value": 10,
+      "unique": false
+    },
+    {
+      "id": "farm_hatchet",
+      "name_ko": "손도끼",
+      "name_en": "Hatchet",
+      "type": "axe_1h",
+      "material": "farm",
+      "tier": 0,
+      "hands": 1,
+      "damage": 8,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.1,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 1.8,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "start",
+        "loot"
+      ],
+      "price": 0,
+      "value": 10,
+      "unique": false
+    },
+    {
+      "id": "farm_pitchfork",
+      "name_ko": "쇠스랑",
+      "name_en": "Pitchfork",
+      "type": "greatsword",
+      "material": "farm",
+      "tier": 0,
+      "hands": 2,
+      "damage": 8,
+      "cooldown": 0.85,
+      "range_m": 1.7,
+      "arc_deg": 160,
+      "knockdown": 0.2,
+      "special": [
+        "cleave"
+      ],
+      "weight": 3.0,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot"
+      ],
+      "price": 0,
+      "value": 20,
+      "unique": false,
+      "note_ko": "양손 농기구. 길게 찌르듯 휘두른다"
+    },
+    {
+      "id": "bronze_sword_1h",
+      "name_ko": "청동검",
+      "name_en": "Bronze Sword",
+      "type": "sword_1h",
+      "material": "bronze",
+      "tier": 1,
+      "hands": 1,
+      "damage": 9,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.8,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot"
+      ],
+      "price": 0,
+      "value": 60,
+      "unique": false
+    },
+    {
+      "id": "bronze_axe_1h",
+      "name_ko": "청동 도끼",
+      "name_en": "Bronze Axe",
+      "type": "axe_1h",
+      "material": "bronze",
+      "tier": 1,
+      "hands": 1,
+      "damage": 11,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.1,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 2.2,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot"
+      ],
+      "price": 0,
+      "value": 50,
+      "unique": false
+    },
+    {
+      "id": "bronze_mace",
+      "name_ko": "청동 메이스",
+      "name_en": "Bronze Mace",
+      "type": "mace",
+      "material": "bronze",
+      "tier": 1,
+      "hands": 1,
+      "damage": 10,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.2,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 2.3,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot"
+      ],
+      "price": 0,
+      "value": 70,
+      "unique": false
+    },
+    {
+      "id": "rusted_iron_sword_1h",
+      "name_ko": "녹슨 철검",
+      "name_en": "Rusted Iron Sword",
+      "type": "sword_1h",
+      "material": "rusted_iron",
+      "tier": 2,
+      "hands": 1,
+      "damage": 11,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.7,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot"
+      ],
+      "price": 0,
+      "value": 80,
+      "unique": false
+    },
+    {
+      "id": "rusted_iron_axe_1h",
+      "name_ko": "녹슨 철 도끼",
+      "name_en": "Rusted Iron Axe",
+      "type": "axe_1h",
+      "material": "rusted_iron",
+      "tier": 2,
+      "hands": 1,
+      "damage": 14,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.1,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 2.0,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot"
+      ],
+      "price": 0,
+      "value": 70,
+      "unique": false
+    },
+    {
+      "id": "rusted_iron_mace",
+      "name_ko": "녹슨 철 메이스",
+      "name_en": "Rusted Iron Mace",
+      "type": "mace",
+      "material": "rusted_iron",
+      "tier": 2,
+      "hands": 1,
+      "damage": 12,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.2,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 2.2,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot"
+      ],
+      "price": 0,
+      "value": 90,
+      "unique": false
+    },
+    {
+      "id": "rusted_iron_greatsword",
+      "name_ko": "녹슨 철 대검",
+      "name_en": "Rusted Iron Greatsword",
+      "type": "greatsword",
+      "material": "rusted_iron",
+      "tier": 2,
+      "hands": 2,
+      "damage": 15,
+      "cooldown": 0.85,
+      "range_m": 1.7,
+      "arc_deg": 160,
+      "knockdown": 0.2,
+      "special": [
+        "cleave"
+      ],
+      "weight": 3.4,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot"
+      ],
+      "price": 0,
+      "value": 160,
+      "unique": false
+    },
+    {
+      "id": "rusted_iron_greataxe",
+      "name_ko": "녹슨 철 양손도끼",
+      "name_en": "Rusted Iron Great Axe",
+      "type": "greataxe",
+      "material": "rusted_iron",
+      "tier": 2,
+      "hands": 2,
+      "damage": 20,
+      "cooldown": 0.95,
+      "range_m": 1.4,
+      "arc_deg": 80,
+      "knockdown": 0.3,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 3.7,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot"
+      ],
+      "price": 0,
+      "value": 140,
+      "unique": false
+    },
+    {
+      "id": "rusted_iron_warhammer",
+      "name_ko": "녹슨 철 워해머",
+      "name_en": "Rusted Iron Warhammer",
+      "type": "warhammer",
+      "material": "rusted_iron",
+      "tier": 2,
+      "hands": 2,
+      "damage": 23,
+      "cooldown": 1.15,
+      "range_m": 1.3,
+      "arc_deg": 80,
+      "knockdown": 0.8,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 4.4,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot"
+      ],
+      "price": 0,
+      "value": 180,
+      "unique": false
+    },
+    {
+      "id": "steel_sword_1h",
+      "name_ko": "강철검",
+      "name_en": "Steel Sword",
+      "type": "sword_1h",
+      "material": "steel",
+      "tier": 3,
+      "hands": 1,
+      "damage": 15,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.6,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot",
+        "shop",
+        "craft"
+      ],
+      "price": 200,
+      "value": 200,
+      "unique": false
+    },
+    {
+      "id": "steel_axe_1h",
+      "name_ko": "강철 도끼",
+      "name_en": "Steel Axe",
+      "type": "axe_1h",
+      "material": "steel",
+      "tier": 3,
+      "hands": 1,
+      "damage": 19,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.1,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 1.9,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot",
+        "shop",
+        "craft"
+      ],
+      "price": 180,
+      "value": 180,
+      "unique": false
+    },
+    {
+      "id": "steel_mace",
+      "name_ko": "강철 메이스",
+      "name_en": "Steel Mace",
+      "type": "mace",
+      "material": "steel",
+      "tier": 3,
+      "hands": 1,
+      "damage": 16,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.2,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 2.1,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot",
+        "shop",
+        "craft"
+      ],
+      "price": 220,
+      "value": 220,
+      "unique": false
+    },
+    {
+      "id": "steel_greatsword",
+      "name_ko": "강철 대검",
+      "name_en": "Steel Greatsword",
+      "type": "greatsword",
+      "material": "steel",
+      "tier": 3,
+      "hands": 2,
+      "damage": 21,
+      "cooldown": 0.85,
+      "range_m": 1.7,
+      "arc_deg": 160,
+      "knockdown": 0.2,
+      "special": [
+        "cleave"
+      ],
+      "weight": 3.2,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot",
+        "shop",
+        "craft"
+      ],
+      "price": 400,
+      "value": 400,
+      "unique": false
+    },
+    {
+      "id": "steel_greataxe",
+      "name_ko": "강철 양손도끼",
+      "name_en": "Steel Great Axe",
+      "type": "greataxe",
+      "material": "steel",
+      "tier": 3,
+      "hands": 2,
+      "damage": 27,
+      "cooldown": 0.95,
+      "range_m": 1.4,
+      "arc_deg": 80,
+      "knockdown": 0.3,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 3.5,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot",
+        "shop",
+        "craft"
+      ],
+      "price": 360,
+      "value": 360,
+      "unique": false
+    },
+    {
+      "id": "steel_warhammer",
+      "name_ko": "강철 워해머",
+      "name_en": "Steel Warhammer",
+      "type": "warhammer",
+      "material": "steel",
+      "tier": 3,
+      "hands": 2,
+      "damage": 32,
+      "cooldown": 1.15,
+      "range_m": 1.3,
+      "arc_deg": 80,
+      "knockdown": 0.8,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 4.2,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "loot",
+        "shop",
+        "craft"
+      ],
+      "price": 450,
+      "value": 450,
+      "unique": false
+    },
+    {
+      "id": "holy_steel_sword_1h",
+      "name_ko": "성수 강철검",
+      "name_en": "Holy-Quenched Steel Sword",
+      "type": "sword_1h",
+      "material": "holy_steel",
+      "tier": 3,
+      "hands": 1,
+      "damage": 18,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.6,
+      "holy": true,
+      "holy_power": 0.6,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 350,
+      "value": 350,
+      "unique": false
+    },
+    {
+      "id": "silver_sword_1h",
+      "name_ko": "은합금검",
+      "name_en": "Silver-Alloy Sword",
+      "type": "sword_1h",
+      "material": "silver",
+      "tier": 4,
+      "hands": 1,
+      "damage": 18,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.5,
+      "holy": true,
+      "holy_power": 1.0,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 600,
+      "value": 600,
+      "unique": false
+    },
+    {
+      "id": "silver_axe_1h",
+      "name_ko": "은합금 도끼",
+      "name_en": "Silver-Alloy Axe",
+      "type": "axe_1h",
+      "material": "silver",
+      "tier": 4,
+      "hands": 1,
+      "damage": 22,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.1,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 1.8,
+      "holy": true,
+      "holy_power": 1.0,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 550,
+      "value": 550,
+      "unique": false
+    },
+    {
+      "id": "silver_mace",
+      "name_ko": "은합금 메이스",
+      "name_en": "Silver-Alloy Mace",
+      "type": "mace",
+      "material": "silver",
+      "tier": 4,
+      "hands": 1,
+      "damage": 20,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.2,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 2.0,
+      "holy": true,
+      "holy_power": 1.0,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 650,
+      "value": 650,
+      "unique": false
+    },
+    {
+      "id": "silver_greatsword",
+      "name_ko": "은합금 대검",
+      "name_en": "Silver-Alloy Greatsword",
+      "type": "greatsword",
+      "material": "silver",
+      "tier": 4,
+      "hands": 2,
+      "damage": 25,
+      "cooldown": 0.85,
+      "range_m": 1.7,
+      "arc_deg": 160,
+      "knockdown": 0.2,
+      "special": [
+        "cleave"
+      ],
+      "weight": 3.0,
+      "holy": true,
+      "holy_power": 1.0,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 1100,
+      "value": 1100,
+      "unique": false
+    },
+    {
+      "id": "silver_greataxe",
+      "name_ko": "은합금 양손도끼",
+      "name_en": "Silver-Alloy Great Axe",
+      "type": "greataxe",
+      "material": "silver",
+      "tier": 4,
+      "hands": 2,
+      "damage": 32,
+      "cooldown": 0.95,
+      "range_m": 1.4,
+      "arc_deg": 80,
+      "knockdown": 0.3,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 3.3,
+      "holy": true,
+      "holy_power": 1.0,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 1000,
+      "value": 1000,
+      "unique": false
+    },
+    {
+      "id": "silver_warhammer",
+      "name_ko": "은합금 워해머",
+      "name_en": "Silver-Alloy Warhammer",
+      "type": "warhammer",
+      "material": "silver",
+      "tier": 4,
+      "hands": 2,
+      "damage": 38,
+      "cooldown": 1.15,
+      "range_m": 1.3,
+      "arc_deg": 80,
+      "knockdown": 0.8,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 3.9,
+      "holy": true,
+      "holy_power": 1.0,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 1200,
+      "value": 1200,
+      "unique": false
+    },
+    {
+      "id": "mithril_sword_1h",
+      "name_ko": "미스릴검",
+      "name_en": "Mithril Sword",
+      "type": "sword_1h",
+      "material": "mithril",
+      "tier": 5,
+      "hands": 1,
+      "damage": 24,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.0,
+      "holy": true,
+      "holy_power": 1.3,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "mithril_axe_1h",
+      "name_ko": "미스릴 도끼",
+      "name_en": "Mithril Axe",
+      "type": "axe_1h",
+      "material": "mithril",
+      "tier": 5,
+      "hands": 1,
+      "damage": 30,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.1,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 1.2,
+      "holy": true,
+      "holy_power": 1.3,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "mithril_mace",
+      "name_ko": "미스릴 메이스",
+      "name_en": "Mithril Mace",
+      "type": "mace",
+      "material": "mithril",
+      "tier": 5,
+      "hands": 1,
+      "damage": 26,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.2,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 1.3,
+      "holy": true,
+      "holy_power": 1.3,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "mithril_greatsword",
+      "name_ko": "미스릴 대검",
+      "name_en": "Mithril Greatsword",
+      "type": "greatsword",
+      "material": "mithril",
+      "tier": 5,
+      "hands": 2,
+      "damage": 34,
+      "cooldown": 0.85,
+      "range_m": 1.7,
+      "arc_deg": 160,
+      "knockdown": 0.2,
+      "special": [
+        "cleave"
+      ],
+      "weight": 2.0,
+      "holy": true,
+      "holy_power": 1.3,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "mithril_greataxe",
+      "name_ko": "미스릴 양손도끼",
+      "name_en": "Mithril Great Axe",
+      "type": "greataxe",
+      "material": "mithril",
+      "tier": 5,
+      "hands": 2,
+      "damage": 43,
+      "cooldown": 0.95,
+      "range_m": 1.4,
+      "arc_deg": 80,
+      "knockdown": 0.3,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 2.2,
+      "holy": true,
+      "holy_power": 1.3,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "mithril_warhammer",
+      "name_ko": "미스릴 워해머",
+      "name_en": "Mithril Warhammer",
+      "type": "warhammer",
+      "material": "mithril",
+      "tier": 5,
+      "hands": 2,
+      "damage": 50,
+      "cooldown": 1.15,
+      "range_m": 1.3,
+      "arc_deg": 80,
+      "knockdown": 0.8,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 2.6,
+      "holy": true,
+      "holy_power": 1.3,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "holy_mithril_sword_1h",
+      "name_ko": "성수 미스릴검",
+      "name_en": "Holy-Quenched Mithril Sword",
+      "type": "sword_1h",
+      "material": "holy_mithril",
+      "tier": 5,
+      "hands": 1,
+      "damage": 26,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.0,
+      "holy": true,
+      "holy_power": 1.6,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "holy_mithril_axe_1h",
+      "name_ko": "성수 미스릴 도끼",
+      "name_en": "Holy-Quenched Mithril Axe",
+      "type": "axe_1h",
+      "material": "holy_mithril",
+      "tier": 5,
+      "hands": 1,
+      "damage": 32,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.1,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 1.2,
+      "holy": true,
+      "holy_power": 1.6,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "holy_mithril_mace",
+      "name_ko": "성수 미스릴 메이스",
+      "name_en": "Holy-Quenched Mithril Mace",
+      "type": "mace",
+      "material": "holy_mithril",
+      "tier": 5,
+      "hands": 1,
+      "damage": 29,
+      "cooldown": 0.6,
+      "range_m": 1.1,
+      "arc_deg": 70,
+      "knockdown": 0.2,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 1.3,
+      "holy": true,
+      "holy_power": 1.6,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "holy_mithril_greatsword",
+      "name_ko": "성수 미스릴 대검",
+      "name_en": "Holy-Quenched Mithril Greatsword",
+      "type": "greatsword",
+      "material": "holy_mithril",
+      "tier": 5,
+      "hands": 2,
+      "damage": 36,
+      "cooldown": 0.85,
+      "range_m": 1.7,
+      "arc_deg": 160,
+      "knockdown": 0.2,
+      "special": [
+        "cleave"
+      ],
+      "weight": 2.0,
+      "holy": true,
+      "holy_power": 1.6,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "holy_mithril_greataxe",
+      "name_ko": "성수 미스릴 양손도끼",
+      "name_en": "Holy-Quenched Mithril Great Axe",
+      "type": "greataxe",
+      "material": "holy_mithril",
+      "tier": 5,
+      "hands": 2,
+      "damage": 47,
+      "cooldown": 0.95,
+      "range_m": 1.4,
+      "arc_deg": 80,
+      "knockdown": 0.3,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 2.2,
+      "holy": true,
+      "holy_power": 1.6,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "holy_mithril_warhammer",
+      "name_ko": "성수 미스릴 워해머",
+      "name_en": "Holy-Quenched Mithril Warhammer",
+      "type": "warhammer",
+      "material": "holy_mithril",
+      "tier": 5,
+      "hands": 2,
+      "damage": 55,
+      "cooldown": 1.15,
+      "range_m": 1.3,
+      "arc_deg": 80,
+      "knockdown": 0.8,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 2.6,
+      "holy": true,
+      "holy_power": 1.6,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": false
+    },
+    {
+      "id": "mithril_cross_sword",
+      "name_ko": "미스릴 십자검",
+      "name_en": "Mithril Cross Sword",
+      "type": "sword_1h",
+      "material": "mithril",
+      "tier": 5,
+      "hands": 1,
+      "damage": 26,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.0,
+      "holy": true,
+      "holy_power": 1.3,
+      "sources": [
+        "boss"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": true,
+      "note_ko": "날과 코등이가 십자가 모양인 옛 기사의 검. 첫 번째 보스 보상. 팔 수 없다"
+    },
+    {
+      "id": "holy_mithril_cross_sword",
+      "name_ko": "성수 미스릴 십자검",
+      "name_en": "Holy Mithril Cross Sword",
+      "type": "sword_1h",
+      "material": "holy_mithril",
+      "tier": 5,
+      "hands": 1,
+      "damage": 28,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.0,
+      "holy": true,
+      "holy_power": 1.6,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 0,
+      "unique": true,
+      "note_ko": "미스릴 십자검을 성수로 담금질. 가장 강한 성물"
+    },
+    {
+      "id": "unique_knight_orlan_greatsword",
+      "name_ko": "기사 오르란의 대검",
+      "name_en": "Sir Orlan's Greatsword",
+      "type": "greatsword",
+      "material": "steel",
+      "tier": 3,
+      "hands": 2,
+      "damage": 21,
+      "cooldown": 0.85,
+      "range_m": 1.7,
+      "arc_deg": 160,
+      "knockdown": 0.5,
+      "special": [
+        "cleave"
+      ],
+      "weight": 3.2,
+      "holy": false,
+      "holy_power": 0.0,
+      "sources": [
+        "unique"
+      ],
+      "price": 0,
+      "value": 400,
+      "unique": true,
+      "note_ko": "망자를 넘어뜨리기 쉽다 (넘어뜨림 확률이 높다)"
+    },
+    {
+      "id": "faded_holy_steel_sword",
+      "name_ko": "빛바랜 성수 강철검",
+      "name_en": "Faded Holy Steel Sword",
+      "type": "sword_1h",
+      "material": "holy_steel",
+      "tier": 3,
+      "hands": 1,
+      "damage": 14,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.6,
+      "holy": true,
+      "holy_power": 0.4,
+      "sources": [
+        "dungeon"
+      ],
+      "price": 0,
+      "value": 350,
+      "unique": true,
+      "found_at": "ch5_seal_chamber",
+      "guaranteed": true,
+      "note_ko": "5장 십자가 동굴, 봉인을 지키던 수도사의 유골 곁에서 반드시 얻는 첫 성물. 오래전 성수로 담금질했지만 세월이 지나 힘이 다소 미약해졌다. 성수로 다시 담금질하면 성수 강철검"
+    },
+    {
+      "id": "unique_cross_engraved_sword",
+      "name_ko": "십자가 새긴 기사의 검",
+      "name_en": "Cross-Engraved Knight's Sword",
+      "type": "sword_1h",
+      "material": "rusted_iron",
+      "tier": 2,
+      "hands": 1,
+      "damage": 11,
+      "cooldown": 0.45,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.0,
+      "special": [],
+      "weight": 1.7,
+      "holy": true,
+      "holy_power": 0.4,
+      "sources": [
+        "unique"
+      ],
+      "price": 0,
+      "value": 80,
+      "unique": true,
+      "note_ko": "드문 성물. 녹슬었지만 십자가가 새겨져 있어 밤에도 조금 통한다"
+    }
+  ]
+}

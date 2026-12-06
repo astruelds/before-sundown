@@ -1,0 +1,344 @@
+{
+ "walk_down_01.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/south/frame_000.png crop(16,17,80,81)"
+ },
+ "walk_down_02.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   72,
+   0,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/south/frame_001.png crop(16,17,80,81)"
+ },
+ "walk_down_03.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   144,
+   0,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/south/frame_002.png crop(16,17,80,81)"
+ },
+ "walk_down_04.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   216,
+   0,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/south/frame_003.png crop(16,17,80,81)"
+ },
+ "walk_down_05.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   288,
+   0,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/south/frame_004.png crop(16,17,80,81)"
+ },
+ "walk_down_06.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   360,
+   0,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/south/frame_005.png crop(16,17,80,81)"
+ },
+ "walk_up_01.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   0,
+   72,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/north/frame_000.png crop(16,17,80,81)"
+ },
+ "walk_up_02.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   72,
+   72,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/north/frame_001.png crop(16,17,80,81)"
+ },
+ "walk_up_03.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   144,
+   72,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/north/frame_002.png crop(16,17,80,81)"
+ },
+ "walk_up_04.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   216,
+   72,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/north/frame_003.png crop(16,17,80,81)"
+ },
+ "walk_up_05.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   288,
+   72,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/north/frame_004.png crop(16,17,80,81)"
+ },
+ "walk_up_06.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   360,
+   72,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/north/frame_005.png crop(16,17,80,81)"
+ },
+ "walk_right_01.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   0,
+   144,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/east/frame_000.png crop(16,17,80,81)"
+ },
+ "walk_right_02.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   72,
+   144,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/east/frame_001.png crop(16,17,80,81)"
+ },
+ "walk_right_03.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   144,
+   144,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/east/frame_002.png crop(16,17,80,81)"
+ },
+ "walk_right_04.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   216,
+   144,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/east/frame_003.png crop(16,17,80,81)"
+ },
+ "walk_right_05.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   288,
+   144,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/east/frame_004.png crop(16,17,80,81)"
+ },
+ "walk_right_06.png": {
+  "size": [
+   64,
+   64
+  ],
+  "foot": [
+   32,
+   62
+  ],
+  "sheet_rect_xywh": [
+   360,
+   144,
+   64,
+   64
+  ],
+  "fps": 9,
+  "loop": true,
+  "source": "PixelLab Walking-5830dcf5/east/frame_005.png crop(16,17,80,81)"
+ }
+}

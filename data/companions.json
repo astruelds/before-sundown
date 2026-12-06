@@ -1,0 +1,118 @@
+{
+ "default": "bari",
+ "max_following": 1,
+ "choose_at": "shelter",
+ "story_party": {
+  "note_ko": "이야기에 따라 여럿이 함께 다닌다. 이때는 이야기가 동료를 정한다. 빈민가 습격 사건에는 쉼터의 동료가 모두 함께 간다",
+  "chapters": {
+   "11": [
+    "sera"
+   ],
+   "18": [
+    "sera",
+    "pip"
+   ],
+   "20": "all",
+   "21": "all"
+  }
+ },
+ "gear": {
+  "player_can_equip": false,
+  "fixed_unique": true,
+  "upgrades_by_story": true,
+  "items": {
+   "pip": [
+    "herb_pouch",
+    "throw_flask",
+    "short_dagger"
+   ],
+   "sera": {
+    "11": "steel_sword_shield",
+    "15": "silver_sword_shield",
+    "21": "mithril_sword_shield"
+   },
+   "bram": [
+    "smith_hammer_no_fight"
+   ],
+   "bari": [],
+   "ink": []
+  }
+ },
+ "items": [
+  {
+   "id": "bari",
+   "name_ko": "발리 (개)",
+   "name_en": "Barley",
+   "name_note_ko": "보리(barley)에서 온 이름. 보리 이삭처럼 누런 털",
+   "joins_chapter": 0,
+   "fights": false,
+   "can_be_infected": false,
+   "perks": [
+    "undead_scent_warning",
+    "fetch_drops",
+    "find_hidden_graves"
+   ]
+  },
+  {
+   "id": "ink",
+   "name_ko": "잉크 (고양이)",
+   "name_en": "Ink",
+   "name_note_ko": "먹물(ink)처럼 새까만 털",
+   "joins_chapter": 10,
+   "fights": false,
+   "can_be_infected": false,
+   "perks": [
+    "night_sight_x1_5"
+   ],
+   "follows_only": true,
+   "enemies_ignore": true,
+   "joins_note_ko": "10장 노숙 사건 '나무 위의 고양이': 늑대에게 둘러싸인 잉크를 구하면 테오만 따라다닌다"
+  },
+  {
+   "id": "pip",
+   "name_ko": "핍",
+   "joins_chapter": 3,
+   "fights": true,
+   "can_be_infected": true,
+   "perks": [
+    "cure_bite_instantly",
+    "heal_potion",
+    "throw_flask"
+   ]
+  },
+  {
+   "id": "sera",
+   "name_ko": "세라",
+   "joins_chapter": 11,
+   "fights": true,
+   "can_be_infected": true,
+   "perks": [
+    "shield_guard_front",
+    "teach_skills"
+   ]
+  },
+  {
+   "id": "bram",
+   "name_ko": "브람",
+   "joins_chapter": 0,
+   "fights": false,
+   "can_be_infected": true,
+   "perks": [
+    "smith_at_far_forge"
+   ],
+   "must_rescue_ch1": true,
+   "note_ko": "1장에서 다리를 다쳐 반드시 부축해 교회(쉼터)로 데려간다. 죽지 않고 끝까지 함께 간다. 쉼터 옆 대장간에서는 데려가지 않아도 만든다. 옛 광산 용광로만 호위해 간다"
+  }
+ ],
+ "never_die": true,
+ "downed": "retreat_to_nearest_shelter",
+ "purple_wound": {
+  "effect": "slow_move_and_attack",
+  "cure": [
+   "shelter_rest",
+   "herb_cure",
+   "pip"
+  ]
+ },
+ "note_ko": "동료는 죽지 않는다. 체력이 다하면 쓰러져 가장 가까운 쉼터로 물러나고, 쉼터에서 다시 데려간다"
+}

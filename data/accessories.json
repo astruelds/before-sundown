@@ -1,0 +1,95 @@
+{
+  "items": [
+    {
+      "id": "acc_leather_cord",
+      "name_ko": "가죽 매듭 팔찌",
+      "tier": 1,
+      "effect": {
+        "evasion_add": 0.03
+      },
+      "effect_ko": "회피율 +3%",
+      "weight": 0.1,
+      "holy": false,
+      "sources": [
+        "loot",
+        "craft"
+      ],
+      "price": 0,
+      "value": 20,
+      "show_ko": "상태창 아이콘만"
+    },
+    {
+      "id": "cross_necklace",
+      "name_ko": "십자가 목걸이",
+      "tier": 2,
+      "effect": {
+        "holy_power_to_weapon": 0.3
+      },
+      "effect_ko": "손에 든 성물이 아닌 무기에 신성력 0.3을 빌려준다",
+      "weight": 0.1,
+      "holy": true,
+      "sources": [
+        "loot",
+        "quest"
+      ],
+      "price": 0,
+      "value": 150,
+      "show_ko": "밤에 망자가 4m 안에 오면 가슴께가 희미하게 빛난다"
+    },
+    {
+      "id": "acc_silver_ring",
+      "name_ko": "은반지",
+      "tier": 3,
+      "effect": {
+        "bite_wear_mult": 0.5
+      },
+      "effect_ko": "물림을 막을 때 갑옷이 절반만 닳는다",
+      "weight": 0.05,
+      "holy": true,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 300,
+      "value": 300,
+      "show_ko": "은 무기로 벨 때 은빛 반짝임이 조금 더 난다"
+    },
+    {
+      "id": "acc_tribal_cloth",
+      "name_ko": "부족의 천",
+      "tier": 4,
+      "effect": {
+        "breath_drain_mult": 0.7
+      },
+      "effect_ko": "숨 게이지가 30% 덜 닳는다",
+      "weight": 0.2,
+      "holy": false,
+      "sources": [
+        "story"
+      ],
+      "price": 0,
+      "show_ko": "숨을 참을 때 숨 게이지가 천 무늬로 바뀐다",
+      "note_ko": "20장 브람의 대장간에서. 21장 봉인문의 단서"
+    },
+    {
+      "id": "acc_mithril_pendant",
+      "name_ko": "미스릴 펜던트",
+      "tier": 5,
+      "effect": {
+        "spirit_damage_taken_mult": 0.7,
+        "night_defense_keep": true
+      },
+      "effect_ko": "망령에게 받는 피해 -30%, 밤에도 갑옷 방어가 줄지 않는다",
+      "weight": 0.1,
+      "holy": true,
+      "sources": [
+        "craft",
+        "dungeon"
+      ],
+      "price": 0,
+      "show_ko": "밤에 은은한 푸른 빛"
+    }
+  ],
+  "slots": 1,
+  "note_ko": "투구 대신 장신구. 그림에 그리지 않고 빛 효과·아이콘으로만 보인다"
+}

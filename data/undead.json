@@ -1,0 +1,1162 @@
+{
+  "veil_farmer": {
+    "tier": "veil",
+    "name_ko": "농부 망자",
+    "hp": 30,
+    "damage": 10,
+    "bite": 1,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.6,
+    "day_weakness": 0.6,
+    "places": [
+      1,
+      2,
+      3,
+      20
+    ],
+    "body": "adult_male"
+  },
+  "veil_villager": {
+    "tier": "veil",
+    "name_ko": "우는 망자",
+    "hp": 25,
+    "damage": 8,
+    "bite": 1,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.6,
+    "day_weakness": 0.6,
+    "places": [
+      1,
+      2,
+      4,
+      20
+    ],
+    "calls_others": true,
+    "note_ko": "울음·신음으로 주변 망자를 부른다. 남녀 몸 모두 쓴다 (울음형은 성별 공식이 아니다)",
+    "body": "adult_female"
+  },
+  "veil_old_grave": {
+    "tier": "veil",
+    "name_ko": "묘지의 옛 망자",
+    "hp": 35,
+    "damage": 11,
+    "bite": 1,
+    "speed_day_mps": 0.8,
+    "speed_night_mps": 2.2,
+    "day_weakness": 0.6,
+    "places": [
+      1,
+      2
+    ],
+    "note_ko": "오래된 무덤에서 일어남. 녹슨 무기를 들기도 함",
+    "body": "skeleton"
+  },
+  "beast_dog": {
+    "tier": "beast",
+    "name_ko": "변이 들개",
+    "hp": 18,
+    "damage": 7,
+    "bite": 1,
+    "speed_day_mps": 1.8,
+    "speed_night_mps": 3.6,
+    "day_weakness": 0.6,
+    "places": [
+      1,
+      2
+    ],
+    "note_ko": "짐승은 영이 없어 망자가 되지 않는다. 오염된 살을 먹고 변했다. 쓰러뜨리면 다시 일어나지 않는다",
+    "body": "quadruped"
+  },
+  "veil_wheat": {
+    "tier": "veil",
+    "name_ko": "밀밭 망자",
+    "hp": 30,
+    "damage": 10,
+    "bite": 1,
+    "speed_day_mps": 0.9,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.6,
+    "places": [
+      3
+    ],
+    "ambush": true,
+    "note_ko": "허수아비 사이에 서 있다가 다가오면 움직임",
+    "body": "adult_male"
+  },
+  "veil_miller": {
+    "tier": "veil",
+    "name_ko": "방앗간 일꾼 망자",
+    "hp": 40,
+    "damage": 12,
+    "bite": 1,
+    "speed_day_mps": 0.9,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.6,
+    "places": [
+      3
+    ],
+    "body": "adult_male"
+  },
+  "veil_drowned": {
+    "tier": "veil",
+    "name_ko": "물에 불은 망자",
+    "hp": 45,
+    "damage": 10,
+    "bite": 1,
+    "speed_day_mps": 0.7,
+    "speed_night_mps": 2.0,
+    "day_weakness": 0.6,
+    "places": [
+      4,
+      8
+    ],
+    "from_water": true,
+    "body": "bloated"
+  },
+  "veil_digger": {
+    "tier": "veil",
+    "name_ko": "발굴꾼 망자",
+    "hp": 40,
+    "damage": 13,
+    "bite": 1,
+    "speed_day_mps": 0.9,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.6,
+    "places": [
+      5
+    ],
+    "weapon": "pickaxe",
+    "body": "skeleton"
+  },
+  "veil_bronze": {
+    "tier": "veil",
+    "name_ko": "청동기 전사 망자",
+    "hp": 60,
+    "damage": 16,
+    "bite": 1,
+    "speed_day_mps": 0.9,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.6,
+    "places": [
+      5,
+      21
+    ],
+    "shield_front": true,
+    "note_ko": "청동 검과 방패",
+    "body": "skeleton"
+  },
+  "veil_hunter": {
+    "tier": "veil",
+    "name_ko": "사냥꾼 망자",
+    "hp": 35,
+    "damage": 9,
+    "bite": 1,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.6,
+    "day_weakness": 0.6,
+    "places": [
+      7
+    ],
+    "ranged": "bow",
+    "note_ko": "활을 쏘는 망자. 화살은 막기로 막는다",
+    "body": "adult_male"
+  },
+  "veil_sewer": {
+    "tier": "veil",
+    "name_ko": "하수도 망자",
+    "hp": 35,
+    "damage": 11,
+    "bite": 1,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.6,
+    "day_weakness": 0.6,
+    "places": [
+      9
+    ],
+    "body": "bloated"
+  },
+  "veil_soldier": {
+    "tier": "veil",
+    "name_ko": "병사 망자",
+    "hp": 45,
+    "damage": 13,
+    "bite": 1,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.6,
+    "day_weakness": 0.6,
+    "places": [
+      11
+    ],
+    "shield_front": true,
+    "body": "armored"
+  },
+  "veil_knight": {
+    "tier": "veil",
+    "name_ko": "기사 망자",
+    "hp": 60,
+    "damage": 15,
+    "bite": 1,
+    "speed_day_mps": 0.9,
+    "speed_night_mps": 2.2,
+    "day_weakness": 0.6,
+    "places": [
+      11
+    ],
+    "armored": true,
+    "body": "armored"
+  },
+  "veil_miner": {
+    "tier": "veil",
+    "name_ko": "광부 망자",
+    "hp": 45,
+    "damage": 14,
+    "bite": 1,
+    "speed_day_mps": 0.9,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.6,
+    "places": [
+      12
+    ],
+    "weapon": "pickaxe",
+    "body": "adult_male"
+  },
+  "veil_blast_miner": {
+    "tier": "veil",
+    "name_ko": "화약 광부 망자",
+    "hp": 25,
+    "damage": 30,
+    "bite": 1,
+    "speed_day_mps": 1.2,
+    "speed_night_mps": 2.8,
+    "day_weakness": 0.6,
+    "places": [
+      12
+    ],
+    "explodes": true,
+    "note_ko": "가까이 와서 터진다. 멀리서 쓰러뜨려야 함. 가스에 불이 붙으면 위험",
+    "body": "adult_male"
+  },
+  "veil_giant_miner": {
+    "tier": "veil",
+    "name_ko": "거대 광부",
+    "hp": 120,
+    "damage": 24,
+    "bite": 1,
+    "speed_day_mps": 0.7,
+    "speed_night_mps": 1.8,
+    "day_weakness": 0.6,
+    "places": [
+      12
+    ],
+    "knockback": true,
+    "body": "adult_male"
+  },
+  "veil_bog": {
+    "tier": "veil",
+    "name_ko": "늪 망자",
+    "hp": 40,
+    "damage": 12,
+    "bite": 1,
+    "speed_day_mps": 0.8,
+    "speed_night_mps": 2.2,
+    "day_weakness": 0.6,
+    "places": [
+      13
+    ],
+    "from_water": true,
+    "body": "bloated"
+  },
+  "veil_monk": {
+    "tier": "veil",
+    "name_ko": "수도사 망자",
+    "hp": 35,
+    "damage": 10,
+    "bite": 1,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.6,
+    "places": [
+      14
+    ],
+    "calls_others": true,
+    "note_ko": "기도문을 웅얼거리는 소리로 주변 망자를 부른다",
+    "body": "robe"
+  },
+  "veil_nun": {
+    "tier": "veil",
+    "name_ko": "수녀 망자",
+    "hp": 30,
+    "damage": 8,
+    "bite": 1,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.6,
+    "places": [
+      14
+    ],
+    "note_ko": "기도하던 자세 그대로 일어나 회랑을 천천히 돈다",
+    "body": "robe"
+  },
+  "veil_priest": {
+    "tier": "veil",
+    "name_ko": "신부 망자",
+    "hp": 40,
+    "damage": 9,
+    "bite": 1,
+    "speed_day_mps": 0.9,
+    "speed_night_mps": 2.2,
+    "day_weakness": 0.6,
+    "places": [
+      14
+    ],
+    "raises_dead": true,
+    "note_ko": "쓰러진 망자를 다시 일으킨다. 먼저 노린다",
+    "body": "robe"
+  },
+  "veil_ghoul": {
+    "tier": "veil",
+    "name_ko": "구울",
+    "hp": 40,
+    "damage": 14,
+    "bite": 2,
+    "speed_day_mps": 2.0,
+    "speed_night_mps": 3.8,
+    "day_weakness": 0.7,
+    "places": [
+      16
+    ],
+    "note_ko": "시체를 먹는 빠른 망자. 쓰러진 망자를 먹고 회복",
+    "body": "ghoul"
+  },
+  "veil_skeleton": {
+    "tier": "veil",
+    "name_ko": "해골 병사",
+    "hp": 35,
+    "damage": 12,
+    "bite": 1,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.6,
+    "places": [
+      16
+    ],
+    "resist_slash": true,
+    "note_ko": "베기보다 메이스·워해머가 잘 듣는다",
+    "body": "skeleton"
+  },
+  "veil_royal": {
+    "tier": "veil",
+    "name_ko": "왕실 망자",
+    "hp": 40,
+    "damage": 11,
+    "bite": 1,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.6,
+    "day_weakness": 0.6,
+    "places": [
+      16
+    ],
+    "body": "armored"
+  },
+  "veil_apprentice": {
+    "tier": "veil",
+    "name_ko": "망자가 된 주술사 제자",
+    "hp": 35,
+    "damage": 14,
+    "bite": 1,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.6,
+    "places": [
+      17
+    ],
+    "ranged": "curse",
+    "body": "adult_male"
+  },
+  "veil_neighbor": {
+    "tier": "veil",
+    "name_ko": "망자가 된 이웃",
+    "hp": 45,
+    "damage": 13,
+    "bite": 1,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.6,
+    "day_weakness": 0.6,
+    "places": [
+      19,
+      20
+    ],
+    "body": "adult_male"
+  },
+  "beast_crow": {
+    "tier": "beast",
+    "name_ko": "변이 까마귀",
+    "hp": 8,
+    "damage": 4,
+    "bite": 1,
+    "speed_day_mps": 3.0,
+    "speed_night_mps": 4.5,
+    "day_weakness": 0.8,
+    "places": [
+      3,
+      10,
+      19
+    ],
+    "flying": true,
+    "body": "bird"
+  },
+  "beast_bat": {
+    "tier": "beast",
+    "name_ko": "변이 박쥐",
+    "hp": 8,
+    "damage": 4,
+    "bite": 1,
+    "speed_day_mps": 3.0,
+    "speed_night_mps": 4.5,
+    "day_weakness": 0.8,
+    "places": [
+      5,
+      12
+    ],
+    "flying": true,
+    "body": "bird"
+  },
+  "beast_boar": {
+    "tier": "beast",
+    "name_ko": "변이 멧돼지",
+    "hp": 35,
+    "damage": 14,
+    "bite": 2,
+    "speed_day_mps": 1.6,
+    "speed_night_mps": 3.5,
+    "day_weakness": 0.8,
+    "places": [
+      7
+    ],
+    "charge": true,
+    "body": "boar"
+  },
+  "beast_wolf_plain": {
+    "tier": "beast",
+    "name_ko": "늑대",
+    "hp": 22,
+    "damage": 7,
+    "bite": 1,
+    "speed_day_mps": 2.0,
+    "speed_night_mps": 2.4,
+    "day_weakness": 1.0,
+    "places": [
+      6,
+      7,
+      10
+    ],
+    "pack": true,
+    "fears_fire": true,
+    "flees_below_hp": 0.3,
+    "drops": {
+      "food_raw_meat": 1.0,
+      "beast_hide": 0.6
+    },
+    "note_ko": "변하지 않은 보통 늑대. 낮에도 나온다. 불과 횃불을 무서워해 빛 안으로 잘 들어오지 않고, 많이 다치면 달아난다. 7장 노숙에서는 불빛 밖을 맴돈다. 고기와 가죽",
+    "body": "wolf"
+  },
+  "beast_wolf": {
+    "tier": "beast",
+    "name_ko": "변이 늑대",
+    "hp": 25,
+    "damage": 9,
+    "bite": 2,
+    "speed_day_mps": 2.2,
+    "speed_night_mps": 4.0,
+    "day_weakness": 0.8,
+    "places": [
+      7,
+      10
+    ],
+    "pack": true,
+    "fears_fire": false,
+    "red_eyes_always": true,
+    "drops": {
+      "beast_hide": 0.5
+    },
+    "note_ko": "오염된 살을 먹고 뒤틀린 늑대. 불을 무서워하지 않고 불빛을 보고 달려든다. 털 빠진 몸, 보라 종기, 늘 붉은 눈. 고기는 먹을 수 없다",
+    "body": "wolf_mutated"
+  },
+  "beast_rat": {
+    "tier": "beast",
+    "name_ko": "변이 쥐 떼",
+    "hp": 6,
+    "damage": 3,
+    "bite": 1,
+    "speed_day_mps": 2.6,
+    "speed_night_mps": 3.6,
+    "day_weakness": 0.8,
+    "places": [
+      9
+    ],
+    "swarm": true,
+    "body": "rats"
+  },
+  "bog_ooze": {
+    "tier": "beast",
+    "name_ko": "늪 진흙덩이",
+    "hp": 25,
+    "damage": 6,
+    "bite": 0,
+    "speed_day_mps": 0.8,
+    "speed_night_mps": 1.8,
+    "day_weakness": 1.0,
+    "places": [
+      13
+    ],
+    "sticky_slow": 0.6,
+    "splits_into": 2,
+    "note_ko": "늪의 망령이 진흙을 부려 움직이는 덩어리. 진흙에는 영이 없어 다시 일어나지 않는다. 닿으면 2초 동안 60% 속도. 크게 베면 작은 덩이 둘로 갈라진다 (작은 덩이는 갈라지지 않음). 근처 망령을 먼저 쓰러뜨리면 모두 무너진다",
+    "body": "ooze"
+  },
+  "beast_toad": {
+    "tier": "beast",
+    "name_ko": "변이 두꺼비",
+    "hp": 30,
+    "damage": 9,
+    "bite": 2,
+    "speed_day_mps": 1.2,
+    "speed_night_mps": 2.2,
+    "day_weakness": 0.8,
+    "places": [
+      13
+    ],
+    "poison": true,
+    "ranged": "spit",
+    "body": "toad"
+  },
+  "thrall_black_knight": {
+    "tier": "thrall",
+    "name_ko": "검은 기사",
+    "hp": 80,
+    "damage": 20,
+    "bite": 3,
+    "speed_day_mps": 1.2,
+    "speed_night_mps": 2.5,
+    "day_weakness": 0.85,
+    "places": [
+      12
+    ],
+    "armored": true,
+    "smart": true,
+    "body": "armored"
+  },
+  "thrall_soldier": {
+    "tier": "thrall",
+    "name_ko": "부하 병사",
+    "hp": 50,
+    "damage": 15,
+    "bite": 3,
+    "speed_day_mps": 1.3,
+    "speed_night_mps": 2.8,
+    "day_weakness": 0.85,
+    "places": [
+      15,
+      18,
+      19,
+      20
+    ],
+    "shield_front": true,
+    "smart": true,
+    "body": "armored"
+  },
+  "thrall_knight": {
+    "tier": "thrall",
+    "name_ko": "부하 기사",
+    "hp": 80,
+    "damage": 20,
+    "bite": 3,
+    "speed_day_mps": 1.2,
+    "speed_night_mps": 2.5,
+    "day_weakness": 0.85,
+    "places": [
+      18
+    ],
+    "armored": true,
+    "smart": true,
+    "body": "armored"
+  },
+  "thrall_priest": {
+    "tier": "thrall",
+    "name_ko": "부하 사제",
+    "hp": 40,
+    "damage": 8,
+    "bite": 3,
+    "speed_day_mps": 1.0,
+    "speed_night_mps": 2.2,
+    "day_weakness": 0.85,
+    "places": [
+      18
+    ],
+    "raises_dead": true,
+    "smart": true,
+    "body": "robe"
+  },
+  "thrall_guard": {
+    "tier": "thrall",
+    "name_ko": "왕실 근위 망자",
+    "hp": 90,
+    "damage": 22,
+    "bite": 3,
+    "speed_day_mps": 1.2,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.85,
+    "places": [
+      18
+    ],
+    "armored": true,
+    "shield_front": true,
+    "smart": true,
+    "body": "armored"
+  },
+  "spirit_bog": {
+    "tier": "spirit",
+    "name_ko": "늪의 망령",
+    "hp": 30,
+    "damage": 8,
+    "bite": 0,
+    "speed_day_mps": 1.4,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.9,
+    "places": [
+      13
+    ],
+    "holy_only": true,
+    "through_walls": true,
+    "drains": [
+      "energy",
+      "hunger"
+    ],
+    "body": "ghost"
+  },
+  "spirit_wisp": {
+    "tier": "spirit",
+    "name_ko": "도깨비불",
+    "hp": 10,
+    "damage": 0,
+    "bite": 0,
+    "speed_day_mps": 1.6,
+    "speed_night_mps": 2.0,
+    "day_weakness": 0.9,
+    "places": [
+      13
+    ],
+    "holy_only": true,
+    "lures": true,
+    "note_ko": "따라가면 독 늪으로 이끈다",
+    "body": "wisp"
+  },
+  "spirit_bell": {
+    "tier": "spirit",
+    "name_ko": "종지기 망령",
+    "hp": 40,
+    "damage": 10,
+    "bite": 0,
+    "speed_day_mps": 1.2,
+    "speed_night_mps": 2.0,
+    "day_weakness": 0.9,
+    "places": [
+      14
+    ],
+    "holy_only": true,
+    "through_walls": true,
+    "body": "ghost"
+  },
+  "spirit_crypt": {
+    "tier": "spirit",
+    "name_ko": "묘지의 망령",
+    "hp": 35,
+    "damage": 10,
+    "bite": 0,
+    "speed_day_mps": 1.4,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.9,
+    "places": [
+      16
+    ],
+    "holy_only": true,
+    "through_walls": true,
+    "drains": [
+      "energy",
+      "hunger"
+    ],
+    "body": "ghost"
+  },
+  "spirit_tower": {
+    "tier": "spirit",
+    "name_ko": "탑의 망령",
+    "hp": 40,
+    "damage": 12,
+    "bite": 0,
+    "speed_day_mps": 1.4,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.9,
+    "places": [
+      17
+    ],
+    "holy_only": true,
+    "through_walls": true,
+    "body": "ghost"
+  },
+  "spirit_ruin": {
+    "tier": "spirit",
+    "name_ko": "유적의 망령",
+    "hp": 45,
+    "damage": 14,
+    "bite": 0,
+    "speed_day_mps": 1.4,
+    "speed_night_mps": 2.4,
+    "day_weakness": 0.9,
+    "places": [
+      21
+    ],
+    "holy_only": true,
+    "through_walls": true,
+    "body": "ghost"
+  },
+  "human_looter": {
+    "tier": "human",
+    "name_ko": "약탈자",
+    "hp": 40,
+    "damage": 10,
+    "bite": 0,
+    "speed_day_mps": 1.6,
+    "speed_night_mps": 1.6,
+    "day_weakness": 1.0,
+    "places": [
+      4,
+      15
+    ],
+    "drops_copper": [
+      5,
+      20
+    ],
+    "body": "adult_male"
+  },
+  "human_river_thief": {
+    "tier": "human",
+    "name_ko": "나루 강도",
+    "hp": 40,
+    "damage": 11,
+    "bite": 0,
+    "speed_day_mps": 1.6,
+    "speed_night_mps": 1.6,
+    "day_weakness": 1.0,
+    "places": [
+      8
+    ],
+    "drops_copper": [
+      5,
+      20
+    ],
+    "body": "adult_male"
+  },
+  "human_bandit": {
+    "tier": "human",
+    "name_ko": "산적",
+    "hp": 50,
+    "damage": 13,
+    "bite": 0,
+    "speed_day_mps": 1.6,
+    "speed_night_mps": 1.6,
+    "day_weakness": 1.0,
+    "places": [
+      10
+    ],
+    "drops_copper": [
+      10,
+      30
+    ],
+    "body": "adult_male"
+  },
+  "human_bandit_archer": {
+    "tier": "human",
+    "name_ko": "산적 궁수",
+    "hp": 35,
+    "damage": 9,
+    "bite": 0,
+    "speed_day_mps": 1.6,
+    "speed_night_mps": 1.6,
+    "day_weakness": 1.0,
+    "places": [
+      10
+    ],
+    "ranged": "bow",
+    "drops_copper": [
+      5,
+      20
+    ],
+    "body": "adult_male"
+  },
+  "human_inquisitor_guard": {
+    "tier": "human",
+    "name_ko": "심문관의 병사",
+    "hp": 60,
+    "damage": 14,
+    "bite": 0,
+    "speed_day_mps": 1.6,
+    "speed_night_mps": 1.6,
+    "day_weakness": 1.0,
+    "places": [
+      11,
+      14
+    ],
+    "shield_front": true,
+    "body": "adult_male"
+  },
+  "boss_rules": {
+    "single_difficulty": true,
+    "telegraph_seconds": [
+      0.5,
+      1.0
+    ],
+    "punish_window_seconds": [
+      2.0,
+      3.0
+    ],
+    "phase2_at_hp": 0.5,
+    "checkpoint_at_door": true,
+    "hint_after_losses": 3,
+    "hp_bar": "bottom_with_name"
+  },
+  "elites": {
+    "boss_mill_giant": {
+      "chapter": 3,
+      "body": "adult_male",
+      "scale": 1.5,
+      "note_ko": "방앗간 거대 망자. 보스가 아니라 강한 적. 3장은 잠입으로 핍을 빼낸다"
+    },
+    "boss_looter_chief": {
+      "chapter": 4,
+      "body": "adult_male",
+      "scale": 1.2,
+      "note_ko": "약탈자 우두머리. 4장은 새벽까지 교회를 지키면 끝"
+    },
+    "boss_boar_king": {
+      "chapter": 7,
+      "body": "boar",
+      "scale": 1.5,
+      "note_ko": "강한 멧돼지"
+    },
+    "boss_bandit_chief": {
+      "chapter": 10,
+      "body": "adult_male",
+      "scale": 1.2,
+      "note_ko": "산적 우두머리. 10장은 잠입으로 상인을 빼낸다"
+    }
+  },
+  "story_fights": {
+    "boss_grave_flee": {
+      "chapter": 11,
+      "kind": "chase",
+      "note_ko": "그레이브에게 쫓기는 탈출 사건 (보스 아님)",
+      "pattern": {
+        "attacks": [
+          "chase_chain_throw(line)",
+          "collapsing_path"
+        ],
+        "phase2": null,
+        "weakness_ko": "싸우지 않고 성채 문까지 달아난다. 세라가 길을 연다"
+      }
+    },
+    "boss_grave_fight": {
+      "chapter": 14,
+      "kind": "duel",
+      "sprite": "npc_grave",
+      "note_ko": "짧은 이야기 대결. 그레이브 NPC 그림을 그대로 씀",
+      "pattern": {
+        "attacks": [
+          "chain_wide_swing",
+          "purifying_fire_pot",
+          "brand_thrust(heats_shield)"
+        ],
+        "phase2": "faster",
+        "weakness_ko": "사람. 체력 30%에서 싸움이 끝나고 화해"
+      }
+    }
+  },
+  "bodies": {
+    "note_ko": "NPC도 같은 사람 뼈대(adult_male, adult_female, child, elder, robe, armored)를 쓴다",
+    "list": {
+      "adult_male": [
+        "veil_farmer",
+        "veil_wheat",
+        "veil_miller",
+        "veil_neighbor",
+        "veil_miner",
+        "veil_blast_miner",
+        "veil_giant_miner",
+        "veil_hunter",
+        "veil_apprentice",
+        "human_looter",
+        "human_river_thief",
+        "human_bandit",
+        "human_bandit_archer",
+        "human_inquisitor_guard"
+      ],
+      "adult_female": [
+        "veil_villager"
+      ],
+      "skeleton": [
+        "veil_old_grave",
+        "veil_digger",
+        "veil_bronze",
+        "veil_skeleton"
+      ],
+      "bloated": [
+        "veil_drowned",
+        "veil_sewer",
+        "veil_bog"
+      ],
+      "robe": [
+        "veil_monk",
+        "veil_nun",
+        "veil_priest",
+        "thrall_priest"
+      ],
+      "armored": [
+        "veil_soldier",
+        "veil_knight",
+        "veil_royal",
+        "thrall_soldier",
+        "thrall_knight",
+        "thrall_guard",
+        "thrall_black_knight"
+      ],
+      "ghoul": [
+        "veil_ghoul"
+      ],
+      "ghost": [
+        "spirit_bog",
+        "spirit_bell",
+        "spirit_crypt",
+        "spirit_tower",
+        "spirit_ruin"
+      ],
+      "wisp": [
+        "spirit_wisp"
+      ],
+      "quadruped": [
+        "beast_dog"
+      ],
+      "wolf": [
+        "beast_wolf_plain"
+      ],
+      "wolf_mutated": [
+        "beast_wolf"
+      ],
+      "boar": [
+        "beast_boar"
+      ],
+      "bird": [
+        "beast_crow",
+        "beast_bat"
+      ],
+      "rats": [
+        "beast_rat"
+      ],
+      "toad": [
+        "beast_toad"
+      ],
+      "ooze": [
+        "bog_ooze"
+      ]
+    }
+  },
+  "bosses": {
+    "boss_headman": {
+      "name_ko": "망자가 된 이장 하몬",
+      "chapter": 2,
+      "pattern": {
+        "attacks": [
+          "staff_slam(raise)",
+          "grab_and_bite(arms_open)",
+          "ring_bell_call_2_villagers"
+        ],
+        "phase2": "bell_more_often",
+        "weakness_ko": "종탑 밧줄을 끊으면 부르지 못한다"
+      }
+    },
+    "boss_bronze_warrior": {
+      "name_ko": "무기고를 지키는 청동기 전사",
+      "chapter": 5,
+      "pattern": {
+        "attacks": [
+          "spear_thrust_x3(line)",
+          "shield_charge",
+          "floor_glyphs_light_in_order"
+        ],
+        "phase2": "drops_shield_faster",
+        "weakness_ko": "도끼로 방패를 부순다. 문양 순서를 외운다"
+      }
+    },
+    "boss_bloated": {
+      "name_ko": "수로의 부풀어 오른 망자",
+      "chapter": 9,
+      "pattern": {
+        "attacks": [
+          "vomit_poison(cone)",
+          "roll_crush",
+          "swell_and_burst(3s, poison_cloud)"
+        ],
+        "phase2": "water_rises_slow",
+        "weakness_ko": "터진 뒤 작아진 몸을 친다. 수문 손잡이로 물을 뺀다"
+      }
+    },
+    "boss_black_knight": {
+      "name_ko": "검은 기사",
+      "chapter": 12,
+      "reward": "mithril_cross_sword",
+      "pattern": {
+        "attacks": [
+          "double_slash",
+          "ground_strike_purple_flame(line)",
+          "shield_stance(parry_grab)"
+        ],
+        "phase2": "veil_aura_dash",
+        "weakness_ko": "방패 자세일 때 뒤로. 성물로 쳐야 다시 안 일어난다"
+      }
+    },
+    "boss_bog_warden": {
+      "name_ko": "늪의 파수꾼",
+      "chapter": 13,
+      "pattern": {
+        "attacks": [
+          "vanish_in_fog_ripple_reappear",
+          "breath_drain(breath_gauge)",
+          "summon_wisps"
+        ],
+        "phase2": "wisps_lead_to_poison_bog",
+        "weakness_ko": "망령은 숨을 느낀다: 숨을 곳 뒤에 숨으면(H) 놓치고 다가온다. 나타날 때 성물로"
+      }
+    },
+    "boss_crypt_keeper": {
+      "name_ko": "묘지기",
+      "chapter": 16,
+      "reward": {
+        "silver": 150,
+        "mithril_shard": 3
+      },
+      "pattern": {
+        "attacks": [
+          "shovel_slam",
+          "coffin_lid_shield",
+          "wake_skeletons"
+        ],
+        "phase2": "lamps_out_own_light_only",
+        "weakness_ko": "등불 받침을 다시 켜면 해골이 멈춘다. 잉크가 위치를 알려 준다"
+      }
+    },
+    "boss_high_priest": {
+      "name_ko": "부하 사제장",
+      "chapter": 18,
+      "reward": "shield_mithril",
+      "pattern": {
+        "attacks": [
+          "three_homing_orbs",
+          "revive_fallen(2s_cast)",
+          "inverted_cross_veil_floor(slow)"
+        ],
+        "phase2": "floats_veil_clouds",
+        "weakness_ko": "되살리는 주문을 쳐서 끊는다. 세라가 앞을 막는다"
+      }
+    },
+    "boss_kaleb": {
+      "name_ko": "네크로맨서 칼렙",
+      "chapter": 21,
+      "final": true,
+      "pattern": {
+        "phases": [
+          {
+            "at_hp": 1.0,
+            "attacks": [
+              "blood_spikes(red_circle)",
+              "summon_past_enemies",
+              "mirror_beam_sweep"
+            ]
+          },
+          {
+            "at_hp": 0.5,
+            "attacks": [
+              "hide_in_mirror",
+              "3_mirror_shards_break_with_holy",
+              "endless_undead"
+            ]
+          },
+          {
+            "at_hp": 0.2,
+            "attacks": [
+              "veil_darkness_grayscale_only",
+              "teleport_hunts_by_breath_sound",
+              "morvane_spell_clears_veil_window"
+            ]
+          }
+        ],
+        "phase3_damage_mult_unless_holy_mithril": 0.5,
+        "sunset_timer": true,
+        "fail": "ending_endless_night"
+      }
+    }
+  },
+  "rules": {
+    "day": {
+      "dies_at_zero_hp": true
+    },
+    "night": {
+      "normal_weapon": "knockdown_then_revive",
+      "revive_seconds": 4.0,
+      "holy_weapon": "damage_x_holy_power_and_dies",
+      "non_holy_armor_defense_mult": 0.5,
+      "non_holy_shield_block_mult": 0.5,
+      "applies_to_tiers": [
+        "veil",
+        "beast",
+        "thrall"
+      ]
+    },
+    "spirit": {
+      "holy_only": true,
+      "damage": "damage_x_max(holy_power, 0.5) — 성물이면 낮에도 밤에도 같은 계산",
+      "necklace_partial": 0.3
+    },
+    "human": {
+      "night_rule": "없음 (보통 무기로 쓰러뜨리고 다시 일어나지 않음)",
+      "enters_shelter": false
+    },
+    "cross_radius_m": 6.0,
+    "senses": "sound_and_light",
+    "perception": {
+      "sees": "moving_shapes_only",
+      "sight_day_m": 6,
+      "sight_night_m": 4,
+      "hearing_mult": {
+        "day": 0.5,
+        "night": 1.0
+      },
+      "states": [
+        "unaware",
+        "suspicious",
+        "alerted",
+        "chase",
+        "search",
+        "give_up"
+      ],
+      "spirit_senses": "breath",
+      "human_senses": "eyes_need_light_at_night"
+    },
+    "region_mult": {
+      "part1": 1.0,
+      "part2": 1.3,
+      "part3": 1.6,
+      "part4": 1.9,
+      "part5": 2.0
+    },
+    "sight_day_m": 6,
+    "sight_night_m": 4
+  }
+}
