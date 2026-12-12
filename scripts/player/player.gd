@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input_dir * walk_speed
 	if attack and attack.is_attacking():
-		velocity *= attack.attack_move_mult  # 휘두르는 동안은 느리게
+		velocity = attack.get_move_velocity(velocity)  # 휘두르는 동안은 느리게, 4타는 달려감
 	move_and_slide()  # 벽에 막히면 미끄러지듯 옆으로 비켜 간다
 
 	# 2) 바라보기: 커서 쪽 8방향 중 가장 가까운 것. 0.1초 동안 같은 방향이 유지될 때만 바꾼다.

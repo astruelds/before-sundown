@@ -1,9 +1,14 @@
 class_name PlayerAttack
 extends Node2D
-## 테오의 공격 (1-4a: 한 번 베기). Player 장면의 자식 "Attack"으로 붙는다.
+## 테오의 공격. Player 장면의 자식 "Attack"으로 붙는다.
 ## 좌클릭 → 커서 방향으로 벤다. 판정은 무기 앞 **초승달 띠** (반지름 65%~100%, 공격 각도 안).
-## 수치는 모두 data/weapons.json에서 읽는다: 무기(items) → 무기 종류(types.hit_zone) → 연속 공격(combo).
-## 1-4b에서 연속 공격(1~4타), 1-4c에서 타격감을 더한다.
+## 연속 공격 (1-4b): 1타 내려치기 → 2타 가로베기 → 3타 크게 휘두르기(두 번 친다) → 4타 달려가 플라잉킥.
+##   공격이 끝나고 chain_window_s(0.5초) 안에 누르면 다음 타, 늦으면 1타부터. 휘두르는 중에 누르면 기억했다가 바로 이어 친다.
+##   4타 뒤에는 after_kick_rest_s(0.5초) 쉬고 1타로. 막기(F)·구르기(Space)를 누르면 연속 공격이 끊긴다.
+## 수치는 모두 data/weapons.json: 무기(items) → 무기 종류(types) → 연속 공격(combo) → 치명타(crit).
+## 1-4c에서 타격감(멈춤·밀림·흔들림)을 더한다.
+
+signal swung(step: int)
 
 ## 개발용: 판정 띠를 반투명으로 보여 줄지. 게임 중 F3으로도 켜고 끈다.
 @export var show_hit_zone: bool = false
@@ -13,27 +18,46 @@ extends Node2D
 ## 휘두른 뒤 판정 띠를 더 보여 주는 시간 (초, 개발용 그림)
 @export var zone_linger: float = 0.15
 
+@export_group("4타 플라잉킥")
+## 4타 그림 시간표가 아직 data에 없어 여기서 정한다. 달리기 4장(0.06초씩) 동안 다가간다.
+@export var kick_run_time: float = 0.24
+## 달려가는 최대 거리 (미터). combo.steps[4].move_ko "약 2.4m"
+@export var kick_dash_m: float = 2.4
+## 차는 순간 (달리기 뒤) 판정 시간
+@export var kick_hit_time: float = 0.08
+## 차고 내려와 서는 시간
+@export var kick_land_time: float = 0.16
+
 var weapon: Dictionary = {}       # data/weapons.json items 중 손에 든 것
 var weapon_type: Dictionary = {}  # 그 무기의 종류 (types)
+var step: int = 0                 # 지금(또는 마지막) 몇 타인지. 0 = 연속 공격 아님
 
 var _player: Player
+var _combo: Dictionary = {}
 var _attacking: bool = false
-var _time: float = 0.0            # 이번 공격을 시작한 뒤 지난 시간
-var _cooldown_left: float = 0.0
-var _dir: Vector2 = Vector2.DOWN  # 이번 공격 방향 (누른 순간 고정)
+var _time: float = 0.0            # 이번 타를 시작한 뒤 지난 시간
+var _total: float = 0.0           # 이번 타 전체 길이
+var _hit_windows: Array = []      # [[시작, 끝], ...] 3타는 두 개
+var _window_index: int = -1
+var _dir: Vector2 = Vector2.DOWN  # 이번 타 방향 (누른 순간 고정)
 var _arc_deg: float = 70.0
 var _inner_px: float = 0.0
 var _outer_px: float = 0.0
-var _hit_start: float = 0.0       # 맞는 장이 시작되는 시간
-var _hit_end: float = 0.0
-var _total: float = 0.0           # 공격 동작 전체 길이
+var _step_mult: float = 1.0       # 이번 타 피해 배율
 var _already_hit: Array[Hurtbox] = []
+var _queued: bool = false         # 휘두르는 중에 다음 타를 눌렀다
+var _chain_left: float = 0.0      # 다음 타로 이어 칠 수 있는 남은 시간
+var _rest_left: float = 0.0       # 4타 뒤 쉬는 시간
+var _cooldown_left: float = 0.0   # 1타를 새로 시작할 수 있을 때까지 (무기 cooldown)
+var _kick_target: Hurtbox = null  # 3타에 맞은 적 → 4타가 달려갈 곳
+var _dash_velocity: Vector2 = Vector2.ZERO
 var _zone_time_left: float = 0.0
 
 
 func _ready() -> void:
 	_player = get_parent() as Player
 	position = _player.aim_origin  # 판정 중심 = 테오가 겨누는 기준점 (몸통 가운데)
+	_combo = GameData.weapons_all.get("combo", {})
 	load_weapon()
 
 
@@ -42,6 +66,7 @@ func load_weapon() -> void:
 	var id: String = GameState.equipment.get("hand_weapon", {}).get("id", "")
 	weapon = GameData.get_weapon(id)
 	weapon_type = GameData.weapons_all.get("types", {}).get(weapon.get("type", ""), {})
+	reset_combo()
 
 
 func is_attacking() -> bool:
@@ -53,8 +78,26 @@ func get_attack_dir() -> Vector2:
 	return _dir if _attacking else Vector2.ZERO
 
 
+## 공격 중 테오가 움직일 속도. 4타 달려가기 중이면 돌진 속도, 아니면 걷기를 느리게.
+func get_move_velocity(walk_velocity: Vector2) -> Vector2:
+	if _dash_velocity != Vector2.ZERO:
+		return _dash_velocity
+	return walk_velocity * attack_move_mult
+
+
+func reset_combo() -> void:
+	_attacking = false
+	step = 0
+	_queued = false
+	_chain_left = 0.0
+	_kick_target = null
+	_dash_velocity = Vector2.ZERO
+
+
 func _physics_process(delta: float) -> void:
 	_cooldown_left = max(0.0, _cooldown_left - delta)
+	_rest_left = max(0.0, _rest_left - delta)
+	_chain_left = max(0.0, _chain_left - delta)
 	if _zone_time_left > 0.0:
 		_zone_time_left -= delta
 		queue_redraw()
@@ -63,54 +106,150 @@ func _physics_process(delta: float) -> void:
 		show_hit_zone = not show_hit_zone
 		queue_redraw()
 
+	# 막기·구르기를 누르면 연속 공격을 바로 끊는다
+	if Input.is_action_just_pressed("block") or Input.is_action_just_pressed("dodge"):
+		reset_combo()
+		return
+
+	if Input.is_action_just_pressed("attack") and not weapon.is_empty():
+		_on_attack_pressed()
+
 	if _attacking:
 		_time += delta
-		if _time >= _hit_start and _time <= _hit_end:
-			_check_hits()
+		_update_dash()
+		_update_hit_windows()
 		if _time >= _total:
-			_attacking = false
-	elif Input.is_action_just_pressed("attack") and _cooldown_left <= 0.0 and not weapon.is_empty():
-		_start_attack()
+			_finish_step()
 
 
-func _start_attack() -> void:
-	var step := 1  # 1-4b에서 연속 공격 번호로 바뀐다
-	var steps: Array = GameData.weapons_all["combo"]["steps"]
-	var step_info: Dictionary = steps[step - 1]
+func _on_attack_pressed() -> void:
+	if _attacking:
+		if step < _max_step():
+			_queued = true  # 휘두르는 중: 기억했다가 끝나면 바로 다음 타
+		return
+	if _rest_left > 0.0:
+		return
+	if step > 0 and _chain_left > 0.0 and step < _max_step():
+		_start_step(step + 1)
+	elif _cooldown_left <= 0.0:
+		_start_step(1)
+
+
+func _finish_step() -> void:
+	_attacking = false
+	_dash_velocity = Vector2.ZERO
+	if step >= _max_step():
+		_rest_left = float(_combo.get("after_kick_rest_s", 0.5))
+		step = 0
+		_queued = false
+	elif _queued:
+		_queued = false
+		_start_step(step + 1)
+	else:
+		_chain_left = float(_combo.get("chain_window_s", 0.5))
+
+
+func _max_step() -> int:
+	return (_combo.get("steps", []) as Array).size()
+
+
+# ---------------------------------------------------------------- 한 타 시작
+
+func _start_step(n: int) -> void:
+	step = n
+	var info: Dictionary = _combo["steps"][n - 1]
 	var zone: Dictionary = weapon_type.get("hit_zone", {})
-	var reach: float = float(step_info.get("reach_mult", 1.0))
+	var reach: float = float(info.get("reach_mult", 1.0))
+	var hits: int = int(info.get("hits", 1))
 
-	_dir = _player.get_aim_direction()
-	_arc_deg = float(weapon_type.get("arc_deg_by_step", {}).get(str(step), step_info.get("arc_deg", 90)))
+	_arc_deg = float(weapon_type.get("arc_deg_by_step", {}).get(str(n), info.get("arc_deg", 90)))
 	_outer_px = float(zone.get("outer_m", weapon.get("range_m", 1.5))) * reach * NoiseBus.METER
 	_inner_px = float(zone.get("inner_m", 0.0)) * reach * NoiseBus.METER
-	_read_timing("atk%d" % step)
+	# 두 번 치는 타(3타)는 한 번에 ×0.8 (combo.steps[3].hits_ko). 아니면 그 타의 dmg.
+	_step_mult = 0.8 if hits >= 2 else float(info.get("dmg", 1.0))
+
+	_dir = _player.get_aim_direction()
+	if n == 4:
+		_setup_kick()
+	else:
+		_read_timing("atk%d" % n, hits)
+	if n == 1:
+		_cooldown_left = float(weapon.get("cooldown", 0.55))
+		_kick_target = null
 
 	_attacking = true
 	_time = 0.0
-	_cooldown_left = float(weapon.get("cooldown", 0.55))
+	_window_index = -1
 	_already_hit.clear()
+	_chain_left = 0.0
 	_zone_time_left = _total + zone_linger
+	swung.emit(n)
 	queue_redraw()
 
 
 ## 공격 동작의 시간표: combo.frame_timing.atkN = [[프레임 번호, 밀리초], ...], hit_frame = 맞는 장 번호.
-## 맞는 장과 그다음 한 장 동안만 판정한다 (hit_rules: "내려치는 프레임과 그다음 1프레임").
-func _read_timing(key: String) -> void:
-	var timing: Dictionary = GameData.weapons_all["combo"]["frame_timing"]
+## 맞는 장과 그다음 한 장 동안 판정한다. 두 번 치는 타는 "맞는 장 3장 앞부터 다시 휘둘러" 한 번 더.
+func _read_timing(key: String, hits: int) -> void:
+	var timing: Dictionary = _combo.get("frame_timing", {})
 	var frames: Array = timing.get(key, [[0, 335]])
 	var hit_frame: int = int(timing.get("hit_frame", {}).get(key, 0))
-	var t := 0.0
-	var hit_index := -1
+	var hit_index := 0
 	for i in frames.size():
 		if int(frames[i][0]) == hit_frame:
 			hit_index = i
-			_hit_start = t
-		t += float(frames[i][1]) / 1000.0
+	# 재생 순서 만들기 (두 번 치기: 0..맞는장, (맞는장-3)..맞는장, 나머지)
+	var order: Array = []
+	for i in range(0, hit_index + 1):
+		order.append(i)
+	for _h in range(1, hits):
+		for i in range(max(hit_index - 3, 0), hit_index + 1):
+			order.append(i)
+	for i in range(hit_index + 1, frames.size()):
+		order.append(i)
+	# 시간 쌓기
+	_hit_windows.clear()
+	var t := 0.0
+	for k in order.size():
+		var i: int = order[k]
+		var ms: float = float(frames[i][1]) / 1000.0
+		if i == hit_index:
+			var next_ms: float = float(frames[order[k + 1]][1]) / 1000.0 if k + 1 < order.size() else ms
+			_hit_windows.append([t, t + ms + next_ms])
+		t += ms
 	_total = t
-	_hit_end = _hit_start
-	for i in range(max(hit_index, 0), min(hit_index + 2, frames.size())):
-		_hit_end += float(frames[i][1]) / 1000.0
+
+
+# ---------------------------------------------------------------- 4타 플라잉킥
+
+func _setup_kick() -> void:
+	# 3타에 맞은 적이 있으면 그쪽으로, 없으면 커서 쪽으로 달려간다.
+	var origin := global_position
+	var dash_px := kick_dash_m * NoiseBus.METER
+	var stop_px := (_inner_px + _outer_px) / 2.0  # 띠 가운데쯤에서 멈춰 찬다
+	if is_instance_valid(_kick_target):
+		var to_target := _kick_target.get_center() - origin
+		_dir = to_target.normalized()
+		dash_px = clamp(to_target.length() - stop_px, 0.0, dash_px)
+	_dash_velocity = _dir * (dash_px / kick_run_time) if kick_run_time > 0.0 else Vector2.ZERO
+	_hit_windows = [[kick_run_time, kick_run_time + kick_hit_time]]
+	_total = kick_run_time + kick_hit_time + kick_land_time
+
+
+func _update_dash() -> void:
+	if step == 4 and _time >= kick_run_time:
+		_dash_velocity = Vector2.ZERO  # 찬 자리에 그대로 선다
+
+
+# ---------------------------------------------------------------- 판정
+
+func _update_hit_windows() -> void:
+	for i in _hit_windows.size():
+		var w: Array = _hit_windows[i]
+		if _time >= w[0] and _time <= w[1]:
+			if i != _window_index:
+				_window_index = i
+				_already_hit.clear()  # 두 번째 휘두름은 같은 적을 한 번 더 맞힐 수 있다
+			_check_hits()
 
 
 ## 초승달 띠 판정. 맞는 원이 띠에 조금이라도 걸치면 맞는다 (한 번 휘두를 때 한 대씩만).
@@ -131,26 +270,51 @@ func _check_hits() -> void:
 		if angle - edge > half_arc:
 			continue
 		_already_hit.append(hb)
+		if step == 3 and (_kick_target == null or not is_instance_valid(_kick_target) \
+				or dist < (_kick_target.get_center() - origin).length()):
+			_kick_target = hb  # 3타에 맞은 가장 가까운 적
+		var crit := randf() < float(weapon_type.get("crit_chance", 0.0))
+		var dmg := _damage(angle, half_arc)
+		if crit:
+			dmg *= 1.0 + float(GameData.weapons_all.get("crit", {}).get("bonus_damage", 0.5))
+			_spawn_crit_label(hb.get_center())
 		hb.take_hit({
-			"damage": _damage(angle, half_arc),
+			"damage": dmg,
 			"dir": to_target.normalized() if dist > 0.01 else _dir,
 			"from": origin,
-			"step": 1,
+			"step": step,
+			"crit": crit,
 			"attacker": _player,
 		})
 
 
 ## 피해 = 무기 공격력 × 종류 배율 × 이번 타 배율 × 파괴력(고유 %) × 자리(가운데 100%·끝 60%) × 흔들림(±10%)
 func _damage(angle: float, half_arc: float) -> float:
-	var combo: Dictionary = GameData.weapons_all["combo"]
-	var step_mult: float = float(combo["steps"][0].get("dmg", 1.0))
 	var falloff: Dictionary = weapon_type.get("hit_zone", {}).get("falloff", {})
 	var center_part: float = float(falloff.get("center_part", 0.5))
 	var place: float = float(falloff.get("center_mult", 1.0)) if angle <= half_arc * center_part else float(falloff.get("tip_mult", 0.6))
 	var power_points: float = float(GameState.own_stats.get("damage", 0))
-	var jitter: float = float(combo.get("damage_jitter", 0.1))
-	return float(weapon.get("damage", 1)) * float(weapon_type.get("dmg", 1.0)) * step_mult \
+	var jitter: float = float(_combo.get("damage_jitter", 0.1))
+	return float(weapon.get("damage", 1)) * float(weapon_type.get("dmg", 1.0)) * _step_mult \
 		* (1.0 + power_points * 0.01) * place * randf_range(1.0 - jitter, 1.0 + jitter)
+
+
+## "치명!" 글자: 맞은 자리 위에서 label_rise_px만큼 떠오르며 label_time_s 뒤 사라진다 (weapons.json crit)
+func _spawn_crit_label(at: Vector2) -> void:
+	var c: Dictionary = GameData.weapons_all.get("crit", {})
+	var tex := load(str(c.get("label", ""))) as Texture2D
+	if tex == null:
+		return
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.z_index = 10
+	s.global_position = at + Vector2(0, -24)
+	_player.get_parent().add_child(s)
+	var t := s.create_tween()
+	var time: float = float(c.get("label_time_s", 0.6))
+	t.tween_property(s, "global_position:y", s.global_position.y - float(c.get("label_rise_px", 10)), time)
+	t.parallel().tween_property(s, "modulate:a", 0.0, time).set_ease(Tween.EASE_IN)
+	t.tween_callback(s.queue_free)
 
 
 # ---------------------------------------------------------------- 개발용 그림: 판정 띠
@@ -160,10 +324,8 @@ func _draw() -> void:
 		return
 	var half := deg_to_rad(_arc_deg) / 2.0
 	var base := _dir.angle()
-	# 전체 띠 (양 끝 = 피해 60%)
-	_draw_band(base - half, base + half, hit_zone_color)
-	# 가운데 절반 (피해 100%)을 한 번 더 겹쳐 진하게
-	_draw_band(base - half / 2.0, base + half / 2.0, hit_zone_color)
+	_draw_band(base - half, base + half, hit_zone_color)            # 전체 띠 (양 끝 = 피해 60%)
+	_draw_band(base - half / 2.0, base + half / 2.0, hit_zone_color)  # 가운데 절반 (피해 100%)
 
 
 func _draw_band(a0: float, a1: float, color: Color) -> void:
