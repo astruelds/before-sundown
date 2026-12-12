@@ -12,6 +12,8 @@ var language: String = "ko"
 var volume_master: float = 1.0   # 0.0 ~ 1.0
 var volume_music: float = 1.0
 var volume_sfx: float = 1.0
+## 화면 흔들림 세기: 0 = 끔, 0.5 = 약하게, 1 = 보통 (hit_feel.shake_ko "설정에서 흔들림 끄기/약하게")
+var screen_shake: float = 1.0
 
 
 func _ready() -> void:
@@ -36,6 +38,7 @@ func save_settings() -> void:
 	cfg.set_value("audio", "master", volume_master)
 	cfg.set_value("audio", "music", volume_music)
 	cfg.set_value("audio", "sfx", volume_sfx)
+	cfg.set_value("video", "screen_shake", screen_shake)
 	var err := cfg.save(FILE_PATH)
 	if err != OK:
 		push_error("Settings: 저장 실패 (%d)" % err)
@@ -53,3 +56,4 @@ func load_settings() -> void:
 	volume_master = cfg.get_value("audio", "master", volume_master)
 	volume_music = cfg.get_value("audio", "music", volume_music)
 	volume_sfx = cfg.get_value("audio", "sfx", volume_sfx)
+	screen_shake = cfg.get_value("video", "screen_shake", screen_shake)

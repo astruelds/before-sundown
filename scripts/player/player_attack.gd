@@ -6,7 +6,8 @@ extends Node2D
 ##   공격이 끝나고 chain_window_s(0.5초) 안에 누르면 다음 타, 늦으면 1타부터. 휘두르는 중에 누르면 기억했다가 바로 이어 친다.
 ##   4타 뒤에는 after_kick_rest_s(0.5초) 쉬고 1타로. 막기(F)·구르기(Space)를 누르면 연속 공격이 끊긴다.
 ## 수치는 모두 data/weapons.json: 무기(items) → 무기 종류(types) → 연속 공격(combo) → 치명타(crit).
-## 1-4c에서 타격감(멈춤·밀림·흔들림)을 더한다.
+## 타격감 (1-4c, HitFeel): 판정에 걸리면 ① 축소 효과 0.04초 → ② 그때 맞힘(흰 번쩍·불꽃은 맞은 쪽이)
+##   → ③ 테오도 등급만큼 멈춤(역경직) → ⑥ 화면 흔들림. 밀릴 거리(push_m)는 여기서 계산해 맞은 쪽에 넘긴다.
 
 signal swung(step: int)
 
@@ -52,12 +53,20 @@ var _cooldown_left: float = 0.0   # 1타를 새로 시작할 수 있을 때까�
 var _kick_target: Hurtbox = null  # 3타에 맞은 적 → 4타가 달려갈 곳
 var _dash_velocity: Vector2 = Vector2.ZERO
 var _zone_time_left: float = 0.0
+var _hitstop_left: float = 0.0    # 때린 쪽 멈춤 (역경직)
+var _pending: Array = []          # 축소 효과가 끝나면 맞힐 것들: {hb, info, left}
+var _slash: Sprite2D              # 초승달 공격선 그림
+var _slash_frames: Array = []     # 이번 타의 공격선 그림 3장
 
 
 func _ready() -> void:
 	_player = get_parent() as Player
 	position = _player.aim_origin  # 판정 중심 = 테오가 겨누는 기준점 (몸통 가운데)
 	_combo = GameData.weapons_all.get("combo", {})
+	_slash = Sprite2D.new()
+	_slash.visible = false
+	_slash.show_behind_parent = true  # 테오 몸 뒤에 (z_index를 낮추면 바닥 아래로 숨어 버림)
+	add_child(_slash)
 	load_weapon()
 
 
@@ -80,6 +89,8 @@ func get_attack_dir() -> Vector2:
 
 ## 공격 중 테오가 움직일 속도. 4타 달려가기 중이면 돌진 속도, 아니면 걷기를 느리게.
 func get_move_velocity(walk_velocity: Vector2) -> Vector2:
+	if _hitstop_left > 0.0:
+		return Vector2.ZERO  # 멈춤 중엔 테오도 굳는다
 	if _dash_velocity != Vector2.ZERO:
 		return _dash_velocity
 	return walk_velocity * attack_move_mult
@@ -92,6 +103,8 @@ func reset_combo() -> void:
 	_chain_left = 0.0
 	_kick_target = null
 	_dash_velocity = Vector2.ZERO
+	if _slash:
+		_slash.visible = false
 
 
 func _physics_process(delta: float) -> void:
@@ -114,8 +127,16 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("attack") and not weapon.is_empty():
 		_on_attack_pressed()
 
+	_deliver_pending(delta)
+
+	# 멈춤(역경직) 중에는 공격 시간이 흐르지 않는다
+	if _hitstop_left > 0.0:
+		_hitstop_left = max(0.0, _hitstop_left - delta)
+		return
+
 	if _attacking:
 		_time += delta
+		_update_slash()
 		_update_dash()
 		_update_hit_windows()
 		if _time >= _total:
@@ -138,6 +159,7 @@ func _on_attack_pressed() -> void:
 func _finish_step() -> void:
 	_attacking = false
 	_dash_velocity = Vector2.ZERO
+	_slash.visible = false
 	if step >= _max_step():
 		_rest_left = float(_combo.get("after_kick_rest_s", 0.5))
 		step = 0
@@ -183,6 +205,7 @@ func _start_step(n: int) -> void:
 	_already_hit.clear()
 	_chain_left = 0.0
 	_zone_time_left = _total + zone_linger
+	_load_slash(n)
 	swung.emit(n)
 	queue_redraw()
 
@@ -274,18 +297,108 @@ func _check_hits() -> void:
 				or dist < (_kick_target.get_center() - origin).length()):
 			_kick_target = hb  # 3타에 맞은 가장 가까운 적
 		var crit := randf() < float(weapon_type.get("crit_chance", 0.0))
+		var at_tip := angle > half_arc * float(weapon_type.get("hit_zone", {}).get("falloff", {}).get("center_part", 0.5))
 		var dmg := _damage(angle, half_arc)
 		if crit:
 			dmg *= 1.0 + float(GameData.weapons_all.get("crit", {}).get("bonus_damage", 0.5))
-			_spawn_crit_label(hb.get_center())
-		hb.take_hit({
+		var dir := to_target.normalized() if dist > 0.01 else _dir
+		var grade_name := HitFeel.grade_name(step, crit)
+		var info := {
 			"damage": dmg,
-			"dir": to_target.normalized() if dist > 0.01 else _dir,
+			"dir": dir,
 			"from": origin,
 			"step": step,
 			"crit": crit,
+			"grade": grade_name,
+			"push_m": _push_m(at_tip, crit),
+			"knockdown": step == 4,
+			"hit_point": HitFeel.hit_point(hb.get_center(), hb.radius, dir),
 			"attacker": _player,
-		})
+		}
+		# ① 축소 효과를 먼저 보여 주고, implode_ms 뒤에 실제로 맞힌다
+		var g := HitFeel.grade(grade_name)
+		var implode_s := float(g.get("implode_ms", 40)) / 1000.0
+		var ring := float(HitFeel.power_step(1).get("ring_px", 9))
+		HitFeel.spawn_implode(_player.get_parent(), info.hit_point, implode_s, ring)
+		_pending.append({"hb": hb, "info": info, "left": implode_s})
+
+
+## 축소가 끝난 것을 맞힌다: 맞은 쪽에 넘기고, 테오는 멈추고, 화면이 흔들린다.
+func _deliver_pending(delta: float) -> void:
+	for i in range(_pending.size() - 1, -1, -1):
+		var p: Dictionary = _pending[i]
+		p.left -= delta
+		if p.left > 0.0:
+			continue
+		_pending.remove_at(i)
+		var hb: Hurtbox = p.hb
+		if not is_instance_valid(hb):
+			continue
+		var info: Dictionary = p.info
+		var g := HitFeel.grade(info.grade)
+		hb.take_hit(info)
+		if info.crit:
+			_spawn_crit_label(hb.get_center())
+		# ③ 함께 멈춤 (여럿 맞으면 가장 긴 것)
+		_hitstop_left = max(_hitstop_left, float(g.get("hitstop_ms", 100)) / 1000.0)
+		# ⑥ 화면 흔들림
+		HitFeel.shake_camera(get_tree(), g)
+
+
+## 밀릴 거리 (미터, 맞은 쪽의 등급 저항은 맞은 쪽이 곱한다) — weapons.json hit_reaction.monster
+## 3타는 두 번째 휘두름에서만 민다 (두 번 다 밀면 너무 멀리 감). 4타는 넘어뜨림이라 따로.
+func _push_m(at_tip: bool, crit: bool) -> float:
+	var r: Dictionary = GameData.weapons_all.get("hit_reaction", {}).get("monster", {})
+	if step == 4:
+		return 0.0
+	if step == 3 and _window_index < _hit_windows.size() - 1:
+		return 0.0
+	var key := str(min(step, 3))
+	var type_id: String = weapon.get("type", "")
+	var line: String = type_id.get_slice("_", 0)
+	var m: float = float(r.get("push_m_by_step", {}).get(key, 0.3))
+	m *= float(r.get("line_mult", {}).get(line, 1.0))
+	if type_id.ends_with("_long"):
+		m *= float(r.get("long_mult", 1.2))
+	if at_tip:
+		m *= float(r.get("tip_mult", 0.7))
+	if crit:
+		m += float(r.get("crit_add_m", 0.2))
+	return m
+
+
+# ---------------------------------------------------------------- 초승달 공격선 (assets/fx/slash)
+
+## 이번 타의 공격선 그림 3장을 읽는다. 무기 종류_타 번호 (각목은 1·2타만 있어 3타는 2타 그림). 4타(발차기)는 없음.
+func _load_slash(n: int) -> void:
+	_slash_frames.clear()
+	_slash.visible = false
+	if n >= 4:
+		return
+	var type_id: String = weapon.get("type", "")
+	for k in [n, 2, 1]:
+		var first := "res://assets/fx/slash/slash_%s_%d_0.png" % [type_id, k]
+		if ResourceLoader.exists(first):
+			for f in 3:
+				_slash_frames.append(load("res://assets/fx/slash/slash_%s_%d_%d.png" % [type_id, k, f]))
+			break
+	_slash.rotation = _dir.angle()  # 그림은 오른쪽(동쪽)을 향해 그려져 있다
+
+
+## 공격선: 맞는 장 바로 앞에 그어지기 시작(0장) → 맞는 장에 다 그어짐(1장) → 둘째 장에 사라짐(2장)
+func _update_slash() -> void:
+	if _slash_frames.is_empty():
+		return
+	var lead := 0.05
+	for w: Array in _hit_windows:
+		var start: float = w[0]
+		var end: float = w[1]
+		if _time >= start - lead and _time < end:
+			var f := 0 if _time < start else (1 if _time < (start + end) / 2.0 else 2)
+			_slash.texture = _slash_frames[f]
+			_slash.visible = true
+			return
+	_slash.visible = false
 
 
 ## 피해 = 무기 공격력 × 종류 배율 × 이번 타 배율 × 파괴력(고유 %) × 자리(가운데 100%·끝 60%) × 흔들림(±10%)

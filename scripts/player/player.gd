@@ -17,6 +17,8 @@ const DIRS: Array[String] = ["right", "down_right", "down", "down_left", "left",
 	set(v): body_color = v; queue_redraw()
 ## 겨누는 기준점 = 발밑에서 이만큼 위 (몸통 가운데). 커서 방향도, 공격 판정도 여기서 잰다.
 @export var aim_origin: Vector2 = Vector2(0, -28)
+## 0이 아니면 마우스 대신 이 방향을 본다 (연출 장면·자동 시험용. 평소엔 0)
+var aim_override: Vector2 = Vector2.ZERO
 
 ## 걷는 속도 (픽셀/초). data/player.json walk_speed_mps × METER. _ready에서 채운다.
 var walk_speed: float = 0.0
@@ -70,6 +72,8 @@ func _physics_process(delta: float) -> void:
 ## 바라보는 방향(길이 1). **방향은 여기 한 곳에서만 정한다** (CLAUDE.md 5절 "플랫폼").
 ## PC = 마우스 커서 쪽. 나중에 폰에서는 이 함수만 "이동 방향 + 가까운 적"으로 바꾼다.
 func get_aim_direction() -> Vector2:
+	if aim_override != Vector2.ZERO:
+		return aim_override.normalized()
 	var to_mouse := get_global_mouse_position() - (global_position + aim_origin)
 	if to_mouse.length() < 1.0:
 		return Vector2.DOWN

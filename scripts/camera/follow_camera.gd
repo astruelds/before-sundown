@@ -19,6 +19,13 @@ extends Camera2D
 ## false면 따라가기를 멈춘다 (연출 장면에서 카메라를 다른 곳으로 옮길 때).
 @export var follow: bool = true
 
+# 화면 흔들림 (타격감). shake()로 시작한다.
+var _shake_amp: float = 0.0
+var _shake_hz: float = 0.0
+var _shake_time: float = 0.0
+var _shake_left: float = 0.0
+var _shake_x_ratio: float = 0.5
+
 
 func _ready() -> void:
 	zoom = Vector2.ONE
@@ -31,10 +38,41 @@ func _ready() -> void:
 	make_current()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_update_shake(delta)
 	if not follow or target == null:
 		return
 	global_position = target.global_position + _look_ahead()
+
+
+## 화면 흔들림. 진폭(px)·빠르기(Hz)·시간(초)·가로 비율. 세로 위주로 흔들고, 끝으로 갈수록 제곱으로 줄어든다.
+## 이미 흔들리는 중이면 더 센 쪽을 따른다. 설정의 흔들림 세기(Settings.screen_shake)를 곱한다.
+func shake(amp_px: float, hz: float, time_s: float, x_ratio: float = 0.5) -> void:
+	# Settings(전역)는 이름 대신 경로로 찾는다: 맵 생성 도구(--script)에서도 이 스크립트가 읽히게
+	var settings := get_node_or_null("/root/Settings")
+	if settings:
+		amp_px *= float(settings.get("screen_shake"))
+	if amp_px <= 0.0:
+		return
+	if _shake_left > 0.0 and _shake_amp * _shake_left / _shake_time > amp_px:
+		return
+	_shake_amp = amp_px
+	_shake_hz = hz
+	_shake_time = time_s
+	_shake_left = time_s
+	_shake_x_ratio = x_ratio
+
+
+func _update_shake(delta: float) -> void:
+	if _shake_left <= 0.0:
+		offset = Vector2.ZERO
+		return
+	_shake_left = max(0.0, _shake_left - delta)
+	var k := _shake_left / _shake_time
+	var amp := _shake_amp * k * k  # 제곱 감쇠
+	var t := (_shake_time - _shake_left) * _shake_hz * TAU
+	# offset은 부드럽게 따라가기와 상관없이 화면만 옮긴다. 픽셀에 맞춰 반올림.
+	offset = Vector2(sin(t * 1.3) * amp * _shake_x_ratio, sin(t) * amp).round()
 
 
 ## 커서 쪽으로 얼마나 더 보여 줄지 (픽셀).
