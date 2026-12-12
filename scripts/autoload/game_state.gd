@@ -37,6 +37,7 @@ var own_stats: Dictionary = {}     # 능력치 이름 → 나눈 포인트(P). 1
 
 # ---------------------------------------------------------------- 이야기와 하루
 var chapter: int = 1               # 장 진행은 여기 한 곳에서만
+var difficulty: String = "normal"  # easy / normal / hard (시작할 때 고름, 적에게만 적용)
 var day: int = 1
 var is_night: bool = false
 var veil_stage: int = 0            # 장막 단계

@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/player/player_attack.gd" id="2_attack"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_hurt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
 size = Vector2(20, 10)
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
-collision_mask = 33
+collision_mask = 37
 motion_mode = 1
 script = ExtResource("1_player")
 
@@ -19,3 +20,8 @@ shape = SubResource("RectangleShape2D_foot")
 [node name="Attack" type="Node2D" parent="."]
 position = Vector2(0, -28)
 script = ExtResource("2_attack")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -28)
+script = ExtResource("3_hurt")
+radius = 14.0

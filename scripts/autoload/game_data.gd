@@ -21,6 +21,7 @@ var player: Dictionary = {}       # data/player.json (시작값, 키, 시간 …
 var currency: Dictionary = {}     # data/currency.json (은화·동화)
 var undead_all: Dictionary = {}   # data/undead.json 전체 (bosses, rules, stat_system …)
 var weapons_all: Dictionary = {}  # data/weapons.json 전체 (combo, hit_feel …)
+var progression: Dictionary = {}  # data/progression.json (장별 적 배율, 난이도 …)
 
 
 func _ready() -> void:
@@ -35,6 +36,7 @@ func _ready() -> void:
 	throwables = _index_by_id(_load_json("throwables.json"))
 	player = _load_json("player.json")
 	currency = _load_json("currency.json")
+	progression = _load_json("progression.json")
 
 	# undead.json은 맨 위에 망자 종류가 바로 있고, 그 사이에 규칙 묶음(bosses 등)이 섞여 있다.
 	# "tier"(계층)가 있는 것만 망자 종류로 모은다.
@@ -73,6 +75,17 @@ func get_throwable(id: String) -> Dictionary:
 
 func get_undead(kind: String) -> Dictionary:
 	return _find(undead, kind, "망자")
+
+## 장 정보 (권장 레벨, 적 체력·공격 배율 …). 없으면 빈 Dictionary.
+func get_chapter(n: int) -> Dictionary:
+	for c: Dictionary in progression.get("chapters", []):
+		if int(c.get("chapter", 0)) == n:
+			return c
+	return {}
+
+## 난이도 수치 (enemy_damage, enemy_hp …). 이름: easy / normal / hard
+func get_difficulty(level_name: String) -> Dictionary:
+	return progression.get("difficulty", {}).get("levels", {}).get(level_name, {})
 
 
 # ---------------------------------------------------------------- 안쪽 도우미

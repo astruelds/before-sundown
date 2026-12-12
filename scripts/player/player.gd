@@ -34,6 +34,20 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	walk_speed = float(GameData.player.get("walk_speed_mps", 3.2)) * NoiseBus.METER
+	add_to_group("player")  # 망자가 테오를 찾을 때 쓰는 이름표
+	var hb := get_node_or_null("Hurtbox") as Hurtbox
+	if hb:
+		hb.hit_taken.connect(_on_hit_taken)
+
+
+## 테오가 맞았을 때 (1-5: 불꽃과 흔들림만). HP 줄기·맞는 동작·쓰러짐은 1-9에서.
+## 흔들림은 hit_feel.player_hit_ko대로 보통 등급의 절반.
+func _on_hit_taken(info: Dictionary) -> void:
+	var dmg := float(info.get("damage", 0.0))
+	HitFeel.spawn_impact(get_parent(), info.get("hit_point", global_position), "normal",
+		HitFeel.power_index(dmg, float(GameState.energy_max), false))
+	HitFeel.shake_camera(get_tree(), HitFeel.grade("normal"), 0.5)
+	print("테오가 맞음: 피해 %.1f (HP는 1-9에서 줄어든다)" % dmg)
 
 
 func _physics_process(delta: float) -> void:

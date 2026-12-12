@@ -1,0 +1,311 @@
+@tool
+class_name Undead
+extends HitBody
+## 기본 망자 (1-5). 그림 대신 초록 네모. 수치는 data/undead.json의 망자 종류(kind, 기본 veil_farmer = 농부 망자).
+## 맞는 동작(번쩍·멈춤·경직·밀림·넘어짐)은 HitBody가 하고, 여기서는 "생각"(상태 기계)과 공격, 그림을 맡는다.
+##
+## 상태 기계: 지금 하는 일(상태)을 하나만 갖고, 정해진 조건에서만 다른 상태로 넘어간다.
+##   배회 WANDER ──테오가 보임──▶ 추격 CHASE ──가까움──▶ 예고 WINDUP(0.5초) ▶ 휘두름 SWING ▶ 숨 고르기 RECOVER ▶ 추격
+##   추격 ──놓침──▶ 수색 SEARCH (놓친 곳 둘레 6~10초) ──못 찾음──▶ 배회
+##   어느 상태든 맞으면 → 하던 공격이 끊기고 추격 (때린 쪽을 안다)
+## 넘어짐·쓰러짐(DOWN)은 HitBody의 몸 상태(FLY·LIE·DEAD)가 맡는다. 낮 규칙: HP 0이면 쓰러져 2초 뒤 흐려지며 사라짐.
+
+enum AI { WANDER, CHASE, SEARCH, WINDUP, SWING, RECOVER }
+
+## 망자 종류 (data/undead.json 맨 위 이름)
+@export var kind: String = "veil_farmer"
+
+@export_group("공격")
+## 공격이 닿는 거리 (미터). undead.json에 아직 없어 여기서 정한다.
+@export var attack_range_m: float = 1.0
+## 휘두르는 각도 (테오가 이 부채꼴 안에 있어야 맞음)
+@export var attack_arc_deg: float = 100.0
+## 팔을 드는 예고 시간 (초). CLAUDE.md "망자 공격: 팔을 드는 예고 동작(0.5초)"
+@export var windup_s: float = 0.5
+## 휘두르는 시간 (이 동안 맞은 판정 1번)
+@export var swing_s: float = 0.15
+## 휘두른 뒤 숨 고르기 (이 틈에 반격)
+@export var recover_s: float = 0.7
+
+@export_group("움직임")
+## 배회: 처음 자리에서 이 반지름 안을 천천히 걷는다 (미터)
+@export var wander_radius_m: float = 3.0
+## 배회 걸음 = 추격 속도 × 이 배율
+@export var wander_speed_mult: float = 0.5
+## 수색 시간 (초): 이 사이에서 무작위로
+@export var search_time_min: float = 6.0
+@export var search_time_max: float = 10.0
+## 수색: 놓친 곳 둘레 이 반지름 안을 돌아다님 (미터)
+@export var search_radius_m: float = 2.0
+
+@export_group("그림 (임시 네모)")
+@export var body_size: Vector2 = Vector2(26, 52):
+	set(v): body_size = v; queue_redraw()
+@export var body_color: Color = Color(0.36, 0.55, 0.32):
+	set(v): body_color = v; queue_redraw()
+
+var ai: AI = AI.WANDER
+var damage: float = 10.0
+var speed: float = 32.0           # 지금 걷는 빠르기 (px/초)
+var sight_px: float = 192.0
+
+var _data: Dictionary = {}
+var _player: Node2D
+var _player_hurtbox: Hurtbox
+var _home: Vector2
+var _goal: Vector2                # 배회·수색 때 걸어갈 곳
+var _wait_left: float = 0.0       # 배회 중 멈춰 서 있는 시간
+var _ai_time: float = 0.0         # 지금 상태가 된 뒤 지난 시간
+var _search_left: float = 0.0
+var _last_seen: Vector2
+var _facing: Vector2 = Vector2.DOWN
+var _swing_done: bool = false
+var _fade: float = 0.0            # 사라지기 (0 → 1)
+
+
+func _ready() -> void:
+	super._ready()
+	if Engine.is_editor_hint():
+		return
+	_load_data()
+	_home = global_position
+	_goal = global_position
+	_wait_left = randf_range(0.5, 2.0)
+
+
+## undead.json 수치 × 장 배율(progression.json chapters) × 난이도(적에게만). 낮에는 공격력 × day_weakness.
+func _load_data() -> void:
+	_data = GameData.get_undead(kind)
+	var chapter := GameData.get_chapter(GameState.chapter)
+	var diff := GameData.get_difficulty(GameState.difficulty)
+	var rules: Dictionary = GameData.undead_all.get("rules", {}).get("perception", {})
+	max_hp = float(_data.get("hp", 30)) * float(chapter.get("enemy_hp_mult", 1.0)) * float(diff.get("enemy_hp", 1.0))
+	hp = max_hp
+	rank = _data.get("rank", "normal")
+	damage = float(_data.get("damage", 10)) * float(chapter.get("enemy_dmg_mult", 1.0)) * float(diff.get("enemy_damage", 1.0))
+	if GameState.is_night:
+		speed = float(_data.get("speed_night_mps", 2.6)) * NoiseBus.METER
+		sight_px = float(rules.get("sight_night_m", 4)) * NoiseBus.METER
+	else:
+		damage *= float(_data.get("day_weakness", 1.0))
+		speed = float(_data.get("speed_day_mps", 1.0)) * NoiseBus.METER
+		sight_px = float(rules.get("sight_day_m", 6)) * NoiseBus.METER
+
+
+func _find_player() -> void:
+	if not is_instance_valid(_player):
+		_player = get_tree().get_first_node_in_group("player") as Node2D
+		_player_hurtbox = _player.get_node_or_null("Hurtbox") as Hurtbox if _player else null
+
+
+func _set_ai(a: AI) -> void:
+	ai = a
+	_ai_time = 0.0
+	queue_redraw()
+
+
+# ---------------------------------------------------------------- 생각 (서 있을 때 매 프레임)
+
+func _act(delta: float) -> void:
+	_find_player()
+	_ai_time += delta
+	var sees := _can_see_player()
+	if sees:
+		_last_seen = _player.global_position
+	match ai:
+		AI.WANDER:
+			if sees:
+				_set_ai(AI.CHASE)
+			else:
+				_wander(delta, _home, wander_radius_m, wander_speed_mult)
+		AI.SEARCH:
+			if sees:
+				_set_ai(AI.CHASE)
+			else:
+				_search_left -= delta
+				_wander(delta, _last_seen, search_radius_m, wander_speed_mult)
+				if _search_left <= 0.0:
+					_goal = _home
+					_set_ai(AI.WANDER)
+		AI.CHASE:
+			_chase(delta, sees)
+		AI.WINDUP:
+			velocity = Vector2.ZERO
+			if _ai_time >= windup_s:
+				_swing_done = false
+				_set_ai(AI.SWING)
+		AI.SWING:
+			if not _swing_done:
+				_swing_done = true
+				_try_hit_player()
+			if _ai_time >= swing_s:
+				_set_ai(AI.RECOVER)
+		AI.RECOVER:
+			if _ai_time >= recover_s:
+				_set_ai(AI.CHASE)
+
+
+func _chase(delta: float, sees: bool) -> void:
+	var to_target := _last_seen - global_position
+	# 가까우면 예고 동작 시작 (방향은 이때 정해진다)
+	if sees and _in_attack_reach():
+		_facing = (_player_hurtbox.get_center() - _center()).normalized()
+		velocity = Vector2.ZERO
+		_set_ai(AI.WINDUP)
+		return
+	# 놓쳤고 마지막으로 본 곳에 닿았으면 수색
+	if not sees and to_target.length() < 6.0:
+		_search_left = randf_range(search_time_min, search_time_max)
+		_goal = global_position
+		_set_ai(AI.SEARCH)
+		return
+	_walk_to(_last_seen, speed, delta)
+
+
+## center 둘레 radius_m 안에서 아무 곳이나 골라 걷고, 닿으면 잠깐 선다
+func _wander(delta: float, center: Vector2, radius_m: float, speed_mult: float) -> void:
+	if _wait_left > 0.0:
+		_wait_left -= delta
+		velocity = Vector2.ZERO
+		if _wait_left <= 0.0:
+			_goal = center + Vector2.from_angle(randf() * TAU) * randf() * radius_m * NoiseBus.METER
+		return
+	if global_position.distance_to(_goal) < 4.0 or _walk_to(_goal, speed * speed_mult, delta):
+		_wait_left = randf_range(1.0, 2.5)
+
+
+## goal 쪽으로 걷는다. 무언가에 막히면 true (배회는 다른 곳을 고른다)
+func _walk_to(goal: Vector2, spd: float, _delta: float) -> bool:
+	var to_goal := goal - global_position
+	if to_goal.length() < 2.0:
+		velocity = Vector2.ZERO
+		return false
+	_facing = to_goal.normalized()
+	velocity = _facing * spd
+	move_and_slide()
+	return get_slide_collision_count() > 0 and get_real_velocity().length() < spd * 0.3
+
+
+# ---------------------------------------------------------------- 보기 (시야)
+
+func _center() -> Vector2:
+	var hb := get_node_or_null("Hurtbox") as Node2D
+	return hb.global_position if hb else global_position
+
+
+## 시야 안(낮 6m)이고, 사이에 벽이 없으면 보인다.
+## 벽 검사 = "광선 쏘기"(raycast): 내 몸통에서 테오 몸통까지 보이지 않는 선을 그어, 월드 층(1번) 물건에 걸리는지 본다.
+func _can_see_player() -> bool:
+	if not is_instance_valid(_player_hurtbox):
+		return false
+	var from := _center()
+	var to := _player_hurtbox.get_center()
+	if from.distance_to(to) > sight_px:
+		return false
+	var query := PhysicsRayQueryParameters2D.create(from, to, 1)  # 1 = 월드 층(벽·나무·집)
+	query.exclude = [get_rid()]
+	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+
+
+# ---------------------------------------------------------------- 공격
+
+func _reach_px() -> float:
+	return attack_range_m * NoiseBus.METER
+
+
+func _in_attack_reach() -> bool:
+	return _center().distance_to(_player_hurtbox.get_center()) <= _reach_px() + _player_hurtbox.radius
+
+
+## 휘두르는 순간 한 번: 테오가 닿는 거리와 부채꼴 안에 있으면 맞는다
+func _try_hit_player() -> void:
+	if not is_instance_valid(_player_hurtbox):
+		return
+	var to := _player_hurtbox.get_center() - _center()
+	if to.length() > _reach_px() + _player_hurtbox.radius:
+		return
+	if abs(_facing.angle_to(to)) > deg_to_rad(attack_arc_deg) / 2.0:
+		return
+	var dir := to.normalized()
+	_player_hurtbox.take_hit({
+		"damage": damage,
+		"dir": dir,
+		"from": _center(),
+		"step": 1,
+		"crit": false,
+		"grade": "normal",
+		"push_m": 0.0,
+		"knockdown": false,
+		"hit_point": HitFeel.hit_point(_player_hurtbox.get_center(), _player_hurtbox.radius, dir),
+		"attacker": self,
+	})
+
+
+## 맞으면: 하던 공격이 끊기고, 때린 쪽을 쫓는다
+func _on_hit(info: Dictionary) -> void:
+	var attacker := info.get("attacker") as Node2D
+	if attacker:
+		_last_seen = attacker.global_position
+	if ai != AI.CHASE:
+		_set_ai(AI.CHASE)
+	velocity = Vector2.ZERO
+
+
+# ---------------------------------------------------------------- 쓰러짐 (낮 규칙)
+
+func _on_dead_process(delta: float) -> void:
+	# death_ko: 쓰러짐 → 2초 뒤 흐려지며 사라짐 (동전은 1-13에서)
+	if _state_time >= 2.0:
+		_fade += delta / 0.5
+		modulate.a = 1.0 - _fade
+		if _fade >= 1.0:
+			queue_free()
+
+
+# ---------------------------------------------------------------- 그림
+
+func _draw_shape(white: float, dark: float) -> void:
+	var col := body_color
+	if state == State.STAND:
+		match ai:
+			AI.WINDUP: col = col.lerp(Color(0.95, 0.85, 0.3), 0.6)   # 예고: 누렇게
+			AI.SWING: col = col.lerp(Color(0.9, 0.2, 0.15), 0.7)     # 휘두름: 붉게
+	col = col.darkened(dark).lerp(Color.WHITE, white)
+	var outline := Color(0.12, 0.16, 0.1)
+	var w := body_size.x
+	var h := body_size.y
+	draw_rect(Rect2(-w / 2, -h, w, h), col)
+	draw_rect(Rect2(-w / 2, -h, w, h), outline, false, 1.0)
+	# 눈 두 점: 바라보는 쪽으로 치우침 (위를 보면 안 보임)
+	if _facing.y > -0.5:
+		var ex := roundf(_facing.x * w * 0.25)
+		var eye := Color(0.85, 0.1, 0.1) if ai in [AI.CHASE, AI.WINDUP, AI.SWING, AI.RECOVER] else Color(0.1, 0.1, 0.1)
+		draw_rect(Rect2(ex - 6, -h + 10, 3, 3), eye)
+		draw_rect(Rect2(ex + 3, -h + 10, 3, 3), eye)
+	# 팔: 예고 때 바라보는 쪽 팔을 머리 위로 든다, 휘두를 때 앞으로 뻗는다
+	if state == State.STAND and ai in [AI.WINDUP, AI.SWING]:
+		var side := 1.0 if _facing.x >= 0.0 else -1.0
+		var shoulder := Vector2(side * w / 2, -h + 16)
+		var hand := shoulder + (Vector2(side * 4, -22) if ai == AI.WINDUP else _facing * 22)
+		draw_line(shoulder, hand, col.darkened(0.2), 5.0)
+		draw_line(shoulder, hand, outline, 1.0)
+
+
+## 머리 위 표시: 추격 중 빨간 "!", 수색 중 노란 "?"
+func _draw_overlay() -> void:
+	super._draw_overlay()
+	if Engine.is_editor_hint() or state != State.STAND:
+		return
+	var mark := ""
+	var color := Color.WHITE
+	if ai in [AI.CHASE, AI.WINDUP, AI.SWING, AI.RECOVER]:
+		mark = "!"
+		color = Color(0.9, 0.12, 0.1)
+	elif ai == AI.SEARCH:
+		mark = "?"
+		color = Color(0.95, 0.8, 0.2)
+	if mark != "":
+		var font := ThemeDB.fallback_font
+		var pos := Vector2(-4, hp_bar_y - 4)
+		draw_string_outline(font, pos, mark, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 4, Color(0.15, 0.05, 0.05))
+		draw_string(font, pos, mark, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, color)

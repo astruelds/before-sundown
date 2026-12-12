@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/undead/undead.gd" id="1_undead"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(18, 10)
+
+[node name="Undead" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 39
+motion_mode = 1
+script = ExtResource("1_undead")
+
+[node name="Foot" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -30)
+script = ExtResource("2_hurt")
+radius = 14.0

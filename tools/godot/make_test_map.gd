@@ -197,6 +197,16 @@ func _make_map(ts: TileSet) -> Node2D:
 		s.position = start.position + spots[i]
 		world.add_child(s)
 		s.owner = root
+
+	# 농부 망자 셋 (1-5): 묘지 땅(41~54, 27~36칸) 안
+	var undead_scene := load("res://scenes/undead/undead.tscn") as PackedScene
+	var undead_spots := [v(44, 30), v(49, 34), v(52, 29)]
+	for i in undead_spots.size():
+		var u: Node2D = undead_scene.instantiate()
+		u.name = "Undead%d" % (i + 1)
+		u.position = undead_spots[i] * 32.0
+		world.add_child(u)
+		u.owner = root
 	return root
 
 
