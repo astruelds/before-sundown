@@ -227,7 +227,6 @@ debug_hit_zone={
 [internationalization]
 
 locale/translations=PackedStringArray("res://data/translations/ui.ko.translation", "res://data/translations/ui.en.translation")
-locale/fallback="en"
 
 [layer_names]
 
