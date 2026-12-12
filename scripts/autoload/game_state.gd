@@ -1,0 +1,108 @@
+extends Node
+## GameState — 지금 이 게임의 "기억". 저장할 때 이 값들을 그대로 적는다.
+## 시작값은 data/player.json에서 읽는다 (GameData가 먼저 등록돼 있어야 한다).
+
+## 데모판 마지막 장. 0 = 제한 없음(본편). 데모 내보내기(feature tag "demo")에서만 켠다.
+const DEMO_LAST_CHAPTER := 2
+
+# ---------------------------------------------------------------- 주인공
+var player_name: String = "테오"   # 플레이어가 정한다. 대사에는 {name}으로 쓴다
+
+# HP: 화면에는 "HP", 데이터 이름은 energy (CLAUDE.md 4절)
+var energy: float = 100.0
+var energy_max: float = 100.0
+var hunger: float = 100.0          # 공복률(배부름) 0~100
+
+# 돈은 동화 하나로만 센다 (은화 1 = 동화 10). 화면에 보일 때만 "2은화 5동화"로 나눈다.
+var money_copper: int = 0
+
+# ---------------------------------------------------------------- 장비
+# 칸 이름은 player.json "slots"와 같다. 빈 칸은 {}.
+# 들어 있으면 {"id": "club_wood", "quality": "normal", "appraised": true}
+var equipment: Dictionary = {
+	"hand_weapon": {},
+	"back_weapon": {},
+	"shield": {},
+	"armor": {},
+	"accessory": {},
+}
+var bag: Array = []                # 가방 칸 목록 (2-4 가방에서 채운다)
+
+# ---------------------------------------------------------------- 성장
+var level: int = 1
+var xp: int = 0
+var unopened_sp_boxes: int = 0
+var sp_pity_count: int = 0         # 연속 C·D 횟수 (불운 보정, 저장한다)
+var own_stats: Dictionary = {}     # 능력치 이름 → 나눈 포인트(P). 1P = 고유 +1%
+
+# ---------------------------------------------------------------- 이야기와 하루
+var chapter: int = 1               # 장 진행은 여기 한 곳에서만
+var day: int = 1
+var is_night: bool = false
+var veil_stage: int = 0            # 장막 단계
+var rescued_count: int = 0
+var today_log: Array = []          # 오늘 한 일 (브람에게 이야기 나눌 때 씀)
+var current_companion: String = "" # 지금 데려가는 동료
+var joined_companions: Array = []
+var quests: Dictionary = {}        # 퀘스트 id → 상태
+var flags: Dictionary = {}         # 이야기 표시 (예: "met_bram": true)
+var prayed_shelters: Array = []
+var looted_graves: Array = []
+var repaired_forges: Array = []
+
+var demo_last_chapter: int = 0     # 0이면 제한 없음
+
+
+func _ready() -> void:
+	if OS.has_feature("demo"):
+		demo_last_chapter = DEMO_LAST_CHAPTER
+	new_game()
+
+
+## 새 게임 시작값. 숫자는 data/player.json, data/companions.json에서 읽는다.
+func new_game() -> void:
+	var p: Dictionary = GameData.player
+	energy_max = float(p.get("energy_start", 100))
+	energy = energy_max
+	hunger = float(p.get("hunger", {}).get("start", 100))
+	money_copper = 0
+	level = int(p.get("experience", {}).get("level", {}).get("start", 1))
+	xp = 0
+
+	own_stats.clear()
+	for stat_name: String in p.get("experience", {}).get("stats", {}):
+		own_stats[stat_name] = 0
+
+	for slot: String in equipment:
+		equipment[slot] = {}
+	# 시제품 시작 장비: 브람이 쥐여 주는 각목 + 천옷 (CLAUDE.md 10절)
+	equipment["hand_weapon"] = {"id": "club_wood", "quality": "normal", "appraised": true}
+	equipment["armor"] = {"id": "armor_cloth", "quality": "normal", "appraised": true}
+
+	chapter = 1
+	day = 1
+	is_night = false
+	current_companion = ""
+	joined_companions.clear()
+	quests.clear()
+	flags.clear()
+	today_log.clear()
+	prayed_shelters.clear()
+	looted_graves.clear()
+	repaired_forges.clear()
+
+
+# ---------------------------------------------------------------- 돈
+
+func add_money(copper: int) -> void:
+	money_copper = max(0, money_copper + copper)
+
+func get_silver() -> int:
+	@warning_ignore("integer_division")  # 나머지는 버리는 나눗셈이 맞다
+	return money_copper / _copper_per_silver()
+
+func get_copper_rest() -> int:
+	return money_copper % _copper_per_silver()
+
+func _copper_per_silver() -> int:
+	return int(GameData.currency.get("copper_per_silver", 10))

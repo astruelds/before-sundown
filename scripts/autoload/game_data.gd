@@ -1,0 +1,106 @@
+extends Node
+## GameData — data/*.json을 읽어 두고, id로 찾아 주는 곳.
+## 어디서든 GameData.get_weapon("club_wood") 처럼 부른다.
+## 수치는 JSON이 기준이다 (코드에 숫자를 적지 않는다).
+
+const DATA_DIR := "res://data/"
+
+# id → 정보(Dictionary). 예: weapons["club_wood"]["damage"] == 6
+var weapons: Dictionary = {}
+var shields: Dictionary = {}
+var armors: Dictionary = {}
+var accessories: Dictionary = {}
+var foods: Dictionary = {}
+var medicines: Dictionary = {}
+var materials: Dictionary = {}
+var throwables: Dictionary = {}
+var undead: Dictionary = {}  # 종류(kind) → 정보. 예: undead["veil_farmer"]
+
+# 목록이 아닌 규칙 묶음은 파일 통째로 둔다.
+var player: Dictionary = {}       # data/player.json (시작값, 키, 시간 …)
+var currency: Dictionary = {}     # data/currency.json (은화·동화)
+var undead_all: Dictionary = {}   # data/undead.json 전체 (bosses, rules, stat_system …)
+var weapons_all: Dictionary = {}  # data/weapons.json 전체 (combo, hit_feel …)
+
+
+func _ready() -> void:
+	weapons_all = _load_json("weapons.json")
+	weapons = _index_by_id(weapons_all)
+	shields = _index_by_id(_load_json("shields.json"))
+	armors = _index_by_id(_load_json("armors.json"))
+	accessories = _index_by_id(_load_json("accessories.json"))
+	foods = _index_by_id(_load_json("foods.json"))
+	medicines = _index_by_id(_load_json("medicines.json"))
+	materials = _index_by_id(_load_json("materials.json"))
+	throwables = _index_by_id(_load_json("throwables.json"))
+	player = _load_json("player.json")
+	currency = _load_json("currency.json")
+
+	# undead.json은 맨 위에 망자 종류가 바로 있고, 그 사이에 규칙 묶음(bosses 등)이 섞여 있다.
+	# "tier"(계층)가 있는 것만 망자 종류로 모은다.
+	undead_all = _load_json("undead.json")
+	for kind: String in undead_all:
+		var entry: Variant = undead_all[kind]
+		if entry is Dictionary and entry.has("tier"):
+			undead[kind] = entry
+
+
+# ---------------------------------------------------------------- 찾기 함수
+
+func get_weapon(id: String) -> Dictionary:
+	return _find(weapons, id, "무기")
+
+func get_shield(id: String) -> Dictionary:
+	return _find(shields, id, "방패")
+
+func get_armor(id: String) -> Dictionary:
+	return _find(armors, id, "갑옷")
+
+func get_accessory(id: String) -> Dictionary:
+	return _find(accessories, id, "장신구")
+
+func get_food(id: String) -> Dictionary:
+	return _find(foods, id, "음식")
+
+func get_medicine(id: String) -> Dictionary:
+	return _find(medicines, id, "약")
+
+func get_material(id: String) -> Dictionary:
+	return _find(materials, id, "재료")
+
+func get_throwable(id: String) -> Dictionary:
+	return _find(throwables, id, "던질 것")
+
+func get_undead(kind: String) -> Dictionary:
+	return _find(undead, kind, "망자")
+
+
+# ---------------------------------------------------------------- 안쪽 도우미
+
+## JSON 파일 하나를 읽어 Dictionary로 돌려준다. 실패하면 빈 Dictionary + 오류 표시.
+func _load_json(file_name: String) -> Dictionary:
+	var path := DATA_DIR + file_name
+	if not FileAccess.file_exists(path):
+		push_error("GameData: 파일이 없다 — " + path)
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if parsed is Dictionary:
+		return parsed
+	push_error("GameData: JSON을 읽지 못했다 (쉼표·괄호 확인) — " + path)
+	return {}
+
+
+## {"items": [ {...}, {...} ]} 를 {id: {...}} 로 바꾼다.
+func _index_by_id(data: Dictionary) -> Dictionary:
+	var by_id: Dictionary = {}
+	for item: Variant in data.get("items", []):
+		if item is Dictionary and item.has("id"):
+			by_id[item["id"]] = item
+	return by_id
+
+
+func _find(table: Dictionary, id: String, what_ko: String) -> Dictionary:
+	if table.has(id):
+		return table[id]
+	push_warning("GameData: 없는 %s id — %s" % [what_ko, id])
+	return {}
