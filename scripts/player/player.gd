@@ -15,6 +15,8 @@ const DIRS: Array[String] = ["right", "down_right", "down", "down_left", "left",
 	set(v): body_size = v; queue_redraw()
 @export var body_color: Color = Color(0.3, 0.5, 0.9):
 	set(v): body_color = v; queue_redraw()
+## 겨누는 기준점 = 발밑에서 이만큼 위 (몸통 가운데). 커서 방향도, 공격 판정도 여기서 잰다.
+@export var aim_origin: Vector2 = Vector2(0, -28)
 
 ## 걷는 속도 (픽셀/초). data/player.json walk_speed_mps × METER. _ready에서 채운다.
 var walk_speed: float = 0.0
@@ -22,6 +24,8 @@ var walk_speed: float = 0.0
 var facing: String = "down"
 var _pending_facing: String = "down"
 var _pending_time: float = 0.0
+
+@onready var attack: PlayerAttack = get_node_or_null("Attack")
 
 
 func _ready() -> void:
@@ -37,9 +41,18 @@ func _physics_process(delta: float) -> void:
 	#    대각선이 더 빠르지 않다. 방향키·게임패드 스틱도 같은 액션이라 그대로 된다.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input_dir * walk_speed
+	if attack and attack.is_attacking():
+		velocity *= attack.attack_move_mult  # 휘두르는 동안은 느리게
 	move_and_slide()  # 벽에 막히면 미끄러지듯 옆으로 비켜 간다
 
 	# 2) 바라보기: 커서 쪽 8방향 중 가장 가까운 것. 0.1초 동안 같은 방향이 유지될 때만 바꾼다.
+	# 공격 중에는 벤 방향을 바로 바라본다 (기다리지 않음)
+	if attack and attack.is_attacking():
+		var attack_facing := direction_name(attack.get_attack_dir())
+		if attack_facing != facing:
+			facing = attack_facing
+			queue_redraw()
+		return
 	var want := direction_name(get_aim_direction())
 	if want == facing:
 		_pending_facing = facing
@@ -57,7 +70,7 @@ func _physics_process(delta: float) -> void:
 ## 바라보는 방향(길이 1). **방향은 여기 한 곳에서만 정한다** (CLAUDE.md 5절 "플랫폼").
 ## PC = 마우스 커서 쪽. 나중에 폰에서는 이 함수만 "이동 방향 + 가까운 적"으로 바꾼다.
 func get_aim_direction() -> Vector2:
-	var to_mouse := get_global_mouse_position() - global_position
+	var to_mouse := get_global_mouse_position() - (global_position + aim_origin)
 	if to_mouse.length() < 1.0:
 		return Vector2.DOWN
 	return to_mouse.normalized()

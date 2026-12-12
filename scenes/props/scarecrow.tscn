@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/scarecrow.gd" id="1_scare"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(12, 8)
+
+[node name="Scarecrow" type="StaticBody2D"]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_scare")
+
+[node name="Foot" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -32)
+script = ExtResource("2_hurt")

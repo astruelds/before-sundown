@@ -187,6 +187,16 @@ func _make_map(ts: TileSet) -> Node2D:
 	cam.owner = root
 	cam.set("target", player)
 	cam.set("bounds_layer", ground)
+
+	# 연습용 허수아비 (1-4): 시작 자리 오른쪽에 하나, 조금 더 가서 셋 (여럿 맞히기 시험)
+	var scarecrow_scene := load("res://scenes/props/scarecrow.tscn") as PackedScene
+	var spots := [Vector2(110, 0), Vector2(270, -40), Vector2(300, 5), Vector2(270, 50)]
+	for i in spots.size():
+		var s: Node2D = scarecrow_scene.instantiate()
+		s.name = "Scarecrow%d" % (i + 1)
+		s.position = start.position + spots[i]
+		world.add_child(s)
+		s.owner = root
 	return root
 
 

@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/player/player_attack.gd" id="2_attack"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
 size = Vector2(20, 10)
@@ -14,3 +15,7 @@ script = ExtResource("1_player")
 [node name="Foot" type="CollisionShape2D" parent="."]
 position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_foot")
+
+[node name="Attack" type="Node2D" parent="."]
+position = Vector2(0, -28)
+script = ExtResource("2_attack")
