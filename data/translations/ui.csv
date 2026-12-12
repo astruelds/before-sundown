@@ -1,0 +1,17 @@
+keys,ko,en
+GAME_TITLE,해 지기 전에,Before Sundown
+MENU_SETTINGS,설정,Settings
+MENU_LANGUAGE,언어,Language
+LANG_KO,한국어,한국어
+LANG_EN,English,English
+MENU_BAG,가방,Bag
+MENU_EQUIPMENT,장비,Equipment
+MENU_STATUS,상태,Status
+MENU_SKILLS,기술,Skills
+MENU_JOURNAL,수첩,Journal
+MENU_BESTIARY,망자 도감,Bestiary
+MENU_MAP,지도,Map
+HUD_HP,HP,HP
+TEST_LANGUAGE_HINT,버튼을 눌러 언어를 바꿔 보세요. 다음에 켜도 기억합니다.,Press a button to change the language. It is remembered next time.
+TEST_JOSA_LINE,"{name:이/가} 각목을 들었다. {name:은/는} 해 지기 전에 쉼터로 가야 한다.","{name} picked up the plank. {name} must reach the shelter before sundown."
+TEST_JOSA_CALL,"{name:아/야}, 해가 진다!","{name}, the sun is setting!"

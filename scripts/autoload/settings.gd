@@ -1,0 +1,55 @@
+extends Node
+## Settings — 언어·음량 같은 "환경 설정"을 컴퓨터에 저장하고 불러온다.
+## 게임 저장(세이브)과는 따로다: 새 게임을 해도 설정은 그대로 남는다.
+## 파일 위치: user://settings.cfg (맥: ~/Library/Application Support/Godot/app_userdata/Before Sundown/)
+
+signal language_changed(lang: String)
+
+const FILE_PATH := "user://settings.cfg"
+const LANGUAGES: Array[String] = ["ko", "en"]
+
+var language: String = "ko"
+var volume_master: float = 1.0   # 0.0 ~ 1.0
+var volume_music: float = 1.0
+var volume_sfx: float = 1.0
+
+
+func _ready() -> void:
+	load_settings()
+	TranslationServer.set_locale(language)
+
+
+## 언어를 바꾸고 바로 저장한다. 화면의 Label·Button 글자는 저절로 다시 번역된다.
+func set_language(lang: String) -> void:
+	if lang not in LANGUAGES:
+		push_warning("Settings: 모르는 언어 — " + lang)
+		return
+	language = lang
+	TranslationServer.set_locale(lang)
+	save_settings()
+	language_changed.emit(lang)
+
+
+func save_settings() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("general", "language", language)
+	cfg.set_value("audio", "master", volume_master)
+	cfg.set_value("audio", "music", volume_music)
+	cfg.set_value("audio", "sfx", volume_sfx)
+	var err := cfg.save(FILE_PATH)
+	if err != OK:
+		push_error("Settings: 저장 실패 (%d)" % err)
+
+
+func load_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(FILE_PATH) != OK:
+		# 처음 켠 때: 컴퓨터 언어가 한국어면 한국어, 아니면 영어
+		language = "ko" if OS.get_locale_language() == "ko" else "en"
+		return
+	language = cfg.get_value("general", "language", language)
+	if language not in LANGUAGES:
+		language = "en"
+	volume_master = cfg.get_value("audio", "master", volume_master)
+	volume_music = cfg.get_value("audio", "music", volume_music)
+	volume_sfx = cfg.get_value("audio", "sfx", volume_sfx)
