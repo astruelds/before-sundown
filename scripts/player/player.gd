@@ -1,0 +1,95 @@
+@tool
+class_name Player
+extends CharacterBody2D
+## 테오 (지금은 색 네모). WASD로 8방향 걷고, 마우스 커서 쪽을 바라본다.
+## 이 노드의 위치(원점) = 테오의 **발밑 가운데**. 그림은 위로, 부딪힘은 발밑만.
+## 그림(teo8)이 붙으면 _draw() 대신 AnimatedSprite2D가 이 방향 이름으로 동작을 고른다.
+
+## 8방향 이름. 그림 파일 이름과 같게 쓴다. 왼쪽 3방향은 오른쪽 그림을 좌우 반전한다.
+const DIRS: Array[String] = ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"]
+
+## 바라보는 방향이 바뀔 때 기다리는 시간(초). 커서가 경계에서 흔들려도 그림이 떨리지 않게 (CLAUDE.md 10절).
+@export var turn_delay: float = 0.1
+## 몸 크기 (픽셀). teo8: 몸 키 약 60.
+@export var body_size: Vector2 = Vector2(32, 60):
+	set(v): body_size = v; queue_redraw()
+@export var body_color: Color = Color(0.3, 0.5, 0.9):
+	set(v): body_color = v; queue_redraw()
+
+## 걷는 속도 (픽셀/초). data/player.json walk_speed_mps × METER. _ready에서 채운다.
+var walk_speed: float = 0.0
+## 지금 바라보는 방향 이름 (DIRS 중 하나)
+var facing: String = "down"
+var _pending_facing: String = "down"
+var _pending_time: float = 0.0
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+	walk_speed = float(GameData.player.get("walk_speed_mps", 3.2)) * NoiseBus.METER
+
+
+func _physics_process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+	# 1) 이동: 네 키를 하나의 방향으로 합친다. 두 키를 함께 누르면 대각선, 길이는 1로 맞춰져
+	#    대각선이 더 빠르지 않다. 방향키·게임패드 스틱도 같은 액션이라 그대로 된다.
+	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	velocity = input_dir * walk_speed
+	move_and_slide()  # 벽에 막히면 미끄러지듯 옆으로 비켜 간다
+
+	# 2) 바라보기: 커서 쪽 8방향 중 가장 가까운 것. 0.1초 동안 같은 방향이 유지될 때만 바꾼다.
+	var want := direction_name(get_aim_direction())
+	if want == facing:
+		_pending_facing = facing
+		_pending_time = 0.0
+	elif want != _pending_facing:
+		_pending_facing = want
+		_pending_time = 0.0
+	else:
+		_pending_time += delta
+		if _pending_time >= turn_delay:
+			facing = want
+			queue_redraw()
+
+
+## 바라보는 방향(길이 1). **방향은 여기 한 곳에서만 정한다** (CLAUDE.md 5절 "플랫폼").
+## PC = 마우스 커서 쪽. 나중에 폰에서는 이 함수만 "이동 방향 + 가까운 적"으로 바꾼다.
+func get_aim_direction() -> Vector2:
+	var to_mouse := get_global_mouse_position() - global_position
+	if to_mouse.length() < 1.0:
+		return Vector2.DOWN
+	return to_mouse.normalized()
+
+
+## 방향 벡터 → 8방향 이름. 45도씩 나눈 칸 중 가까운 것.
+static func direction_name(dir: Vector2) -> String:
+	var index := wrapi(roundi(dir.angle() / (PI / 4.0)), 0, 8)
+	return DIRS[index]
+
+
+## 서쪽 계열이면 그림을 좌우 반전한다 (오른쪽 그림을 뒤집어 쓴다).
+static func is_mirrored(dir_name: String) -> bool:
+	return dir_name in ["left", "up_left", "down_left"]
+
+
+# ---------------------------------------------------------------- 임시 그림 (색 네모)
+
+func _draw() -> void:
+	var w := body_size.x
+	var h := body_size.y
+	# 발밑 그림자: 폭 = 몸 폭 × 0.9, 높이 = 폭 / 3 (handoff.md "그림자")
+	var sw := w * 0.9
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 1.0 / 3.0))
+	draw_circle(Vector2.ZERO, sw / 2.0, Color(0, 0, 0, 130.0 / 255.0))
+	draw_set_transform(Vector2.ZERO)
+	# 몸 + 머리 (3등신 느낌)
+	draw_rect(Rect2(-w / 2, -h * 0.66, w, h * 0.66), body_color)
+	draw_circle(Vector2(0, -h * 0.78), w * 0.45, Color(0.93, 0.8, 0.66))
+	# 바라보는 방향 화살표 (몸 가운데에서)
+	var center := Vector2(0, -h * 0.4)
+	var d := Vector2.RIGHT.rotated(DIRS.find(facing) * PI / 4.0)
+	var tip := center + d * 30.0
+	draw_line(center, tip, Color.YELLOW, 3.0)
+	draw_colored_polygon(PackedVector2Array([tip + d * 8, tip + d.orthogonal() * 6, tip - d.orthogonal() * 6]), Color.YELLOW)

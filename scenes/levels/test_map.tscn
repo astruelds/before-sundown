@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" path="res://assets/tiles/test_tileset.tres" id="1_s11cq"]
 [ext_resource type="Script" path="res://scripts/props/color_prop.gd" id="2_rp362"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_rp362"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ymjof"]
 size = Vector2(160, 40)
@@ -312,14 +313,11 @@ top_color = Color(0.27, 0.42, 0.22, 1)
 position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_xhyvu")
 
-[node name="YSortTester" type="StaticBody2D" parent="World" unique_id=1512705894]
+[node name="Player" type="CharacterBody2D" parent="World" unique_id=1073575350 instance=ExtResource("3_rp362")]
 position = Vector2(960, 640)
-collision_layer = 0
-script = ExtResource("2_rp362")
-body_size = Vector2(32, 60)
-body_color = Color(0.3, 0.5, 0.9, 1)
-top_color = Color(0.85, 0.75, 0.6, 1)
-label = "테오 크기"
+collision_layer = 2
+collision_mask = 33
+motion_mode = 1
 
 [node name="PlayerStart" type="Marker2D" parent="." unique_id=126294384]
 position = Vector2(960, 640)
