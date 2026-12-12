@@ -9,7 +9,7 @@
       "sources": [
         "forage"
       ],
-      "hp_restore": 0,
+      "hp_restore": 1,
       "energy_old_hp": 5
     },
     {
@@ -23,7 +23,7 @@
         "shop"
       ],
       "price": 1,
-      "hp_restore": 0,
+      "hp_restore": 2,
       "energy_old_hp": 8
     },
     {
@@ -37,7 +37,7 @@
         "shop"
       ],
       "price": 1,
-      "hp_restore": 0,
+      "hp_restore": 5,
       "energy_old_hp": 15
     },
     {
@@ -52,7 +52,7 @@
         "shop"
       ],
       "price": 5,
-      "hp_restore": 0,
+      "hp_restore": 5,
       "energy_old_hp": 25
     },
     {
@@ -67,7 +67,7 @@
         "shop"
       ],
       "price": 7,
-      "hp_restore": 0,
+      "hp_restore": 6,
       "energy_old_hp": 25
     },
     {
@@ -80,7 +80,7 @@
         "hunt"
       ],
       "cook_into": "food_roast_meat",
-      "hp_restore": 0,
+      "hp_restore": 4,
       "energy_old_hp": 10
     },
     {
@@ -92,7 +92,7 @@
       "sources": [
         "campfire"
       ],
-      "hp_restore": 0,
+      "hp_restore": 8,
       "energy_old_hp": 30
     },
     {
@@ -115,9 +115,16 @@
         "food_bread"
       ],
       "inn_price": 8,
-      "hp_restore": 0,
+      "hp_restore": 11,
       "energy_old_hp": 50
     }
   ],
-  "note_ko": "2026-12-08: 음식은 체력(빵 막대·공복률)만 채운다 (fullness). HP는 약·약초로만 (data/medicines.json). 배부르면(70%↑) HP가 천천히 저절로 찬다."
+  "note_ko": "2026-12-08: 음식은 체력(빵 막대·공복률)만 채운다 (fullness). HP는 약·약초로만 (data/medicines.json). 배부르면(70%↑) HP가 천천히 저절로 찬다.",
+  "hp_rule_ko": "음식 HP (2026-12-12): 먹으면 배부름의 약 1/4만큼 HP가 조금 찬다(hp_restore). 먹기 전 공복률이 70% 이상이면 HP는 차지 않고 체력(빵)만 찬다. 싸우는 중(최근 5초 안에 맞거나 공격)에 먹으면 HP는 절반. 약초·붕대·약은 그대로 HP 회복의 중심",
+  "hp_rule": {
+    "restore_ratio_of_fullness": 0.25,
+    "no_hp_if_fullness_at_least": 70,
+    "combat_mult": 0.5,
+    "combat_window_sec": 5
+  }
 }
