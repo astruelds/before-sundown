@@ -1,0 +1,60 @@
+class_name FollowCamera
+extends Camera2D
+## 따라가는 카메라 (CLAUDE.md 7절).
+## - 테오(target)를 부드럽게 따라간다 (position_smoothing).
+## - 마우스 커서 쪽을 조금 더 보여 준다 (최대 look_ahead_max_m 미터).
+## - 맵 밖이 보이지 않게 맵 끝(limit)에서 멈춘다.
+## - 줌은 1.0 고정. 연출 장면에서는 follow = false로 두고 다른 곳으로 옮긴다.
+
+## 따라갈 대상 (테오)
+@export var target: Node2D
+## 맵 크기를 잴 바닥 층. 이 층에 칠한 칸 전체가 카메라가 보여 줄 수 있는 넓이다.
+@export var bounds_layer: TileMapLayer
+## 커서 쪽으로 더 보여 주는 최대 거리 (미터). 1m = 32px.
+@export_range(0.0, 2.0, 0.1) var look_ahead_max_m: float = 2.0
+## 화면 가운데에서 커서까지 거리의 몇 배만큼 카메라를 옮길지. 0이면 커서를 따라가지 않는다.
+@export_range(0.0, 0.5, 0.01) var look_ahead_ratio: float = 0.15
+## 따라가는 빠르기. 클수록 바짝 붙고, 작을수록 느긋하게 따라온다.
+@export var follow_speed: float = 5.0
+## false면 따라가기를 멈춘다 (연출 장면에서 카메라를 다른 곳으로 옮길 때).
+@export var follow: bool = true
+
+
+func _ready() -> void:
+	zoom = Vector2.ONE
+	position_smoothing_enabled = true
+	position_smoothing_speed = follow_speed
+	_apply_limits()
+	if target:
+		global_position = target.global_position
+		reset_smoothing()  # 처음에는 미끄러지지 않고 바로 테오 위에서 시작
+	make_current()
+
+
+func _process(_delta: float) -> void:
+	if not follow or target == null:
+		return
+	global_position = target.global_position + _look_ahead()
+
+
+## 커서 쪽으로 얼마나 더 보여 줄지 (픽셀).
+## 화면 가운데 기준 마우스 위치를 쓴다 (맵 위치를 쓰면 카메라가 움직일 때마다 커서도 같이 밀려 계속 따라가 버린다).
+func _look_ahead() -> Vector2:
+	var vp := get_viewport()
+	var from_center := vp.get_mouse_position() - vp.get_visible_rect().size / 2.0
+	return (from_center * look_ahead_ratio).limit_length(look_ahead_max_m * NoiseBus.METER)
+
+
+## 바닥 층에 칠한 칸 범위로 카메라 끝을 정한다.
+func _apply_limits() -> void:
+	if bounds_layer == null:
+		return
+	var used := bounds_layer.get_used_rect()  # 칸 단위
+	var cell := Vector2(bounds_layer.tile_set.tile_size)
+	var top_left := bounds_layer.to_global(Vector2(used.position) * cell)
+	var bottom_right := bounds_layer.to_global(Vector2(used.end) * cell)
+	limit_left = int(top_left.x)
+	limit_top = int(top_left.y)
+	limit_right = int(bottom_right.x)
+	limit_bottom = int(bottom_right.y)
+	limit_smoothed = true

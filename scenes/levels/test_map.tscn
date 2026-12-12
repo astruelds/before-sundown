@@ -3,6 +3,8 @@
 [ext_resource type="TileSet" path="res://assets/tiles/test_tileset.tres" id="1_s11cq"]
 [ext_resource type="Script" path="res://scripts/props/color_prop.gd" id="2_rp362"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_rp362"]
+[ext_resource type="PackedScene" path="res://scenes/camera/follow_camera.tscn" id="4_yio6f"]
+[ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="5_qc22p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ymjof"]
 size = Vector2(160, 40)
@@ -321,3 +323,9 @@ motion_mode = 1
 
 [node name="PlayerStart" type="Marker2D" parent="." unique_id=126294384]
 position = Vector2(960, 640)
+
+[node name="FollowCamera" type="Camera2D" parent="." unique_id=164245103 node_paths=PackedStringArray("target", "bounds_layer") instance=ExtResource("4_yio6f")]
+position_smoothing_enabled = true
+script = ExtResource("5_qc22p")
+target = NodePath("../World/Player")
+bounds_layer = NodePath("../Ground")
