@@ -567,7 +567,7 @@
       }
     },
     "hud_tooltips": {
-      "light": "빛 [T]",
+      "light": "빛 [C]",
       "quick": "아이템 [1~4]",
       "bag": "가방 [Tab]",
       "xp": "경험치 — 가득 차면 SP 선물상자",
