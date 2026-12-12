@@ -1,0 +1,121 @@
+{
+  "note_ko": "HP를 채우는 것은 약초·붕대·약뿐 (2026-12-08: 음식은 체력만). 약초(줍기) < 붕대(천으로 만듦) < 약초 찜질(핍) < 약 1~4단계(상점). 약은 대기시간 8초를 함께 쓰고, 약초·붕대는 대기시간 없음.",
+  "shared_cooldown_seconds": 8,
+  "stack_max": 10,
+  "items": [
+    {
+      "id": "herb_wound",
+      "name_ko": "상처 약초",
+      "heal_pct": 15,
+      "over_seconds": 8,
+      "use_seconds": 0.8,
+      "cooldown": false,
+      "sources": [
+        "forage",
+        "shop_apothecary"
+      ],
+      "price": 3,
+      "value": 1,
+      "forage_ko": "들판·숲·산·버려진 마을 텃밭, 한 곳에서 1~2개, 하루 지나면 다시 자람",
+      "icon_color": "green"
+    },
+    {
+      "id": "herb_poultice",
+      "name_ko": "약초 찜질",
+      "heal_pct": 30,
+      "over_seconds": 6,
+      "use_seconds": 0.8,
+      "cooldown": false,
+      "sources": [
+        "pip_craft"
+      ],
+      "craft": {
+        "herb_wound": 3
+      },
+      "note_ko": "쉼터에서 핍이 만들어 준다"
+    },
+    {
+      "id": "bandage",
+      "name_ko": "붕대",
+      "heal_pct": 25,
+      "over_seconds": 5,
+      "use_seconds": 1.0,
+      "cooldown": false,
+      "sources": [
+        "craft_self",
+        "shop_general"
+      ],
+      "craft": {
+        "cloth": 2
+      },
+      "price": 2,
+      "stack_max": 10,
+      "note_ko": "천 2개로 언제든 직접 만든다(가방 화면에서). 감는 데 1초 — 싸우는 중엔 위험. 잡화점 2동화. 약초보다 세고 약보다 약하다"
+    },
+    {
+      "id": "potion_1",
+      "tier": 1,
+      "name_ko": "쓴 회복약",
+      "heal_pct": 35,
+      "over_seconds": 1,
+      "use_seconds": 0.5,
+      "cooldown": true,
+      "first_chapter": 4,
+      "price": 8,
+      "sources": [
+        "peddler",
+        "shop_apothecary"
+      ]
+    },
+    {
+      "id": "potion_2",
+      "tier": 2,
+      "name_ko": "치유 물약",
+      "heal_pct": 50,
+      "over_seconds": 1,
+      "use_seconds": 0.5,
+      "cooldown": true,
+      "first_chapter": 9,
+      "price": 30,
+      "sources": [
+        "shop_apothecary"
+      ]
+    },
+    {
+      "id": "potion_3",
+      "tier": 3,
+      "name_ko": "진한 치유 물약",
+      "heal_pct": 65,
+      "over_seconds": 1,
+      "use_seconds": 0.5,
+      "cooldown": true,
+      "first_chapter": 11,
+      "price": 80,
+      "extra": {
+        "damage_taken_mult": 0.9,
+        "seconds": 5
+      },
+      "sources": [
+        "shop_apothecary"
+      ]
+    },
+    {
+      "id": "potion_4",
+      "tier": 4,
+      "name_ko": "수녀의 영약",
+      "heal_pct": 80,
+      "over_seconds": 1,
+      "use_seconds": 0.5,
+      "cooldown": true,
+      "first_chapter": 14,
+      "price": 150,
+      "extra": {
+        "cures_bite": true
+      },
+      "sources": [
+        "shop_apothecary",
+        "monastery"
+      ]
+    }
+  ]
+}

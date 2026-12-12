@@ -1,0 +1,602 @@
+{
+  "group_id": "8068a0f9-caa7-44a6-abaa-fe7e7bdbcd45",
+  "states": [
+    {
+      "character": {
+        "id": "4d83df9a-9b25-4cec-8ca8-e40fc4188fc4",
+        "name": "Idle",
+        "prompt": "the same elderly village chief risen as an undead, pale gray-green skin, sunken cheeks, faint glowing purple eyes, gray hair and beard messy and tangled, the long dark brown wool coat torn and stained with dirt, hunched forward posture, holding the same wooden walking staff in his right hand, small brass hand bell hanging from his belt, medieval peasant village style, east and west views in a perfect side profile",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-06T07:06:33.730491+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "Idle": {
+            "south": [
+              "Idle/animations/Idle/south/frame_000.png",
+              "Idle/animations/Idle/south/frame_001.png",
+              "Idle/animations/Idle/south/frame_002.png",
+              "Idle/animations/Idle/south/frame_003.png",
+              "Idle/animations/Idle/south/frame_004.png",
+              "Idle/animations/Idle/south/frame_005.png",
+              "Idle/animations/Idle/south/frame_006.png",
+              "Idle/animations/Idle/south/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Idle/south-east/frame_000.png",
+              "Idle/animations/Idle/south-east/frame_001.png",
+              "Idle/animations/Idle/south-east/frame_002.png",
+              "Idle/animations/Idle/south-east/frame_003.png",
+              "Idle/animations/Idle/south-east/frame_004.png",
+              "Idle/animations/Idle/south-east/frame_005.png",
+              "Idle/animations/Idle/south-east/frame_006.png",
+              "Idle/animations/Idle/south-east/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/Idle/north-east/frame_000.png",
+              "Idle/animations/Idle/north-east/frame_001.png",
+              "Idle/animations/Idle/north-east/frame_002.png",
+              "Idle/animations/Idle/north-east/frame_003.png",
+              "Idle/animations/Idle/north-east/frame_004.png",
+              "Idle/animations/Idle/north-east/frame_005.png",
+              "Idle/animations/Idle/north-east/frame_006.png",
+              "Idle/animations/Idle/north-east/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/Idle/east/frame_000.png",
+              "Idle/animations/Idle/east/frame_001.png",
+              "Idle/animations/Idle/east/frame_002.png",
+              "Idle/animations/Idle/east/frame_003.png",
+              "Idle/animations/Idle/east/frame_004.png",
+              "Idle/animations/Idle/east/frame_005.png",
+              "Idle/animations/Idle/east/frame_006.png",
+              "Idle/animations/Idle/east/frame_007.png"
+            ],
+            "north": [
+              "Idle/animations/Idle/north/frame_000.png",
+              "Idle/animations/Idle/north/frame_001.png",
+              "Idle/animations/Idle/north/frame_002.png",
+              "Idle/animations/Idle/north/frame_003.png",
+              "Idle/animations/Idle/north/frame_004.png",
+              "Idle/animations/Idle/north/frame_005.png",
+              "Idle/animations/Idle/north/frame_006.png",
+              "Idle/animations/Idle/north/frame_007.png"
+            ]
+          },
+          "Crouching": {
+            "north-east": [
+              "Idle/animations/Crouching/north-east/frame_000.png",
+              "Idle/animations/Crouching/north-east/frame_001.png",
+              "Idle/animations/Crouching/north-east/frame_002.png",
+              "Idle/animations/Crouching/north-east/frame_003.png",
+              "Idle/animations/Crouching/north-east/frame_004.png"
+            ],
+            "south-east": [
+              "Idle/animations/Crouching/south-east/frame_000.png",
+              "Idle/animations/Crouching/south-east/frame_001.png",
+              "Idle/animations/Crouching/south-east/frame_002.png",
+              "Idle/animations/Crouching/south-east/frame_003.png",
+              "Idle/animations/Crouching/south-east/frame_004.png"
+            ],
+            "south": [
+              "Idle/animations/Crouching/south/frame_000.png",
+              "Idle/animations/Crouching/south/frame_001.png",
+              "Idle/animations/Crouching/south/frame_002.png",
+              "Idle/animations/Crouching/south/frame_003.png",
+              "Idle/animations/Crouching/south/frame_004.png"
+            ],
+            "north": [
+              "Idle/animations/Crouching/north/frame_000.png",
+              "Idle/animations/Crouching/north/frame_001.png",
+              "Idle/animations/Crouching/north/frame_002.png",
+              "Idle/animations/Crouching/north/frame_003.png",
+              "Idle/animations/Crouching/north/frame_004.png"
+            ],
+            "east": [
+              "Idle/animations/Crouching/east/frame_000.png",
+              "Idle/animations/Crouching/east/frame_001.png",
+              "Idle/animations/Crouching/east/frame_002.png",
+              "Idle/animations/Crouching/east/frame_003.png",
+              "Idle/animations/Crouching/east/frame_004.png"
+            ]
+          },
+          "glowing_bright_red_eyes_in_every_frame_already_rai": {
+            "south-east": [
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south-east/frame_000.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south-east/frame_001.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south-east/frame_002.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south-east/frame_003.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south-east/frame_004.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south-east/frame_005.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south-east/frame_006.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south-east/frame_007.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north-east/frame_000.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north-east/frame_001.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north-east/frame_002.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north-east/frame_003.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north-east/frame_004.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north-east/frame_005.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north-east/frame_006.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north-east/frame_007.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north-east/frame_008.png"
+            ],
+            "south": [
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south/frame_000.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south/frame_001.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south/frame_002.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south/frame_003.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south/frame_004.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south/frame_005.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south/frame_006.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south/frame_007.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/south/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north/frame_000.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north/frame_001.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north/frame_002.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north/frame_003.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north/frame_004.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north/frame_005.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north/frame_006.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north/frame_007.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/north/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/east/frame_000.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/east/frame_001.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/east/frame_002.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/east/frame_003.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/east/frame_004.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/east/frame_005.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/east/frame_006.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/east/frame_007.png",
+              "Idle/animations/glowing_bright_red_eyes_in_every_frame_already_rai/east/frame_008.png"
+            ]
+          },
+          "Walking": {
+            "north": [
+              "Idle/animations/Walking/north/frame_000.png",
+              "Idle/animations/Walking/north/frame_001.png",
+              "Idle/animations/Walking/north/frame_002.png",
+              "Idle/animations/Walking/north/frame_003.png",
+              "Idle/animations/Walking/north/frame_004.png",
+              "Idle/animations/Walking/north/frame_005.png",
+              "Idle/animations/Walking/north/frame_006.png",
+              "Idle/animations/Walking/north/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/Walking/north-east/frame_000.png",
+              "Idle/animations/Walking/north-east/frame_001.png",
+              "Idle/animations/Walking/north-east/frame_002.png",
+              "Idle/animations/Walking/north-east/frame_003.png",
+              "Idle/animations/Walking/north-east/frame_004.png",
+              "Idle/animations/Walking/north-east/frame_005.png",
+              "Idle/animations/Walking/north-east/frame_006.png",
+              "Idle/animations/Walking/north-east/frame_007.png"
+            ],
+            "south": [
+              "Idle/animations/Walking/south/frame_000.png",
+              "Idle/animations/Walking/south/frame_001.png",
+              "Idle/animations/Walking/south/frame_002.png",
+              "Idle/animations/Walking/south/frame_003.png",
+              "Idle/animations/Walking/south/frame_004.png",
+              "Idle/animations/Walking/south/frame_005.png",
+              "Idle/animations/Walking/south/frame_006.png",
+              "Idle/animations/Walking/south/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Walking/south-east/frame_000.png",
+              "Idle/animations/Walking/south-east/frame_001.png",
+              "Idle/animations/Walking/south-east/frame_002.png",
+              "Idle/animations/Walking/south-east/frame_003.png",
+              "Idle/animations/Walking/south-east/frame_004.png",
+              "Idle/animations/Walking/south-east/frame_005.png",
+              "Idle/animations/Walking/south-east/frame_006.png",
+              "Idle/animations/Walking/south-east/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/Walking/east/frame_000.png",
+              "Idle/animations/Walking/east/frame_001.png",
+              "Idle/animations/Walking/east/frame_002.png",
+              "Idle/animations/Walking/east/frame_003.png",
+              "Idle/animations/Walking/east/frame_004.png",
+              "Idle/animations/Walking/east/frame_005.png",
+              "Idle/animations/Walking/east/frame_006.png",
+              "Idle/animations/Walking/east/frame_007.png"
+            ]
+          },
+          "Falling_Back_Death": {
+            "east": [
+              "Idle/animations/Falling_Back_Death/east/frame_000.png",
+              "Idle/animations/Falling_Back_Death/east/frame_001.png",
+              "Idle/animations/Falling_Back_Death/east/frame_002.png",
+              "Idle/animations/Falling_Back_Death/east/frame_003.png",
+              "Idle/animations/Falling_Back_Death/east/frame_004.png",
+              "Idle/animations/Falling_Back_Death/east/frame_005.png",
+              "Idle/animations/Falling_Back_Death/east/frame_006.png"
+            ],
+            "north": [
+              "Idle/animations/Falling_Back_Death/north/frame_000.png",
+              "Idle/animations/Falling_Back_Death/north/frame_001.png",
+              "Idle/animations/Falling_Back_Death/north/frame_002.png",
+              "Idle/animations/Falling_Back_Death/north/frame_003.png",
+              "Idle/animations/Falling_Back_Death/north/frame_004.png",
+              "Idle/animations/Falling_Back_Death/north/frame_005.png",
+              "Idle/animations/Falling_Back_Death/north/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/Falling_Back_Death/south/frame_000.png",
+              "Idle/animations/Falling_Back_Death/south/frame_001.png",
+              "Idle/animations/Falling_Back_Death/south/frame_002.png",
+              "Idle/animations/Falling_Back_Death/south/frame_003.png",
+              "Idle/animations/Falling_Back_Death/south/frame_004.png",
+              "Idle/animations/Falling_Back_Death/south/frame_005.png",
+              "Idle/animations/Falling_Back_Death/south/frame_006.png"
+            ],
+            "south-east": [
+              "Idle/animations/Falling_Back_Death/south-east/frame_000.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_001.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_002.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_003.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_004.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_005.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/Falling_Back_Death/north-east/frame_000.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_001.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_002.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_003.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_004.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_005.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_006.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "3e6e15df-cfa7-4890-afab-05867dba43e2",
+        "name": "the same elderly vil",
+        "prompt": "the same elderly village chief risen as an undead, pale gray-green skin, sunken cheeks, faint glowing purple eyes, gray hair and beard messy and tangled, the long dark brown wool coat torn and stained with dirt, hunched forward posture, holding the same wooden walking staff in his right hand and a small brass hand bell in his left hand, medieval peasant village style, east and west views in a perfect side profile",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-06T07:11:26.024973+00:00"
+      },
+      "folder": "the_same_elderly_vil",
+      "frames": {
+        "rotations": {
+          "south": "the_same_elderly_vil/rotations/south.png",
+          "south-east": "the_same_elderly_vil/rotations/south-east.png",
+          "east": "the_same_elderly_vil/rotations/east.png",
+          "north-east": "the_same_elderly_vil/rotations/north-east.png",
+          "north": "the_same_elderly_vil/rotations/north.png",
+          "north-west": "the_same_elderly_vil/rotations/north-west.png",
+          "west": "the_same_elderly_vil/rotations/west.png",
+          "south-west": "the_same_elderly_vil/rotations/south-west.png"
+        },
+        "animations": {
+          "eyes_glow_bright_red_raises_the_left_arm_holding_t": {
+            "north-west": [
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-west/frame_000.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-west/frame_001.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-west/frame_002.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-west/frame_003.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-west/frame_004.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-west/frame_005.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-west/frame_006.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-west/frame_007.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-west/frame_008.png"
+            ],
+            "south": [
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south/frame_000.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south/frame_001.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south/frame_002.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south/frame_003.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south/frame_004.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south/frame_005.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south/frame_006.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south/frame_007.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south/frame_008.png"
+            ],
+            "north": [
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north/frame_000.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north/frame_001.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north/frame_002.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north/frame_003.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north/frame_004.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north/frame_005.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north/frame_006.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north/frame_007.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north/frame_008.png"
+            ],
+            "south-east": [
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south-east/frame_000.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south-east/frame_001.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south-east/frame_002.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south-east/frame_003.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south-east/frame_004.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south-east/frame_005.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south-east/frame_006.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south-east/frame_007.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-east/frame_000.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-east/frame_001.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-east/frame_002.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-east/frame_003.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-east/frame_004.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-east/frame_005.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-east/frame_006.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-east/frame_007.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/north-east/frame_008.png"
+            ],
+            "east": [
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/east/frame_000.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/east/frame_001.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/east/frame_002.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/east/frame_003.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/east/frame_004.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/east/frame_005.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/east/frame_006.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/east/frame_007.png",
+              "the_same_elderly_vil/animations/eyes_glow_bright_red_raises_the_left_arm_holding_t/east/frame_008.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "fef73f24-5df3-4696-84e6-b2645f856847",
+        "name": "eyes glow bright red",
+        "prompt": "the same elderly village chief risen as an undead, pale gray-green skin, sunken cheeks, bright glowing red eyes, gray hair and beard messy and tangled, the long dark brown wool coat torn and stained with dirt, hunched forward posture, holding the same wooden walking staff in his right hand and a small brass hand bell in his left hand, medieval peasant village style, east and west views in a perfect side profile",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-06T07:14:13.654294+00:00"
+      },
+      "folder": "eyes_glow_bright_red",
+      "frames": {
+        "rotations": {
+          "south": "eyes_glow_bright_red/rotations/south.png",
+          "south-east": "eyes_glow_bright_red/rotations/south-east.png",
+          "east": "eyes_glow_bright_red/rotations/east.png",
+          "north-east": "eyes_glow_bright_red/rotations/north-east.png",
+          "north": "eyes_glow_bright_red/rotations/north.png",
+          "north-west": "eyes_glow_bright_red/rotations/north-west.png",
+          "west": "eyes_glow_bright_red/rotations/west.png",
+          "south-west": "eyes_glow_bright_red/rotations/south-west.png"
+        },
+        "animations": {
+          "animation": {
+            "south-east": [
+              "eyes_glow_bright_red/animations/animation/south-east/frame_000.png",
+              "eyes_glow_bright_red/animations/animation/south-east/frame_001.png",
+              "eyes_glow_bright_red/animations/animation/south-east/frame_002.png",
+              "eyes_glow_bright_red/animations/animation/south-east/frame_003.png",
+              "eyes_glow_bright_red/animations/animation/south-east/frame_004.png",
+              "eyes_glow_bright_red/animations/animation/south-east/frame_005.png",
+              "eyes_glow_bright_red/animations/animation/south-east/frame_006.png",
+              "eyes_glow_bright_red/animations/animation/south-east/frame_007.png",
+              "eyes_glow_bright_red/animations/animation/south-east/frame_008.png"
+            ],
+            "south": [
+              "eyes_glow_bright_red/animations/animation/south/frame_000.png",
+              "eyes_glow_bright_red/animations/animation/south/frame_001.png",
+              "eyes_glow_bright_red/animations/animation/south/frame_002.png",
+              "eyes_glow_bright_red/animations/animation/south/frame_003.png",
+              "eyes_glow_bright_red/animations/animation/south/frame_004.png",
+              "eyes_glow_bright_red/animations/animation/south/frame_005.png",
+              "eyes_glow_bright_red/animations/animation/south/frame_006.png",
+              "eyes_glow_bright_red/animations/animation/south/frame_007.png",
+              "eyes_glow_bright_red/animations/animation/south/frame_008.png"
+            ],
+            "north-west": [
+              "eyes_glow_bright_red/animations/animation/north-west/frame_000.png",
+              "eyes_glow_bright_red/animations/animation/north-west/frame_001.png",
+              "eyes_glow_bright_red/animations/animation/north-west/frame_002.png",
+              "eyes_glow_bright_red/animations/animation/north-west/frame_003.png",
+              "eyes_glow_bright_red/animations/animation/north-west/frame_004.png",
+              "eyes_glow_bright_red/animations/animation/north-west/frame_005.png",
+              "eyes_glow_bright_red/animations/animation/north-west/frame_006.png",
+              "eyes_glow_bright_red/animations/animation/north-west/frame_007.png",
+              "eyes_glow_bright_red/animations/animation/north-west/frame_008.png"
+            ],
+            "north": [
+              "eyes_glow_bright_red/animations/animation/north/frame_000.png",
+              "eyes_glow_bright_red/animations/animation/north/frame_001.png",
+              "eyes_glow_bright_red/animations/animation/north/frame_002.png",
+              "eyes_glow_bright_red/animations/animation/north/frame_003.png",
+              "eyes_glow_bright_red/animations/animation/north/frame_004.png",
+              "eyes_glow_bright_red/animations/animation/north/frame_005.png",
+              "eyes_glow_bright_red/animations/animation/north/frame_006.png",
+              "eyes_glow_bright_red/animations/animation/north/frame_007.png",
+              "eyes_glow_bright_red/animations/animation/north/frame_008.png"
+            ],
+            "north-east": [
+              "eyes_glow_bright_red/animations/animation/north-east/frame_000.png",
+              "eyes_glow_bright_red/animations/animation/north-east/frame_001.png",
+              "eyes_glow_bright_red/animations/animation/north-east/frame_002.png",
+              "eyes_glow_bright_red/animations/animation/north-east/frame_003.png",
+              "eyes_glow_bright_red/animations/animation/north-east/frame_004.png",
+              "eyes_glow_bright_red/animations/animation/north-east/frame_005.png",
+              "eyes_glow_bright_red/animations/animation/north-east/frame_006.png",
+              "eyes_glow_bright_red/animations/animation/north-east/frame_007.png",
+              "eyes_glow_bright_red/animations/animation/north-east/frame_008.png"
+            ],
+            "east": [
+              "eyes_glow_bright_red/animations/animation/east/frame_000.png",
+              "eyes_glow_bright_red/animations/animation/east/frame_001.png",
+              "eyes_glow_bright_red/animations/animation/east/frame_002.png",
+              "eyes_glow_bright_red/animations/animation/east/frame_003.png",
+              "eyes_glow_bright_red/animations/animation/east/frame_004.png",
+              "eyes_glow_bright_red/animations/animation/east/frame_005.png",
+              "eyes_glow_bright_red/animations/animation/east/frame_006.png",
+              "eyes_glow_bright_red/animations/animation/east/frame_007.png",
+              "eyes_glow_bright_red/animations/animation/east/frame_008.png"
+            ]
+          },
+          "eyes_glow_bright_red_raises_the_staff_in_the_right": {
+            "north": [
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north/frame_000.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north/frame_001.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north/frame_002.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north/frame_003.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north/frame_004.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north/frame_005.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north/frame_006.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north/frame_007.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north/frame_008.png"
+            ],
+            "south-east": [
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south-east/frame_000.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south-east/frame_001.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south-east/frame_002.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south-east/frame_003.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south-east/frame_004.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south-east/frame_005.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south-east/frame_006.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south-east/frame_007.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north-east/frame_000.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north-east/frame_001.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north-east/frame_002.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north-east/frame_003.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north-east/frame_004.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north-east/frame_005.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north-east/frame_006.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north-east/frame_007.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/north-east/frame_008.png"
+            ],
+            "east": [
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/east/frame_000.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/east/frame_001.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/east/frame_002.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/east/frame_003.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/east/frame_004.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/east/frame_005.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/east/frame_006.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/east/frame_007.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/east/frame_008.png"
+            ],
+            "south": [
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south/frame_000.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south/frame_001.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south/frame_002.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south/frame_003.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south/frame_004.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south/frame_005.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south/frame_006.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south/frame_007.png",
+              "eyes_glow_bright_red/animations/eyes_glow_bright_red_raises_the_staff_in_the_right/south/frame_008.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "46f8a338-b03e-4acc-be98-eee85fcb01d1",
+        "name": "same character, remo",
+        "prompt": "the same elderly village chief risen as an undead, pale gray-green skin, sunken cheeks, glowing bright red eyes, gray hair and beard messy and tangled, the long dark brown wool coat torn and stained with dirt, hunched forward posture, both hands empty, small brass hand bell hanging from his belt, medieval peasant village style, east and west views in a perfect side profile",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-06T09:18:39.689853+00:00"
+      },
+      "folder": "same_character_remo",
+      "frames": {
+        "rotations": {
+          "south": "same_character_remo/rotations/south.png",
+          "south-east": "same_character_remo/rotations/south-east.png",
+          "east": "same_character_remo/rotations/east.png",
+          "north-east": "same_character_remo/rotations/north-east.png",
+          "north": "same_character_remo/rotations/north.png",
+          "north-west": "same_character_remo/rotations/north-west.png",
+          "west": "same_character_remo/rotations/west.png",
+          "south-west": "same_character_remo/rotations/south-west.png"
+        },
+        "animations": {
+          "Picking_Up": {
+            "east": [
+              "same_character_remo/animations/Picking_Up/east/frame_000.png",
+              "same_character_remo/animations/Picking_Up/east/frame_001.png",
+              "same_character_remo/animations/Picking_Up/east/frame_002.png",
+              "same_character_remo/animations/Picking_Up/east/frame_003.png",
+              "same_character_remo/animations/Picking_Up/east/frame_004.png"
+            ],
+            "south-east": [
+              "same_character_remo/animations/Picking_Up/south-east/frame_000.png",
+              "same_character_remo/animations/Picking_Up/south-east/frame_001.png",
+              "same_character_remo/animations/Picking_Up/south-east/frame_002.png",
+              "same_character_remo/animations/Picking_Up/south-east/frame_003.png",
+              "same_character_remo/animations/Picking_Up/south-east/frame_004.png"
+            ],
+            "north-east": [
+              "same_character_remo/animations/Picking_Up/north-east/frame_000.png",
+              "same_character_remo/animations/Picking_Up/north-east/frame_001.png",
+              "same_character_remo/animations/Picking_Up/north-east/frame_002.png",
+              "same_character_remo/animations/Picking_Up/north-east/frame_003.png",
+              "same_character_remo/animations/Picking_Up/north-east/frame_004.png"
+            ],
+            "north": [
+              "same_character_remo/animations/Picking_Up/north/frame_000.png",
+              "same_character_remo/animations/Picking_Up/north/frame_001.png",
+              "same_character_remo/animations/Picking_Up/north/frame_002.png",
+              "same_character_remo/animations/Picking_Up/north/frame_003.png",
+              "same_character_remo/animations/Picking_Up/north/frame_004.png"
+            ],
+            "south": [
+              "same_character_remo/animations/Picking_Up/south/frame_000.png",
+              "same_character_remo/animations/Picking_Up/south/frame_001.png",
+              "same_character_remo/animations/Picking_Up/south/frame_002.png",
+              "same_character_remo/animations/Picking_Up/south/frame_003.png",
+              "same_character_remo/animations/Picking_Up/south/frame_004.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-12T04:45:38.039762"
+}

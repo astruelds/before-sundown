@@ -20,7 +20,10 @@
 | 효과음 | 141개 + 동물·말·마차·문 CC0 소리 | `assets/audio/before_sundown_sfx_plinkfx/` |
 | 효과음 사용 순서 | 역마차 출발·도착, 잉크·발리 소리 | `data/sfx_cues.json` |
 | 배경음 | 18장면 확정, 보스전 3단계 | `assets/audio/music/bgm/`, `data/bgm.json` |
-| Godot 프로젝트 | **아직 없음** (project.godot 없음) | `클로드코드_프롬프트_모음.md`의 "시작 메시지"부터 |
+| Godot 프로젝트 | 빈 프로젝트만 있음 (12-06 S단계: 화면 설정, 빈 메인 씬) | `클로드코드_프롬프트_모음.md` 0단계부터 |
+| 테오 무기 세트 | 대검·도끼·방패(세움·평평)·망치(플라잉킥만) 8방향 공격, 맞는 장 표시 | `assets/characters_pixellab/teo_set_*/frames/` (hit_frames.json) |
+| 새 캐릭터 (12-12) | 마을 사람·기사·경비병 등 21명 8방향 | `assets/characters_pixellab/*_v2`, `villager_*`, 원본 `pixellab_raw_2026-12-12/` |
+| 작업 순서 | **여기부터 본다** | `docs/roadmap.md` |
 
 ---
 
@@ -100,6 +103,8 @@
 
 ## 5. 남은 일
 
+> **2026-12-12부터 할 일과 순서는 `docs/roadmap.md`를 따른다.** 아래는 12-06 기준 메모.
+
 - **Godot 프로젝트 시작** (`클로드코드_프롬프트_모음.md` 0단계부터). 프롬프트 모음에는 오늘 정한 것(짖기 돌진, 밤눈, 보스전 3단계 배경음, 말풍선)이 아직 없으니 해당 단계에서 이 문서와 `data/`를 따른다.
 - 역마차: 말 걷기(동·서)로 출발/도착 바꾸기, 서쪽 장면, 끌채 1~2px 남은 조각 지우기, coachman_v2로 장면 다시 만들기(제안만 함).
 - 발리: 짖기 돌진·뒷걸음을 다른 방향(남, 남동)에도 합성.
@@ -115,3 +120,13 @@
 ## 6. 배경음 원본 보관함
 
 - 게임에 안 쓰는 곡 원본(Tallbeard 334곡, AlkaKrab, Lisette, 약 960MB)은 프로젝트에 넣지 않았다. 사용자에게 따로 zip으로 전달. 곡을 바꿀 때만 필요.
+
+---
+
+## 7. 2026-12-08~12 웹 작업 요약 (전투 손맛·무기 그림)
+
+- 전투 결정은 `CLAUDE.md` 9절 "전투 손맛"에 요약, 값은 `data/weapons.json`(combo, hit_feel, throw_return_rule, unarmed), `data/shields.json`, `data/player.json` fx_rules.
+- 무기 세트 프레임은 `teo_set_*/frames/<동작>/<방향>/NN.png`. 맞는 장·두 번 치기·몸 나가기·사용자가 고른 프레임 순서는 각 세트 `hit_frames.json`(hit, multi, lunge, custom_ms, nodup, spin_dir, baked_fx_ko).
+- 손으로 다듬은 곳: 대검 동쪽 2타·북동 1타, 도끼 남동 1·2·3타. 나머지 방향은 `docs/roadmap.md` 1단계.
+- 미리보기: `SET=<세트 frames> LINE=<sword|axe|shield> python3 tools/art_pipeline/attack_preview.py` 의 `render`(8방향), `render_feel`(타격감 포함 한 방향). 글꼴 경로가 리눅스 기준이라 맥에서는 한 줄 고쳐야 함.
+- PixelLab 남은 그림은 `docs/roadmap.md` 3단계 (크레딧 1월 3일 이후).

@@ -1,0 +1,259 @@
+{
+  "note_ko": "사냥과 낚시 (2026-12-06 확정). 몬스터 말고 먹거리·재료를 얻는 쉬어 가는 재미. 레드 데드 리뎀션 2·몬스터 헌터·젤다·스타듀 밸리식. 사냥·낚시는 게임 시간을 더 쓰지 않는다.",
+  "hunting": {
+    "grounds": [
+      {
+        "id": "field_hunt",
+        "name_ko": "들판 사냥터",
+        "chapters": [
+          3,
+          4
+        ],
+        "animals": [
+          "rabbit",
+          "pheasant"
+        ]
+      },
+      {
+        "id": "forest_hunt",
+        "name_ko": "숲의 사냥터 (사냥터 야영지 근처)",
+        "chapters": [
+          6,
+          7
+        ],
+        "animals": [
+          "rabbit",
+          "pheasant",
+          "deer",
+          "wild_boar"
+        ]
+      },
+      {
+        "id": "mountain_hunt",
+        "name_ko": "잿돌 산 기슭",
+        "chapters": [
+          10,
+          11
+        ],
+        "animals": [
+          "rabbit",
+          "deer",
+          "mountain_goat"
+        ]
+      },
+      {
+        "id": "pilgrim_hunt",
+        "name_ko": "순례길 숲",
+        "chapters": [
+          14,
+          15
+        ],
+        "animals": [
+          "rabbit",
+          "pheasant",
+          "deer"
+        ]
+      }
+    ],
+    "respawn": "once_per_day",
+    "animals": {
+      "rabbit": {
+        "name_ko": "토끼",
+        "hp": 6,
+        "flees": true,
+        "xp": 2,
+        "butcher": {
+          "always": {
+            "raw_meat": 1
+          },
+          "often": {
+            "small_hide": 1
+          },
+          "rare": {
+            "rabbit_foot": 1
+          }
+        }
+      },
+      "pheasant": {
+        "name_ko": "꿩",
+        "hp": 5,
+        "flees": true,
+        "flies_off": true,
+        "xp": 2,
+        "butcher": {
+          "always": {
+            "raw_meat": 1
+          },
+          "often": {
+            "feather": 2
+          }
+        }
+      },
+      "deer": {
+        "name_ko": "사슴",
+        "hp": 20,
+        "flees": true,
+        "xp": 4,
+        "butcher": {
+          "always": {
+            "raw_meat": 3,
+            "beast_hide": 1
+          },
+          "often": {
+            "leather_strap": 1
+          },
+          "rare": {
+            "antler": 1
+          }
+        }
+      },
+      "mountain_goat": {
+        "name_ko": "산양",
+        "hp": 18,
+        "flees": true,
+        "xp": 4,
+        "butcher": {
+          "always": {
+            "raw_meat": 2,
+            "beast_hide": 1
+          },
+          "rare": {
+            "horn": 1
+          }
+        }
+      },
+      "wild_boar": {
+        "name_ko": "멧돼지 (보통)",
+        "hp": 30,
+        "flees": false,
+        "charges_when_hit": true,
+        "damage": 10,
+        "xp": 5,
+        "butcher": {
+          "always": {
+            "raw_meat": 3,
+            "boar_hide": 1
+          },
+          "often": {
+            "leather_strap": 1
+          },
+          "rare": {
+            "tusk": 1
+          }
+        }
+      }
+    },
+    "tiny_lucky_drop": {
+      "chance": 0.03,
+      "items": [
+        "copper_coin_x3",
+        "bone_needle",
+        "old_ring"
+      ],
+      "note_ko": "동물이 삼킨 동전·작은 반지 같은 것. 아주 가끔"
+    },
+    "stealth": "숨기·발소리 규칙을 그대로 쓴다. 살금살금 다가가야 잡힌다. 달리면 도망간다",
+    "butcher": {
+      "key": "G hold",
+      "seconds": 2.0,
+      "not_in_combat": true
+    },
+    "xp_note_ko": "동물 경험치는 레벨 보정 없이 작게 (2~5). 광렙은 안 되고 먹고사는 데는 충분하다"
+  },
+  "fishing": {
+    "rod": {
+      "from_chapter": 8,
+      "how_ko": "8장 강가 나루의 늙은 뱃사공에게 받는다"
+    },
+    "bait": {
+      "item": "worm",
+      "how_ko": "축축한 땅을 파서 (삽 또는 맨손 3초) 1~3마리"
+    },
+    "spots": [
+      {
+        "id": "hasl_creek",
+        "name_ko": "하슬 개울",
+        "chapters": [
+          20
+        ]
+      },
+      {
+        "id": "ferry",
+        "name_ko": "강가 나루",
+        "chapters": [
+          8,
+          9
+        ]
+      },
+      {
+        "id": "riven_canal",
+        "name_ko": "리벤 운하",
+        "chapters": [
+          9
+        ]
+      },
+      {
+        "id": "bog_edge",
+        "name_ko": "안개 늪가",
+        "chapters": [
+          13
+        ]
+      },
+      {
+        "id": "refugee_pond",
+        "name_ko": "피난민 마을 연못",
+        "chapters": [
+          15
+        ]
+      }
+    ],
+    "minigame": {
+      "wait_seconds": [
+        3,
+        8
+      ],
+      "bite_window_s": 0.6,
+      "reel": "줄 게이지를 가운데 띠에 맞추기",
+      "max_seconds": 10
+    },
+    "catch": [
+      {
+        "item": "small_fish",
+        "chance": 0.55
+      },
+      {
+        "item": "big_fish",
+        "chance": 0.25
+      },
+      {
+        "item": "junk_boot",
+        "chance": 0.12
+      },
+      {
+        "item": "sunk_silver",
+        "chance": 0.05,
+        "note_ko": "강에 빠진 은화 1~3"
+      },
+      {
+        "item": "story_rare",
+        "chance": 0.03,
+        "note_ko": "녹슨 열쇠, 왕비의 편지 조각(장소마다 하나) 같은 이야기 물건"
+      }
+    ],
+    "food": {
+      "small_fish": {
+        "raw": 8,
+        "cooked": 25
+      },
+      "big_fish": {
+        "raw": 15,
+        "cooked": 45
+      }
+    },
+    "night": {
+      "note_ko": "밤에 물가에서 낚시하면 물에 불은 망자가 기어 나올 수 있다 (낚시 한 번에 15%)",
+      "drowned_chance": 0.15
+    },
+    "xp": 1
+  }
+}

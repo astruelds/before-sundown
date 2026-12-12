@@ -14,12 +14,18 @@
       3,
       20
     ],
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [],
+    "hp_old": 30,
+    "damage_old": 10,
+    "first_level": 1
   },
   "veil_villager": {
     "tier": "veil",
     "name_ko": "우는 망자",
-    "hp": 25,
+    "hp": 26,
     "damage": 8,
     "bite": 1,
     "speed_day_mps": 1.0,
@@ -33,13 +39,21 @@
     ],
     "calls_others": true,
     "note_ko": "울음·신음으로 주변 망자를 부른다. 남녀 몸 모두 쓴다 (울음형은 성별 공식이 아니다)",
-    "body": "adult_female"
+    "body": "adult_female",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "frail"
+    ],
+    "hp_old": 25,
+    "damage_old": 8,
+    "first_level": 1
   },
   "veil_old_grave": {
     "tier": "veil",
     "name_ko": "묘지의 옛 망자",
-    "hp": 35,
-    "damage": 11,
+    "hp": 30,
+    "damage": 10,
     "bite": 1,
     "speed_day_mps": 0.8,
     "speed_night_mps": 2.2,
@@ -49,13 +63,19 @@
       2
     ],
     "note_ko": "오래된 무덤에서 일어남. 녹슨 무기를 들기도 함",
-    "body": "skeleton"
+    "body": "skeleton",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [],
+    "hp_old": 35,
+    "damage_old": 11,
+    "first_level": 1
   },
   "beast_dog": {
     "tier": "beast",
     "name_ko": "변이 들개",
-    "hp": 18,
-    "damage": 7,
+    "hp": 21,
+    "damage": 9,
     "bite": 1,
     "speed_day_mps": 1.8,
     "speed_night_mps": 3.6,
@@ -65,7 +85,15 @@
       2
     ],
     "note_ko": "짐승은 영이 없어 망자가 되지 않는다. 오염된 살을 먹고 변했다. 쓰러뜨리면 다시 일어나지 않는다",
-    "body": "quadruped"
+    "body": "quadruped",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "fast"
+    ],
+    "hp_old": 18,
+    "damage_old": 7,
+    "first_level": 1
   },
   "veil_wheat": {
     "tier": "veil",
@@ -81,13 +109,19 @@
     ],
     "ambush": true,
     "note_ko": "허수아비 사이에 서 있다가 다가오면 움직임",
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [],
+    "hp_old": 30,
+    "damage_old": 10,
+    "first_level": 3
   },
   "veil_miller": {
     "tier": "veil",
     "name_ko": "방앗간 일꾼 망자",
-    "hp": 40,
-    "damage": 12,
+    "hp": 45,
+    "damage": 13,
     "bite": 1,
     "speed_day_mps": 0.9,
     "speed_night_mps": 2.4,
@@ -95,12 +129,18 @@
     "places": [
       3
     ],
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [],
+    "hp_old": 40,
+    "damage_old": 12,
+    "first_level": 3
   },
   "veil_drowned": {
     "tier": "veil",
     "name_ko": "물에 불은 망자",
-    "hp": 45,
+    "hp": 50,
     "damage": 10,
     "bite": 1,
     "speed_day_mps": 0.7,
@@ -111,12 +151,20 @@
       8
     ],
     "from_water": true,
-    "body": "bloated"
+    "body": "bloated",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [
+      "slow"
+    ],
+    "hp_old": 45,
+    "damage_old": 10,
+    "first_level": 4
   },
   "veil_digger": {
     "tier": "veil",
     "name_ko": "발굴꾼 망자",
-    "hp": 40,
+    "hp": 45,
     "damage": 13,
     "bite": 1,
     "speed_day_mps": 0.9,
@@ -126,7 +174,13 @@
       5
     ],
     "weapon": "pickaxe",
-    "body": "skeleton"
+    "body": "skeleton",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [],
+    "hp_old": 40,
+    "damage_old": 13,
+    "first_level": 5
   },
   "veil_bronze": {
     "tier": "veil",
@@ -143,13 +197,20 @@
     ],
     "shield_front": true,
     "note_ko": "청동 검과 방패",
-    "body": "skeleton"
+    "body": "skeleton",
+    "defense": 0.1,
+    "shield_front_block": 0.6,
+    "rank": "strong",
+    "roles": [],
+    "hp_old": 60,
+    "damage_old": 16,
+    "first_level": 5
   },
   "veil_hunter": {
     "tier": "veil",
     "name_ko": "사냥꾼 망자",
-    "hp": 35,
-    "damage": 9,
+    "hp": 22,
+    "damage": 10,
     "bite": 1,
     "speed_day_mps": 1.0,
     "speed_night_mps": 2.6,
@@ -159,13 +220,21 @@
     ],
     "ranged": "bow",
     "note_ko": "활을 쏘는 망자. 화살은 막기로 막는다",
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "ranged"
+    ],
+    "hp_old": 35,
+    "damage_old": 9,
+    "first_level": 7
   },
   "veil_sewer": {
     "tier": "veil",
     "name_ko": "하수도 망자",
-    "hp": 35,
-    "damage": 11,
+    "hp": 30,
+    "damage": 10,
     "bite": 1,
     "speed_day_mps": 1.0,
     "speed_night_mps": 2.6,
@@ -173,7 +242,13 @@
     "places": [
       9
     ],
-    "body": "bloated"
+    "body": "bloated",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [],
+    "hp_old": 35,
+    "damage_old": 11,
+    "first_level": 10
   },
   "veil_soldier": {
     "tier": "veil",
@@ -188,13 +263,22 @@
       11
     ],
     "shield_front": true,
-    "body": "armored"
+    "body": "armored",
+    "defense": 0.2,
+    "shield_front_block": 0.6,
+    "rank": "normal",
+    "roles": [
+      "armored"
+    ],
+    "hp_old": 45,
+    "damage_old": 13,
+    "first_level": 12
   },
   "veil_knight": {
     "tier": "veil",
     "name_ko": "기사 망자",
     "hp": 60,
-    "damage": 15,
+    "damage": 16,
     "bite": 1,
     "speed_day_mps": 0.9,
     "speed_night_mps": 2.2,
@@ -203,13 +287,23 @@
       11
     ],
     "armored": true,
-    "body": "armored"
+    "body": "armored",
+    "defense": 0.3,
+    "rank": "strong",
+    "roles": [
+      "armored",
+      "shield"
+    ],
+    "hp_old": 60,
+    "damage_old": 15,
+    "shield_front_block": 0.6,
+    "first_level": 12
   },
   "veil_miner": {
     "tier": "veil",
     "name_ko": "광부 망자",
     "hp": 45,
-    "damage": 14,
+    "damage": 13,
     "bite": 1,
     "speed_day_mps": 0.9,
     "speed_night_mps": 2.4,
@@ -218,13 +312,19 @@
       12
     ],
     "weapon": "pickaxe",
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [],
+    "hp_old": 45,
+    "damage_old": 14,
+    "first_level": 14
   },
   "veil_blast_miner": {
     "tier": "veil",
     "name_ko": "화약 광부 망자",
-    "hp": 25,
-    "damage": 30,
+    "hp": 18,
+    "damage": 20,
     "bite": 1,
     "speed_day_mps": 1.2,
     "speed_night_mps": 2.8,
@@ -234,13 +334,21 @@
     ],
     "explodes": true,
     "note_ko": "가까이 와서 터진다. 멀리서 쓰러뜨려야 함. 가스에 불이 붙으면 위험",
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "blast"
+    ],
+    "hp_old": 25,
+    "damage_old": 30,
+    "first_level": 14
   },
   "veil_giant_miner": {
     "tier": "veil",
     "name_ko": "거대 광부",
     "hp": 120,
-    "damage": 24,
+    "damage": 22,
     "bite": 1,
     "speed_day_mps": 0.7,
     "speed_night_mps": 1.8,
@@ -249,13 +357,21 @@
       12
     ],
     "knockback": true,
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.1,
+    "rank": "strong",
+    "roles": [
+      "giant"
+    ],
+    "hp_old": 120,
+    "damage_old": 24,
+    "first_level": 14
   },
   "veil_bog": {
     "tier": "veil",
     "name_ko": "늪 망자",
-    "hp": 40,
-    "damage": 12,
+    "hp": 33,
+    "damage": 8,
     "bite": 1,
     "speed_day_mps": 0.8,
     "speed_night_mps": 2.2,
@@ -264,12 +380,20 @@
       13
     ],
     "from_water": true,
-    "body": "bloated"
+    "body": "bloated",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "slow"
+    ],
+    "hp_old": 40,
+    "damage_old": 12,
+    "first_level": 15
   },
   "veil_monk": {
     "tier": "veil",
     "name_ko": "수도사 망자",
-    "hp": 35,
+    "hp": 30,
     "damage": 10,
     "bite": 1,
     "speed_day_mps": 1.0,
@@ -280,12 +404,18 @@
     ],
     "calls_others": true,
     "note_ko": "기도문을 웅얼거리는 소리로 주변 망자를 부른다",
-    "body": "robe"
+    "body": "robe",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [],
+    "hp_old": 35,
+    "damage_old": 10,
+    "first_level": 16
   },
   "veil_nun": {
     "tier": "veil",
     "name_ko": "수녀 망자",
-    "hp": 30,
+    "hp": 26,
     "damage": 8,
     "bite": 1,
     "speed_day_mps": 1.0,
@@ -295,13 +425,21 @@
       14
     ],
     "note_ko": "기도하던 자세 그대로 일어나 회랑을 천천히 돈다",
-    "body": "robe"
+    "body": "robe",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "frail"
+    ],
+    "hp_old": 30,
+    "damage_old": 8,
+    "first_level": 16
   },
   "veil_priest": {
     "tier": "veil",
     "name_ko": "신부 망자",
-    "hp": 40,
-    "damage": 9,
+    "hp": 26,
+    "damage": 8,
     "bite": 1,
     "speed_day_mps": 0.9,
     "speed_night_mps": 2.2,
@@ -311,13 +449,21 @@
     ],
     "raises_dead": true,
     "note_ko": "쓰러진 망자를 다시 일으킨다. 먼저 노린다",
-    "body": "robe"
+    "body": "robe",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "frail"
+    ],
+    "hp_old": 40,
+    "damage_old": 9,
+    "first_level": 16
   },
   "veil_ghoul": {
     "tier": "veil",
     "name_ko": "구울",
-    "hp": 40,
-    "damage": 14,
+    "hp": 31,
+    "damage": 12,
     "bite": 2,
     "speed_day_mps": 2.0,
     "speed_night_mps": 3.8,
@@ -326,13 +472,21 @@
       16
     ],
     "note_ko": "시체를 먹는 빠른 망자. 쓰러진 망자를 먹고 회복",
-    "body": "ghoul"
+    "body": "ghoul",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [
+      "fast"
+    ],
+    "hp_old": 40,
+    "damage_old": 14,
+    "first_level": 19
   },
   "veil_skeleton": {
     "tier": "veil",
     "name_ko": "해골 병사",
-    "hp": 35,
-    "damage": 12,
+    "hp": 30,
+    "damage": 10,
     "bite": 1,
     "speed_day_mps": 1.0,
     "speed_night_mps": 2.4,
@@ -342,13 +496,19 @@
     ],
     "resist_slash": true,
     "note_ko": "베기보다 메이스·워해머가 잘 듣는다",
-    "body": "skeleton"
+    "body": "skeleton",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [],
+    "hp_old": 35,
+    "damage_old": 12,
+    "first_level": 19
   },
   "veil_royal": {
     "tier": "veil",
     "name_ko": "왕실 망자",
-    "hp": 40,
-    "damage": 11,
+    "hp": 45,
+    "damage": 13,
     "bite": 1,
     "speed_day_mps": 1.0,
     "speed_night_mps": 2.6,
@@ -356,13 +516,21 @@
     "places": [
       16
     ],
-    "body": "armored"
+    "body": "armored",
+    "defense": 0.2,
+    "rank": "normal",
+    "roles": [
+      "armored"
+    ],
+    "hp_old": 40,
+    "damage_old": 11,
+    "first_level": 19
   },
   "veil_apprentice": {
     "tier": "veil",
     "name_ko": "망자가 된 주술사 제자",
-    "hp": 35,
-    "damage": 14,
+    "hp": 24,
+    "damage": 11,
     "bite": 1,
     "speed_day_mps": 1.0,
     "speed_night_mps": 2.4,
@@ -371,7 +539,15 @@
       17
     ],
     "ranged": "curse",
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "curse"
+    ],
+    "hp_old": 35,
+    "damage_old": 14,
+    "first_level": 21
   },
   "veil_neighbor": {
     "tier": "veil",
@@ -386,7 +562,13 @@
       19,
       20
     ],
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [],
+    "hp_old": 45,
+    "damage_old": 13,
+    "first_level": 25
   },
   "beast_crow": {
     "tier": "beast",
@@ -403,7 +585,15 @@
       19
     ],
     "flying": true,
-    "body": "bird"
+    "body": "bird",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "swarm"
+    ],
+    "hp_old": 8,
+    "damage_old": 4,
+    "first_level": 3
   },
   "beast_bat": {
     "tier": "beast",
@@ -419,12 +609,20 @@
       12
     ],
     "flying": true,
-    "body": "bird"
+    "body": "bird",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "swarm"
+    ],
+    "hp_old": 8,
+    "damage_old": 4,
+    "first_level": 5
   },
   "beast_boar": {
     "tier": "beast",
     "name_ko": "변이 멧돼지",
-    "hp": 35,
+    "hp": 36,
     "damage": 14,
     "bite": 2,
     "speed_day_mps": 1.6,
@@ -434,13 +632,21 @@
       7
     ],
     "charge": true,
-    "body": "boar"
+    "body": "boar",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [
+      "charge"
+    ],
+    "hp_old": 35,
+    "damage_old": 14,
+    "first_level": 7
   },
   "beast_wolf_plain": {
     "tier": "beast",
     "name_ko": "늑대",
-    "hp": 22,
-    "damage": 7,
+    "hp": 21,
+    "damage": 9,
     "bite": 1,
     "speed_day_mps": 2.0,
     "speed_night_mps": 2.4,
@@ -458,13 +664,21 @@
       "beast_hide": 0.6
     },
     "note_ko": "변하지 않은 보통 늑대. 낮에도 나온다. 불과 횃불을 무서워해 빛 안으로 잘 들어오지 않고, 많이 다치면 달아난다. 7장 노숙에서는 불빛 밖을 맴돈다. 고기와 가죽",
-    "body": "wolf"
+    "body": "wolf",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "fast"
+    ],
+    "hp_old": 22,
+    "damage_old": 7,
+    "first_level": 6
   },
   "beast_wolf": {
     "tier": "beast",
     "name_ko": "변이 늑대",
-    "hp": 25,
-    "damage": 9,
+    "hp": 31,
+    "damage": 12,
     "bite": 2,
     "speed_day_mps": 2.2,
     "speed_night_mps": 4.0,
@@ -480,13 +694,21 @@
       "beast_hide": 0.5
     },
     "note_ko": "오염된 살을 먹고 뒤틀린 늑대. 불을 무서워하지 않고 불빛을 보고 달려든다. 털 빠진 몸, 보라 종기, 늘 붉은 눈. 고기는 먹을 수 없다",
-    "body": "wolf_mutated"
+    "body": "wolf_mutated",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [
+      "fast"
+    ],
+    "hp_old": 25,
+    "damage_old": 9,
+    "first_level": 7
   },
   "beast_rat": {
     "tier": "beast",
     "name_ko": "변이 쥐 떼",
-    "hp": 6,
-    "damage": 3,
+    "hp": 8,
+    "damage": 4,
     "bite": 1,
     "speed_day_mps": 2.6,
     "speed_night_mps": 3.6,
@@ -495,13 +717,21 @@
       9
     ],
     "swarm": true,
-    "body": "rats"
+    "body": "rats",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "swarm"
+    ],
+    "hp_old": 6,
+    "damage_old": 3,
+    "first_level": 10
   },
   "bog_ooze": {
     "tier": "beast",
     "name_ko": "늪 진흙덩이",
-    "hp": 25,
-    "damage": 6,
+    "hp": 33,
+    "damage": 8,
     "bite": 0,
     "speed_day_mps": 0.8,
     "speed_night_mps": 1.8,
@@ -512,13 +742,21 @@
     "sticky_slow": 0.6,
     "splits_into": 2,
     "note_ko": "늪의 망령이 진흙을 부려 움직이는 덩어리. 진흙에는 영이 없어 다시 일어나지 않는다. 닿으면 2초 동안 60% 속도. 크게 베면 작은 덩이 둘로 갈라진다 (작은 덩이는 갈라지지 않음). 근처 망령을 먼저 쓰러뜨리면 모두 무너진다",
-    "body": "ooze"
+    "body": "ooze",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "slow"
+    ],
+    "hp_old": 25,
+    "damage_old": 6,
+    "first_level": 15
   },
   "beast_toad": {
     "tier": "beast",
     "name_ko": "변이 두꺼비",
-    "hp": 30,
-    "damage": 9,
+    "hp": 22,
+    "damage": 10,
     "bite": 2,
     "speed_day_mps": 1.2,
     "speed_night_mps": 2.2,
@@ -528,13 +766,21 @@
     ],
     "poison": true,
     "ranged": "spit",
-    "body": "toad"
+    "body": "toad",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "ranged"
+    ],
+    "hp_old": 30,
+    "damage_old": 9,
+    "first_level": 15
   },
   "thrall_black_knight": {
     "tier": "thrall",
     "name_ko": "검은 기사",
-    "hp": 80,
-    "damage": 20,
+    "hp": 60,
+    "damage": 16,
     "bite": 3,
     "speed_day_mps": 1.2,
     "speed_night_mps": 2.5,
@@ -544,13 +790,23 @@
     ],
     "armored": true,
     "smart": true,
-    "body": "armored"
+    "body": "armored",
+    "defense": 0.35,
+    "rank": "strong",
+    "roles": [
+      "thrall",
+      "shield"
+    ],
+    "hp_old": 80,
+    "damage_old": 20,
+    "shield_front_block": 0.6,
+    "first_level": 14
   },
   "thrall_soldier": {
     "tier": "thrall",
     "name_ko": "부하 병사",
-    "hp": 50,
-    "damage": 15,
+    "hp": 45,
+    "damage": 13,
     "bite": 3,
     "speed_day_mps": 1.3,
     "speed_night_mps": 2.8,
@@ -563,13 +819,22 @@
     ],
     "shield_front": true,
     "smart": true,
-    "body": "armored"
+    "body": "armored",
+    "defense": 0.25,
+    "shield_front_block": 0.6,
+    "rank": "normal",
+    "roles": [
+      "thrall"
+    ],
+    "hp_old": 50,
+    "damage_old": 15,
+    "first_level": 17
   },
   "thrall_knight": {
     "tier": "thrall",
     "name_ko": "부하 기사",
-    "hp": 80,
-    "damage": 20,
+    "hp": 60,
+    "damage": 16,
     "bite": 3,
     "speed_day_mps": 1.2,
     "speed_night_mps": 2.5,
@@ -579,12 +844,22 @@
     ],
     "armored": true,
     "smart": true,
-    "body": "armored"
+    "body": "armored",
+    "defense": 0.35,
+    "rank": "strong",
+    "roles": [
+      "thrall",
+      "shield"
+    ],
+    "hp_old": 80,
+    "damage_old": 20,
+    "shield_front_block": 0.6,
+    "first_level": 23
   },
   "thrall_priest": {
     "tier": "thrall",
     "name_ko": "부하 사제",
-    "hp": 40,
+    "hp": 26,
     "damage": 8,
     "bite": 3,
     "speed_day_mps": 1.0,
@@ -595,12 +870,21 @@
     ],
     "raises_dead": true,
     "smart": true,
-    "body": "robe"
+    "body": "robe",
+    "defense": 0.25,
+    "rank": "weak",
+    "roles": [
+      "thrall",
+      "frail"
+    ],
+    "hp_old": 40,
+    "damage_old": 8,
+    "first_level": 23
   },
   "thrall_guard": {
     "tier": "thrall",
     "name_ko": "왕실 근위 망자",
-    "hp": 90,
+    "hp": 100,
     "damage": 22,
     "bite": 3,
     "speed_day_mps": 1.2,
@@ -612,13 +896,23 @@
     "armored": true,
     "shield_front": true,
     "smart": true,
-    "body": "armored"
+    "body": "armored",
+    "defense": 0.4,
+    "shield_front_block": 0.6,
+    "rank": "elite",
+    "roles": [
+      "thrall",
+      "shield"
+    ],
+    "hp_old": 90,
+    "damage_old": 22,
+    "first_level": 24
   },
   "spirit_bog": {
     "tier": "spirit",
     "name_ko": "늪의 망령",
-    "hp": 30,
-    "damage": 8,
+    "hp": 24,
+    "damage": 10,
     "bite": 0,
     "speed_day_mps": 1.4,
     "speed_night_mps": 2.4,
@@ -632,12 +926,20 @@
       "energy",
       "hunger"
     ],
-    "body": "ghost"
+    "body": "ghost",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "spirit"
+    ],
+    "hp_old": 30,
+    "damage_old": 8,
+    "first_level": 15
   },
   "spirit_wisp": {
     "tier": "spirit",
     "name_ko": "도깨비불",
-    "hp": 10,
+    "hp": 6,
     "damage": 0,
     "bite": 0,
     "speed_day_mps": 1.6,
@@ -649,13 +951,22 @@
     "holy_only": true,
     "lures": true,
     "note_ko": "따라가면 독 늪으로 이끈다",
-    "body": "wisp"
+    "body": "wisp",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "spirit",
+      "swarm"
+    ],
+    "hp_old": 10,
+    "damage_old": 0,
+    "first_level": 15
   },
   "spirit_bell": {
     "tier": "spirit",
     "name_ko": "종지기 망령",
-    "hp": 40,
-    "damage": 10,
+    "hp": 36,
+    "damage": 13,
     "bite": 0,
     "speed_day_mps": 1.2,
     "speed_night_mps": 2.0,
@@ -665,12 +976,20 @@
     ],
     "holy_only": true,
     "through_walls": true,
-    "body": "ghost"
+    "body": "ghost",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [
+      "spirit"
+    ],
+    "hp_old": 40,
+    "damage_old": 10,
+    "first_level": 16
   },
   "spirit_crypt": {
     "tier": "spirit",
     "name_ko": "묘지의 망령",
-    "hp": 35,
+    "hp": 24,
     "damage": 10,
     "bite": 0,
     "speed_day_mps": 1.4,
@@ -685,13 +1004,21 @@
       "energy",
       "hunger"
     ],
-    "body": "ghost"
+    "body": "ghost",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "spirit"
+    ],
+    "hp_old": 35,
+    "damage_old": 10,
+    "first_level": 19
   },
   "spirit_tower": {
     "tier": "spirit",
     "name_ko": "탑의 망령",
-    "hp": 40,
-    "damage": 12,
+    "hp": 36,
+    "damage": 13,
     "bite": 0,
     "speed_day_mps": 1.4,
     "speed_night_mps": 2.4,
@@ -701,13 +1028,21 @@
     ],
     "holy_only": true,
     "through_walls": true,
-    "body": "ghost"
+    "body": "ghost",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [
+      "spirit"
+    ],
+    "hp_old": 40,
+    "damage_old": 12,
+    "first_level": 21
   },
   "spirit_ruin": {
     "tier": "spirit",
     "name_ko": "유적의 망령",
-    "hp": 45,
-    "damage": 14,
+    "hp": 36,
+    "damage": 13,
     "bite": 0,
     "speed_day_mps": 1.4,
     "speed_night_mps": 2.4,
@@ -717,13 +1052,21 @@
     ],
     "holy_only": true,
     "through_walls": true,
-    "body": "ghost"
+    "body": "ghost",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [
+      "spirit"
+    ],
+    "hp_old": 45,
+    "damage_old": 14,
+    "first_level": 28
   },
   "human_looter": {
     "tier": "human",
     "name_ko": "약탈자",
-    "hp": 40,
-    "damage": 10,
+    "hp": 45,
+    "damage": 13,
     "bite": 0,
     "speed_day_mps": 1.6,
     "speed_night_mps": 1.6,
@@ -736,13 +1079,21 @@
       5,
       20
     ],
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [
+      "human"
+    ],
+    "hp_old": 40,
+    "damage_old": 10,
+    "first_level": 4
   },
   "human_river_thief": {
     "tier": "human",
     "name_ko": "나루 강도",
-    "hp": 40,
-    "damage": 11,
+    "hp": 45,
+    "damage": 13,
     "bite": 0,
     "speed_day_mps": 1.6,
     "speed_night_mps": 1.6,
@@ -754,12 +1105,20 @@
       5,
       20
     ],
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [
+      "human"
+    ],
+    "hp_old": 40,
+    "damage_old": 11,
+    "first_level": 8
   },
   "human_bandit": {
     "tier": "human",
     "name_ko": "산적",
-    "hp": 50,
+    "hp": 45,
     "damage": 13,
     "bite": 0,
     "speed_day_mps": 1.6,
@@ -772,13 +1131,21 @@
       10,
       30
     ],
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "normal",
+    "roles": [
+      "human"
+    ],
+    "hp_old": 50,
+    "damage_old": 13,
+    "first_level": 11
   },
   "human_bandit_archer": {
     "tier": "human",
     "name_ko": "산적 궁수",
-    "hp": 35,
-    "damage": 9,
+    "hp": 22,
+    "damage": 10,
     "bite": 0,
     "speed_day_mps": 1.6,
     "speed_night_mps": 1.6,
@@ -791,13 +1158,22 @@
       5,
       20
     ],
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "human",
+      "ranged"
+    ],
+    "hp_old": 35,
+    "damage_old": 9,
+    "first_level": 11
   },
   "human_inquisitor_guard": {
     "tier": "human",
     "name_ko": "심문관의 병사",
     "hp": 60,
-    "damage": 14,
+    "damage": 16,
     "bite": 0,
     "speed_day_mps": 1.6,
     "speed_night_mps": 1.6,
@@ -807,10 +1183,19 @@
       14
     ],
     "shield_front": true,
-    "body": "adult_male"
+    "body": "adult_male",
+    "defense": 0.1,
+    "shield_front_block": 0.6,
+    "rank": "strong",
+    "roles": [
+      "human"
+    ],
+    "hp_old": 60,
+    "damage_old": 14,
+    "first_level": 12
   },
   "boss_rules": {
-    "single_difficulty": true,
+    "single_difficulty": false,
     "telegraph_seconds": [
       0.5,
       1.0
@@ -822,7 +1207,8 @@
     "phase2_at_hp": 0.5,
     "checkpoint_at_door": true,
     "hint_after_losses": 3,
-    "hp_bar": "bottom_with_name"
+    "hp_bar": "bottom_with_name",
+    "difficulty": "data/progression.json difficulty (적에게만)"
   },
   "elites": {
     "boss_mill_giant": {
@@ -980,6 +1366,94 @@
         ],
         "phase2": "bell_more_often",
         "weakness_ko": "종탑 밧줄을 끊으면 부르지 못한다"
+      },
+      "attack_shapes": {
+        "staff_slam": {
+          "note_ko": "지팡이를 높이 든 채 0.45초 멈췄다가 앞으로 내려친다. 막기로 막을 수 있다. 맞는 순간은 같은 그림 2프레임: 첫 프레임에만 지팡이 끝 타격 표시(fx/hit_star, 물기와 같음). 위치는 seq.json fx.slam_hit_star. 충격파 없음.",
+          "hitbox": {
+            "shape": "ellipse_on_ground",
+            "start_px": 13,
+            "end_px": 48,
+            "half_depth_px": 10,
+            "start_m": 0.41,
+            "end_m": 1.5,
+            "half_depth_m": 0.31,
+            "measured_from_ko": "발 가운데 기준, 바라보는 방향으로. 1m = 32px, 망자 하몬 80 그림 기준",
+            "note_ko": "끝 = 땅에서 두 번째 불꽃 끝에 걸치게 (2026-12-06)"
+          },
+          "timing": {
+            "windup_s": 0.6,
+            "telegraph_hold_s": 0.45,
+            "swing_s": 0.18,
+            "active_s": 0.21,
+            "recovery_s": 0.35,
+            "note_ko": "들어 올림 → 가장 높은 자세로 멈춤(예고) → 거꾸로 빠르게 내리침 → 충격 별 3프레임 동안만 판정 → 땅 친 자세로 멈춤(빈틈, 반격 기회)"
+          },
+          "frames_ko": "받은 east 9프레임 중 0~6 들어 올림, 6 멈춤, 4·3·2·1 내리침, 0 + 충격 별 0~3단계, 0 멈춤 (tools/art_pipeline/harmon_strike_fx.py)"
+        },
+        "staff_sweep": {
+          "note_ko": "지팡이를 뒤로 당긴 채 0.45초 멈췄다가 옆으로 크게 휘두른다 (5~7프레임 판정, 부채꼴 약 1.3m). 맞는 순간 6프레임 2번: 첫 번째만 지팡이 끝 타격 표시(fx/hit_star). 날아가는 초승달 없음.",
+          "timing": {
+            "windup_s": 0.47,
+            "charge_s": 0.86,
+            "swing_s": 0.1,
+            "recovery_s": 0.3,
+            "note_ko": "뒤로 당김 → 대기(기 모으기 0.5초: 옆구리에 보라 빛 알갱이가 모임 = 예고) → 휘두름과 동시에 초승달 생김 → 날아가는 동안 휘두른 자세 유지 → 빈틈"
+          },
+          "frames_ko": "받은 east 9프레임 0~4 당김, 5 대기(기 모으기 4장), 6·7 휘두름, 8 자세 유지 (tools/art_pipeline/harmon_sweep_fx.py)"
+        },
+        "walk_grab_bite": {
+          "note_ko": "걸어 나가 두 팔 들고 덮쳐 잡기 → 잡히면 두 번 물기. 막기로 못 막고 구르기로만 피함. 팔을 드는 순간 지팡이는 공격 방향 뒤쪽 1m에 바로 나타남(날아가는 그림 없음). 끝나면 지팡이를 주우러 가고, 줍기 전까지 내려치기·휘두르기 못 씀. 그림: harmon_undead/grab/ 북동·북서는 지팡이를 던지지 않고 든 채 잡는다(줍기 없음).",
+          "approach": {
+            "walk_frames": "걷기 1~5번째",
+            "advance_px": 16,
+            "notice_hold_s": 0.25
+          },
+          "telegraph_hold_s": 0.45,
+          "lunge_px": 8,
+          "bite": {
+            "count": 2,
+            "fx": "입 앞 노란 충격 별",
+            "frames": "harmon_bite_east_0..3"
+          },
+          "miss_recovery_s": 0.35,
+          "staff_drop": {
+            "behind_m": 1.0,
+            "behind_px": 32,
+            "sprite": "harmon_staff_ground_east/west.png"
+          },
+          "pickup": {
+            "anim": "harmon_pickup_east",
+            "hand_on_ground_hold_s": 0.3
+          },
+          "use_when_ko": "테오가 2m 안에서 방패를 들고 버티거나 가까이서 2번 연속 막았을 때",
+          "no_staff_drop_dirs": [
+            "north-east",
+            "north-west"
+          ]
+        },
+        "_rule_ko": "2026-12-06 결정: PixelLab 동작을 그대로 쓰고 효과는 작게 (자연스럽게). 날아가는 초승달·땅 충격파는 쓰지 않는다 (fx/_old_unused). 모든 공격 전 0.4~0.5초 멈춤. 프레임 순서·시간: assets/characters_pixellab/harmon_undead/harmon_attack_seq.json",
+        "bell_ring": {
+          "note_ko": "종을 든 채 0.4초 멈췄다가 두 번 흔든다 → 마을 망자 2마리를 부른다. 효과는 종소리만. 종탑 밧줄을 끊으면 못 부른다.",
+          "hold_s": 0.4
+        },
+        "_hit_rule_ko": "타격 판정 (2026-12-06): 맞는 순간 프레임에 타격 표시(fx/hit_star) 자리를 판정 원으로 쓴다. 이 원이 테오의 맞는 범위(허트박스)와 겹치면 맞은 것이고, 그때만 타격 표시를 그린다. 피했거나(구르기 무적 포함) 겹치지 않으면 표시도 없다. 막기로 막으면 방패 쪽 막기 효과를 쓴다. 위치: harmon_attack_seq.json fx.<slam|sweep>_hit_star (x,y, 100 캔버스 기준). 판정 원 반지름 7px. 북·북동·북서는 표시 위치가 없으므로 지팡이 끝 근처 같은 크기 원으로 판정만 하고 표시는 그리지 않는다."
+      },
+      "stats": {
+        "level": 4,
+        "hp": 100,
+        "defense": 0,
+        "attack_big": 28,
+        "attack_normal": 14,
+        "attack_grab": 33,
+        "xp": 130,
+        "note_ko": "data/progression.json bosses. 공격력은 갑옷으로 줄기 전 값. 2단계 체력 기준은 boss_rules",
+        "attack_map": {
+          "staff_slam": "attack_big",
+          "staff_sweep": "attack_normal",
+          "walk_grab_bite": "attack_grab (두 번 물기로 나눔, 한 번에 절반)",
+          "bell_ring": "망자 2마리 부르기 (피해 없음)"
+        }
       }
     },
     "boss_bronze_warrior": {
@@ -993,6 +1467,16 @@
         ],
         "phase2": "drops_shield_faster",
         "weakness_ko": "도끼로 방패를 부순다. 문양 순서를 외운다"
+      },
+      "stats": {
+        "level": 7,
+        "hp": 490,
+        "defense": 0.25,
+        "attack_big": 32,
+        "attack_normal": 17,
+        "attack_grab": 38,
+        "xp": 160,
+        "note_ko": "data/progression.json bosses. 공격력은 갑옷으로 줄기 전 값. 2단계 체력 기준은 boss_rules"
       }
     },
     "boss_bloated": {
@@ -1006,6 +1490,16 @@
         ],
         "phase2": "water_rises_slow",
         "weakness_ko": "터진 뒤 작아진 몸을 친다. 수문 손잡이로 물을 뺀다"
+      },
+      "stats": {
+        "level": 12,
+        "hp": 590,
+        "defense": 0,
+        "attack_big": 39,
+        "attack_normal": 21,
+        "attack_grab": 47,
+        "xp": 210,
+        "note_ko": "data/progression.json bosses. 공격력은 갑옷으로 줄기 전 값. 2단계 체력 기준은 boss_rules"
       }
     },
     "boss_black_knight": {
@@ -1020,6 +1514,16 @@
         ],
         "phase2": "veil_aura_dash",
         "weakness_ko": "방패 자세일 때 뒤로. 성물로 쳐야 다시 안 일어난다"
+      },
+      "stats": {
+        "level": 16,
+        "hp": 1520,
+        "defense": 0.35,
+        "attack_big": 50,
+        "attack_normal": 26,
+        "attack_grab": 60,
+        "xp": 250,
+        "note_ko": "data/progression.json bosses. 공격력은 갑옷으로 줄기 전 값. 2단계 체력 기준은 boss_rules"
       }
     },
     "boss_bog_warden": {
@@ -1033,6 +1537,16 @@
         ],
         "phase2": "wisps_lead_to_poison_bog",
         "weakness_ko": "망령은 숨을 느낀다: 숨을 곳 뒤에 숨으면(H) 놓치고 다가온다. 나타날 때 성물로"
+      },
+      "stats": {
+        "level": 17,
+        "hp": 940,
+        "defense": 0,
+        "attack_big": 51,
+        "attack_normal": 27,
+        "attack_grab": 61,
+        "xp": 260,
+        "note_ko": "data/progression.json bosses. 공격력은 갑옷으로 줄기 전 값. 2단계 체력 기준은 boss_rules"
       }
     },
     "boss_crypt_keeper": {
@@ -1050,6 +1564,16 @@
         ],
         "phase2": "lamps_out_own_light_only",
         "weakness_ko": "등불 받침을 다시 켜면 해골이 멈춘다. 잉크가 위치를 알려 준다"
+      },
+      "stats": {
+        "level": 21,
+        "hp": 1460,
+        "defense": 0.15,
+        "attack_big": 88,
+        "attack_normal": 46,
+        "attack_grab": 106,
+        "xp": 300,
+        "note_ko": "data/progression.json bosses. 공격력은 갑옷으로 줄기 전 값. 2단계 체력 기준은 boss_rules"
       }
     },
     "boss_high_priest": {
@@ -1064,6 +1588,16 @@
         ],
         "phase2": "floats_veil_clouds",
         "weakness_ko": "되살리는 주문을 쳐서 끊는다. 세라가 앞을 막는다"
+      },
+      "stats": {
+        "level": 25,
+        "hp": 1650,
+        "defense": 0.1,
+        "attack_big": 103,
+        "attack_normal": 53,
+        "attack_grab": 123,
+        "xp": 340,
+        "note_ko": "data/progression.json bosses. 공격력은 갑옷으로 줄기 전 값. 2단계 체력 기준은 boss_rules"
       }
     },
     "boss_kaleb": {
@@ -1100,6 +1634,16 @@
         "phase3_damage_mult_unless_holy_mithril": 0.5,
         "sunset_timer": true,
         "fail": "ending_endless_night"
+      },
+      "stats": {
+        "level": 30,
+        "hp": 3180,
+        "defense": 0.2,
+        "attack_big": 126,
+        "attack_normal": 65,
+        "attack_grab": 151,
+        "xp": 390,
+        "note_ko": "data/progression.json bosses. 공격력은 갑옷으로 줄기 전 값. 2단계 체력 기준은 boss_rules"
       }
     }
   },
@@ -1157,6 +1701,113 @@
       "part5": 2.0
     },
     "sight_day_m": 6,
-    "sight_night_m": 4
+    "sight_night_m": 4,
+    "region_mult_note_ko": "2026-12-06: 부 배율 대신 장 레벨 배율을 쓴다 (data/progression.json enemy_scaling). region_mult는 옛 값으로 남겨 둠",
+    "scaling": "data/progression.json"
+  },
+  "stat_system": {
+    "note_ko": "몬스터 능력치 체계 (2026-12-07). 1레벨 기본값 = 등급 × 역할 (tools/monster_stats.py). 실제 값 = 기본값 × 레벨 배율 (progression.json enemy_scaling: HP +15%, 공격 +12%, 경험치 +10%/레벨). 레벨 = 그 장의 적 레벨 (정예 +1, 보스 +2). 같은 몬스터가 뒤 장에 나오면 그 장 레벨로 강해진다. 방어는 레벨로 오르지 않고 등급·역할로만 (최대 60%). 동화·경험치도 등급으로.",
+    "ranks": {
+      "weak": {
+        "ko": "약함",
+        "hp": 30,
+        "atk": 10,
+        "df": 0.0,
+        "xp": 5,
+        "coin": 1,
+        "lv": 0
+      },
+      "normal": {
+        "ko": "보통",
+        "hp": 45,
+        "atk": 13,
+        "df": 0.0,
+        "xp": 8,
+        "coin": 2,
+        "lv": 0
+      },
+      "strong": {
+        "ko": "강함",
+        "hp": 60,
+        "atk": 16,
+        "df": 0.1,
+        "xp": 12,
+        "coin": 3,
+        "lv": 0
+      },
+      "elite": {
+        "ko": "정예",
+        "hp": 100,
+        "atk": 22,
+        "df": 0.15,
+        "xp": 25,
+        "coin": 5,
+        "lv": 1
+      }
+    },
+    "roles": {
+      "fast": {
+        "ko": "빠름",
+        "hp": 0.7,
+        "atk": 0.9
+      },
+      "swarm": {
+        "ko": "무리",
+        "hp": 0.25,
+        "atk": 0.4
+      },
+      "armored": {
+        "ko": "갑옷",
+        "df": 0.2
+      },
+      "shield": {
+        "ko": "방패(정면 60% 막음)"
+      },
+      "ranged": {
+        "ko": "원거리",
+        "hp": 0.75
+      },
+      "blast": {
+        "ko": "폭발",
+        "hp": 0.6,
+        "atk": 2.0
+      },
+      "giant": {
+        "ko": "거대",
+        "hp": 2.0,
+        "atk": 1.4
+      },
+      "frail": {
+        "ko": "허약",
+        "hp": 0.85,
+        "atk": 0.75
+      },
+      "slow": {
+        "ko": "느림·질김",
+        "hp": 1.1,
+        "atk": 0.8
+      },
+      "charge": {
+        "ko": "돌진",
+        "hp": 0.8,
+        "atk": 1.1
+      },
+      "curse": {
+        "ko": "저주(원거리)",
+        "hp": 0.8,
+        "atk": 1.1
+      },
+      "thrall": {
+        "ko": "부하(검은 갑옷)",
+        "df": 0.25
+      },
+      "spirit": {
+        "ko": "망령(성물만)",
+        "hp": 0.8
+      },
+      "human": {
+        "ko": "사람(다시 안 일어남)"
+      }
+    }
   }
 }

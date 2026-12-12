@@ -1,0 +1,292 @@
+{
+  "group_id": "2f0ed1cc-751e-4611-bafd-cd3ad8f144e5",
+  "states": [
+    {
+      "character": {
+        "id": "9f4bf6bf-7828-445d-b9c6-ad6a9dcf3db3",
+        "name": "Idle",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm determined face, loose beige linen tunic with a small v-neck, brown leather belt with a small brass buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots,",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T06:31:55.067838+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "de0f00d1-8d50-4da0-85aa-02ebcb2a9069",
+        "name": "(\uacf5\ud1b5) holding a plain",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm determined face, loose beige linen tunic with a small v-neck, brown leather belt with a small brass buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots, plain grey steel short sword in the right hand with straight blade, bright edge, simple dark iron crossguard and brown leather grip, small round wooden shield on the left forearm with dark brown wooden planks, grey iron rim and a small grey iron boss in the center,",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T06:36:07.391703+00:00"
+      },
+      "folder": "holding_a_plain",
+      "frames": {
+        "rotations": {
+          "south": "holding_a_plain/rotations/south.png",
+          "south-east": "holding_a_plain/rotations/south-east.png",
+          "east": "holding_a_plain/rotations/east.png",
+          "north-east": "holding_a_plain/rotations/north-east.png",
+          "north": "holding_a_plain/rotations/north.png",
+          "north-west": "holding_a_plain/rotations/north-west.png",
+          "west": "holding_a_plain/rotations/west.png",
+          "south-west": "holding_a_plain/rotations/south-west.png"
+        },
+        "animations": {
+          "Idle": {
+            "south": [
+              "holding_a_plain/animations/Idle/south/frame_000.png",
+              "holding_a_plain/animations/Idle/south/frame_001.png",
+              "holding_a_plain/animations/Idle/south/frame_002.png",
+              "holding_a_plain/animations/Idle/south/frame_003.png",
+              "holding_a_plain/animations/Idle/south/frame_004.png",
+              "holding_a_plain/animations/Idle/south/frame_005.png",
+              "holding_a_plain/animations/Idle/south/frame_006.png",
+              "holding_a_plain/animations/Idle/south/frame_007.png"
+            ],
+            "north-east": [
+              "holding_a_plain/animations/Idle/north-east/frame_000.png",
+              "holding_a_plain/animations/Idle/north-east/frame_001.png",
+              "holding_a_plain/animations/Idle/north-east/frame_002.png",
+              "holding_a_plain/animations/Idle/north-east/frame_003.png",
+              "holding_a_plain/animations/Idle/north-east/frame_004.png",
+              "holding_a_plain/animations/Idle/north-east/frame_005.png",
+              "holding_a_plain/animations/Idle/north-east/frame_006.png",
+              "holding_a_plain/animations/Idle/north-east/frame_007.png"
+            ],
+            "east": [
+              "holding_a_plain/animations/Idle/east/frame_000.png",
+              "holding_a_plain/animations/Idle/east/frame_001.png",
+              "holding_a_plain/animations/Idle/east/frame_002.png",
+              "holding_a_plain/animations/Idle/east/frame_003.png",
+              "holding_a_plain/animations/Idle/east/frame_004.png",
+              "holding_a_plain/animations/Idle/east/frame_005.png",
+              "holding_a_plain/animations/Idle/east/frame_006.png",
+              "holding_a_plain/animations/Idle/east/frame_007.png"
+            ],
+            "south-east": [
+              "holding_a_plain/animations/Idle/south-east/frame_000.png",
+              "holding_a_plain/animations/Idle/south-east/frame_001.png",
+              "holding_a_plain/animations/Idle/south-east/frame_002.png",
+              "holding_a_plain/animations/Idle/south-east/frame_003.png",
+              "holding_a_plain/animations/Idle/south-east/frame_004.png",
+              "holding_a_plain/animations/Idle/south-east/frame_005.png",
+              "holding_a_plain/animations/Idle/south-east/frame_006.png",
+              "holding_a_plain/animations/Idle/south-east/frame_007.png"
+            ],
+            "north": [
+              "holding_a_plain/animations/Idle/north/frame_000.png",
+              "holding_a_plain/animations/Idle/north/frame_001.png",
+              "holding_a_plain/animations/Idle/north/frame_002.png",
+              "holding_a_plain/animations/Idle/north/frame_003.png",
+              "holding_a_plain/animations/Idle/north/frame_004.png",
+              "holding_a_plain/animations/Idle/north/frame_005.png",
+              "holding_a_plain/animations/Idle/north/frame_006.png",
+              "holding_a_plain/animations/Idle/north/frame_007.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "5d3f0d7b-546c-43d8-a294-40d33821c354",
+        "name": "(\uacf5\ud1b5) holding a grey",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm determined face, loose beige linen tunic with a small v-neck, brown leather belt with a small brass buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots, grey steel hand axe in the right hand with short brown wooden handle and single bearded blade with a bright edge, small round wooden shield on the left forearm with dark brown wooden planks, grey iron rim and small grey iron boss in the center,",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T06:36:32.911708+00:00"
+      },
+      "folder": "holding_a_grey",
+      "frames": {
+        "rotations": {
+          "south": "holding_a_grey/rotations/south.png",
+          "south-east": "holding_a_grey/rotations/south-east.png",
+          "east": "holding_a_grey/rotations/east.png",
+          "north-east": "holding_a_grey/rotations/north-east.png",
+          "north": "holding_a_grey/rotations/north.png",
+          "north-west": "holding_a_grey/rotations/north-west.png",
+          "west": "holding_a_grey/rotations/west.png",
+          "south-west": "holding_a_grey/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "d3d27482-2e67-43d9-b5fc-d0f7a2ec072c",
+        "name": "(\uacf5\ud1b5) holding a large",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm determined face, loose beige linen tunic with a small v-neck, brown leather belt with a small brass buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots, large grey steel two-handed battle axe with long brown wooden haft and wide single blade with a bright edge,",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T06:37:11.949598+00:00"
+      },
+      "folder": "holding_a_large",
+      "frames": {
+        "rotations": {
+          "south": "holding_a_large/rotations/south.png",
+          "south-east": "holding_a_large/rotations/south-east.png",
+          "east": "holding_a_large/rotations/east.png",
+          "north-east": "holding_a_large/rotations/north-east.png",
+          "north": "holding_a_large/rotations/north.png",
+          "north-west": "holding_a_large/rotations/north-west.png",
+          "west": "holding_a_large/rotations/west.png",
+          "south-west": "holding_a_large/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "955b1958-648f-4399-9a86-2964f3cb1f8a",
+        "name": "(\uacf5\ud1b5) holding a long",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm determined face, loose beige linen tunic with a small v-neck, brown leather belt with a small brass buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots, holding a long grey steel two-handed greatsword with a long straight bright-edged blade, wide dark iron crossguard, long brown leather grip,",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T06:38:18.765349+00:00"
+      },
+      "folder": "holding_a_long",
+      "frames": {
+        "rotations": {
+          "south": "holding_a_long/rotations/south.png",
+          "south-east": "holding_a_long/rotations/south-east.png",
+          "east": "holding_a_long/rotations/east.png",
+          "north-east": "holding_a_long/rotations/north-east.png",
+          "north": "holding_a_long/rotations/north.png",
+          "north-west": "holding_a_long/rotations/north-west.png",
+          "west": "holding_a_long/rotations/west.png",
+          "south-west": "holding_a_long/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "708aecff-dcc1-4490-af5f-63e43de7c443",
+        "name": "holding a thick knob",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm determined face, loose beige linen tunic with a small v-neck, brown leather belt with a small brass buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots, thick knobby short brown wooden club with a rounded heavy end,",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T06:51:23.787069+00:00"
+      },
+      "folder": "holding_a_thick_knob",
+      "frames": {
+        "rotations": {
+          "south": "holding_a_thick_knob/rotations/south.png",
+          "south-east": "holding_a_thick_knob/rotations/south-east.png",
+          "east": "holding_a_thick_knob/rotations/east.png",
+          "north-east": "holding_a_thick_knob/rotations/north-east.png",
+          "north": "holding_a_thick_knob/rotations/north.png",
+          "north-west": "holding_a_thick_knob/rotations/north-west.png",
+          "west": "holding_a_thick_knob/rotations/west.png",
+          "south-west": "holding_a_thick_knob/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "21dabda4-cfb4-4def-b96c-31c18fa992ae",
+        "name": "(\uacf5\ud1b5) holding a grey",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm determined face, loose beige linen tunic with a small v-neck, brown leather belt with a small brass buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots, holding a grey steel battle axe in both hands, medium brown wooden haft, single bearded blade with a bright edge,",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T06:52:21.635894+00:00"
+      },
+      "folder": "holding_a_grey_2",
+      "frames": {
+        "rotations": {
+          "south": "holding_a_grey_2/rotations/south.png",
+          "south-east": "holding_a_grey_2/rotations/south-east.png",
+          "east": "holding_a_grey_2/rotations/east.png",
+          "north-east": "holding_a_grey_2/rotations/north-east.png",
+          "north": "holding_a_grey_2/rotations/north.png",
+          "north-west": "holding_a_grey_2/rotations/north-west.png",
+          "west": "holding_a_grey_2/rotations/west.png",
+          "south-west": "holding_a_grey_2/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "274964cf-b791-4a10-9921-0ff1d084f96f",
+        "name": "(\uacf5\ud1b5) holding a round",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm determined face, loose beige linen tunic with a small v-neck, brown leather belt with a small brass buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots, round wooden shield with dark brown planks, grey iron rim and a small grey iron boss in the center,",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T06:53:03.191668+00:00"
+      },
+      "folder": "holding_a_round",
+      "frames": {
+        "rotations": {
+          "south": "holding_a_round/rotations/south.png",
+          "south-east": "holding_a_round/rotations/south-east.png",
+          "east": "holding_a_round/rotations/east.png",
+          "north-east": "holding_a_round/rotations/north-east.png",
+          "north": "holding_a_round/rotations/north.png",
+          "north-west": "holding_a_round/rotations/north-west.png",
+          "west": "holding_a_round/rotations/west.png",
+          "south-west": "holding_a_round/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-07T06:56:01.302921"
+}

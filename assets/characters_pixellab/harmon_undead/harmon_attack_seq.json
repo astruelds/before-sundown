@@ -1,0 +1,4306 @@
+{
+ "east": {
+  "bite_attack": [
+   {
+    "anim": "walk_red",
+    "frame": 0,
+    "ms": 250,
+    "move_px": 0
+   },
+   {
+    "anim": "walk_red",
+    "frame": 1,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 2,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 3,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 4,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "grab",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 3,
+    "ms": 110,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 4,
+    "ms": 450,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 5,
+    "ms": 90,
+    "move_px": 4
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 7,
+    "ms": 350,
+    "move_px": 2
+   },
+   {
+    "anim": "grab",
+    "frame": 8,
+    "ms": 400,
+    "move_px": 0
+   }
+  ],
+  "staff_drop": {
+   "from_step": 6,
+   "behind_px": 32,
+   "sprite": "fx/staff_ground_east.png"
+  },
+  "needs_pickup": true,
+  "pickup": {
+   "frames": [
+    {
+     "anim": "pickup_nostaff",
+     "frame": 0,
+     "ms": 250
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 2,
+     "ms": 300
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 3,
+     "ms": 150
+    },
+    {
+     "anim": "idle_red",
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 3,
+     "ms": 200
+    }
+   ],
+   "staff_ground_until_step": 3,
+   "staff_front_px": 16
+  },
+  "fx": {
+   "slam_hit_star": {
+    "frame": 7,
+    "small_frame": null,
+    "x": 89,
+    "y": 64
+   },
+   "sweep_hit_star": {
+    "frame": 6,
+    "small_frame": null,
+    "x": 74,
+    "y": 45
+   }
+  },
+  "staff_slam": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 450
+    },
+    {
+     "frame": 7,
+     "ms": 60,
+     "star": true
+    },
+    {
+     "frame": 7,
+     "ms": 60
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    7
+   ]
+  },
+  "staff_sweep": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 450
+    },
+    {
+     "frame": 5,
+     "ms": 60
+    },
+    {
+     "frame": 6,
+     "ms": 60,
+     "star": true
+    },
+    {
+     "frame": 6,
+     "ms": 60
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    5,
+    6,
+    7
+   ]
+  },
+  "bell_ring": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 100
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 400
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "crouch_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 90
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 120
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 250
+    }
+   ],
+   "hit_frames": []
+  },
+  "death": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 100
+    },
+    {
+     "frame": 4,
+     "ms": 100
+    },
+    {
+     "frame": 5,
+     "ms": 150
+    },
+    {
+     "frame": 6,
+     "ms": 1000
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 200
+    },
+    {
+     "frame": 5,
+     "ms": 200
+    },
+    {
+     "frame": 6,
+     "ms": 200
+    },
+    {
+     "frame": 7,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 110
+    },
+    {
+     "frame": 2,
+     "ms": 110
+    },
+    {
+     "frame": 3,
+     "ms": 110
+    },
+    {
+     "frame": 4,
+     "ms": 110
+    },
+    {
+     "frame": 5,
+     "ms": 110
+    },
+    {
+     "frame": 6,
+     "ms": 110
+    },
+    {
+     "frame": 7,
+     "ms": 110
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 220
+    },
+    {
+     "frame": 1,
+     "ms": 220
+    },
+    {
+     "frame": 2,
+     "ms": 220
+    },
+    {
+     "frame": 3,
+     "ms": 220
+    },
+    {
+     "frame": 4,
+     "ms": 220
+    },
+    {
+     "frame": 5,
+     "ms": 220
+    },
+    {
+     "frame": 6,
+     "ms": 220
+    },
+    {
+     "frame": 7,
+     "ms": 220
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 140
+    },
+    {
+     "frame": 1,
+     "ms": 140
+    },
+    {
+     "frame": 2,
+     "ms": 140
+    },
+    {
+     "frame": 3,
+     "ms": 140
+    },
+    {
+     "frame": 4,
+     "ms": 140
+    },
+    {
+     "frame": 5,
+     "ms": 140
+    },
+    {
+     "frame": 6,
+     "ms": 140
+    },
+    {
+     "frame": 7,
+     "ms": 140
+    }
+   ],
+   "hit_frames": []
+  }
+ },
+ "south-east": {
+  "bite_attack": [
+   {
+    "anim": "walk_red",
+    "frame": 0,
+    "ms": 250,
+    "move_px": 0
+   },
+   {
+    "anim": "walk_red",
+    "frame": 1,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 2,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 3,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 4,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "grab",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 3,
+    "ms": 110,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 4,
+    "ms": 450,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 5,
+    "ms": 90,
+    "move_px": 4
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 7,
+    "ms": 350,
+    "move_px": 2
+   },
+   {
+    "anim": "grab",
+    "frame": 8,
+    "ms": 400,
+    "move_px": 0
+   }
+  ],
+  "staff_drop": {
+   "from_step": 6,
+   "behind_px": 32,
+   "sprite": "fx/staff_ground_south-east.png"
+  },
+  "needs_pickup": true,
+  "pickup": {
+   "frames": [
+    {
+     "anim": "pickup_nostaff",
+     "frame": 0,
+     "ms": 250
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 2,
+     "ms": 300
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 3,
+     "ms": 150
+    },
+    {
+     "anim": "idle_red",
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 3,
+     "ms": 200
+    }
+   ],
+   "staff_ground_until_step": 3,
+   "staff_front_px": 16
+  },
+  "fx": {
+   "slam_hit_star": {
+    "frame": 7,
+    "small_frame": null,
+    "x": 89,
+    "y": 62
+   },
+   "sweep_hit_star": {
+    "frame": 6,
+    "small_frame": null,
+    "x": 75,
+    "y": 51
+   }
+  },
+  "staff_slam": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 450
+    },
+    {
+     "frame": 7,
+     "ms": 60,
+     "star": true
+    },
+    {
+     "frame": 7,
+     "ms": 60
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    7
+   ]
+  },
+  "staff_sweep": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 450
+    },
+    {
+     "frame": 5,
+     "ms": 60
+    },
+    {
+     "frame": 6,
+     "ms": 60,
+     "star": true
+    },
+    {
+     "frame": 6,
+     "ms": 60
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    5,
+    6,
+    7
+   ]
+  },
+  "bell_ring": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 100
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 400
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "crouch_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 90
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 120
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 250
+    }
+   ],
+   "hit_frames": []
+  },
+  "death": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 100
+    },
+    {
+     "frame": 4,
+     "ms": 100
+    },
+    {
+     "frame": 5,
+     "ms": 150
+    },
+    {
+     "frame": 6,
+     "ms": 1000
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 200
+    },
+    {
+     "frame": 5,
+     "ms": 200
+    },
+    {
+     "frame": 6,
+     "ms": 200
+    },
+    {
+     "frame": 7,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 110
+    },
+    {
+     "frame": 2,
+     "ms": 110
+    },
+    {
+     "frame": 3,
+     "ms": 110
+    },
+    {
+     "frame": 4,
+     "ms": 110
+    },
+    {
+     "frame": 5,
+     "ms": 110
+    },
+    {
+     "frame": 6,
+     "ms": 110
+    },
+    {
+     "frame": 7,
+     "ms": 110
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 220
+    },
+    {
+     "frame": 1,
+     "ms": 220
+    },
+    {
+     "frame": 2,
+     "ms": 220
+    },
+    {
+     "frame": 3,
+     "ms": 220
+    },
+    {
+     "frame": 4,
+     "ms": 220
+    },
+    {
+     "frame": 5,
+     "ms": 220
+    },
+    {
+     "frame": 6,
+     "ms": 220
+    },
+    {
+     "frame": 7,
+     "ms": 220
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 140
+    },
+    {
+     "frame": 1,
+     "ms": 140
+    },
+    {
+     "frame": 2,
+     "ms": 140
+    },
+    {
+     "frame": 3,
+     "ms": 140
+    },
+    {
+     "frame": 4,
+     "ms": 140
+    },
+    {
+     "frame": 5,
+     "ms": 140
+    },
+    {
+     "frame": 6,
+     "ms": 140
+    },
+    {
+     "frame": 7,
+     "ms": 140
+    }
+   ],
+   "hit_frames": []
+  }
+ },
+ "south": {
+  "bite_attack": [
+   {
+    "anim": "walk_red",
+    "frame": 0,
+    "ms": 250,
+    "move_px": 0
+   },
+   {
+    "anim": "walk_red",
+    "frame": 1,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 2,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 3,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 4,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "grab",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 3,
+    "ms": 110,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 4,
+    "ms": 450,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 5,
+    "ms": 90,
+    "move_px": 4
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 7,
+    "ms": 350,
+    "move_px": 2
+   },
+   {
+    "anim": "grab",
+    "frame": 8,
+    "ms": 400,
+    "move_px": 0
+   }
+  ],
+  "staff_drop": {
+   "from_step": 6,
+   "behind_px": 32,
+   "sprite": "fx/staff_ground_south.png"
+  },
+  "needs_pickup": true,
+  "pickup": {
+   "frames": [
+    {
+     "anim": "pickup_nostaff",
+     "frame": 0,
+     "ms": 250
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 2,
+     "ms": 300
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 3,
+     "ms": 150
+    },
+    {
+     "anim": "idle_red",
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 3,
+     "ms": 200
+    }
+   ],
+   "staff_ground_until_step": 3,
+   "staff_front_px": 16
+  },
+  "fx": {
+   "slam_hit_star": {
+    "frame": 7,
+    "small_frame": null,
+    "x": 61,
+    "y": 84
+   },
+   "sweep_hit_star": {
+    "frame": 6,
+    "small_frame": null,
+    "x": 82,
+    "y": 72
+   }
+  },
+  "staff_slam": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 450
+    },
+    {
+     "frame": 7,
+     "ms": 60,
+     "star": true
+    },
+    {
+     "frame": 7,
+     "ms": 60
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    7
+   ]
+  },
+  "staff_sweep": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 450
+    },
+    {
+     "frame": 5,
+     "ms": 60
+    },
+    {
+     "frame": 6,
+     "ms": 60,
+     "star": true
+    },
+    {
+     "frame": 6,
+     "ms": 60
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    5,
+    6,
+    7
+   ]
+  },
+  "bell_ring": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 100
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 400
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "crouch_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 90
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 120
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 250
+    }
+   ],
+   "hit_frames": []
+  },
+  "death": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 100
+    },
+    {
+     "frame": 4,
+     "ms": 100
+    },
+    {
+     "frame": 5,
+     "ms": 150
+    },
+    {
+     "frame": 6,
+     "ms": 1000
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 200
+    },
+    {
+     "frame": 5,
+     "ms": 200
+    },
+    {
+     "frame": 6,
+     "ms": 200
+    },
+    {
+     "frame": 7,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 110
+    },
+    {
+     "frame": 2,
+     "ms": 110
+    },
+    {
+     "frame": 3,
+     "ms": 110
+    },
+    {
+     "frame": 4,
+     "ms": 110
+    },
+    {
+     "frame": 5,
+     "ms": 110
+    },
+    {
+     "frame": 6,
+     "ms": 110
+    },
+    {
+     "frame": 7,
+     "ms": 110
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 220
+    },
+    {
+     "frame": 1,
+     "ms": 220
+    },
+    {
+     "frame": 2,
+     "ms": 220
+    },
+    {
+     "frame": 3,
+     "ms": 220
+    },
+    {
+     "frame": 4,
+     "ms": 220
+    },
+    {
+     "frame": 5,
+     "ms": 220
+    },
+    {
+     "frame": 6,
+     "ms": 220
+    },
+    {
+     "frame": 7,
+     "ms": 220
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 140
+    },
+    {
+     "frame": 1,
+     "ms": 140
+    },
+    {
+     "frame": 2,
+     "ms": 140
+    },
+    {
+     "frame": 3,
+     "ms": 140
+    },
+    {
+     "frame": 4,
+     "ms": 140
+    },
+    {
+     "frame": 5,
+     "ms": 140
+    },
+    {
+     "frame": 6,
+     "ms": 140
+    },
+    {
+     "frame": 7,
+     "ms": 140
+    }
+   ],
+   "hit_frames": []
+  }
+ },
+ "south-west": {
+  "bite_attack": [
+   {
+    "anim": "walk_red",
+    "frame": 0,
+    "ms": 250,
+    "move_px": 0
+   },
+   {
+    "anim": "walk_red",
+    "frame": 1,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 2,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 3,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 4,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "grab",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 3,
+    "ms": 110,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 4,
+    "ms": 450,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 5,
+    "ms": 90,
+    "move_px": 4
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 7,
+    "ms": 350,
+    "move_px": 2
+   },
+   {
+    "anim": "grab",
+    "frame": 8,
+    "ms": 400,
+    "move_px": 0
+   }
+  ],
+  "staff_drop": {
+   "from_step": 6,
+   "behind_px": 32,
+   "sprite": "fx/staff_ground_south-west.png"
+  },
+  "needs_pickup": true,
+  "pickup": {
+   "frames": [
+    {
+     "anim": "pickup_nostaff",
+     "frame": 0,
+     "ms": 250
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 2,
+     "ms": 300
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 3,
+     "ms": 150
+    },
+    {
+     "anim": "idle_red",
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 3,
+     "ms": 200
+    }
+   ],
+   "staff_ground_until_step": 3,
+   "staff_front_px": 16
+  },
+  "fx": {
+   "slam_hit_star": {
+    "frame": 7,
+    "small_frame": null,
+    "x": 10,
+    "y": 62
+   },
+   "sweep_hit_star": {
+    "frame": 6,
+    "small_frame": null,
+    "x": 24,
+    "y": 51
+   }
+  },
+  "staff_slam": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 450
+    },
+    {
+     "frame": 7,
+     "ms": 60,
+     "star": true
+    },
+    {
+     "frame": 7,
+     "ms": 60
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    7
+   ]
+  },
+  "staff_sweep": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 450
+    },
+    {
+     "frame": 5,
+     "ms": 60
+    },
+    {
+     "frame": 6,
+     "ms": 60,
+     "star": true
+    },
+    {
+     "frame": 6,
+     "ms": 60
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    5,
+    6,
+    7
+   ]
+  },
+  "bell_ring": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 100
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 400
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "crouch_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 90
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 120
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 250
+    }
+   ],
+   "hit_frames": []
+  },
+  "death": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 100
+    },
+    {
+     "frame": 4,
+     "ms": 100
+    },
+    {
+     "frame": 5,
+     "ms": 150
+    },
+    {
+     "frame": 6,
+     "ms": 1000
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 200
+    },
+    {
+     "frame": 5,
+     "ms": 200
+    },
+    {
+     "frame": 6,
+     "ms": 200
+    },
+    {
+     "frame": 7,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 110
+    },
+    {
+     "frame": 2,
+     "ms": 110
+    },
+    {
+     "frame": 3,
+     "ms": 110
+    },
+    {
+     "frame": 4,
+     "ms": 110
+    },
+    {
+     "frame": 5,
+     "ms": 110
+    },
+    {
+     "frame": 6,
+     "ms": 110
+    },
+    {
+     "frame": 7,
+     "ms": 110
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 220
+    },
+    {
+     "frame": 1,
+     "ms": 220
+    },
+    {
+     "frame": 2,
+     "ms": 220
+    },
+    {
+     "frame": 3,
+     "ms": 220
+    },
+    {
+     "frame": 4,
+     "ms": 220
+    },
+    {
+     "frame": 5,
+     "ms": 220
+    },
+    {
+     "frame": 6,
+     "ms": 220
+    },
+    {
+     "frame": 7,
+     "ms": 220
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 140
+    },
+    {
+     "frame": 1,
+     "ms": 140
+    },
+    {
+     "frame": 2,
+     "ms": 140
+    },
+    {
+     "frame": 3,
+     "ms": 140
+    },
+    {
+     "frame": 4,
+     "ms": 140
+    },
+    {
+     "frame": 5,
+     "ms": 140
+    },
+    {
+     "frame": 6,
+     "ms": 140
+    },
+    {
+     "frame": 7,
+     "ms": 140
+    }
+   ],
+   "hit_frames": []
+  }
+ },
+ "west": {
+  "bite_attack": [
+   {
+    "anim": "walk_red",
+    "frame": 0,
+    "ms": 250,
+    "move_px": 0
+   },
+   {
+    "anim": "walk_red",
+    "frame": 1,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 2,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 3,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 4,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "grab",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 3,
+    "ms": 110,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 4,
+    "ms": 450,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 5,
+    "ms": 90,
+    "move_px": 4
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 7,
+    "ms": 350,
+    "move_px": 2
+   },
+   {
+    "anim": "grab",
+    "frame": 8,
+    "ms": 400,
+    "move_px": 0
+   }
+  ],
+  "staff_drop": {
+   "from_step": 6,
+   "behind_px": 32,
+   "sprite": "fx/staff_ground_west.png"
+  },
+  "needs_pickup": true,
+  "pickup": {
+   "frames": [
+    {
+     "anim": "pickup_nostaff",
+     "frame": 0,
+     "ms": 250
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 2,
+     "ms": 300
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 3,
+     "ms": 150
+    },
+    {
+     "anim": "idle_red",
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 3,
+     "ms": 200
+    }
+   ],
+   "staff_ground_until_step": 3,
+   "staff_front_px": 16
+  },
+  "fx": {
+   "slam_hit_star": {
+    "frame": 7,
+    "small_frame": null,
+    "x": 10,
+    "y": 64
+   },
+   "sweep_hit_star": {
+    "frame": 6,
+    "small_frame": null,
+    "x": 25,
+    "y": 45
+   }
+  },
+  "staff_slam": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 450
+    },
+    {
+     "frame": 7,
+     "ms": 60,
+     "star": true
+    },
+    {
+     "frame": 7,
+     "ms": 60
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    7
+   ]
+  },
+  "staff_sweep": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 450
+    },
+    {
+     "frame": 5,
+     "ms": 60
+    },
+    {
+     "frame": 6,
+     "ms": 60,
+     "star": true
+    },
+    {
+     "frame": 6,
+     "ms": 60
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    5,
+    6,
+    7
+   ]
+  },
+  "bell_ring": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 100
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 400
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "crouch_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 90
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 120
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 250
+    }
+   ],
+   "hit_frames": []
+  },
+  "death": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 100
+    },
+    {
+     "frame": 4,
+     "ms": 100
+    },
+    {
+     "frame": 5,
+     "ms": 150
+    },
+    {
+     "frame": 6,
+     "ms": 1000
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 200
+    },
+    {
+     "frame": 5,
+     "ms": 200
+    },
+    {
+     "frame": 6,
+     "ms": 200
+    },
+    {
+     "frame": 7,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 110
+    },
+    {
+     "frame": 2,
+     "ms": 110
+    },
+    {
+     "frame": 3,
+     "ms": 110
+    },
+    {
+     "frame": 4,
+     "ms": 110
+    },
+    {
+     "frame": 5,
+     "ms": 110
+    },
+    {
+     "frame": 6,
+     "ms": 110
+    },
+    {
+     "frame": 7,
+     "ms": 110
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 220
+    },
+    {
+     "frame": 1,
+     "ms": 220
+    },
+    {
+     "frame": 2,
+     "ms": 220
+    },
+    {
+     "frame": 3,
+     "ms": 220
+    },
+    {
+     "frame": 4,
+     "ms": 220
+    },
+    {
+     "frame": 5,
+     "ms": 220
+    },
+    {
+     "frame": 6,
+     "ms": 220
+    },
+    {
+     "frame": 7,
+     "ms": 220
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 140
+    },
+    {
+     "frame": 1,
+     "ms": 140
+    },
+    {
+     "frame": 2,
+     "ms": 140
+    },
+    {
+     "frame": 3,
+     "ms": 140
+    },
+    {
+     "frame": 4,
+     "ms": 140
+    },
+    {
+     "frame": 5,
+     "ms": 140
+    },
+    {
+     "frame": 6,
+     "ms": 140
+    },
+    {
+     "frame": 7,
+     "ms": 140
+    }
+   ],
+   "hit_frames": []
+  }
+ },
+ "north-west": {
+  "bite_attack": [
+   {
+    "anim": "walk_red",
+    "frame": 0,
+    "ms": 250,
+    "move_px": 0
+   },
+   {
+    "anim": "walk_red",
+    "frame": 1,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 2,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 3,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 4,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "grab",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 3,
+    "ms": 110,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 4,
+    "ms": 450,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 5,
+    "ms": 90,
+    "move_px": 4
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 7,
+    "ms": 350,
+    "move_px": 2
+   },
+   {
+    "anim": "grab",
+    "frame": 8,
+    "ms": 400,
+    "move_px": 0
+   }
+  ],
+  "staff_drop": null,
+  "needs_pickup": false,
+  "pickup": {
+   "frames": [
+    {
+     "anim": "pickup_nostaff",
+     "frame": 0,
+     "ms": 250
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 2,
+     "ms": 300
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 3,
+     "ms": 150
+    },
+    {
+     "anim": "idle_red",
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 3,
+     "ms": 200
+    }
+   ],
+   "staff_ground_until_step": 3,
+   "staff_front_px": 16
+  },
+  "staff_slam": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 450
+    },
+    {
+     "frame": 7,
+     "ms": 60
+    },
+    {
+     "frame": 7,
+     "ms": 60
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    7
+   ]
+  },
+  "staff_sweep": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 450
+    },
+    {
+     "frame": 5,
+     "ms": 60
+    },
+    {
+     "frame": 6,
+     "ms": 60
+    },
+    {
+     "frame": 6,
+     "ms": 60
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    5,
+    6,
+    7
+   ]
+  },
+  "bell_ring": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 100
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 400
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "crouch_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 90
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 120
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 250
+    }
+   ],
+   "hit_frames": []
+  },
+  "death": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 100
+    },
+    {
+     "frame": 4,
+     "ms": 100
+    },
+    {
+     "frame": 5,
+     "ms": 150
+    },
+    {
+     "frame": 6,
+     "ms": 1000
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 200
+    },
+    {
+     "frame": 5,
+     "ms": 200
+    },
+    {
+     "frame": 6,
+     "ms": 200
+    },
+    {
+     "frame": 7,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 110
+    },
+    {
+     "frame": 2,
+     "ms": 110
+    },
+    {
+     "frame": 3,
+     "ms": 110
+    },
+    {
+     "frame": 4,
+     "ms": 110
+    },
+    {
+     "frame": 5,
+     "ms": 110
+    },
+    {
+     "frame": 6,
+     "ms": 110
+    },
+    {
+     "frame": 7,
+     "ms": 110
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 220
+    },
+    {
+     "frame": 1,
+     "ms": 220
+    },
+    {
+     "frame": 2,
+     "ms": 220
+    },
+    {
+     "frame": 3,
+     "ms": 220
+    },
+    {
+     "frame": 4,
+     "ms": 220
+    },
+    {
+     "frame": 5,
+     "ms": 220
+    },
+    {
+     "frame": 6,
+     "ms": 220
+    },
+    {
+     "frame": 7,
+     "ms": 220
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 140
+    },
+    {
+     "frame": 1,
+     "ms": 140
+    },
+    {
+     "frame": 2,
+     "ms": 140
+    },
+    {
+     "frame": 3,
+     "ms": 140
+    },
+    {
+     "frame": 4,
+     "ms": 140
+    },
+    {
+     "frame": 5,
+     "ms": 140
+    },
+    {
+     "frame": 6,
+     "ms": 140
+    },
+    {
+     "frame": 7,
+     "ms": 140
+    }
+   ],
+   "hit_frames": []
+  }
+ },
+ "north": {
+  "bite_attack": [
+   {
+    "anim": "walk_red",
+    "frame": 0,
+    "ms": 250,
+    "move_px": 0
+   },
+   {
+    "anim": "walk_red",
+    "frame": 1,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 2,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 3,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 4,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "grab",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 3,
+    "ms": 110,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 4,
+    "ms": 450,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 5,
+    "ms": 90,
+    "move_px": 4
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 7,
+    "ms": 350,
+    "move_px": 2
+   },
+   {
+    "anim": "grab",
+    "frame": 8,
+    "ms": 400,
+    "move_px": 0
+   }
+  ],
+  "staff_drop": {
+   "from_step": 6,
+   "behind_px": 32,
+   "sprite": "fx/staff_ground_north.png"
+  },
+  "needs_pickup": true,
+  "pickup": {
+   "frames": [
+    {
+     "anim": "pickup_nostaff",
+     "frame": 0,
+     "ms": 250
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 2,
+     "ms": 300
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 3,
+     "ms": 150
+    },
+    {
+     "anim": "idle_red",
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 3,
+     "ms": 200
+    }
+   ],
+   "staff_ground_until_step": 3,
+   "staff_front_px": 16
+  },
+  "staff_slam": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 450
+    },
+    {
+     "frame": 7,
+     "ms": 60
+    },
+    {
+     "frame": 7,
+     "ms": 60
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    7
+   ]
+  },
+  "staff_sweep": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 450
+    },
+    {
+     "frame": 5,
+     "ms": 60
+    },
+    {
+     "frame": 6,
+     "ms": 60
+    },
+    {
+     "frame": 6,
+     "ms": 60
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    5,
+    6,
+    7
+   ]
+  },
+  "bell_ring": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 100
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 400
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "crouch_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 90
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 120
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 250
+    }
+   ],
+   "hit_frames": []
+  },
+  "death": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 100
+    },
+    {
+     "frame": 4,
+     "ms": 100
+    },
+    {
+     "frame": 5,
+     "ms": 150
+    },
+    {
+     "frame": 6,
+     "ms": 1000
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 200
+    },
+    {
+     "frame": 5,
+     "ms": 200
+    },
+    {
+     "frame": 6,
+     "ms": 200
+    },
+    {
+     "frame": 7,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 110
+    },
+    {
+     "frame": 2,
+     "ms": 110
+    },
+    {
+     "frame": 3,
+     "ms": 110
+    },
+    {
+     "frame": 4,
+     "ms": 110
+    },
+    {
+     "frame": 5,
+     "ms": 110
+    },
+    {
+     "frame": 6,
+     "ms": 110
+    },
+    {
+     "frame": 7,
+     "ms": 110
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 220
+    },
+    {
+     "frame": 1,
+     "ms": 220
+    },
+    {
+     "frame": 2,
+     "ms": 220
+    },
+    {
+     "frame": 3,
+     "ms": 220
+    },
+    {
+     "frame": 4,
+     "ms": 220
+    },
+    {
+     "frame": 5,
+     "ms": 220
+    },
+    {
+     "frame": 6,
+     "ms": 220
+    },
+    {
+     "frame": 7,
+     "ms": 220
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 140
+    },
+    {
+     "frame": 1,
+     "ms": 140
+    },
+    {
+     "frame": 2,
+     "ms": 140
+    },
+    {
+     "frame": 3,
+     "ms": 140
+    },
+    {
+     "frame": 4,
+     "ms": 140
+    },
+    {
+     "frame": 5,
+     "ms": 140
+    },
+    {
+     "frame": 6,
+     "ms": 140
+    },
+    {
+     "frame": 7,
+     "ms": 140
+    }
+   ],
+   "hit_frames": []
+  }
+ },
+ "north-east": {
+  "bite_attack": [
+   {
+    "anim": "walk_red",
+    "frame": 0,
+    "ms": 250,
+    "move_px": 0
+   },
+   {
+    "anim": "walk_red",
+    "frame": 1,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 2,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 3,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "walk_red",
+    "frame": 4,
+    "ms": 100,
+    "move_px": 4
+   },
+   {
+    "anim": "grab",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 3,
+    "ms": 110,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 4,
+    "ms": 450,
+    "move_px": 1
+   },
+   {
+    "anim": "grab",
+    "frame": 5,
+    "ms": 90,
+    "move_px": 4
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 1,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 2,
+    "ms": 110,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 3,
+    "ms": 70,
+    "move_px": 0
+   },
+   {
+    "anim": "bite",
+    "frame": 0,
+    "ms": 150,
+    "move_px": 0
+   },
+   {
+    "anim": "grab",
+    "frame": 7,
+    "ms": 350,
+    "move_px": 2
+   },
+   {
+    "anim": "grab",
+    "frame": 8,
+    "ms": 400,
+    "move_px": 0
+   }
+  ],
+  "staff_drop": null,
+  "needs_pickup": false,
+  "pickup": {
+   "frames": [
+    {
+     "anim": "pickup_nostaff",
+     "frame": 0,
+     "ms": 250
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 2,
+     "ms": 300
+    },
+    {
+     "anim": "pickup_nostaff",
+     "frame": 3,
+     "ms": 150
+    },
+    {
+     "anim": "idle_red",
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "anim": "idle_red",
+     "frame": 3,
+     "ms": 200
+    }
+   ],
+   "staff_ground_until_step": 3,
+   "staff_front_px": 16
+  },
+  "staff_slam": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 450
+    },
+    {
+     "frame": 7,
+     "ms": 60
+    },
+    {
+     "frame": 7,
+     "ms": 60
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    7
+   ]
+  },
+  "staff_sweep": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 90
+    },
+    {
+     "frame": 3,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 450
+    },
+    {
+     "frame": 5,
+     "ms": 60
+    },
+    {
+     "frame": 6,
+     "ms": 60
+    },
+    {
+     "frame": 6,
+     "ms": 60
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 350
+    }
+   ],
+   "hit_frames": [
+    5,
+    6,
+    7
+   ]
+  },
+  "bell_ring": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 100
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 400
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 4,
+     "ms": 90
+    },
+    {
+     "frame": 5,
+     "ms": 90
+    },
+    {
+     "frame": 6,
+     "ms": 90
+    },
+    {
+     "frame": 7,
+     "ms": 90
+    },
+    {
+     "frame": 8,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "crouch_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 90
+    },
+    {
+     "frame": 1,
+     "ms": 90
+    },
+    {
+     "frame": 2,
+     "ms": 120
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 250
+    }
+   ],
+   "hit_frames": []
+  },
+  "death": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 120
+    },
+    {
+     "frame": 1,
+     "ms": 120
+    },
+    {
+     "frame": 2,
+     "ms": 100
+    },
+    {
+     "frame": 3,
+     "ms": 100
+    },
+    {
+     "frame": 4,
+     "ms": 100
+    },
+    {
+     "frame": 5,
+     "ms": 150
+    },
+    {
+     "frame": 6,
+     "ms": 1000
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 200
+    },
+    {
+     "frame": 1,
+     "ms": 200
+    },
+    {
+     "frame": 2,
+     "ms": 200
+    },
+    {
+     "frame": 3,
+     "ms": 200
+    },
+    {
+     "frame": 4,
+     "ms": 200
+    },
+    {
+     "frame": 5,
+     "ms": 200
+    },
+    {
+     "frame": 6,
+     "ms": 200
+    },
+    {
+     "frame": 7,
+     "ms": 200
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk_red": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 110
+    },
+    {
+     "frame": 1,
+     "ms": 110
+    },
+    {
+     "frame": 2,
+     "ms": 110
+    },
+    {
+     "frame": 3,
+     "ms": 110
+    },
+    {
+     "frame": 4,
+     "ms": 110
+    },
+    {
+     "frame": 5,
+     "ms": 110
+    },
+    {
+     "frame": 6,
+     "ms": 110
+    },
+    {
+     "frame": 7,
+     "ms": 110
+    }
+   ],
+   "hit_frames": []
+  },
+  "idle": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 220
+    },
+    {
+     "frame": 1,
+     "ms": 220
+    },
+    {
+     "frame": 2,
+     "ms": 220
+    },
+    {
+     "frame": 3,
+     "ms": 220
+    },
+    {
+     "frame": 4,
+     "ms": 220
+    },
+    {
+     "frame": 5,
+     "ms": 220
+    },
+    {
+     "frame": 6,
+     "ms": 220
+    },
+    {
+     "frame": 7,
+     "ms": 220
+    }
+   ],
+   "hit_frames": []
+  },
+  "walk": {
+   "frames": [
+    {
+     "frame": 0,
+     "ms": 140
+    },
+    {
+     "frame": 1,
+     "ms": 140
+    },
+    {
+     "frame": 2,
+     "ms": 140
+    },
+    {
+     "frame": 3,
+     "ms": 140
+    },
+    {
+     "frame": 4,
+     "ms": 140
+    },
+    {
+     "frame": 5,
+     "ms": 140
+    },
+    {
+     "frame": 6,
+     "ms": 140
+    },
+    {
+     "frame": 7,
+     "ms": 140
+    }
+   ],
+   "hit_frames": []
+  }
+ }
+}

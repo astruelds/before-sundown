@@ -1,0 +1,192 @@
+{
+ "원본묶음": "마을남자1",
+ "모습": {
+  "v0": "Idle",
+  "v1": "young_village_farmer",
+  "v2": "young_village_man_s"
+ },
+ "동작": {
+  "v0_idle": {
+   "원래이름": "Idle",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 8
+  },
+  "v0_walk": {
+   "원래이름": "Walking",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 8
+  },
+  "v0_cower": {
+   "원래이름": "crouching_low_covering_the_head_with_both_arms_tre",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v0_panic_run": {
+   "원래이름": "running_in_panic_body_leaning_forward_arms_flailin",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v0_talk": {
+   "원래이름": "standing_in_place_and_talking_one_hand_gesturing",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v1_strike_side": {
+   "원래이름": "swinging_the_right_arm_across_in_front_striking",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "반전←east",
+    "south-west": "원본"
+   },
+   "장수": 9
+  },
+  "v1_strike": {
+   "원래이름": "swinging_the_right_arm_down_hard_in_front_striking",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "없음",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "없음",
+    "south-west": "원본"
+   },
+   "장수": 9
+  },
+  "v1_harvest": {
+   "원래이름": "swinging_the_right_arm_low_from_side_to_side_harve",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "반전←west",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "원본",
+    "south-west": "원본"
+   },
+   "장수": 9
+  },
+  "v2_crouch": {
+   "원래이름": "Crouching",
+   "방향": {
+    "south": "원본",
+    "south-east": "반전←south-west",
+    "east": "원본",
+    "north-east": "반전←north-west",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "반전←east",
+    "south-west": "원본"
+   },
+   "장수": 5
+  },
+  "v2_death": {
+   "원래이름": "Falling_Back_Death",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "반전←north-west",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "반전←east",
+    "south-west": "원본"
+   },
+   "장수": 7
+  },
+  "v2_breathe": {
+   "원래이름": "idle_breathing",
+   "방향": {
+    "south": "원본",
+    "south-east": "반전←south-west",
+    "east": "원본",
+    "north-east": "반전←north-west",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "반전←east",
+    "south-west": "원본"
+   },
+   "장수": 8
+  },
+  "v2_strike": {
+   "원래이름": "swinging_the_right_arm_down_hard_in_front_striking",
+   "방향": {
+    "south": "원본",
+    "south-east": "반전←south-west",
+    "east": "원본",
+    "north-east": "반전←north-west",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "반전←east",
+    "south-west": "원본"
+   },
+   "장수": 9
+  },
+  "v2_walk": {
+   "원래이름": "walking",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "반전←north-west",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "반전←east",
+    "south-west": "원본"
+   },
+   "장수": 8
+  }
+ }
+}

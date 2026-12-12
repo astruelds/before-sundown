@@ -1,0 +1,73 @@
+{
+ "idle": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "walk": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "원본",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "run": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "원본",
+  "south-west": "반전 ← south-east"
+ },
+ "hurt": {
+  "south": "원본",
+  "south-east": "다시 받음 (2026-12-08 13시) + 사용자 그림대로 망치 머리 고침",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "다시 받음 + 사용자 그림대로 고침 (5번째 떠 있던 조각 지움)",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east (다시 받은 것)"
+ },
+ "death": {
+  "south": "원본",
+  "south-east": "가까운 방향 ← south",
+  "east": "원본",
+  "north-east": "가까운 방향 ← east",
+  "north": "가까운 방향 ← east",
+  "north-west": "반전 ← east",
+  "west": "반전 ← east",
+  "south-west": "가까운 방향 ← south"
+ },
+ "dodge_flip": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "throw": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "_note_ko": "템플릿 7동작. 64 틀에서 잘린 망치 머리는 사용자 그림을 길잡이로 채움 (pixellab_raw/unclip_round1)"
+}

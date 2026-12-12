@@ -1,0 +1,674 @@
+{
+  "group_id": "a370bdf9-f812-4188-9d5c-2f0f79d05b2b",
+  "states": [
+    {
+      "character": {
+        "id": "4ace8075-2c10-4c0f-b898-0207943e4f5c",
+        "name": "Idle",
+        "prompt": "knight of the sun order in polished bright steel plate armor with clean lines, open-faced steel helmet showing a stern face, gray-blue tabard with a golden sun emblem over the breastplate, short blue cloak, holding a longsword in the right hand and a kite shield with a golden sun emblem in the left hand, noble upright stance, medieval fantasy style, east and west views in a perfect side profile",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-06T07:47:53.150225+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "Idle": {
+            "north-east": [
+              "Idle/animations/Idle/north-east/frame_000.png",
+              "Idle/animations/Idle/north-east/frame_001.png",
+              "Idle/animations/Idle/north-east/frame_002.png",
+              "Idle/animations/Idle/north-east/frame_003.png",
+              "Idle/animations/Idle/north-east/frame_004.png",
+              "Idle/animations/Idle/north-east/frame_005.png",
+              "Idle/animations/Idle/north-east/frame_006.png",
+              "Idle/animations/Idle/north-east/frame_007.png"
+            ],
+            "north": [
+              "Idle/animations/Idle/north/frame_000.png",
+              "Idle/animations/Idle/north/frame_001.png",
+              "Idle/animations/Idle/north/frame_002.png",
+              "Idle/animations/Idle/north/frame_003.png",
+              "Idle/animations/Idle/north/frame_004.png",
+              "Idle/animations/Idle/north/frame_005.png",
+              "Idle/animations/Idle/north/frame_006.png",
+              "Idle/animations/Idle/north/frame_007.png"
+            ],
+            "south": [
+              "Idle/animations/Idle/south/frame_000.png",
+              "Idle/animations/Idle/south/frame_001.png",
+              "Idle/animations/Idle/south/frame_002.png",
+              "Idle/animations/Idle/south/frame_003.png",
+              "Idle/animations/Idle/south/frame_004.png",
+              "Idle/animations/Idle/south/frame_005.png",
+              "Idle/animations/Idle/south/frame_006.png",
+              "Idle/animations/Idle/south/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Idle/south-east/frame_000.png",
+              "Idle/animations/Idle/south-east/frame_001.png",
+              "Idle/animations/Idle/south-east/frame_002.png",
+              "Idle/animations/Idle/south-east/frame_003.png",
+              "Idle/animations/Idle/south-east/frame_004.png",
+              "Idle/animations/Idle/south-east/frame_005.png",
+              "Idle/animations/Idle/south-east/frame_006.png",
+              "Idle/animations/Idle/south-east/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/Idle/east/frame_000.png",
+              "Idle/animations/Idle/east/frame_001.png",
+              "Idle/animations/Idle/east/frame_002.png",
+              "Idle/animations/Idle/east/frame_003.png",
+              "Idle/animations/Idle/east/frame_004.png",
+              "Idle/animations/Idle/east/frame_005.png",
+              "Idle/animations/Idle/east/frame_006.png",
+              "Idle/animations/Idle/east/frame_007.png"
+            ]
+          },
+          "animation_knight_planting_sword_vertically_into_th": {
+            "south-east": [
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_000.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_001.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_002.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_003.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_004.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_005.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_006.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_007.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_008.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_009.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_010.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_011.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-east/frame_012.png"
+            ],
+            "west": [
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_000.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_001.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_002.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_003.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_004.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_005.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_006.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_007.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_008.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_009.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_010.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_011.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/west/frame_012.png"
+            ],
+            "east": [
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_000.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_001.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_002.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_003.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_004.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_005.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_006.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_007.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_008.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_009.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_010.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_011.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/east/frame_012.png"
+            ],
+            "north-west": [
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_000.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_001.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_002.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_003.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_004.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_005.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_006.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_007.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_008.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_009.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_010.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_011.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-west/frame_012.png"
+            ],
+            "south": [
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_000.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_001.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_002.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_003.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_004.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_005.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_006.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_007.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_008.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_009.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_010.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_011.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south/frame_012.png"
+            ],
+            "north-east": [
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_000.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_001.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_002.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_003.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_004.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_005.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_006.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_007.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_008.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_009.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_010.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_011.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north-east/frame_012.png"
+            ],
+            "south-west": [
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_000.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_001.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_002.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_003.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_004.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_005.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_006.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_007.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_008.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_009.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_010.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_011.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/south-west/frame_012.png"
+            ],
+            "north": [
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_000.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_001.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_002.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_003.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_004.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_005.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_006.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_007.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_008.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_009.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_010.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_011.png",
+              "Idle/animations/animation_knight_planting_sword_vertically_into_th/north/frame_012.png"
+            ]
+          },
+          "Walking": {
+            "north": [
+              "Idle/animations/Walking/north/frame_000.png",
+              "Idle/animations/Walking/north/frame_001.png",
+              "Idle/animations/Walking/north/frame_002.png",
+              "Idle/animations/Walking/north/frame_003.png",
+              "Idle/animations/Walking/north/frame_004.png",
+              "Idle/animations/Walking/north/frame_005.png",
+              "Idle/animations/Walking/north/frame_006.png",
+              "Idle/animations/Walking/north/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/Walking/north-east/frame_000.png",
+              "Idle/animations/Walking/north-east/frame_001.png",
+              "Idle/animations/Walking/north-east/frame_002.png",
+              "Idle/animations/Walking/north-east/frame_003.png",
+              "Idle/animations/Walking/north-east/frame_004.png",
+              "Idle/animations/Walking/north-east/frame_005.png",
+              "Idle/animations/Walking/north-east/frame_006.png",
+              "Idle/animations/Walking/north-east/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Walking/south-east/frame_000.png",
+              "Idle/animations/Walking/south-east/frame_001.png",
+              "Idle/animations/Walking/south-east/frame_002.png",
+              "Idle/animations/Walking/south-east/frame_003.png",
+              "Idle/animations/Walking/south-east/frame_004.png",
+              "Idle/animations/Walking/south-east/frame_005.png",
+              "Idle/animations/Walking/south-east/frame_006.png",
+              "Idle/animations/Walking/south-east/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/Walking/east/frame_000.png",
+              "Idle/animations/Walking/east/frame_001.png",
+              "Idle/animations/Walking/east/frame_002.png",
+              "Idle/animations/Walking/east/frame_003.png",
+              "Idle/animations/Walking/east/frame_004.png",
+              "Idle/animations/Walking/east/frame_005.png",
+              "Idle/animations/Walking/east/frame_006.png",
+              "Idle/animations/Walking/east/frame_007.png"
+            ],
+            "south": [
+              "Idle/animations/Walking/south/frame_000.png",
+              "Idle/animations/Walking/south/frame_001.png",
+              "Idle/animations/Walking/south/frame_002.png",
+              "Idle/animations/Walking/south/frame_003.png",
+              "Idle/animations/Walking/south/frame_004.png",
+              "Idle/animations/Walking/south/frame_005.png",
+              "Idle/animations/Walking/south/frame_006.png",
+              "Idle/animations/Walking/south/frame_007.png"
+            ]
+          },
+          "Falling_Back_Death": {
+            "east": [
+              "Idle/animations/Falling_Back_Death/east/frame_000.png",
+              "Idle/animations/Falling_Back_Death/east/frame_001.png",
+              "Idle/animations/Falling_Back_Death/east/frame_002.png",
+              "Idle/animations/Falling_Back_Death/east/frame_003.png",
+              "Idle/animations/Falling_Back_Death/east/frame_004.png",
+              "Idle/animations/Falling_Back_Death/east/frame_005.png",
+              "Idle/animations/Falling_Back_Death/east/frame_006.png"
+            ],
+            "north": [
+              "Idle/animations/Falling_Back_Death/north/frame_000.png",
+              "Idle/animations/Falling_Back_Death/north/frame_001.png",
+              "Idle/animations/Falling_Back_Death/north/frame_002.png",
+              "Idle/animations/Falling_Back_Death/north/frame_003.png",
+              "Idle/animations/Falling_Back_Death/north/frame_004.png",
+              "Idle/animations/Falling_Back_Death/north/frame_005.png",
+              "Idle/animations/Falling_Back_Death/north/frame_006.png"
+            ],
+            "south-east": [
+              "Idle/animations/Falling_Back_Death/south-east/frame_000.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_001.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_002.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_003.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_004.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_005.png",
+              "Idle/animations/Falling_Back_Death/south-east/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/Falling_Back_Death/north-east/frame_000.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_001.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_002.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_003.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_004.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_005.png",
+              "Idle/animations/Falling_Back_Death/north-east/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/Falling_Back_Death/south/frame_000.png",
+              "Idle/animations/Falling_Back_Death/south/frame_001.png",
+              "Idle/animations/Falling_Back_Death/south/frame_002.png",
+              "Idle/animations/Falling_Back_Death/south/frame_003.png",
+              "Idle/animations/Falling_Back_Death/south/frame_004.png",
+              "Idle/animations/Falling_Back_Death/south/frame_005.png",
+              "Idle/animations/Falling_Back_Death/south/frame_006.png"
+            ]
+          },
+          "Taking_Punch": {
+            "south-east": [
+              "Idle/animations/Taking_Punch/south-east/frame_000.png",
+              "Idle/animations/Taking_Punch/south-east/frame_001.png",
+              "Idle/animations/Taking_Punch/south-east/frame_002.png",
+              "Idle/animations/Taking_Punch/south-east/frame_003.png",
+              "Idle/animations/Taking_Punch/south-east/frame_004.png",
+              "Idle/animations/Taking_Punch/south-east/frame_005.png"
+            ],
+            "north": [
+              "Idle/animations/Taking_Punch/north/frame_000.png",
+              "Idle/animations/Taking_Punch/north/frame_001.png",
+              "Idle/animations/Taking_Punch/north/frame_002.png",
+              "Idle/animations/Taking_Punch/north/frame_003.png",
+              "Idle/animations/Taking_Punch/north/frame_004.png",
+              "Idle/animations/Taking_Punch/north/frame_005.png"
+            ],
+            "east": [
+              "Idle/animations/Taking_Punch/east/frame_000.png",
+              "Idle/animations/Taking_Punch/east/frame_001.png",
+              "Idle/animations/Taking_Punch/east/frame_002.png",
+              "Idle/animations/Taking_Punch/east/frame_003.png",
+              "Idle/animations/Taking_Punch/east/frame_004.png",
+              "Idle/animations/Taking_Punch/east/frame_005.png"
+            ],
+            "north-east": [
+              "Idle/animations/Taking_Punch/north-east/frame_000.png",
+              "Idle/animations/Taking_Punch/north-east/frame_001.png",
+              "Idle/animations/Taking_Punch/north-east/frame_002.png",
+              "Idle/animations/Taking_Punch/north-east/frame_003.png",
+              "Idle/animations/Taking_Punch/north-east/frame_004.png",
+              "Idle/animations/Taking_Punch/north-east/frame_005.png"
+            ],
+            "south": [
+              "Idle/animations/Taking_Punch/south/frame_000.png",
+              "Idle/animations/Taking_Punch/south/frame_001.png",
+              "Idle/animations/Taking_Punch/south/frame_002.png",
+              "Idle/animations/Taking_Punch/south/frame_003.png",
+              "Idle/animations/Taking_Punch/south/frame_004.png",
+              "Idle/animations/Taking_Punch/south/frame_005.png"
+            ]
+          },
+          "Running": {
+            "south-east": [
+              "Idle/animations/Running/south-east/frame_000.png",
+              "Idle/animations/Running/south-east/frame_001.png",
+              "Idle/animations/Running/south-east/frame_002.png",
+              "Idle/animations/Running/south-east/frame_003.png",
+              "Idle/animations/Running/south-east/frame_004.png",
+              "Idle/animations/Running/south-east/frame_005.png",
+              "Idle/animations/Running/south-east/frame_006.png",
+              "Idle/animations/Running/south-east/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/Running/east/frame_000.png",
+              "Idle/animations/Running/east/frame_001.png",
+              "Idle/animations/Running/east/frame_002.png",
+              "Idle/animations/Running/east/frame_003.png",
+              "Idle/animations/Running/east/frame_004.png",
+              "Idle/animations/Running/east/frame_005.png",
+              "Idle/animations/Running/east/frame_006.png",
+              "Idle/animations/Running/east/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/Running/north-east/frame_000.png",
+              "Idle/animations/Running/north-east/frame_001.png",
+              "Idle/animations/Running/north-east/frame_002.png",
+              "Idle/animations/Running/north-east/frame_003.png",
+              "Idle/animations/Running/north-east/frame_004.png",
+              "Idle/animations/Running/north-east/frame_005.png",
+              "Idle/animations/Running/north-east/frame_006.png",
+              "Idle/animations/Running/north-east/frame_007.png"
+            ],
+            "north": [
+              "Idle/animations/Running/north/frame_000.png",
+              "Idle/animations/Running/north/frame_001.png",
+              "Idle/animations/Running/north/frame_002.png",
+              "Idle/animations/Running/north/frame_003.png",
+              "Idle/animations/Running/north/frame_004.png",
+              "Idle/animations/Running/north/frame_005.png",
+              "Idle/animations/Running/north/frame_006.png",
+              "Idle/animations/Running/north/frame_007.png"
+            ],
+            "south": [
+              "Idle/animations/Running/south/frame_000.png",
+              "Idle/animations/Running/south/frame_001.png",
+              "Idle/animations/Running/south/frame_002.png",
+              "Idle/animations/Running/south/frame_003.png",
+              "Idle/animations/Running/south/frame_004.png",
+              "Idle/animations/Running/south/frame_005.png",
+              "Idle/animations/Running/south/frame_006.png",
+              "Idle/animations/Running/south/frame_007.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "0796b2f6-81ff-4950-b16a-b318eb9800d8",
+        "name": "back view, animation",
+        "prompt": "knight of the sun order in polished bright steel plate armor with clean lines, open-faced steel helmet showing a stern face, gray-blue tabard with a golden sun emblem over the breastplate, short blue cloak, holding a longsword in the right hand and a kite shield with a golden sun emblem in the left hand, noble upright stance, medieval fantasy style, east and west views in a perfect side profile",
+        "size": {
+          "width": 120,
+          "height": 120
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T12:41:39.265088+00:00"
+      },
+      "folder": "back_view_animation",
+      "frames": {
+        "rotations": {
+          "south": "back_view_animation/rotations/south.png",
+          "south-east": "back_view_animation/rotations/south-east.png",
+          "east": "back_view_animation/rotations/east.png",
+          "north-east": "back_view_animation/rotations/north-east.png",
+          "north": "back_view_animation/rotations/north.png",
+          "north-west": "back_view_animation/rotations/north-west.png",
+          "west": "back_view_animation/rotations/west.png",
+          "south-west": "back_view_animation/rotations/south-west.png"
+        },
+        "animations": {
+          "top-down_back_view_animation_knight_in_silver_helm": {
+            "east": [
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/east/frame_000.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/east/frame_001.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/east/frame_002.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/east/frame_003.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/east/frame_004.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/east/frame_005.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/east/frame_006.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/east/frame_007.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/east/frame_008.png"
+            ],
+            "north-east": [
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-east/frame_000.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-east/frame_001.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-east/frame_002.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-east/frame_003.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-east/frame_004.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-east/frame_005.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-east/frame_006.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-east/frame_007.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-east/frame_008.png"
+            ],
+            "south-west": [
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-west/frame_000.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-west/frame_001.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-west/frame_002.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-west/frame_003.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-west/frame_004.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-west/frame_005.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-west/frame_006.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-west/frame_007.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-west/frame_008.png"
+            ],
+            "south": [
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south/frame_000.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south/frame_001.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south/frame_002.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south/frame_003.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south/frame_004.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south/frame_005.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south/frame_006.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south/frame_007.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south/frame_008.png"
+            ],
+            "north-west": [
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-west/frame_000.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-west/frame_001.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-west/frame_002.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-west/frame_003.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-west/frame_004.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-west/frame_005.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-west/frame_006.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-west/frame_007.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north-west/frame_008.png"
+            ],
+            "west": [
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/west/frame_000.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/west/frame_001.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/west/frame_002.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/west/frame_003.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/west/frame_004.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/west/frame_005.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/west/frame_006.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/west/frame_007.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/west/frame_008.png"
+            ],
+            "south-east": [
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-east/frame_000.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-east/frame_001.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-east/frame_002.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-east/frame_003.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-east/frame_004.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-east/frame_005.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-east/frame_006.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-east/frame_007.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/south-east/frame_008.png"
+            ],
+            "north": [
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north/frame_000.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north/frame_001.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north/frame_002.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north/frame_003.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north/frame_004.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north/frame_005.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north/frame_006.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north/frame_007.png",
+              "back_view_animation/animations/top-down_back_view_animation_knight_in_silver_helm/north/frame_008.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "0aa16357-560f-4b78-bf30-844105cc49da",
+        "name": "knight in silver hel",
+        "prompt": "knight of the sun order in polished bright steel plate armor with clean lines, silver helmet, gray-blue tabard with a golden sun emblem over the breastplate, gray blue-patterned cloak, holding a longsword in the right hand and a dark shield in the left hand, medieval fantasy style, east and west views in a perfect side profile",
+        "size": {
+          "width": 120,
+          "height": 120
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T12:57:17.771715+00:00"
+      },
+      "folder": "knight_in_silver_hel",
+      "frames": {
+        "rotations": {
+          "south": "knight_in_silver_hel/rotations/south.png",
+          "south-east": "knight_in_silver_hel/rotations/south-east.png",
+          "east": "knight_in_silver_hel/rotations/east.png",
+          "north-east": "knight_in_silver_hel/rotations/north-east.png",
+          "north": "knight_in_silver_hel/rotations/north.png",
+          "north-west": "knight_in_silver_hel/rotations/north-west.png",
+          "west": "knight_in_silver_hel/rotations/west.png",
+          "south-west": "knight_in_silver_hel/rotations/south-west.png"
+        },
+        "animations": {
+          "Idle": {
+            "south": [
+              "knight_in_silver_hel/animations/Idle/south/frame_000.png",
+              "knight_in_silver_hel/animations/Idle/south/frame_001.png",
+              "knight_in_silver_hel/animations/Idle/south/frame_002.png",
+              "knight_in_silver_hel/animations/Idle/south/frame_003.png",
+              "knight_in_silver_hel/animations/Idle/south/frame_004.png",
+              "knight_in_silver_hel/animations/Idle/south/frame_005.png",
+              "knight_in_silver_hel/animations/Idle/south/frame_006.png",
+              "knight_in_silver_hel/animations/Idle/south/frame_007.png"
+            ],
+            "east": [
+              "knight_in_silver_hel/animations/Idle/east/frame_000.png",
+              "knight_in_silver_hel/animations/Idle/east/frame_001.png",
+              "knight_in_silver_hel/animations/Idle/east/frame_002.png",
+              "knight_in_silver_hel/animations/Idle/east/frame_003.png",
+              "knight_in_silver_hel/animations/Idle/east/frame_004.png",
+              "knight_in_silver_hel/animations/Idle/east/frame_005.png",
+              "knight_in_silver_hel/animations/Idle/east/frame_006.png",
+              "knight_in_silver_hel/animations/Idle/east/frame_007.png"
+            ],
+            "north": [
+              "knight_in_silver_hel/animations/Idle/north/frame_000.png",
+              "knight_in_silver_hel/animations/Idle/north/frame_001.png",
+              "knight_in_silver_hel/animations/Idle/north/frame_002.png",
+              "knight_in_silver_hel/animations/Idle/north/frame_003.png",
+              "knight_in_silver_hel/animations/Idle/north/frame_004.png",
+              "knight_in_silver_hel/animations/Idle/north/frame_005.png",
+              "knight_in_silver_hel/animations/Idle/north/frame_006.png",
+              "knight_in_silver_hel/animations/Idle/north/frame_007.png"
+            ],
+            "south-west": [
+              "knight_in_silver_hel/animations/Idle/south-west/frame_000.png",
+              "knight_in_silver_hel/animations/Idle/south-west/frame_001.png",
+              "knight_in_silver_hel/animations/Idle/south-west/frame_002.png",
+              "knight_in_silver_hel/animations/Idle/south-west/frame_003.png",
+              "knight_in_silver_hel/animations/Idle/south-west/frame_004.png",
+              "knight_in_silver_hel/animations/Idle/south-west/frame_005.png",
+              "knight_in_silver_hel/animations/Idle/south-west/frame_006.png",
+              "knight_in_silver_hel/animations/Idle/south-west/frame_007.png"
+            ],
+            "north-east": [
+              "knight_in_silver_hel/animations/Idle/north-east/frame_000.png",
+              "knight_in_silver_hel/animations/Idle/north-east/frame_001.png",
+              "knight_in_silver_hel/animations/Idle/north-east/frame_002.png",
+              "knight_in_silver_hel/animations/Idle/north-east/frame_003.png",
+              "knight_in_silver_hel/animations/Idle/north-east/frame_004.png",
+              "knight_in_silver_hel/animations/Idle/north-east/frame_005.png",
+              "knight_in_silver_hel/animations/Idle/north-east/frame_006.png",
+              "knight_in_silver_hel/animations/Idle/north-east/frame_007.png"
+            ]
+          },
+          "idle_guard_animation_knight_with_left_foot_forward": {
+            "east": [
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/east/frame_000.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/east/frame_001.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/east/frame_002.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/east/frame_003.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/east/frame_004.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/east/frame_005.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/east/frame_006.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/east/frame_007.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/east/frame_008.png"
+            ],
+            "south": [
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south/frame_000.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south/frame_001.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south/frame_002.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south/frame_003.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south/frame_004.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south/frame_005.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south/frame_006.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south/frame_007.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south/frame_008.png"
+            ],
+            "south-east": [
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south-east/frame_000.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south-east/frame_001.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south-east/frame_002.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south-east/frame_003.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south-east/frame_004.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south-east/frame_005.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south-east/frame_006.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south-east/frame_007.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/south-east/frame_008.png"
+            ],
+            "north-west": [
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-west/frame_000.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-west/frame_001.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-west/frame_002.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-west/frame_003.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-west/frame_004.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-west/frame_005.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-west/frame_006.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-west/frame_007.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-west/frame_008.png"
+            ],
+            "north": [
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north/frame_000.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north/frame_001.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north/frame_002.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north/frame_003.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north/frame_004.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north/frame_005.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north/frame_006.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north/frame_007.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north/frame_008.png"
+            ],
+            "north-east": [
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-east/frame_000.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-east/frame_001.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-east/frame_002.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-east/frame_003.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-east/frame_004.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-east/frame_005.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-east/frame_006.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-east/frame_007.png",
+              "knight_in_silver_hel/animations/idle_guard_animation_knight_with_left_foot_forward/north-east/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-12T04:57:01.650705"
+}

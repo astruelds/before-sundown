@@ -1,0 +1,137 @@
+{
+ "원본묶음": "망자하몬",
+ "모습": {
+  "v0": "Idle",
+  "v1": "eyes_glow_bright_red",
+  "v2": "same_character_remo",
+  "v3": "the_same_elderly_vil"
+ },
+ "동작": {
+  "v0_crouch": {
+   "원래이름": "Crouching",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 5
+  },
+  "v0_death": {
+   "원래이름": "Falling_Back_Death",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 7
+  },
+  "v0_idle": {
+   "원래이름": "Idle",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 8
+  },
+  "v0_walk": {
+   "원래이름": "Walking",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 8
+  },
+  "v0_red_eyes2": {
+   "원래이름": "glowing_bright_red_eyes_in_every_frame_already_rai",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v1_anim": {
+   "원래이름": "animation",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v1_red_eyes": {
+   "원래이름": "eyes_glow_bright_red_raises_the_staff_in_the_right",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v2_pickup": {
+   "원래이름": "Picking_Up",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 5
+  },
+  "v3_red_eyes": {
+   "원래이름": "eyes_glow_bright_red_raises_the_left_arm_holding_t",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  }
+ }
+}

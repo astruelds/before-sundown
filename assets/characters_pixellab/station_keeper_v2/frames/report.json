@@ -1,0 +1,66 @@
+{
+ "원본묶음": "역참지기",
+ "모습": {
+  "v0": "Idle",
+  "v1": "character_extending",
+  "v2": "character_raising_ri"
+ },
+ "동작": {
+  "v0_idle": {
+   "원래이름": "Idle",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 8
+  },
+  "v0_talk": {
+   "원래이름": "standing_in_place_and_talking_one_hand_gesturing",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v1_offer": {
+   "원래이름": "character_holding_right_arm_out_forward_with_open",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v2_point": {
+   "원래이름": "character_holding_right_arm_out_and_pointing_forwa",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+  "group_id": "fa0af226-ed12-4785-ac14-46607dd2274d",
+  "states": [
+    {
+      "character": {
+        "id": "fea51ef2-8cb9-4426-be30-2ed0a6bcb4bb",
+        "name": "Idle",
+        "prompt": "towering undead black knight in heavy dark iron plate armor with jagged edges, closed great helm with a narrow dark visor slit and no face visible, torn black cloak, faint purple mist curling around the armor, holding a long heavy greatsword in the right hand and a large black kite shield with a faded purple eye-shaped sigil in the left hand, menacing hunched stance, dark medieval fantasy style, east and west views in a perfect side profile",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-06T07:42:47.647523+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "Idle": {
+            "north": [
+              "Idle/animations/Idle/north/frame_000.png",
+              "Idle/animations/Idle/north/frame_001.png",
+              "Idle/animations/Idle/north/frame_002.png",
+              "Idle/animations/Idle/north/frame_003.png",
+              "Idle/animations/Idle/north/frame_004.png",
+              "Idle/animations/Idle/north/frame_005.png",
+              "Idle/animations/Idle/north/frame_006.png",
+              "Idle/animations/Idle/north/frame_007.png"
+            ]
+          },
+          "Walking": {
+            "north": [
+              "Idle/animations/Walking/north/frame_000.png",
+              "Idle/animations/Walking/north/frame_001.png",
+              "Idle/animations/Walking/north/frame_002.png",
+              "Idle/animations/Walking/north/frame_003.png",
+              "Idle/animations/Walking/north/frame_004.png",
+              "Idle/animations/Walking/north/frame_005.png",
+              "Idle/animations/Walking/north/frame_006.png",
+              "Idle/animations/Walking/north/frame_007.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "f266770d-9452-460d-ae1c-eb818826aee5",
+        "name": "character in a comba",
+        "prompt": "towering undead black knight in heavy dark iron plate armor with jagged edges, closed great helm with a narrow dark visor slit and no face visible, torn black cloak, faint purple mist curling around the armor, holding a sword in the right hand and a large black kite shield with a faded purple eye-shaped sigil in the left hand, dark medieval fantasy style, east and west views in a perfect side profile",
+        "size": {
+          "width": 124,
+          "height": 124
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T12:35:03.919630+00:00"
+      },
+      "folder": "character_in_a_comba",
+      "frames": {
+        "rotations": {
+          "south": "character_in_a_comba/rotations/south.png",
+          "south-east": "character_in_a_comba/rotations/south-east.png",
+          "east": "character_in_a_comba/rotations/east.png",
+          "north-east": "character_in_a_comba/rotations/north-east.png",
+          "north": "character_in_a_comba/rotations/north.png",
+          "north-west": "character_in_a_comba/rotations/north-west.png",
+          "west": "character_in_a_comba/rotations/west.png",
+          "south-west": "character_in_a_comba/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "3abfa53c-4fc7-4dd7-97cc-47197e3d81bd",
+        "name": "knight in silver hel",
+        "prompt": "towering undead black knight in heavy dark iron plate armor with jagged edges, closed silver great helm with a narrow visor slit and no face visible, torn gray blue-patterned cloak, faint purple mist curling around the armor, holding a sword in the right hand and a large black kite shield with a faded purple eye-shaped sigil in the left hand, dark medieval fantasy style, east and west views in a perfect side profile",
+        "size": {
+          "width": 124,
+          "height": 124
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T14:56:54.343172+00:00"
+      },
+      "folder": "knight_in_silver_hel",
+      "frames": {
+        "rotations": {
+          "south": "knight_in_silver_hel/rotations/south.png",
+          "south-east": "knight_in_silver_hel/rotations/south-east.png",
+          "east": "knight_in_silver_hel/rotations/east.png",
+          "north-east": "knight_in_silver_hel/rotations/north-east.png",
+          "north": "knight_in_silver_hel/rotations/north.png",
+          "north-west": "knight_in_silver_hel/rotations/north-west.png",
+          "west": "knight_in_silver_hel/rotations/west.png",
+          "south-west": "knight_in_silver_hel/rotations/south-west.png"
+        },
+        "animations": {
+          "character_raising_sword_high_above_head_with_right": {
+            "north": [
+              "knight_in_silver_hel/animations/character_raising_sword_high_above_head_with_right/north/frame_000.png",
+              "knight_in_silver_hel/animations/character_raising_sword_high_above_head_with_right/north/frame_001.png",
+              "knight_in_silver_hel/animations/character_raising_sword_high_above_head_with_right/north/frame_002.png",
+              "knight_in_silver_hel/animations/character_raising_sword_high_above_head_with_right/north/frame_003.png",
+              "knight_in_silver_hel/animations/character_raising_sword_high_above_head_with_right/north/frame_004.png",
+              "knight_in_silver_hel/animations/character_raising_sword_high_above_head_with_right/north/frame_005.png",
+              "knight_in_silver_hel/animations/character_raising_sword_high_above_head_with_right/north/frame_006.png",
+              "knight_in_silver_hel/animations/character_raising_sword_high_above_head_with_right/north/frame_007.png",
+              "knight_in_silver_hel/animations/character_raising_sword_high_above_head_with_right/north/frame_008.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "eba3a6d1-74e9-4f8d-96a3-813d373f5441",
+        "name": "knight in silver hel",
+        "prompt": "towering undead black knight in heavy dark iron plate armor with jagged edges, closed silver helmet with a narrow dark visor slit and no face visible, gray blue-patterned cloak, faint purple mist curling around the armor, holding a sword in the right hand and a large black kite shield with a faded purple eye-shaped sigil in the left hand, dark medieval fantasy style, east and west views in a perfect side profile",
+        "size": {
+          "width": 124,
+          "height": 124
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T14:59:22.266468+00:00"
+      },
+      "folder": "knight_in_silver_hel_2",
+      "frames": {
+        "rotations": {
+          "south": "knight_in_silver_hel_2/rotations/south.png",
+          "south-east": "knight_in_silver_hel_2/rotations/south-east.png",
+          "east": "knight_in_silver_hel_2/rotations/east.png",
+          "north-east": "knight_in_silver_hel_2/rotations/north-east.png",
+          "north": "knight_in_silver_hel_2/rotations/north.png",
+          "north-west": "knight_in_silver_hel_2/rotations/north-west.png",
+          "west": "knight_in_silver_hel_2/rotations/west.png",
+          "south-west": "knight_in_silver_hel_2/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-12T04:56:23.083920"
+}

@@ -1,0 +1,169 @@
+{
+  "note_ko": "상점 종류와 위치 (2026-12-07). 값은 동화. 무기점은 따로 없고 대장간이 무기·방패를 판다. 1~3장(하슬)에는 상점이 없다. 5부(19~21장)도 상점 없음 — 4부에서 미리 사 둔다.",
+  "types": {
+    "peddler": {
+      "name_ko": "행상 (떠돌이 상인)",
+      "sells": [
+        "food",
+        "torch",
+        "bait",
+        "potion_1"
+      ],
+      "buys": [
+        "food",
+        "hunt_byproduct"
+      ],
+      "price_mult": 1.2
+    },
+    "general": {
+      "name_ko": "잡화점",
+      "sells": [
+        "food",
+        "torch",
+        "lamp_oil",
+        "cloth",
+        "leather_strap",
+        "bait",
+        "bag"
+      ],
+      "buys": [
+        "material",
+        "junk"
+      ]
+    },
+    "apothecary": {
+      "name_ko": "약방",
+      "sells": [
+        "herb_wound",
+        "herb_cure",
+        "potion_up_to_local_tier"
+      ],
+      "buys": [
+        "herb"
+      ]
+    },
+    "smithy": {
+      "name_ko": "대장간",
+      "sells": [
+        "weapon",
+        "shield",
+        "ring_silver"
+      ],
+      "buys": [
+        "weapon",
+        "shield"
+      ],
+      "services": [
+        "appraise_5",
+        "bram_commission"
+      ],
+      "note_ko": "무기점을 겸한다. 브람이 밤사이 일을 맡기러 가는 곳도 이 대장간이다"
+    },
+    "leatherworker": {
+      "name_ko": "가죽 장인",
+      "sells": [
+        "leather_armor"
+      ],
+      "buys": [
+        "hide"
+      ],
+      "services": [
+        "craft_from_hide"
+      ]
+    },
+    "church": {
+      "name_ko": "교회",
+      "sells": [
+        "holy_water"
+      ],
+      "services": [
+        "difficulty_prayer_from_ch4"
+      ]
+    },
+    "inn": {
+      "name_ko": "여관",
+      "services": [
+        "room",
+        "meal_well_fed"
+      ]
+    }
+  },
+  "places": [
+    {
+      "chapter": 4,
+      "place_ko": "오크링 마을",
+      "shops": [
+        "peddler",
+        "church"
+      ]
+    },
+    {
+      "chapter": 6,
+      "place_ko": "버들목",
+      "shops": [
+        "leatherworker",
+        "general"
+      ],
+      "note_ko": "사냥꾼 잡화점 (미끼, 가죽끈)"
+    },
+    {
+      "chapter": 9,
+      "place_ko": "물의 도시 리벤",
+      "shops": [
+        "general",
+        "apothecary",
+        "smithy",
+        "leatherworker",
+        "church",
+        "inn"
+      ],
+      "potion_tier": 2
+    },
+    {
+      "chapter": 11,
+      "place_ko": "회색 성채 아래 마을",
+      "shops": [
+        "general",
+        "apothecary",
+        "smithy",
+        "leatherworker",
+        "church",
+        "inn"
+      ],
+      "potion_tier": 3,
+      "note_ko": "대장간 = 성채 대장간, 교회 = 성채 예배당"
+    },
+    {
+      "chapter": 14,
+      "place_ko": "수도원",
+      "shops": [
+        "apothecary",
+        "church"
+      ],
+      "potion_tier": 4,
+      "note_ko": "약방 = 수도원 약초실"
+    },
+    {
+      "chapter": 15,
+      "place_ko": "성벽 밖 피난민 마을",
+      "shops": [
+        "general",
+        "apothecary",
+        "smithy",
+        "leatherworker",
+        "church",
+        "inn"
+      ],
+      "potion_tier": 4,
+      "note_ko": "대장간에서 은합금 장비"
+    },
+    {
+      "chapter": "camp",
+      "place_ko": "노숙 야영지 (2부부터)",
+      "shops": [
+        "peddler"
+      ],
+      "chance": 0.2
+    }
+  ]
+}

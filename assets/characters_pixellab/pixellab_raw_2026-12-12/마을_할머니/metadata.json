@@ -1,0 +1,474 @@
+{
+  "group_id": "e8b2ba83-e186-4c34-962f-d26fcd5d9865",
+  "states": [
+    {
+      "character": {
+        "id": "e99993b9-0c64-4269-8839-847316622827",
+        "name": "Idle",
+        "prompt": "elderly village woman in her seventies, gray hair in a low bun, slightly stooped posture, long dark wool dress with a knitted shawl over her shoulders, worn shoes, kind wrinkled face, medieval peasant village style, empty hands, holding nothing, east and west views in a perfect side profile",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-06T07:22:10.874611+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "Idle": {
+            "south": [
+              "Idle/animations/Idle/south/frame_000.png",
+              "Idle/animations/Idle/south/frame_001.png",
+              "Idle/animations/Idle/south/frame_002.png",
+              "Idle/animations/Idle/south/frame_003.png",
+              "Idle/animations/Idle/south/frame_004.png",
+              "Idle/animations/Idle/south/frame_005.png",
+              "Idle/animations/Idle/south/frame_006.png",
+              "Idle/animations/Idle/south/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Idle/south-east/frame_000.png",
+              "Idle/animations/Idle/south-east/frame_001.png",
+              "Idle/animations/Idle/south-east/frame_002.png",
+              "Idle/animations/Idle/south-east/frame_003.png",
+              "Idle/animations/Idle/south-east/frame_004.png",
+              "Idle/animations/Idle/south-east/frame_005.png",
+              "Idle/animations/Idle/south-east/frame_006.png",
+              "Idle/animations/Idle/south-east/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/Idle/north-east/frame_000.png",
+              "Idle/animations/Idle/north-east/frame_001.png",
+              "Idle/animations/Idle/north-east/frame_002.png",
+              "Idle/animations/Idle/north-east/frame_003.png",
+              "Idle/animations/Idle/north-east/frame_004.png",
+              "Idle/animations/Idle/north-east/frame_005.png",
+              "Idle/animations/Idle/north-east/frame_006.png",
+              "Idle/animations/Idle/north-east/frame_007.png"
+            ],
+            "north": [
+              "Idle/animations/Idle/north/frame_000.png",
+              "Idle/animations/Idle/north/frame_001.png",
+              "Idle/animations/Idle/north/frame_002.png",
+              "Idle/animations/Idle/north/frame_003.png",
+              "Idle/animations/Idle/north/frame_004.png",
+              "Idle/animations/Idle/north/frame_005.png",
+              "Idle/animations/Idle/north/frame_006.png",
+              "Idle/animations/Idle/north/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/Idle/east/frame_000.png",
+              "Idle/animations/Idle/east/frame_001.png",
+              "Idle/animations/Idle/east/frame_002.png",
+              "Idle/animations/Idle/east/frame_003.png",
+              "Idle/animations/Idle/east/frame_004.png",
+              "Idle/animations/Idle/east/frame_005.png",
+              "Idle/animations/Idle/east/frame_006.png",
+              "Idle/animations/Idle/east/frame_007.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "030fe378-2160-4f08-b868-c6ec995cb507",
+        "name": "old woman with a cur",
+        "prompt": "elderly village woman in her seventies, gray hair in a low bun, curved hunched back, long dark wool dress with a knitted shawl over her shoulders, worn shoes, kind wrinkled face, medieval peasant village style, empty hands, holding nothing, east and west views in a perfect side profile",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T02:33:48.442070+00:00"
+      },
+      "folder": "old_woman_with_a_cur",
+      "frames": {
+        "rotations": {
+          "south": "old_woman_with_a_cur/rotations/south.png",
+          "south-east": "old_woman_with_a_cur/rotations/south-east.png",
+          "east": "old_woman_with_a_cur/rotations/east.png",
+          "north-east": "old_woman_with_a_cur/rotations/north-east.png",
+          "north": "old_woman_with_a_cur/rotations/north.png",
+          "north-west": "old_woman_with_a_cur/rotations/north-west.png",
+          "west": "old_woman_with_a_cur/rotations/west.png",
+          "south-west": "old_woman_with_a_cur/rotations/south-west.png"
+        },
+        "animations": {
+          "animation_character_extending_right_arm_forward_wi": {
+            "east": [
+              "old_woman_with_a_cur/animations/animation_character_extending_right_arm_forward_wi/east/frame_000.png",
+              "old_woman_with_a_cur/animations/animation_character_extending_right_arm_forward_wi/east/frame_001.png",
+              "old_woman_with_a_cur/animations/animation_character_extending_right_arm_forward_wi/east/frame_002.png",
+              "old_woman_with_a_cur/animations/animation_character_extending_right_arm_forward_wi/east/frame_003.png",
+              "old_woman_with_a_cur/animations/animation_character_extending_right_arm_forward_wi/east/frame_004.png",
+              "old_woman_with_a_cur/animations/animation_character_extending_right_arm_forward_wi/east/frame_005.png",
+              "old_woman_with_a_cur/animations/animation_character_extending_right_arm_forward_wi/east/frame_006.png",
+              "old_woman_with_a_cur/animations/animation_character_extending_right_arm_forward_wi/east/frame_007.png",
+              "old_woman_with_a_cur/animations/animation_character_extending_right_arm_forward_wi/east/frame_008.png"
+            ]
+          },
+          "standing_in_place_and_talking_one_hand_gesturing": {
+            "south": [
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_000.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_001.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_002.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_003.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_004.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_005.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_006.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_007.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_008.png"
+            ],
+            "south-east": [
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_000.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_001.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_002.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_003.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_004.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_005.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_006.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_007.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_000.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_001.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_002.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_003.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_004.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_005.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_006.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_007.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_008.png"
+            ],
+            "north": [
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_000.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_001.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_002.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_003.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_004.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_005.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_006.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_007.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_008.png"
+            ],
+            "east": [
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_000.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_001.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_002.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_003.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_004.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_005.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_006.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_007.png",
+              "old_woman_with_a_cur/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_008.png"
+            ]
+          },
+          "Idle": {
+            "north-east": [
+              "old_woman_with_a_cur/animations/Idle/north-east/frame_000.png",
+              "old_woman_with_a_cur/animations/Idle/north-east/frame_001.png",
+              "old_woman_with_a_cur/animations/Idle/north-east/frame_002.png",
+              "old_woman_with_a_cur/animations/Idle/north-east/frame_003.png",
+              "old_woman_with_a_cur/animations/Idle/north-east/frame_004.png",
+              "old_woman_with_a_cur/animations/Idle/north-east/frame_005.png",
+              "old_woman_with_a_cur/animations/Idle/north-east/frame_006.png",
+              "old_woman_with_a_cur/animations/Idle/north-east/frame_007.png"
+            ],
+            "east": [
+              "old_woman_with_a_cur/animations/Idle/east/frame_000.png",
+              "old_woman_with_a_cur/animations/Idle/east/frame_001.png",
+              "old_woman_with_a_cur/animations/Idle/east/frame_002.png",
+              "old_woman_with_a_cur/animations/Idle/east/frame_003.png",
+              "old_woman_with_a_cur/animations/Idle/east/frame_004.png",
+              "old_woman_with_a_cur/animations/Idle/east/frame_005.png",
+              "old_woman_with_a_cur/animations/Idle/east/frame_006.png",
+              "old_woman_with_a_cur/animations/Idle/east/frame_007.png"
+            ],
+            "south-east": [
+              "old_woman_with_a_cur/animations/Idle/south-east/frame_000.png",
+              "old_woman_with_a_cur/animations/Idle/south-east/frame_001.png",
+              "old_woman_with_a_cur/animations/Idle/south-east/frame_002.png",
+              "old_woman_with_a_cur/animations/Idle/south-east/frame_003.png",
+              "old_woman_with_a_cur/animations/Idle/south-east/frame_004.png",
+              "old_woman_with_a_cur/animations/Idle/south-east/frame_005.png",
+              "old_woman_with_a_cur/animations/Idle/south-east/frame_006.png",
+              "old_woman_with_a_cur/animations/Idle/south-east/frame_007.png"
+            ],
+            "south": [
+              "old_woman_with_a_cur/animations/Idle/south/frame_000.png",
+              "old_woman_with_a_cur/animations/Idle/south/frame_001.png",
+              "old_woman_with_a_cur/animations/Idle/south/frame_002.png",
+              "old_woman_with_a_cur/animations/Idle/south/frame_003.png",
+              "old_woman_with_a_cur/animations/Idle/south/frame_004.png",
+              "old_woman_with_a_cur/animations/Idle/south/frame_005.png",
+              "old_woman_with_a_cur/animations/Idle/south/frame_006.png",
+              "old_woman_with_a_cur/animations/Idle/south/frame_007.png"
+            ],
+            "north": [
+              "old_woman_with_a_cur/animations/Idle/north/frame_000.png",
+              "old_woman_with_a_cur/animations/Idle/north/frame_001.png",
+              "old_woman_with_a_cur/animations/Idle/north/frame_002.png",
+              "old_woman_with_a_cur/animations/Idle/north/frame_003.png",
+              "old_woman_with_a_cur/animations/Idle/north/frame_004.png",
+              "old_woman_with_a_cur/animations/Idle/north/frame_005.png",
+              "old_woman_with_a_cur/animations/Idle/north/frame_006.png",
+              "old_woman_with_a_cur/animations/Idle/north/frame_007.png"
+            ]
+          },
+          "elderly_grandmother_straightening_her_back_from_a": {
+            "east": [
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/east/frame_000.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/east/frame_001.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/east/frame_002.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/east/frame_003.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/east/frame_004.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/east/frame_005.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/east/frame_006.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/east/frame_007.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/east/frame_008.png"
+            ],
+            "south": [
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south/frame_000.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south/frame_001.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south/frame_002.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south/frame_003.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south/frame_004.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south/frame_005.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south/frame_006.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south/frame_007.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south/frame_008.png"
+            ],
+            "south-east": [
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south-east/frame_000.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south-east/frame_001.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south-east/frame_002.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south-east/frame_003.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south-east/frame_004.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south-east/frame_005.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south-east/frame_006.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south-east/frame_007.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/south-east/frame_008.png"
+            ],
+            "north": [
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north/frame_000.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north/frame_001.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north/frame_002.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north/frame_003.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north/frame_004.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north/frame_005.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north/frame_006.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north/frame_007.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north/frame_008.png"
+            ],
+            "north-east": [
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north-east/frame_000.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north-east/frame_001.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north-east/frame_002.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north-east/frame_003.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north-east/frame_004.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north-east/frame_005.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north-east/frame_006.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north-east/frame_007.png",
+              "old_woman_with_a_cur/animations/elderly_grandmother_straightening_her_back_from_a/north-east/frame_008.png"
+            ]
+          },
+          "Walking": {
+            "south-east": [
+              "old_woman_with_a_cur/animations/Walking/south-east/frame_000.png",
+              "old_woman_with_a_cur/animations/Walking/south-east/frame_001.png",
+              "old_woman_with_a_cur/animations/Walking/south-east/frame_002.png",
+              "old_woman_with_a_cur/animations/Walking/south-east/frame_003.png",
+              "old_woman_with_a_cur/animations/Walking/south-east/frame_004.png",
+              "old_woman_with_a_cur/animations/Walking/south-east/frame_005.png",
+              "old_woman_with_a_cur/animations/Walking/south-east/frame_006.png",
+              "old_woman_with_a_cur/animations/Walking/south-east/frame_007.png"
+            ],
+            "east": [
+              "old_woman_with_a_cur/animations/Walking/east/frame_000.png",
+              "old_woman_with_a_cur/animations/Walking/east/frame_001.png",
+              "old_woman_with_a_cur/animations/Walking/east/frame_002.png",
+              "old_woman_with_a_cur/animations/Walking/east/frame_003.png",
+              "old_woman_with_a_cur/animations/Walking/east/frame_004.png",
+              "old_woman_with_a_cur/animations/Walking/east/frame_005.png",
+              "old_woman_with_a_cur/animations/Walking/east/frame_006.png",
+              "old_woman_with_a_cur/animations/Walking/east/frame_007.png"
+            ],
+            "south": [
+              "old_woman_with_a_cur/animations/Walking/south/frame_000.png",
+              "old_woman_with_a_cur/animations/Walking/south/frame_001.png",
+              "old_woman_with_a_cur/animations/Walking/south/frame_002.png",
+              "old_woman_with_a_cur/animations/Walking/south/frame_003.png",
+              "old_woman_with_a_cur/animations/Walking/south/frame_004.png",
+              "old_woman_with_a_cur/animations/Walking/south/frame_005.png",
+              "old_woman_with_a_cur/animations/Walking/south/frame_006.png",
+              "old_woman_with_a_cur/animations/Walking/south/frame_007.png"
+            ]
+          },
+          "running_in_panic_body_leaning_forward_arms_flailin": {
+            "east": [
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_000.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_001.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_002.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_003.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_004.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_005.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_006.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_007.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_008.png"
+            ],
+            "north": [
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_000.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_001.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_002.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_003.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_004.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_005.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_006.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_007.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_008.png"
+            ],
+            "north-east": [
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_000.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_001.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_002.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_003.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_004.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_005.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_006.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_007.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_008.png"
+            ],
+            "south-east": [
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_000.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_001.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_002.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_003.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_004.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_005.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_006.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_007.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_008.png"
+            ],
+            "south": [
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_000.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_001.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_002.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_003.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_004.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_005.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_006.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_007.png",
+              "old_woman_with_a_cur/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_008.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "ebc04d74-8c32-43d7-be26-1a4ab3d1879c",
+        "name": "haracter reaching ri",
+        "prompt": "elderly village woman in her seventies, gray hair in a low bun, curved hunched back, long dark wool dress with a knitted shawl over her shoulders, worn shoes, kind wrinkled face, medieval peasant village style, empty hands, holding nothing, east and west views in a perfect side profile",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T02:36:40.712795+00:00"
+      },
+      "folder": "haracter_reaching_ri",
+      "frames": {
+        "rotations": {
+          "south": "haracter_reaching_ri/rotations/south.png",
+          "south-east": "haracter_reaching_ri/rotations/south-east.png",
+          "east": "haracter_reaching_ri/rotations/east.png",
+          "north-east": "haracter_reaching_ri/rotations/north-east.png",
+          "north": "haracter_reaching_ri/rotations/north.png",
+          "north-west": "haracter_reaching_ri/rotations/north-west.png",
+          "west": "haracter_reaching_ri/rotations/west.png",
+          "south-west": "haracter_reaching_ri/rotations/south-west.png"
+        },
+        "animations": {
+          "nimation_character_extending_right_arm_forward_wit": {
+            "south-east": [
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south-east/frame_000.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south-east/frame_001.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south-east/frame_002.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south-east/frame_003.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south-east/frame_004.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south-east/frame_005.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south-east/frame_006.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south-east/frame_007.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north-east/frame_000.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north-east/frame_001.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north-east/frame_002.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north-east/frame_003.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north-east/frame_004.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north-east/frame_005.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north-east/frame_006.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north-east/frame_007.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north-east/frame_008.png"
+            ],
+            "north": [
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north/frame_000.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north/frame_001.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north/frame_002.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north/frame_003.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north/frame_004.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north/frame_005.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north/frame_006.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north/frame_007.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/north/frame_008.png"
+            ],
+            "south": [
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south/frame_000.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south/frame_001.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south/frame_002.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south/frame_003.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south/frame_004.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south/frame_005.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south/frame_006.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south/frame_007.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/south/frame_008.png"
+            ],
+            "east": [
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/east/frame_000.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/east/frame_001.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/east/frame_002.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/east/frame_003.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/east/frame_004.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/east/frame_005.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/east/frame_006.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/east/frame_007.png",
+              "haracter_reaching_ri/animations/nimation_character_extending_right_arm_forward_wit/east/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-12T04:47:29.055891"
+}

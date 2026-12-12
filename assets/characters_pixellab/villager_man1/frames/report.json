@@ -1,0 +1,145 @@
+{
+ "plain_idle": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "club_idle": {
+  "south": "원본",
+  "south-east": "반전 ← south-west",
+  "east": "원본",
+  "north-east": "반전 ← north-west",
+  "north": "원본",
+  "north-west": "원본",
+  "west": "반전 ← east",
+  "south-west": "원본"
+ },
+ "club_walk": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "반전 ← north-west",
+  "north": "원본",
+  "north-west": "원본",
+  "west": "반전 ← east",
+  "south-west": "원본"
+ },
+ "club_strike": {
+  "south": "원본",
+  "south-east": "반전 ← south-west",
+  "east": "원본",
+  "north-east": "반전 ← north-west",
+  "north": "원본",
+  "north-west": "원본",
+  "west": "반전 ← east",
+  "south-west": "원본"
+ },
+ "sickle_harvest": {
+  "north-east": "원본",
+  "north": "원본",
+  "south-west": "원본",
+  "north-west": "반전 ← north-east",
+  "south-east": "반전 ← south-west",
+  "south": "없음 (원본이 이상해 버림)",
+  "east": "없음",
+  "west": "없음 (원본이 이상해 버림)",
+  "use_rule_ko": "남·동·서는 만들지 않는다 (2026-12-08). 낫질할 때 바라보는 방향이 남이면 남서, 동이면 남동, 서면 남서로 돌려 보여 준다 (북쪽 셋은 그대로). 수확 장면과 농부 망자 배치는 이 5방향 안에서 보이게 잡는다.",
+  "snap": {
+   "south": "south-west",
+   "east": "south-east",
+   "west": "south-west"
+  }
+ },
+ "note_ko": "2026-12-08 사용자 확인: 몽둥이 대기·걷기·내려치기 모두 사용, 빈손 대기 모두 사용, 낫질은 북동·북·남서만 (반전으로 북서·남동). 낫 내려치기는 버림.",
+ "sickle_strike": {
+  "south": "원본 (swinging the right arm down hard in front, striking)",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east (원본은 낫이 사라져 버림)",
+  "west": "반전 ← east",
+  "south-west": "원본",
+  "prompt": "swinging the right arm across in front, striking (남쪽만 down hard)",
+  "added": "2026-12-08",
+  "use_ko": "농부의 낫 베기 8방향. 1장 마을 사람 싸움, 농부 망자의 공격. 수확 장면은 sickle_harvest(5방향)"
+ },
+ "plain_walk": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "plain_talk": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "plain_run": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east",
+  "loop_ko": "0~2프레임은 서 있다가 출발 → 처음 한 번만, 달리는 동안은 3~8 반복"
+ },
+ "plain_cower": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east",
+  "loop_ko": "0~4 웅크림 → 5~8 반복하며 떨기 (좌우 1px)"
+ },
+ "club_fall": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "없음",
+  "north": "원본 (다시 받은 것, 2026-12-08) — 몽둥이를 치켜든 채 넘어짐",
+  "north-west": "없음",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east",
+  "note_ko": "북은 다시 받은 것을 씀(몽둥이를 든 채 넘어지는 모습). 북서는 다시 받아도 몽둥이가 사라져 버림 → 북동·북서는 북 그림으로 보여 줌.",
+  "snap": {
+   "north-east": "north",
+   "north-west": "north"
+  }
+ },
+ "club_crouch": {
+  "south": "없음",
+  "south-east": "반전 ← south-west",
+  "east": "원본",
+  "north-east": "없음",
+  "north": "원본",
+  "north-west": "없음",
+  "west": "반전 ← east",
+  "south-west": "원본",
+  "note_ko": "남(다시 받아도 몽둥이가 흐릿하게 번짐)·북서(몽둥이 사라짐) 버림. 남은 남서, 북동·북서는 북 그림으로 보여 줌.",
+  "snap": {
+   "south": "south-west",
+   "north-east": "north",
+   "north-west": "north"
+  }
+ }
+}

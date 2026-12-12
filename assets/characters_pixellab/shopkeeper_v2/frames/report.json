@@ -1,0 +1,109 @@
+{
+ "원본묶음": "상점주인",
+ "모습": {
+  "v0": "Idle",
+  "v1": "character_extending",
+  "v2": "hammeting_downward_r",
+  "v3": "rubbing_both_hands_t"
+ },
+ "동작": {
+  "v0_idle": {
+   "원래이름": "Idle",
+   "방향": {
+    "south": "없음",
+    "south-east": "없음",
+    "east": "원본",
+    "north-east": "없음",
+    "north": "없음",
+    "north-west": "없음",
+    "west": "반전←east",
+    "south-west": "없음"
+   },
+   "장수": 16
+  },
+  "v0_walk": {
+   "원래이름": "Walking",
+   "방향": {
+    "south": "없음",
+    "south-east": "없음",
+    "east": "원본",
+    "north-east": "없음",
+    "north": "없음",
+    "north-west": "없음",
+    "west": "반전←east",
+    "south-west": "없음"
+   },
+   "장수": 16
+  },
+  "v0_talk": {
+   "원래이름": "standing_in_place_and_talking_one_hand_gesturing",
+   "방향": {
+    "south": "없음",
+    "south-east": "없음",
+    "east": "원본",
+    "north-east": "없음",
+    "north": "없음",
+    "north-west": "없음",
+    "west": "반전←east",
+    "south-west": "없음"
+   },
+   "장수": 18
+  },
+  "v1_give": {
+   "원래이름": "character_extending_right_arm_forward_with_an_empt",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v2_hammering": {
+   "원래이름": "character_holding_a_hammer_in_right_hand_hammering",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v3_give": {
+   "원래이름": "character_extending_right_arm_forward_with_an_empt",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v3_rub_hands": {
+   "원래이름": "rubbing_both_hands_together_in_front_of_the_chest",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  }
+ }
+}

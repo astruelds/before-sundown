@@ -1,0 +1,725 @@
+{
+  "note_ko": "성장·적 강함·길목 (2026-12-06 확정). 유명한 게임 방식 기준: 레벨 곡선(디아블로식), 장마다 적 레벨(포켓몬·위쳐), 레벨 차 경험치 보정(디아블로 2·위쳐 3), 보스는 권장+2(소울류). 숫자 근거: 권장 레벨·권장 장비·포인트 고르게(파괴력 30%·방어력 20%·체력 20%) 기준으로 일반 망자 3~5방, 한 대 HP 8~13%, 보스 큰 공격 HP 약 25%.",
+  "enemy_scaling": {
+    "level": "chapter_rec_level (엘리트 +1, 보스 +2)",
+    "hp_mult": "1 + 0.15 * (level - 1)",
+    "damage_mult": "1 + 0.12 * (level - 1)",
+    "xp_mult": "1 + 0.10 * (level - 1)",
+    "replaces": "undead.json rules.region_mult (부 배율) — 더 세밀한 레벨 배율로 바꿈"
+  },
+  "xp_level_diff": [
+    {
+      "diff_min": 3,
+      "mult": 1.2
+    },
+    {
+      "diff_min": 0,
+      "mult": 1.0
+    },
+    {
+      "diff_min": -3,
+      "mult": 0.7
+    },
+    {
+      "diff_min": -6,
+      "mult": 0.4
+    },
+    {
+      "diff_min": -99,
+      "mult": 0.1
+    }
+  ],
+  "xp_level_diff_note_ko": "diff = 적 레벨 − 테오 레벨. 위에서부터 diff ≥ diff_min 인 첫 줄",
+  "enemy_defense": {
+    "note_ko": "공격력 × (1 − 방어). 메이스·워해머(armor_pierce)는 armored의 방어를 무시. 방패 든 적은 정면 공격을 60% 막는다",
+    "none": 0.0,
+    "armored": 0.2,
+    "thrall": 0.25,
+    "shield_front_block": 0.6
+  },
+  "balance_assumption": {
+    "points_split": {
+      "power": 0.3,
+      "defense": 0.2,
+      "vitality": 0.2,
+      "other": 0.3
+    },
+    "weapon_dmg_by_chapter": {
+      "1": 6,
+      "3": 11,
+      "5": 15,
+      "9": 18,
+      "12": 24,
+      "20": 26
+    },
+    "armor_def_by_chapter": {
+      "1": 0,
+      "2": 0.08,
+      "4": 0.15,
+      "7": 0.22,
+      "11": 0.3,
+      "15": 0.46
+    }
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "part": 1,
+      "rec_level": 1,
+      "xp_total_at_rec": 0,
+      "avg_points_at_rec": 0,
+      "enemy_level": 1,
+      "enemy_hp_mult": 1.0,
+      "enemy_dmg_mult": 1.0,
+      "enemy_xp_mult": 1.0,
+      "teo_ref": {
+        "hit": 6.0,
+        "hp": 100,
+        "defense": 0.0
+      },
+      "gate": {
+        "block_ko": "불타는 마을 어귀. 브람: \"밤엔 못 나간다. 교회로!\"",
+        "opens_ko": "교회 피난을 마치고 새벽이 오면"
+      }
+    },
+    {
+      "chapter": 2,
+      "part": 1,
+      "rec_level": 2,
+      "xp_total_at_rec": 50,
+      "avg_points_at_rec": 10,
+      "enemy_level": 2,
+      "enemy_hp_mult": 1.15,
+      "enemy_dmg_mult": 1.12,
+      "enemy_xp_mult": 1.1,
+      "teo_ref": {
+        "hit": 6.2,
+        "hp": 102,
+        "defense": 0.08
+      },
+      "gate": {
+        "block_ko": "마을 북쪽 길에 망자가 된 이장 하몬이 서성인다",
+        "opens_ko": "하몬을 쓰러뜨리면"
+      }
+    },
+    {
+      "chapter": 3,
+      "part": 1,
+      "rec_level": 3,
+      "xp_total_at_rec": 115,
+      "avg_points_at_rec": 19,
+      "enemy_level": 3,
+      "enemy_hp_mult": 1.3,
+      "enemy_dmg_mult": 1.24,
+      "enemy_xp_mult": 1.2,
+      "teo_ref": {
+        "hit": 11.6,
+        "hp": 104,
+        "defense": 0.08
+      },
+      "gate": {
+        "block_ko": "오크링으로 가는 개울 나무다리가 부서져 있다",
+        "opens_ko": "방앗간에서 핍을 구하면 핍이 판자를 대어 고친다"
+      }
+    },
+    {
+      "chapter": 4,
+      "part": 1,
+      "rec_level": 4,
+      "xp_total_at_rec": 195,
+      "avg_points_at_rec": 29,
+      "enemy_level": 4,
+      "enemy_hp_mult": 1.45,
+      "enemy_dmg_mult": 1.36,
+      "enemy_xp_mult": 1.3,
+      "teo_ref": {
+        "hit": 12.0,
+        "hp": 106,
+        "defense": 0.16
+      },
+      "gate": {
+        "block_ko": "동굴로 가는 산길을 마을 자경단이 막는다: \"교회를 지켜 주면 길을 알려 주지\"",
+        "opens_ko": "밤새 교회를 지키면"
+      }
+    },
+    {
+      "chapter": 5,
+      "part": 1,
+      "rec_level": 5,
+      "xp_total_at_rec": 290,
+      "avg_points_at_rec": 38,
+      "enemy_level": 5,
+      "enemy_hp_mult": 1.6,
+      "enemy_dmg_mult": 1.48,
+      "enemy_xp_mult": 1.4,
+      "teo_ref": {
+        "hit": 16.7,
+        "hp": 108,
+        "defense": 0.16
+      },
+      "gate": {
+        "block_ko": "동굴 무기고의 돌문",
+        "opens_ko": "아이 셋을 찾고 청동기 전사를 쓰러뜨리면 — 1부 끝"
+      }
+    },
+    {
+      "chapter": 6,
+      "part": 2,
+      "rec_level": 6,
+      "xp_total_at_rec": 400,
+      "avg_points_at_rec": 48,
+      "enemy_level": 6,
+      "enemy_hp_mult": 1.75,
+      "enemy_dmg_mult": 1.6,
+      "enemy_xp_mult": 1.5,
+      "teo_ref": {
+        "hit": 17.2,
+        "hp": 110,
+        "defense": 0.16
+      },
+      "gate": {
+        "block_ko": "숲으로 난 사냥꾼 울타리 문이 잠겨 있다",
+        "opens_ko": "실종된 사냥꾼 퀘스트를 받으면"
+      }
+    },
+    {
+      "chapter": 7,
+      "part": 2,
+      "rec_level": 7,
+      "xp_total_at_rec": 525,
+      "avg_points_at_rec": 58,
+      "enemy_level": 7,
+      "enemy_hp_mult": 1.9,
+      "enemy_dmg_mult": 1.72,
+      "enemy_xp_mult": 1.6,
+      "teo_ref": {
+        "hit": 17.6,
+        "hp": 112,
+        "defense": 0.25
+      },
+      "gate": {
+        "block_ko": "숲 끝 나루로 가는 길에 쓰러진 큰 나무",
+        "opens_ko": "사냥꾼을 구하면 사냥꾼이 지름길을 알려 준다"
+      }
+    },
+    {
+      "chapter": 8,
+      "part": 2,
+      "rec_level": 8,
+      "xp_total_at_rec": 665,
+      "avg_points_at_rec": 67,
+      "enemy_level": 8,
+      "enemy_hp_mult": 2.05,
+      "enemy_dmg_mult": 1.84,
+      "enemy_xp_mult": 1.7,
+      "teo_ref": {
+        "hit": 18.0,
+        "hp": 113,
+        "defense": 0.25
+      },
+      "gate": {
+        "block_ko": "강",
+        "opens_ko": "배표 (선장의 부탁 또는 다음 날 은화)"
+      }
+    },
+    {
+      "chapter": 9,
+      "part": 2,
+      "rec_level": 10,
+      "xp_total_at_rec": 990,
+      "avg_points_at_rec": 86,
+      "enemy_level": 10,
+      "enemy_hp_mult": 2.35,
+      "enemy_dmg_mult": 2.08,
+      "enemy_xp_mult": 1.9,
+      "teo_ref": {
+        "hit": 22.6,
+        "hp": 117,
+        "defense": 0.26
+      },
+      "gate": {
+        "block_ko": "리벤 북문 경비병: \"통행증 없이는 못 나간다\"",
+        "opens_ko": "지하 수로에서 구한 목사님이 통행증을 써 준다 — 2부 끝"
+      }
+    },
+    {
+      "chapter": 10,
+      "part": 3,
+      "rec_level": 11,
+      "xp_total_at_rec": 1175,
+      "avg_points_at_rec": 96,
+      "enemy_level": 11,
+      "enemy_hp_mult": 2.5,
+      "enemy_dmg_mult": 2.2,
+      "enemy_xp_mult": 2.0,
+      "teo_ref": {
+        "hit": 23.2,
+        "hp": 119,
+        "defense": 0.26
+      },
+      "gate": {
+        "block_ko": "산길을 산적이 막고 낙석이 쌓여 있다",
+        "opens_ko": "붙잡힌 상인을 구하고 망루를 되찾으면"
+      }
+    },
+    {
+      "chapter": 11,
+      "part": 3,
+      "rec_level": 12,
+      "xp_total_at_rec": 1375,
+      "avg_points_at_rec": 106,
+      "enemy_level": 12,
+      "enemy_hp_mult": 2.65,
+      "enemy_dmg_mult": 2.32,
+      "enemy_xp_mult": 2.1,
+      "teo_ref": {
+        "hit": 23.7,
+        "hp": 121,
+        "defense": 0.36
+      },
+      "gate": {
+        "block_ko": "성채 성문 검문 (심문관의 병사)",
+        "opens_ko": "세라와 탈출 사건"
+      }
+    },
+    {
+      "chapter": 12,
+      "part": 3,
+      "rec_level": 14,
+      "xp_total_at_rec": 1820,
+      "avg_points_at_rec": 125,
+      "enemy_level": 14,
+      "enemy_hp_mult": 2.95,
+      "enemy_dmg_mult": 2.56,
+      "enemy_xp_mult": 2.3,
+      "teo_ref": {
+        "hit": 33.0,
+        "hp": 125,
+        "defense": 0.38
+      },
+      "gate": {
+        "block_ko": "광산 깊은 곳 무너진 갱도",
+        "opens_ko": "광부를 구하고 검은 기사를 쓰러뜨리면"
+      }
+    },
+    {
+      "chapter": 13,
+      "part": 3,
+      "rec_level": 15,
+      "xp_total_at_rec": 2065,
+      "avg_points_at_rec": 134,
+      "enemy_level": 15,
+      "enemy_hp_mult": 3.1,
+      "enemy_dmg_mult": 2.68,
+      "enemy_xp_mult": 2.4,
+      "teo_ref": {
+        "hit": 33.6,
+        "hp": 127,
+        "defense": 0.38
+      },
+      "gate": {
+        "block_ko": "늪을 덮은 짙은 안개 (길이 안 보인다)",
+        "opens_ko": "니나를 만나고 늪의 파수꾼을 쓰러뜨리면 안개가 걷힌다 — 3부 끝"
+      }
+    },
+    {
+      "chapter": 14,
+      "part": 4,
+      "rec_level": 16,
+      "xp_total_at_rec": 2325,
+      "avg_points_at_rec": 144,
+      "enemy_level": 16,
+      "enemy_hp_mult": 3.25,
+      "enemy_dmg_mult": 2.8,
+      "enemy_xp_mult": 2.5,
+      "teo_ref": {
+        "hit": 34.4,
+        "hp": 129,
+        "defense": 0.39
+      },
+      "gate": {
+        "block_ko": "수도원 문을 그레이브가 막는다",
+        "opens_ko": "그레이브와 대결(사건) 뒤 화해"
+      }
+    },
+    {
+      "chapter": 15,
+      "part": 4,
+      "rec_level": 17,
+      "xp_total_at_rec": 2600,
+      "avg_points_at_rec": 154,
+      "enemy_level": 17,
+      "enemy_hp_mult": 3.4,
+      "enemy_dmg_mult": 2.92,
+      "enemy_xp_mult": 2.6,
+      "teo_ref": {
+        "hit": 35.1,
+        "hp": 131,
+        "defense": 0.6
+      },
+      "gate": {
+        "block_ko": "왕도 성문: \"피난민은 들일 수 없다\"",
+        "opens_ko": "피난민 마을 퀘스트들로 지하 묘지 길을 안다"
+      }
+    },
+    {
+      "chapter": 16,
+      "part": 4,
+      "rec_level": 19,
+      "xp_total_at_rec": 3195,
+      "avg_points_at_rec": 173,
+      "enemy_level": 19,
+      "enemy_hp_mult": 3.7,
+      "enemy_dmg_mult": 3.16,
+      "enemy_xp_mult": 2.8,
+      "teo_ref": {
+        "hit": 36.5,
+        "hp": 135,
+        "defense": 0.62
+      },
+      "gate": {
+        "block_ko": "지하 묘지 철문",
+        "opens_ko": "묘지기를 쓰러뜨리면"
+      }
+    },
+    {
+      "chapter": 17,
+      "part": 4,
+      "rec_level": 21,
+      "xp_total_at_rec": 3850,
+      "avg_points_at_rec": 192,
+      "enemy_level": 21,
+      "enemy_hp_mult": 4.0,
+      "enemy_dmg_mult": 3.4,
+      "enemy_xp_mult": 3.0,
+      "teo_ref": {
+        "hit": 37.8,
+        "hp": 138,
+        "defense": 0.64
+      },
+      "gate": {
+        "block_ko": "탑 계단 장치",
+        "opens_ko": "장치를 풀면"
+      }
+    },
+    {
+      "chapter": 18,
+      "part": 4,
+      "rec_level": 23,
+      "xp_total_at_rec": 4565,
+      "avg_points_at_rec": 211,
+      "enemy_level": 23,
+      "enemy_hp_mult": 4.3,
+      "enemy_dmg_mult": 3.64,
+      "enemy_xp_mult": 3.2,
+      "teo_ref": {
+        "hit": 39.2,
+        "hp": 142,
+        "defense": 0.65
+      },
+      "gate": {
+        "block_ko": "왕성 안뜰",
+        "opens_ko": "부하 사제장을 쓰러뜨리면 — 4부 끝"
+      }
+    },
+    {
+      "chapter": 19,
+      "part": 5,
+      "rec_level": 25,
+      "xp_total_at_rec": 5340,
+      "avg_points_at_rec": 230,
+      "enemy_level": 25,
+      "enemy_hp_mult": 4.6,
+      "enemy_dmg_mult": 3.88,
+      "enemy_xp_mult": 3.4,
+      "teo_ref": {
+        "hit": 40.6,
+        "hp": 146,
+        "defense": 0.67
+      },
+      "gate": {
+        "block_ko": "가도 검문소 (부하 병사의 순찰)",
+        "opens_ko": "수색 버티기 90초"
+      }
+    },
+    {
+      "chapter": 20,
+      "part": 5,
+      "rec_level": 26,
+      "xp_total_at_rec": 5750,
+      "avg_points_at_rec": 240,
+      "enemy_level": 26,
+      "enemy_hp_mult": 4.75,
+      "enemy_dmg_mult": 4.0,
+      "enemy_xp_mult": 3.5,
+      "teo_ref": {
+        "hit": 44.7,
+        "hp": 148,
+        "defense": 0.68
+      },
+      "gate": {
+        "block_ko": "하슬을 덮은 망자 떼",
+        "opens_ko": "고향을 되찾고 마지막 담금질"
+      }
+    },
+    {
+      "chapter": 21,
+      "part": 5,
+      "rec_level": 28,
+      "xp_total_at_rec": 6615,
+      "avg_points_at_rec": 259,
+      "enemy_level": 28,
+      "enemy_hp_mult": 5.05,
+      "enemy_dmg_mult": 4.24,
+      "enemy_xp_mult": 3.7,
+      "teo_ref": {
+        "hit": 46.2,
+        "hp": 152,
+        "defense": 0.7
+      },
+      "gate": {
+        "block_ko": "유적 동굴 제단",
+        "opens_ko": "칼렙을 쓰러뜨리면 — 엔딩"
+      }
+    }
+  ],
+  "bosses": [
+    {
+      "id": "boss_headman",
+      "name_ko": "이장 하몬",
+      "chapter": 2,
+      "level": 4,
+      "hp": 100,
+      "defense": 0,
+      "attack_big": 28,
+      "attack_normal": 14,
+      "attack_grab": 33,
+      "xp": 130,
+      "hits_to_kill_at_rec": 16
+    },
+    {
+      "id": "boss_bronze_warrior",
+      "name_ko": "청동기 전사",
+      "chapter": 5,
+      "level": 7,
+      "hp": 490,
+      "defense": 0.25,
+      "attack_big": 32,
+      "attack_normal": 17,
+      "attack_grab": 38,
+      "xp": 160,
+      "hits_to_kill_at_rec": 22
+    },
+    {
+      "id": "boss_bloated",
+      "name_ko": "수로의 부풀어 오른 망자",
+      "chapter": 9,
+      "level": 12,
+      "hp": 590,
+      "defense": 0,
+      "attack_big": 39,
+      "attack_normal": 21,
+      "attack_grab": 47,
+      "xp": 210,
+      "hits_to_kill_at_rec": 26
+    },
+    {
+      "id": "boss_black_knight",
+      "name_ko": "검은 기사",
+      "chapter": 12,
+      "level": 16,
+      "hp": 1520,
+      "defense": 0.35,
+      "attack_big": 50,
+      "attack_normal": 26,
+      "attack_grab": 60,
+      "xp": 250,
+      "hits_to_kill_at_rec": 30
+    },
+    {
+      "id": "boss_bog_warden",
+      "name_ko": "늪의 파수꾼",
+      "chapter": 13,
+      "level": 17,
+      "hp": 940,
+      "defense": 0,
+      "attack_big": 51,
+      "attack_normal": 27,
+      "attack_grab": 61,
+      "xp": 260,
+      "hits_to_kill_at_rec": 28
+    },
+    {
+      "id": "boss_crypt_keeper",
+      "name_ko": "묘지기",
+      "chapter": 16,
+      "level": 21,
+      "hp": 1460,
+      "defense": 0.15,
+      "attack_big": 88,
+      "attack_normal": 46,
+      "attack_grab": 106,
+      "xp": 300,
+      "hits_to_kill_at_rec": 34
+    },
+    {
+      "id": "boss_high_priest",
+      "name_ko": "부하 사제장",
+      "chapter": 18,
+      "level": 25,
+      "hp": 1650,
+      "defense": 0.1,
+      "attack_big": 103,
+      "attack_normal": 53,
+      "attack_grab": 123,
+      "xp": 340,
+      "hits_to_kill_at_rec": 38
+    },
+    {
+      "id": "boss_kaleb",
+      "name_ko": "네크로맨서 칼렙",
+      "chapter": 21,
+      "level": 30,
+      "hp": 3180,
+      "defense": 0.2,
+      "attack_big": 126,
+      "attack_normal": 65,
+      "attack_grab": 151,
+      "xp": 390,
+      "hits_to_kill_at_rec": 55
+    }
+  ],
+  "parts": {
+    "1": [
+      1,
+      5
+    ],
+    "2": [
+      6,
+      9
+    ],
+    "3": [
+      10,
+      13
+    ],
+    "4": [
+      14,
+      18
+    ],
+    "5": [
+      19,
+      21
+    ]
+  },
+  "part_close": {
+    "note_ko": "부 안에서는 걷기·마차로 오갈 수 있다. 다음 부로 넘어가면 앞 부로 가는 길이 이야기 사건으로 닫힌다 (돌아올 수 없는 지점, FF10·매스 이펙트식). 20장 고향은 이야기로 돌아간다(적은 그 장 레벨). 앞 부의 서브 퀘스트는 부가 끝나면 사라진다 — 넘어가기 전에 알림 '이 길을 지나면 돌아올 수 없다'.",
+    "at_chapter_end": {
+      "5": "오크링 다리가 불어난 개울에 떠내려간다 (남쪽 들판으로 못 돌아감)",
+      "9": "리벤 북문이 등 뒤로 닫힌다: 망자 떼 때문에 다시 열지 않는다",
+      "13": "늪의 안개가 다시 내려 길을 덮는다 (니나: \"늪은 한 번만 길을 내준다\")",
+      "18": "왕성이 무너지고 장막이 짙어져 마차가 끊긴다"
+    },
+    "confirm_before_crossing": true
+  },
+  "mission_time": {
+    "note_ko": "낮 40분·밤 30분 그대로. 메인 미션 하나는 낮 20~30분 안에 끝나게 장소를 짠다. 남는 시간이 사냥·낚시·서브·귀가. 한 장은 여러 날 걸려도 된다 (하루는 쉼터에서 잘 때만 넘어감)",
+    "main_mission_target_minutes": [
+      20,
+      30
+    ]
+  },
+  "part_level_cap": {
+    "note_ko": "2026-12-06 확정. 부마다 레벨 상한. 닿으면 경험치 줄이 꽉 찬 채 멈추고 더는 오르지 않는다 (넘친 경험치는 버려진다, 해금 알림 없음). 테오가 말풍선으로 '지금은 더 이상 실력이 안 올라가네.' 다음 부에 들어서면 그 부의 상한까지 다시 오른다.",
+    "caps": {
+      "1": 8,
+      "2": 13,
+      "3": 18,
+      "4": 26,
+      "5": 30
+    },
+    "overflow_banked": false,
+    "bubble_ko": "지금은 더 이상 실력이 안 올라가네.",
+    "bubble_when": "상한에 처음 닿을 때 한 번, 그 뒤로는 상한에서 적을 쓰러뜨릴 때 가끔 (5분에 한 번 이하)"
+  },
+  "difficulty": {
+    "note_ko": "2026-12-06 확정. 게임을 처음 시작할 때 쉬움·보통·어려움 중 고른다. 적(망자·짐승·직속 부하·망령·사람 적·보스)에게만 적용하고, 인물(테오·동료·NPC·호위하는 사람·이야기 대결의 그레이브)의 능력치는 그대로. 예고 동작은 어려움에서도 줄이지 않는다 (반응만 잘하면 다 피할 수 있는 공정함).",
+    "choose_at": "new_game",
+    "change_later": "big_church_only",
+    "levels": {
+      "easy": {
+        "name_ko": "쉬움",
+        "enemy_damage": 0.7,
+        "enemy_hp": 0.85,
+        "boss_telegraph_mult": 1.2,
+        "gear_wear": 0.75
+      },
+      "normal": {
+        "name_ko": "보통",
+        "enemy_damage": 1.0,
+        "enemy_hp": 1.0,
+        "boss_telegraph_mult": 1.0,
+        "gear_wear": 1.0
+      },
+      "hard": {
+        "name_ko": "어려움",
+        "enemy_damage": 1.4,
+        "enemy_hp": 1.2,
+        "boss_telegraph_mult": 1.0,
+        "gear_wear": 1.25
+      }
+    },
+    "unchanged": [
+      "enemy_defense",
+      "xp",
+      "rewards",
+      "level_caps",
+      "characters (teo, companions, npc, escort)"
+    ],
+    "change_places": [
+      {
+        "chapter": [
+          4
+        ],
+        "place_ko": "오크링 교회"
+      },
+      {
+        "chapter": [
+          9
+        ],
+        "place_ko": "리벤 도시 교회"
+      },
+      {
+        "chapter": [
+          11
+        ],
+        "place_ko": "회색 성채 예배당"
+      },
+      {
+        "chapter": [
+          14
+        ],
+        "place_ko": "수도원 성소"
+      },
+      {
+        "chapter": [
+          15
+        ],
+        "place_ko": "피난민 마을 교회"
+      },
+      {
+        "chapter": [
+          20
+        ],
+        "place_ko": "하슬 마을 교회 (되찾은 뒤)"
+      }
+    ],
+    "change_how_ko": "큰 교회의 목사님께 말을 걸고 '마음을 다잡는 기도'를 고르면 난이도를 바꾼다 (공짜, 몇 번이든). 들판 쉼터·노숙·작은 십자가 쉼터에서는 못 바꾼다. 보스 싸움 중·던전 안에서도 못 바꾼다. 처음 바꿀 수 있는 곳은 4장 오크링 교회 (1~3장은 처음 고른 난이도 그대로).",
+    "tips_ko": [
+      "큰 교회의 목사님께 기도하면 싸움의 어려움을 바꿀 수 있다.",
+      "싸움이 너무 버겁다면, 큰 교회에서 마음을 다잡아 보자."
+    ],
+    "tip_when": "게임 팁 목록에 넣는다 (불러오기 화면·쉼터에서 잘 때·같은 보스에게 3번 지면 보스 힌트와 함께)",
+    "change_from_chapter": 4,
+    "first_told_by_ko": "하슬 마을 교회 목사님 (1~2장): '싸움이 너무 버겁거든 오크링의 큰 교회를 찾아가거라. 그곳 목사님과 함께 기도하면 마음을 다잡을 수 있단다.'"
+  }
+}

@@ -1,0 +1,201 @@
+{
+ "harmon_undead/idle": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 8
+ },
+ "harmon_undead/idle_red": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 8
+ },
+ "harmon_undead/walk": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 8
+ },
+ "harmon_undead/walk_red": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 8
+ },
+ "harmon_undead/crouch": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 5
+ },
+ "harmon_undead/crouch_red": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 5
+ },
+ "harmon_undead/death": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 7
+ },
+ "harmon_undead/grab": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 9
+ },
+ "harmon_undead/staff_slam": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 9
+ },
+ "harmon_undead/staff_sweep": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 9
+ },
+ "harmon_undead/bell_ring": {
+  "dirs": [
+   "east",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 9
+ },
+ "harmon_undead/pickup_nostaff": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 5
+ },
+ "harmon_elder/idle": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 8
+ },
+ "harmon_elder/walk": {
+  "dirs": [
+   "east",
+   "north",
+   "north-east",
+   "north-west",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 8
+ },
+ "harmon_elder/talk": {
+  "dirs": [
+   "east",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 9
+ },
+ "harmon_elder/staff_lift": {
+  "dirs": [
+   "east",
+   "south",
+   "south-east",
+   "south-west",
+   "west"
+  ],
+  "frames": 9
+ }
+}

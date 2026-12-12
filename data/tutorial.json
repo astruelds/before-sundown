@@ -1,0 +1,172 @@
+{
+  "modes": {
+    "guided": {
+      "name_ko": "안내와 함께 진행하기",
+      "rule_ko": "장면마다 친절한 안내가 뜨고, 그 키를 한 번 써야 이야기가 이어진다(실패해도 다시 해 볼 수 있게 적이 기다려 줌). 모든 키를 한 번씩 쓰게 한다."
+    },
+    "free": {
+      "name_ko": "그냥 진행하기",
+      "rule_ko": "이야기와 장면은 같다. 안내 창 없이 화면 구석에 키 글자만 3초 작게 뜨고 사라진다. 막힘(키를 써야만 넘어가는 곳)은 없다: 예) 무기 던지기 장면은 G로 직접 떼어 내도 됨."
+    }
+  },
+  "choose_when_ko": "새 게임 시작 때 고른다. 설정(Esc)에서 언제든 바꿀 수 있고, 설정 > 조작키에서 모든 안내를 다시 볼 수 있다.",
+  "tone_ko": "안내는 브람·발리 장면 속 말투로 짧고 다정하게. 한 번에 키 하나. 성공하면 작은 칭찬 한 줄.",
+  "steps": [
+    {
+      "chapter": "prologue",
+      "scene_ko": "밀밭에서 발리와 뛰기",
+      "action": "move",
+      "hint_ko": "WASD로 걸어 보자. 발리가 저기서 기다려!"
+    },
+    {
+      "chapter": "prologue",
+      "scene_ko": "발리를 따라잡기",
+      "action": "sprint",
+      "hint_ko": "Shift를 누르고 있으면 달려. 빵 기운을 써."
+    },
+    {
+      "chapter": "prologue",
+      "scene_ko": "대장간 앞 낫 줍기",
+      "action": "interact",
+      "hint_ko": "가까이 가서 G. 줍기·열기·말 걸기는 모두 G야."
+    },
+    {
+      "chapter": "prologue",
+      "scene_ko": "허수아비 치기 (축제 준비)",
+      "action": "attack",
+      "hint_ko": "왼쪽 클릭으로 휘둘러 보자."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "첫 망자, 브람이 몽둥이를 쥐여 줌",
+      "action": "attack_combo",
+      "hint_ko": "왼쪽 클릭을 이어서 누르면 세 번까지 이어져. 마지막 한 바퀴가 제일 세!"
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "쓰러진 망자가 다시 달려듦",
+      "action": "block",
+      "hint_ko": "F를 누르고 있으면 막아. 받는 피해가 절반이야."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "같은 망자의 두 번째 공격",
+      "action": "parry",
+      "hint_ko": "맞기 직전에 오른쪽 클릭! 튕겨 내면 적이 휘청해."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "휘청한 망자",
+      "action": "parry_counter",
+      "hint_ko": "지금 왼쪽 클릭! 튕겨 낸 뒤 반격은 꼭 치명타야."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "떨어지는 불붙은 들보",
+      "action": "dodge",
+      "hint_ko": "Space로 굴러서 피하자."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "어두운 골목, 브람의 등불",
+      "action": "light",
+      "hint_ko": "C로 등불을 켜고 끌 수 있어. 불빛은 망자 눈에도 띄어."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "우는 망자가 막은 골목",
+      "action": "throw",
+      "hint_ko": "T로 돌을 반대쪽 담에 던져 보자. 소리 나는 쪽으로 망자가 가."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "짚더미 뒤로 지나가기",
+      "action": "hide",
+      "hint_ko": "Ctrl로 몸을 숨기자. 우는 망자가 울면 다른 망자가 몰려와."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "팔을 물림",
+      "action": "item",
+      "hint_ko": "숫자 1~4로 아이템을 써. 붕대는 HP(하트)를 채워."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "빵 기운 바닥",
+      "action": "item_food",
+      "hint_ko": "빵은 체력(빵 막대)을 채워. 배가 꽉 차면 못 먹어."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "가방 열어 보기",
+      "action": "menu_bag",
+      "hint_ko": "Tab으로 가방을 열어 1~4 칸에 넣을 걸 고를 수 있어."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "울타리 너머 망자가 브람을 붙잡음",
+      "action": "throw_weapon",
+      "hint_ko": "Shift+T로 들고 있는 무기를 던져! 던진 무기는 주우러 가야 해."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "떨어진 방패",
+      "action": "swap_weapon",
+      "hint_ko": "방패를 주웠어. 휠이나 X, 또는 7~9로 바꿔 들 수 있어. 밤의 망자는 방패로 밀어내자."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "장비 확인",
+      "action": "menu_equipment",
+      "hint_ko": "U로 장비창. 테오는 아직 하나만 들 수 있어."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "브람 부축, 교회 문",
+      "action": "interact",
+      "hint_ko": "G로 브람을 부축하고 문을 열자."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "교회, 새벽, 첫 레벨업",
+      "action": "menu_status",
+      "hint_ko": "P로 능력치를 올려 보자."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "첫 기술",
+      "action": "menu_skills",
+      "hint_ko": "K로 기술창. 배운 기술을 Q·E·R 칸에 넣어 쓰자."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "기도 기술 써 보기",
+      "action": "skill",
+      "hint_ko": "Q를 눌러 기술을 써 보자."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "일지와 지도",
+      "action": "menu_journal_map",
+      "hint_ko": "J는 일지, M은 지도야. 다음 갈 곳이 적혀 있어."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "쓰러뜨린 망자 기록",
+      "action": "menu_bestiary",
+      "hint_ko": "B로 망자 도감. 약점이 적혀 있어."
+    },
+    {
+      "chapter": "ch2",
+      "scene_ko": "낮, 느린 망자 무리",
+      "action": "auto_combat",
+      "hint_ko": "Z는 자동 전투. 낮의 약한 적엔 편해. 밤엔 쓰지 마."
+    },
+    {
+      "chapter": "ch2",
+      "scene_ko": "설정 안내",
+      "action": "settings",
+      "hint_ko": "Esc로 설정. 조작키 안내는 언제든 여기서 다시 볼 수 있어."
+    }
+  ]
+}

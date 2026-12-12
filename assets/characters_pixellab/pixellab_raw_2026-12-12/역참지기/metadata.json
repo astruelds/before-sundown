@@ -1,0 +1,320 @@
+{
+  "group_id": "f4770f6e-23a7-49f3-a13a-42fc06c3bfc6",
+  "states": [
+    {
+      "character": {
+        "id": "7256ad0e-4f0a-4006-9eba-c5bf21d2eddb",
+        "name": "Idle",
+        "prompt": "weathered stagecoach station keeper in his fifties, gray stubble, wide-brimmed brown hat, long travel coat, leather satchel across the chest, holding a coiled whip, medieval village style, east and west views in a perfect side profile",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-06T07:33:06.534794+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "Idle": {
+            "east": [
+              "Idle/animations/Idle/east/frame_000.png",
+              "Idle/animations/Idle/east/frame_001.png",
+              "Idle/animations/Idle/east/frame_002.png",
+              "Idle/animations/Idle/east/frame_003.png",
+              "Idle/animations/Idle/east/frame_004.png",
+              "Idle/animations/Idle/east/frame_005.png",
+              "Idle/animations/Idle/east/frame_006.png",
+              "Idle/animations/Idle/east/frame_007.png"
+            ],
+            "north": [
+              "Idle/animations/Idle/north/frame_000.png",
+              "Idle/animations/Idle/north/frame_001.png",
+              "Idle/animations/Idle/north/frame_002.png",
+              "Idle/animations/Idle/north/frame_003.png",
+              "Idle/animations/Idle/north/frame_004.png",
+              "Idle/animations/Idle/north/frame_005.png",
+              "Idle/animations/Idle/north/frame_006.png",
+              "Idle/animations/Idle/north/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/Idle/north-east/frame_000.png",
+              "Idle/animations/Idle/north-east/frame_001.png",
+              "Idle/animations/Idle/north-east/frame_002.png",
+              "Idle/animations/Idle/north-east/frame_003.png",
+              "Idle/animations/Idle/north-east/frame_004.png",
+              "Idle/animations/Idle/north-east/frame_005.png",
+              "Idle/animations/Idle/north-east/frame_006.png",
+              "Idle/animations/Idle/north-east/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Idle/south-east/frame_000.png",
+              "Idle/animations/Idle/south-east/frame_001.png",
+              "Idle/animations/Idle/south-east/frame_002.png",
+              "Idle/animations/Idle/south-east/frame_003.png",
+              "Idle/animations/Idle/south-east/frame_004.png",
+              "Idle/animations/Idle/south-east/frame_005.png",
+              "Idle/animations/Idle/south-east/frame_006.png",
+              "Idle/animations/Idle/south-east/frame_007.png"
+            ],
+            "south": [
+              "Idle/animations/Idle/south/frame_000.png",
+              "Idle/animations/Idle/south/frame_001.png",
+              "Idle/animations/Idle/south/frame_002.png",
+              "Idle/animations/Idle/south/frame_003.png",
+              "Idle/animations/Idle/south/frame_004.png",
+              "Idle/animations/Idle/south/frame_005.png",
+              "Idle/animations/Idle/south/frame_006.png",
+              "Idle/animations/Idle/south/frame_007.png"
+            ]
+          },
+          "standing_in_place_and_talking_one_hand_gesturing": {
+            "south-east": [
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_000.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_001.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_002.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_003.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_004.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_005.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_006.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_007.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_000.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_001.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_002.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_003.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_004.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_005.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_006.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_007.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_008.png"
+            ],
+            "south": [
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_000.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_001.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_002.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_003.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_004.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_005.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_006.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_007.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_008.png"
+            ],
+            "north-east": [
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_000.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_001.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_002.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_003.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_004.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_005.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_006.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_007.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_000.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_001.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_002.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_003.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_004.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_005.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_006.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_007.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_008.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "b9c6e63d-c868-40a0-a5e6-d8f5533048c0",
+        "name": "character raising ri",
+        "prompt": "weathered stagecoach station keeper in his fifties, gray stubble, wide-brimmed brown hat, long travel coat, leather satchel across the chest, holding a coiled whip, medieval village style, east and west views in a perfect side profile",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T09:39:58.757085+00:00"
+      },
+      "folder": "character_raising_ri",
+      "frames": {
+        "rotations": {
+          "south": "character_raising_ri/rotations/south.png",
+          "south-east": "character_raising_ri/rotations/south-east.png",
+          "east": "character_raising_ri/rotations/east.png",
+          "north-east": "character_raising_ri/rotations/north-east.png",
+          "north": "character_raising_ri/rotations/north.png",
+          "north-west": "character_raising_ri/rotations/north-west.png",
+          "west": "character_raising_ri/rotations/west.png",
+          "south-west": "character_raising_ri/rotations/south-west.png"
+        },
+        "animations": {
+          "character_holding_right_arm_out_and_pointing_forwa": {
+            "south": [
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south/frame_000.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south/frame_001.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south/frame_002.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south/frame_003.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south/frame_004.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south/frame_005.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south/frame_006.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south/frame_007.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south/frame_008.png"
+            ],
+            "north": [
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north/frame_000.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north/frame_001.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north/frame_002.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north/frame_003.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north/frame_004.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north/frame_005.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north/frame_006.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north/frame_007.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north/frame_008.png"
+            ],
+            "south-east": [
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south-east/frame_000.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south-east/frame_001.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south-east/frame_002.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south-east/frame_003.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south-east/frame_004.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south-east/frame_005.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south-east/frame_006.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south-east/frame_007.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north-east/frame_000.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north-east/frame_001.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north-east/frame_002.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north-east/frame_003.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north-east/frame_004.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north-east/frame_005.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north-east/frame_006.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north-east/frame_007.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/north-east/frame_008.png"
+            ],
+            "east": [
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/east/frame_000.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/east/frame_001.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/east/frame_002.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/east/frame_003.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/east/frame_004.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/east/frame_005.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/east/frame_006.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/east/frame_007.png",
+              "character_raising_ri/animations/character_holding_right_arm_out_and_pointing_forwa/east/frame_008.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "f66a5e7e-a2b3-48b7-aa6f-7b91a7096bc1",
+        "name": "character extending",
+        "prompt": "weathered stagecoach station keeper in his fifties, gray stubble, wide-brimmed brown hat, long travel coat, leather satchel across the chest, empty hands, medieval village style, east and west views in a perfect side profile",
+        "size": {
+          "width": 76,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T09:40:49.813000+00:00"
+      },
+      "folder": "character_extending",
+      "frames": {
+        "rotations": {
+          "south": "character_extending/rotations/south.png",
+          "south-east": "character_extending/rotations/south-east.png",
+          "east": "character_extending/rotations/east.png",
+          "north-east": "character_extending/rotations/north-east.png",
+          "north": "character_extending/rotations/north.png",
+          "north-west": "character_extending/rotations/north-west.png",
+          "west": "character_extending/rotations/west.png",
+          "south-west": "character_extending/rotations/south-west.png"
+        },
+        "animations": {
+          "character_holding_right_arm_out_forward_with_open": {
+            "north-east": [
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north-east/frame_000.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north-east/frame_001.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north-east/frame_002.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north-east/frame_003.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north-east/frame_004.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north-east/frame_005.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north-east/frame_006.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north-east/frame_007.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north-east/frame_008.png"
+            ],
+            "south-east": [
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south-east/frame_000.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south-east/frame_001.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south-east/frame_002.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south-east/frame_003.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south-east/frame_004.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south-east/frame_005.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south-east/frame_006.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south-east/frame_007.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south-east/frame_008.png"
+            ],
+            "east": [
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/east/frame_000.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/east/frame_001.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/east/frame_002.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/east/frame_003.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/east/frame_004.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/east/frame_005.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/east/frame_006.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/east/frame_007.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/east/frame_008.png"
+            ],
+            "north": [
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north/frame_000.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north/frame_001.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north/frame_002.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north/frame_003.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north/frame_004.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north/frame_005.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north/frame_006.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north/frame_007.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/north/frame_008.png"
+            ],
+            "south": [
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south/frame_000.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south/frame_001.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south/frame_002.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south/frame_003.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south/frame_004.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south/frame_005.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south/frame_006.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south/frame_007.png",
+              "character_extending/animations/character_holding_right_arm_out_forward_with_open/south/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-12T04:52:33.799249"
+}

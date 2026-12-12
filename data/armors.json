@@ -1,6 +1,6 @@
 {
   "durability_rules": {
-    "hit": 1,
+    "hit": "attack / (defense * 100)",
     "bite_blocked": "bite * 5",
     "at_zero": {
       "name_suffix_ko": " (찢어짐)",
@@ -20,7 +20,10 @@
       "seconds": 3,
       "not_in_combat": true
     },
-    "warn_at": 0.25
+    "warn_at": 0.25,
+    "hit_min": 0.2,
+    "hit_max": 5,
+    "note_ko": "2026-12-06 확정. 맞으면 갑옷이 공격력 ÷ 방어 점수(방어%×100)만큼 닳는다 (0.2~5). 내구도가 남아 있는 동안 방어는 그대로, 0이면 찢어져 절반. 물림은 무는 힘 × 5 (그대로)."
   },
   "items": [
     {

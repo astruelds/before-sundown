@@ -1,0 +1,258 @@
+{
+ "note_ko": "타격 프레임(방향마다), h와 h+1이 같은 그림",
+ "hit": {
+  "idle_flat": {},
+  "atk1_sweep": {
+   "south": 3,
+   "south-east": 2,
+   "east": 2,
+   "north-east": 2,
+   "north": 5,
+   "north-west": 2,
+   "west": 2,
+   "south-west": 2
+  },
+  "atk2_back": {
+   "south": 5,
+   "south-east": 6,
+   "east": 6,
+   "north-east": 6,
+   "north": 3,
+   "north-west": 6,
+   "west": 6,
+   "south-west": 6
+  },
+  "atk3_spin": {
+   "south": 8,
+   "south-east": 8,
+   "east": 8,
+   "north-east": 8,
+   "north": 8,
+   "north-west": 8,
+   "west": 8,
+   "south-west": 8
+  },
+  "sk_whirl": {
+   "south": 4,
+   "south-east": 4,
+   "east": 4,
+   "north-east": 4,
+   "north": 4,
+   "north-west": 4,
+   "west": 4,
+   "south-west": 4
+  },
+  "atk1_thrust": {
+   "south": 5,
+   "south-east": 5,
+   "east": 5,
+   "north-east": 5,
+   "north": 5,
+   "north-west": 5,
+   "west": 5,
+   "south-west": 5
+  },
+  "atk4_kick": {
+   "south": 8,
+   "south-east": 8,
+   "east": 7,
+   "north-east": 8,
+   "north": 8,
+   "west": 7,
+   "north-west": 8,
+   "south-west": 8
+  }
+ },
+ "lunge": {
+  "atk4_kick": {
+   "south": [
+    0,
+    18,
+    36,
+    54,
+    59,
+    64,
+    68,
+    73,
+    78,
+    78,
+    78
+   ],
+   "south-east": [
+    0,
+    18,
+    36,
+    54,
+    59,
+    64,
+    68,
+    73,
+    78,
+    78,
+    78
+   ],
+   "east": [
+    0,
+    18,
+    36,
+    54,
+    60,
+    66,
+    72,
+    78,
+    78,
+    78,
+    78
+   ],
+   "north-east": [
+    0,
+    18,
+    36,
+    54,
+    59,
+    64,
+    68,
+    73,
+    78,
+    78,
+    78
+   ],
+   "north": [
+    0,
+    18,
+    36,
+    54,
+    59,
+    64,
+    68,
+    73,
+    78,
+    78,
+    78
+   ],
+   "west": [
+    0,
+    18,
+    36,
+    54,
+    60,
+    66,
+    72,
+    78,
+    78,
+    78,
+    78
+   ],
+   "north-west": [
+    0,
+    18,
+    36,
+    54,
+    59,
+    64,
+    68,
+    73,
+    78,
+    78,
+    78
+   ],
+   "south-west": [
+    0,
+    18,
+    36,
+    54,
+    59,
+    64,
+    68,
+    73,
+    78,
+    78,
+    78
+   ]
+  },
+  "note_ko": "4타 플라잉킥(방패): 달리기 4장으로 다가가 날아 차기. 사용자 동작 2026-12-08 (동·북동·남동·남·북 받음, 서쪽 셋은 좌우 반전). 찬 자리에 그대로 섬"
+ },
+ "multi": {
+  "atk3_spin": {
+   "south": {
+    "hits": [
+     7,
+     9
+    ],
+    "n": 11,
+    "ms": 45,
+    "hold_ms": 70
+   },
+   "south-east": {
+    "hits": [
+     7,
+     9
+    ],
+    "n": 11,
+    "ms": 45,
+    "hold_ms": 70
+   },
+   "east": {
+    "hits": [
+     7,
+     9
+    ],
+    "n": 11,
+    "ms": 45,
+    "hold_ms": 70
+   },
+   "north-east": {
+    "hits": [
+     7,
+     9
+    ],
+    "n": 11,
+    "ms": 45,
+    "hold_ms": 70
+   },
+   "north": {
+    "hits": [
+     7,
+     9
+    ],
+    "n": 11,
+    "ms": 45,
+    "hold_ms": 70
+   },
+   "north-west": {
+    "hits": [
+     7,
+     9
+    ],
+    "n": 11,
+    "ms": 45,
+    "hold_ms": 70
+   },
+   "west": {
+    "hits": [
+     7,
+     9
+    ],
+    "n": 11,
+    "ms": 45,
+    "hold_ms": 70
+   },
+   "south-west": {
+    "hits": [
+     7,
+     9
+    ],
+    "n": 11,
+    "ms": 45,
+    "hold_ms": 70
+   }
+  },
+  "note_ko": "3타 두 번 치기: hits = 맞는 장(두 장 중 첫 장) 두 곳. 피해는 한 번에 ×0.8씩 (2026-12-08)",
+  "note_shield_ko": "방패 3타: 한 바퀴만 빠르게(45ms) 돌고, 방패가 앞을 지나는 두 장에서 탁-탁 두 번 맞힘 (사용자 2026-12-08: 너무 느림)"
+ },
+ "baked_fx_ko": {
+  "atk1_thrust": "맞는 장에 무기가 휘두르는 쪽으로 더 지나가는 잔상 3개(11°·22°·34°, 55·38·22%) — weapon_followthrough.py (2026-12-12)",
+  "atk2_back": "맞는 장에 무기가 휘두르는 쪽으로 더 지나가는 잔상 3개(11°·22°·34°, 55·38·22%) — weapon_followthrough.py (2026-12-12)",
+  "atk3_spin": "맞는 장에 무기가 휘두르는 쪽으로 더 지나가는 잔상 3개(11°·22°·34°, 55·38·22%) — weapon_followthrough.py (2026-12-12)"
+ }
+}

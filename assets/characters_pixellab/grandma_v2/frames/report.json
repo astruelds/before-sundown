@@ -1,0 +1,122 @@
+{
+ "원본묶음": "마을_할머니",
+ "모습": {
+  "v0": "Idle",
+  "v1": "haracter_reaching_ri",
+  "v2": "old_woman_with_a_cur"
+ },
+ "동작": {
+  "v0_idle": {
+   "원래이름": "Idle",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 8
+  },
+  "v1_give": {
+   "원래이름": "nimation_character_extending_right_arm_forward_wit",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v2_idle": {
+   "원래이름": "Idle",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 8
+  },
+  "v2_walk": {
+   "원래이름": "Walking",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "없음",
+    "north": "없음",
+    "north-west": "없음",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 8
+  },
+  "v2_give": {
+   "원래이름": "animation_character_extending_right_arm_forward_wi",
+   "방향": {
+    "south": "없음",
+    "south-east": "없음",
+    "east": "원본",
+    "north-east": "없음",
+    "north": "없음",
+    "north-west": "없음",
+    "west": "반전←east",
+    "south-west": "없음"
+   },
+   "장수": 18
+  },
+  "v2_straighten": {
+   "원래이름": "elderly_grandmother_straightening_her_back_from_a",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v2_panic_run": {
+   "원래이름": "running_in_panic_body_leaning_forward_arms_flailin",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  },
+  "v2_talk": {
+   "원래이름": "standing_in_place_and_talking_one_hand_gesturing",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "group_id": "2f0ed1cc-751e-4611-bafd-cd3ad8f144e5",
+  "states": [
+    {
+      "character": {
+        "id": "57bdcaf4-2f07-45c2-b2e6-393e2477db67",
+        "name": "holding the shield f",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm determined face, loose beige linen tunic with a small v-neck, brown leather belt with a small brass buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots, round wooden shield with dark brown planks, grey iron rim and a small grey iron boss in the center,",
+        "size": {
+          "width": 84,
+          "height": 84
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-08T04:55:41.584486+00:00"
+      },
+      "folder": "holding_the_shield_f",
+      "frames": {
+        "rotations": {
+          "south": "holding_the_shield_f/rotations/south.png",
+          "south-east": "holding_the_shield_f/rotations/south-east.png",
+          "east": "holding_the_shield_f/rotations/east.png",
+          "north-east": "holding_the_shield_f/rotations/north-east.png",
+          "north": "holding_the_shield_f/rotations/north.png",
+          "north-west": "holding_the_shield_f/rotations/north-west.png",
+          "west": "holding_the_shield_f/rotations/west.png",
+          "south-west": "holding_the_shield_f/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-08T05:00:28.248191"
+}

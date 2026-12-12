@@ -1,0 +1,136 @@
+{
+ "원본묶음": "해의_기사",
+ "모습": {
+  "v0": "Idle",
+  "v1": "back_view_animation",
+  "v2": "knight_in_silver_hel"
+ },
+ "동작": {
+  "v0_death": {
+   "원래이름": "Falling_Back_Death",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 7
+  },
+  "v0_idle": {
+   "원래이름": "Idle",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 8
+  },
+  "v0_run": {
+   "원래이름": "Running",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 8
+  },
+  "v0_hurt": {
+   "원래이름": "Taking_Punch",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 6
+  },
+  "v0_walk": {
+   "원래이름": "Walking",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 8
+  },
+  "v0_plant_sword": {
+   "원래이름": "animation_knight_planting_sword_vertically_into_th",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "원본",
+    "south-west": "원본"
+   },
+   "장수": 13
+  },
+  "v1_back_walk": {
+   "원래이름": "top-down_back_view_animation_knight_in_silver_helm",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "원본",
+    "south-west": "원본"
+   },
+   "장수": 9
+  },
+  "v2_idle": {
+   "원래이름": "Idle",
+   "방향": {
+    "south": "원본",
+    "south-east": "반전←south-west",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "반전←north-east",
+    "west": "반전←east",
+    "south-west": "원본"
+   },
+   "장수": 8
+  },
+  "v2_idle2": {
+   "원래이름": "idle_guard_animation_knight_with_left_foot_forward",
+   "방향": {
+    "south": "원본",
+    "south-east": "원본",
+    "east": "원본",
+    "north-east": "원본",
+    "north": "원본",
+    "north-west": "원본",
+    "west": "반전←east",
+    "south-west": "반전←south-east"
+   },
+   "장수": 9
+  }
+ }
+}

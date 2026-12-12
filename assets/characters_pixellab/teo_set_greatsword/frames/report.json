@@ -1,0 +1,142 @@
+{
+ "idle": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "walk": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "반전 ← north-west",
+  "north": "원본",
+  "north-west": "원본",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "run": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "death": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "dodge_flip": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "get_up": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "hurt": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "flinch": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "atk1_chop": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "atk2_cross": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "반전 ← west",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "원본",
+  "south-west": "반전 ← south-east"
+ },
+ "atk3_thrust": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본 (따로 받은 gif)",
+  "north": "원본",
+  "north-west": "반전 ← north-east (따로 받은 gif)",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "block": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "kick_sweep": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "원본",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "leg_sweep_spin": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ }
+}

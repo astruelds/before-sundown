@@ -1,52 +1,12 @@
 {
   "combat_drops": {
-    "veil": {
-      "silver_chance": 0.3,
-      "silver": [
-        1,
-        1
-      ],
-      "treasure_chance": 0.05,
-      "gear_chance": 0.02
-    },
     "beast": {
       "silver_chance": 0.0,
       "beast_hide_chance": 0.5,
       "leather_strap_chance": 0.25,
       "gear_chance": 0.0
     },
-    "thrall": {
-      "silver_chance": 0.5,
-      "silver": [
-        1,
-        2
-      ],
-      "treasure_chance": 0.08,
-      "gear_chance": 0.05,
-      "mithril_shard_chance": 0.03
-    },
-    "spirit": {
-      "silver_chance": 0.0,
-      "holy_water_chance": 0.1,
-      "gear_chance": 0.0
-    },
-    "human": {
-      "copper": "drops_copper",
-      "silver_chance": 0.15,
-      "silver": [
-        1,
-        3
-      ],
-      "gear_chance": 0.08,
-      "food_chance": 0.3
-    },
-    "boss": {
-      "silver": [
-        10,
-        20
-      ],
-      "story_reward": true
-    }
+    "note_ko": "짐승만. 나머지는 coin_drops + drop_pools (2026-12-07)"
   },
   "graves": {
     "recent": {
@@ -141,5 +101,256 @@
       "mithril_shard": 3
     },
     "note_ko": "미스릴은 장소를 정하지 않고 이야기 보상으로 준다. 어느 보스·던전인지는 story.md에서 정한다"
+  },
+  "coin_drops": {
+    "note_ko": "몬스터 돈과 아이템 (2026-12-07). 짐승을 뺀 모든 몬스터(망자·부하·망령·사람 적)는 쓰러지면 **반드시 동화** (등급 동화 × 부 배수). **강함·정예·보스는 확률로 은화**도 준다. 무덤 쪽 망자(옛 망자·해골·발굴꾼·청동기 전사)는 \"죽은 자의 입에 물린 은화\"라 등급과 상관없이 20%로 은화 1. 아이템은 등급별 확률로 하나, 무엇이 나올지는 몬스터 무리(pool)에 따라. 밤에 보통 무기로 쓰러뜨려 다시 일어나는 망자는 떨어뜨리지 않는다 (진짜 쓰러질 때만: 낮, 성물). 짐승은 동전 대신 가죽·고기(hunting.json).",
+    "always": true,
+    "currency": "copper",
+    "grades": {
+      "weak": {
+        "name_ko": "약함",
+        "copper": 1,
+        "silver_chance": 0,
+        "item_chance": 0.06
+      },
+      "normal": {
+        "name_ko": "보통",
+        "copper": 2,
+        "silver_chance": 0,
+        "item_chance": 0.1
+      },
+      "strong": {
+        "name_ko": "강함",
+        "copper": 3,
+        "silver_chance": 0.15,
+        "silver": [
+          1,
+          1
+        ],
+        "item_chance": 0.15
+      },
+      "elite": {
+        "name_ko": "정예",
+        "copper": 5,
+        "silver_chance": 0.4,
+        "silver": [
+          1,
+          2
+        ],
+        "item_chance": 0.3
+      },
+      "boss": {
+        "name_ko": "보스",
+        "copper": 20,
+        "silver_chance": 1.0,
+        "silver": [
+          10,
+          20
+        ],
+        "item": "이야기 보상"
+      }
+    },
+    "grade_by": "undead.json의 rank (tools/monster_stats.py)",
+    "part_mult": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5
+    },
+    "no_coins": [
+      "beast_*",
+      "bog_ooze"
+    ],
+    "ground": {
+      "sprite": "assets/items/coin_copper.png (32x32 아이콘을 바닥에도)",
+      "count_label": "오른쪽 아래 흰 숫자 + 진한 테두리 1px, 2개 이상일 때만",
+      "spawn_ko": "쓰러진 자리에서 0.3초 튀어 올라 떨어짐, 작은 그림자",
+      "glint_ko": "2초마다 흰 반짝임 1번 (타격 별보다 작게)",
+      "night_ko": "밤에는 동전 둘레 1px 따뜻한 빛 (어둠 속에서도 보이게)",
+      "pickup_ko": "위로 지나가면 자동, 0.8m 안이면 테오에게 날아옴. 발리·잉크가 있으면 모아 옴. 화면 구석 '동화 +3' 1.5초",
+      "merge_ko": "1m 안의 동전 더미는 하나로 합쳐 숫자만 늘림",
+      "silver_ko": "은화는 은색 동전 그림 하나 + 숫자. 동화와 은화가 같이 나오면 두 더미로 나란히"
+    },
+    "grave_silver": {
+      "members": [
+        "veil_old_grave",
+        "veil_skeleton",
+        "veil_digger",
+        "veil_bronze"
+      ],
+      "silver_chance": 0.2,
+      "silver": [
+        1,
+        1
+      ],
+      "note_ko": "죽은 자의 입에 물린 은화"
+    }
+  },
+  "drop_pools": {
+    "note_ko": "아이템 확률(등급)에 걸리면 이 무리에서 무게(숫자)대로 하나. 장비는 \"감정 안 됨\"으로 떨어진다. 고유품·미스릴 무기는 몬스터가 주지 않는다 (무덤·퀘스트·보스).",
+    "pools": {
+      "village": {
+        "ko": "마을 사람 망자",
+        "members": [
+          "veil_farmer",
+          "veil_villager",
+          "veil_neighbor",
+          "veil_wheat",
+          "veil_miller"
+        ],
+        "items": {
+          "food_bread": 30,
+          "food_apple": 25,
+          "food_cheese": 10,
+          "cloth": 15,
+          "club_wood": 8,
+          "club_studded": 5
+        }
+      },
+      "grave": {
+        "ko": "무덤 망자",
+        "members": [
+          "veil_old_grave",
+          "veil_skeleton",
+          "veil_digger",
+          "veil_bronze",
+          "veil_ghoul"
+        ],
+        "items": {
+          "iron_scrap": 30,
+          "bronze_sword_1h": 15,
+          "bronze_axe_1h": 12,
+          "bronze_mace": 12,
+          "hilt": 15,
+          "cross_necklace": 6,
+          "gem": 10
+        }
+      },
+      "water": {
+        "ko": "물·하수도·늪 망자",
+        "members": [
+          "veil_drowned",
+          "veil_sewer",
+          "veil_bog"
+        ],
+        "items": {
+          "iron_scrap": 30,
+          "rusted_iron_sword_1h": 15,
+          "rusted_iron_axe_1h": 10,
+          "acc_silver_ring": 5,
+          "gem": 10,
+          "leather_strap": 30
+        }
+      },
+      "soldier": {
+        "ko": "병사·기사 망자",
+        "members": [
+          "veil_soldier",
+          "veil_knight",
+          "veil_royal",
+          "veil_hunter"
+        ],
+        "items": {
+          "iron_scrap": 25,
+          "rusted_iron_sword_1h": 15,
+          "rusted_iron_mace": 10,
+          "rusted_iron_greatsword": 6,
+          "steel_sword_1h": 5,
+          "shield_wood_iron": 10,
+          "leather_strap": 20,
+          "hilt": 9
+        }
+      },
+      "miner": {
+        "ko": "광부 망자",
+        "members": [
+          "veil_miner",
+          "veil_blast_miner",
+          "veil_giant_miner"
+        ],
+        "items": {
+          "iron_ingot": 20,
+          "iron_scrap": 25,
+          "charcoal": 20,
+          "lamp_oil": 20,
+          "miner_lamp": 5,
+          "gem": 10
+        }
+      },
+      "church": {
+        "ko": "수도원 망자",
+        "members": [
+          "veil_monk",
+          "veil_nun",
+          "veil_priest",
+          "veil_apprentice"
+        ],
+        "items": {
+          "holy_water": 30,
+          "herb_wound": 30,
+          "herb_cure": 25,
+          "cross_necklace": 10,
+          "cloth": 5
+        }
+      },
+      "thrall": {
+        "ko": "검은 갑옷 부하",
+        "members": [
+          "thrall_black_knight",
+          "thrall_soldier",
+          "thrall_knight",
+          "thrall_priest",
+          "thrall_guard"
+        ],
+        "items": {
+          "iron_ingot": 25,
+          "steel_sword_1h": 12,
+          "steel_mace": 10,
+          "steel_greatsword": 6,
+          "shield_iron_plate": 10,
+          "mithril_shard": 7,
+          "holy_water": 15,
+          "gem": 15
+        }
+      },
+      "spirit": {
+        "ko": "망령",
+        "members": [
+          "spirit_bog",
+          "spirit_wisp",
+          "spirit_bell",
+          "spirit_crypt",
+          "spirit_tower",
+          "spirit_ruin"
+        ],
+        "items": {
+          "holy_water": 70,
+          "gem": 20,
+          "cross_necklace": 10
+        }
+      },
+      "human": {
+        "ko": "사람 적",
+        "members": [
+          "human_looter",
+          "human_river_thief",
+          "human_bandit",
+          "human_bandit_archer",
+          "human_inquisitor_guard"
+        ],
+        "items": {
+          "food_bread": 20,
+          "food_smoked_meat": 15,
+          "potion_1": 15,
+          "leather_strap": 15,
+          "rusted_iron_sword_1h": 10,
+          "steel_sword_1h": 5,
+          "steel_axe_1h": 5,
+          "shield_wood_leather": 10,
+          "acc_silver_ring": 5
+        }
+      }
+    }
   }
 }

@@ -15,7 +15,10 @@
       ],
       "price": 0,
       "value": 20,
-      "durability": 30
+      "durability": 30,
+      "size": "mid",
+      "throw_return": false,
+      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손"
     },
     {
       "id": "shield_wood_leather",
@@ -30,7 +33,10 @@
       ],
       "price": 0,
       "value": 40,
-      "durability": 45
+      "durability": 45,
+      "size": "mid",
+      "throw_return": false,
+      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손"
     },
     {
       "id": "shield_wood_iron",
@@ -43,7 +49,11 @@
         "loot"
       ],
       "price": 0,
-      "value": 80
+      "value": 80,
+      "durability": 70,
+      "size": "mid",
+      "throw_return": false,
+      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손"
     },
     {
       "id": "shield_iron_plate",
@@ -58,7 +68,11 @@
         "craft"
       ],
       "price": 150,
-      "value": 150
+      "value": 150,
+      "durability": 120,
+      "size": "mid",
+      "throw_return": false,
+      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손"
     },
     {
       "id": "shield_silver",
@@ -72,7 +86,11 @@
         "craft"
       ],
       "price": 450,
-      "value": 450
+      "value": 450,
+      "durability": 200,
+      "size": "mid",
+      "throw_return": true,
+      "throw_ko": "던지면 맞은 적의 어두운 기운에 신성력이 반발해 튕겨 나와 테오 손으로 돌아옴(맞힌 뒤 0.5초 안에 돌아옴, 빗나가면 최대 거리에서 되돌아옴)"
     },
     {
       "id": "shield_mithril",
@@ -86,7 +104,109 @@
         "craft"
       ],
       "price": 0,
-      "note_ko": "두 번째 보스 보상. 미스릴 조각으로도 만든다"
+      "note_ko": "두 번째 보스 보상. 미스릴 조각으로도 만든다",
+      "durability": 200,
+      "size": "mid",
+      "throw_return": true,
+      "throw_ko": "던지면 맞은 적의 어두운 기운에 신성력이 반발해 튕겨 나와 테오 손으로 돌아옴(맞힌 뒤 0.5초 안에 돌아옴, 빗나가면 최대 거리에서 되돌아옴)"
+    },
+    {
+      "id": "shield_tower_wood_iron",
+      "name_ko": "나무+철판 큰 방패",
+      "tier": 2,
+      "block": 0.65,
+      "weight": 9.0,
+      "holy": false,
+      "sources": [
+        "loot"
+      ],
+      "price": 0,
+      "value": 160,
+      "durability": 100,
+      "size": "long",
+      "from_chapter": 9,
+      "throw_return": false,
+      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손"
+    },
+    {
+      "id": "shield_tower_iron",
+      "name_ko": "철판 큰 방패",
+      "tier": 3,
+      "block": 0.75,
+      "weight": 10.8,
+      "holy": false,
+      "sources": [
+        "loot",
+        "shop",
+        "craft"
+      ],
+      "price": 300,
+      "value": 300,
+      "durability": 170,
+      "size": "long",
+      "from_chapter": 9,
+      "throw_return": false,
+      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손"
+    },
+    {
+      "id": "shield_tower_silver",
+      "name_ko": "은합금 큰 방패",
+      "tier": 4,
+      "block": 0.85,
+      "weight": 9.0,
+      "holy": true,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 900,
+      "value": 900,
+      "durability": 280,
+      "size": "long",
+      "from_chapter": 9,
+      "throw_return": true,
+      "throw_ko": "던지면 맞은 적의 어두운 기운에 신성력이 반발해 튕겨 나와 테오 손으로 돌아옴(맞힌 뒤 0.5초 안에 돌아옴, 빗나가면 최대 거리에서 되돌아옴)"
+    },
+    {
+      "id": "shield_tower_mithril",
+      "name_ko": "미스릴 큰 방패",
+      "tier": 5,
+      "block": 0.95,
+      "weight": 5.4,
+      "holy": true,
+      "sources": [
+        "boss",
+        "craft"
+      ],
+      "price": 0,
+      "note_ko": "두 번째 보스 보상. 미스릴 조각으로도 만든다",
+      "durability": 280,
+      "size": "long",
+      "value": 0,
+      "from_chapter": 9,
+      "throw_return": true,
+      "throw_ko": "던지면 맞은 적의 어두운 기운에 신성력이 반발해 튕겨 나와 테오 손으로 돌아옴(맞힌 뒤 0.5초 안에 돌아옴, 빗나가면 최대 거리에서 되돌아옴)"
     }
-  ]
+  ],
+  "block_rules": {
+    "note_ko": "2026-12-06 확정 (젤다식). 방패로 막으면 HP 손실 0, 대신 방패 내구도가 닳는다. 모든 방패에 내구도 (쇠 방패도). 0이 되면 부서져 막지 못한다.",
+    "shield_block_hp_loss": 0,
+    "wear": "attack / (block * 100)",
+    "wear_min": 0.2,
+    "wear_max": 5,
+    "at_zero": "broken_cannot_block",
+    "warn_at": 0.25,
+    "weapon_guard_damage_taken": 0.75,
+    "hit_star_on_block": true,
+    "weapon_block_damage_taken": 0.5,
+    "parry": {
+      "window_s": 0.2,
+      "damage_taken": 0,
+      "enemy_stagger_s": 1.0,
+      "note_ko": "맞기 직전 0.2초 안에 막으면 튕겨내기: 피해 0, 적이 1초 휘청 (무기·방패 모두)"
+    }
+  },
+  "teo_rule_ko": "2026-12-07: 방패도 무기 나무의 한 계열. 보통 방패(처음부터, 6종)와 큰 방패(9장부터, 앞에 세우면 눈 아래까지 가림, 4종). 테오는 무기 대신 방패 하나를 든다. 세라는 한손검+방패.",
+  "throw_rule_ko": "방패 던지기 (2026-12-12): 은합금·미스릴 방패만 신성력 반발로 튕겨 돌아옴. 나무·가죽·철판 방패는 맞은 자리 바닥에 떨어져 주워야 함. 떨어진 동안 테오는 맨손(주먹·발) 싸움",
+  "throw_anim_ko": "방패 던지기 동작 (2026-12-12): 테오가 아직 어려서 한 바퀴 돌며 던짐(평평하게 든 회전 8장 45ms → 앞을 볼 때 손을 놓음, 빈손 던지기 3장). 돌아온 방패는 반대로 한 바퀴 돌며 받음(회전 거꾸로 9장 45ms → 평평하게 든 대기). 그림: teo_set_shield_flat/frames/throw_spin, catch_spin. 만드는 도구: tools/art_pipeline/shield_throw_spin.py · 날아갈 때·돌아올 때 살짝 포물선(최고 14px), 떨어지는 방패는 맞고 튕겨 테오 쪽으로 약 0.7m 작은 포물선(12px)을 그리며 바닥에 떨어짐"
 }

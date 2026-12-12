@@ -73,7 +73,8 @@ bg=Image.open('/home/claude/c01_review/station_day_mock.png').convert('RGBA')
 bg=bg.resize((1920,int(bg.height*2.4)),Image.NEAREST)
 V=Image.new('RGBA',(1920,1080),(0,0,0,255)); V.alpha_composite(bg.crop((0,0,1920,1080)),(0,0))
 up=lambda im: im.resize((im.width*S,im.height*S),Image.NEAREST)
-bw,bh=533,88; tb=up(nine(B,bw,bh,MB)); bx,by=(1920-tb.width)//2,1080-tb.height-40
+bw,bh=533,88; tb=up(nine(B,bw,bh,MB)); KEYBAR=64   # 아래 키 안내 줄 자리 (2026-12-07)
+bx,by=(1920-tb.width)//2,1080-tb.height-40-KEYBAR
 pf=up(nine(P,round(P.size[0]*1.5),round(P.size[1]*1.5),MP))   # 얼굴 액자 50% 크게 (9칸으로 늘림)
 
 def face(path,box,scale):

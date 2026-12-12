@@ -1,0 +1,74 @@
+{
+ "south": {
+  "frames": 8,
+  "apex": 4,
+  "how": "원본",
+  "size": [
+   96,
+   96
+  ]
+ },
+ "south-east": {
+  "frames": 8,
+  "apex": 4,
+  "how": "원본",
+  "size": [
+   96,
+   96
+  ]
+ },
+ "east": {
+  "frames": 8,
+  "apex": 5,
+  "how": "원본",
+  "size": [
+   96,
+   96
+  ]
+ },
+ "north-east": {
+  "frames": 8,
+  "apex": 4,
+  "how": "원본",
+  "size": [
+   96,
+   96
+  ]
+ },
+ "north": {
+  "frames": 8,
+  "apex": 4,
+  "how": "원본",
+  "size": [
+   96,
+   96
+  ]
+ },
+ "north-west": {
+  "frames": 8,
+  "apex": 4,
+  "how": "반전 ← north-east",
+  "size": [
+   96,
+   96
+  ]
+ },
+ "west": {
+  "frames": 8,
+  "apex": 5,
+  "how": "반전 ← east",
+  "size": [
+   96,
+   96
+  ]
+ },
+ "south-west": {
+  "frames": 8,
+  "apex": 4,
+  "how": "반전 ← south-east",
+  "size": [
+   96,
+   96
+  ]
+ }
+}

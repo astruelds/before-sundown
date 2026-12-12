@@ -1,0 +1,36 @@
+{
+  "group_id": "2f0ed1cc-751e-4611-bafd-cd3ad8f144e5",
+  "states": [
+    {
+      "character": {
+        "id": "d07eb117-2594-4824-9bed-72f330af42b4",
+        "name": "pixel art RPG charac",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm determined face, loose beige linen tunic with a small v-neck, brown leather belt with a small brass buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots, large grey steel two-handed maul with long brown wooden haft and big heavy square iron hammer head,",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T07:21:35.716279+00:00"
+      },
+      "folder": "pixel_art_RPG_charac_2",
+      "frames": {
+        "rotations": {
+          "south": "pixel_art_RPG_charac_2/rotations/south.png",
+          "south-east": "pixel_art_RPG_charac_2/rotations/south-east.png",
+          "east": "pixel_art_RPG_charac_2/rotations/east.png",
+          "north-east": "pixel_art_RPG_charac_2/rotations/north-east.png",
+          "north": "pixel_art_RPG_charac_2/rotations/north.png",
+          "north-west": "pixel_art_RPG_charac_2/rotations/north-west.png",
+          "west": "pixel_art_RPG_charac_2/rotations/west.png",
+          "south-west": "pixel_art_RPG_charac_2/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-07T07:23:34.056435"
+}

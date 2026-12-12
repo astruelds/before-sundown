@@ -1,0 +1,63 @@
+{
+ "idle_flat": {
+  "south": "원본",
+  "south-east": "회전 그림 정지 (대기 원본 없음)",
+  "east": "원본",
+  "north-east": "회전 그림 정지 (대기 원본 없음)",
+  "north": "원본",
+  "north-west": "회전 그림 정지 (대기 원본 없음)",
+  "west": "반전 ← east",
+  "south-west": "회전 그림 정지 (대기 원본 없음)"
+ },
+ "atk1_sweep": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "atk2_back": {
+  "south": "쓸어치기 거꾸로 (원본)",
+  "south-east": "쓸어치기 거꾸로 (원본)",
+  "east": "쓸어치기 거꾸로 (원본)",
+  "north-east": "쓸어치기 거꾸로 (원본)",
+  "north": "쓸어치기 거꾸로 (원본)",
+  "north-west": "쓸어치기 거꾸로 (반전 ← north-east)",
+  "west": "쓸어치기 거꾸로 (반전 ← east)",
+  "south-west": "쓸어치기 거꾸로 (반전 ← south-east)"
+ },
+ "atk3_spin": {
+  "south": "회전 그림 시계 방향 한 바퀴: south→south-west→west→north-west→north→north-east→east→south-east→south",
+  "south-east": "회전 그림 시계 방향 한 바퀴: south-east→south→south-west→west→north-west→north→north-east→east→south-east",
+  "east": "회전 그림 시계 방향 한 바퀴: east→south-east→south→south-west→west→north-west→north→north-east→east",
+  "north-east": "회전 그림 시계 방향 한 바퀴: north-east→east→south-east→south→south-west→west→north-west→north→north-east",
+  "north": "회전 그림 시계 방향 한 바퀴: north→north-east→east→south-east→south→south-west→west→north-west→north",
+  "north-west": "회전 그림 시계 방향 한 바퀴: north-west→north→north-east→east→south-east→south→south-west→west→north-west",
+  "west": "회전 그림 시계 방향 한 바퀴: west→north-west→north→north-east→east→south-east→south→south-west→west",
+  "south-west": "회전 그림 시계 방향 한 바퀴: south-west→west→north-west→north→north-east→east→south-east→south→south-west"
+ },
+ "sk_whirl": {
+  "south": "한 바퀴 두 번 (타격 = 반 바퀴마다, 게임에서는 도는 동안 띠 360° 판정)",
+  "south-east": "한 바퀴 두 번 (타격 = 반 바퀴마다, 게임에서는 도는 동안 띠 360° 판정)",
+  "east": "한 바퀴 두 번 (타격 = 반 바퀴마다, 게임에서는 도는 동안 띠 360° 판정)",
+  "north-east": "한 바퀴 두 번 (타격 = 반 바퀴마다, 게임에서는 도는 동안 띠 360° 판정)",
+  "north": "한 바퀴 두 번 (타격 = 반 바퀴마다, 게임에서는 도는 동안 띠 360° 판정)",
+  "north-west": "한 바퀴 두 번 (타격 = 반 바퀴마다, 게임에서는 도는 동안 띠 360° 판정)",
+  "west": "한 바퀴 두 번 (타격 = 반 바퀴마다, 게임에서는 도는 동안 띠 360° 판정)",
+  "south-west": "한 바퀴 두 번 (타격 = 반 바퀴마다, 게임에서는 도는 동안 띠 360° 판정)"
+ },
+ "atk1_thrust": {
+  "south": "원본 (gif)",
+  "south-east": "원본 (gif)",
+  "east": "원본 (gif) — 정면으로 도는 마지막 3장(08~10) 건너뜀, 7장",
+  "north-east": "원본 (gif, 따로 받음)",
+  "north": "원본 (gif)",
+  "north-west": "원본 (gif)",
+  "west": "반전 ← east — 동쪽과 같이 마지막 3장 건너뜀, 7장",
+  "south-west": "반전 ← south-east"
+ },
+ "_combo_ko": "연속 공격: 1타 모서리 찍기 → 2타 되돌려 쓸기 → 3타 한 바퀴(앞을 다시 보는 마지막 순간에 앞쪽만 타격). 360° 범위는 기술 sk_whirl. 쓸어치기는 섞어 쓰는 변형 (2026-12-08)"
+}

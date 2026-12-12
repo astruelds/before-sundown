@@ -3,18 +3,18 @@
     {
       "id": "food_berry",
       "name_ko": "산딸기",
-      "energy": 5,
       "fullness": 5,
       "weight": 0.1,
       "cooked": false,
       "sources": [
         "forage"
-      ]
+      ],
+      "hp_restore": 0,
+      "energy_old_hp": 5
     },
     {
       "id": "food_apple",
       "name_ko": "사과",
-      "energy": 8,
       "fullness": 8,
       "weight": 0.2,
       "cooked": false,
@@ -22,12 +22,13 @@
         "forage",
         "shop"
       ],
-      "price": 1
+      "price": 1,
+      "hp_restore": 0,
+      "energy_old_hp": 8
     },
     {
       "id": "food_bread",
       "name_ko": "딱딱한 빵",
-      "energy": 15,
       "fullness": 20,
       "weight": 0.3,
       "cooked": true,
@@ -35,12 +36,13 @@
         "loot",
         "shop"
       ],
-      "price": 1
+      "price": 1,
+      "hp_restore": 0,
+      "energy_old_hp": 15
     },
     {
       "id": "food_cheese",
       "name_ko": "치즈",
-      "energy": 25,
       "fullness": 20,
       "weight": 0.4,
       "cooked": true,
@@ -49,12 +51,13 @@
         "grave_offering",
         "shop"
       ],
-      "price": 5
+      "price": 5,
+      "hp_restore": 0,
+      "energy_old_hp": 25
     },
     {
       "id": "food_smoked_meat",
       "name_ko": "훈제 고기",
-      "energy": 25,
       "fullness": 25,
       "weight": 0.4,
       "cooked": true,
@@ -63,35 +66,38 @@
         "grave_offering",
         "shop"
       ],
-      "price": 7
+      "price": 7,
+      "hp_restore": 0,
+      "energy_old_hp": 25
     },
     {
       "id": "food_raw_meat",
       "name_ko": "날고기",
-      "energy": 10,
       "fullness": 15,
       "weight": 0.5,
       "cooked": false,
       "sources": [
         "hunt"
       ],
-      "cook_into": "food_roast_meat"
+      "cook_into": "food_roast_meat",
+      "hp_restore": 0,
+      "energy_old_hp": 10
     },
     {
       "id": "food_roast_meat",
       "name_ko": "구운 고기",
-      "energy": 30,
       "fullness": 30,
       "weight": 0.4,
       "cooked": true,
       "sources": [
         "campfire"
-      ]
+      ],
+      "hp_restore": 0,
+      "energy_old_hp": 30
     },
     {
       "id": "food_stew",
       "name_ko": "스튜",
-      "energy": 50,
       "fullness": 45,
       "weight": 0.6,
       "cooked": true,
@@ -108,7 +114,10 @@
         "food_apple",
         "food_bread"
       ],
-      "inn_price": 8
+      "inn_price": 8,
+      "hp_restore": 0,
+      "energy_old_hp": 50
     }
-  ]
+  ],
+  "note_ko": "2026-12-08: 음식은 체력(빵 막대·공복률)만 채운다 (fullness). HP는 약·약초로만 (data/medicines.json). 배부르면(70%↑) HP가 천천히 저절로 찬다."
 }

@@ -1,0 +1,219 @@
+{
+ "blunt_mid_1": {
+  "frames": 3,
+  "radius_px": 64,
+  "arc_deg": 70,
+  "center": [
+   72,
+   72
+  ]
+ },
+ "blunt_mid_2": {
+  "frames": 3,
+  "radius_px": 61,
+  "arc_deg": 120,
+  "center": [
+   69,
+   69
+  ]
+ },
+ "blunt_mid_3": {
+  "frames": 3,
+  "radius_px": 70,
+  "arc_deg": 120,
+  "center": [
+   78,
+   78
+  ]
+ },
+ "blunt_long_1": {
+  "frames": 3,
+  "radius_px": 80,
+  "arc_deg": 90,
+  "center": [
+   88,
+   88
+  ]
+ },
+ "blunt_long_2": {
+  "frames": 3,
+  "radius_px": 76,
+  "arc_deg": 160,
+  "center": [
+   84,
+   84
+  ]
+ },
+ "blunt_long_3": {
+  "frames": 3,
+  "radius_px": 88,
+  "arc_deg": 160,
+  "center": [
+   96,
+   96
+  ]
+ },
+ "axe_mid_1": {
+  "frames": 3,
+  "radius_px": 54,
+  "arc_deg": 70,
+  "center": [
+   62,
+   62
+  ]
+ },
+ "axe_mid_2": {
+  "frames": 3,
+  "radius_px": 52,
+  "arc_deg": 120,
+  "center": [
+   60,
+   60
+  ]
+ },
+ "axe_mid_3": {
+  "frames": 3,
+  "radius_px": 60,
+  "arc_deg": 120,
+  "center": [
+   68,
+   68
+  ]
+ },
+ "axe_long_1": {
+  "frames": 3,
+  "radius_px": 70,
+  "arc_deg": 90,
+  "center": [
+   78,
+   78
+  ]
+ },
+ "axe_long_2": {
+  "frames": 3,
+  "radius_px": 67,
+  "arc_deg": 160,
+  "center": [
+   75,
+   75
+  ]
+ },
+ "axe_long_3": {
+  "frames": 3,
+  "radius_px": 77,
+  "arc_deg": 160,
+  "center": [
+   85,
+   85
+  ]
+ },
+ "sword_mid_1": {
+  "frames": 3,
+  "radius_px": 67,
+  "arc_deg": 70,
+  "center": [
+   75,
+   75
+  ]
+ },
+ "sword_mid_2": {
+  "frames": 3,
+  "radius_px": 64,
+  "arc_deg": 120,
+  "center": [
+   72,
+   72
+  ]
+ },
+ "sword_mid_3": {
+  "frames": 3,
+  "radius_px": 74,
+  "arc_deg": 120,
+  "center": [
+   82,
+   82
+  ]
+ },
+ "sword_long_1": {
+  "frames": 3,
+  "radius_px": 90,
+  "arc_deg": 90,
+  "center": [
+   98,
+   98
+  ]
+ },
+ "sword_long_2": {
+  "frames": 3,
+  "radius_px": 85,
+  "arc_deg": 160,
+  "center": [
+   93,
+   93
+  ]
+ },
+ "sword_long_3": {
+  "frames": 3,
+  "radius_px": 99,
+  "arc_deg": 160,
+  "center": [
+   107,
+   107
+  ]
+ },
+ "shield_mid_1": {
+  "frames": 3,
+  "radius_px": 42,
+  "arc_deg": 70,
+  "center": [
+   50,
+   50
+  ]
+ },
+ "shield_mid_2": {
+  "frames": 3,
+  "radius_px": 40,
+  "arc_deg": 120,
+  "center": [
+   48,
+   48
+  ]
+ },
+ "shield_long_1": {
+  "frames": 3,
+  "radius_px": 45,
+  "arc_deg": 90,
+  "center": [
+   53,
+   53
+  ]
+ },
+ "shield_long_2": {
+  "frames": 3,
+  "radius_px": 43,
+  "arc_deg": 160,
+  "center": [
+   51,
+   51
+  ]
+ },
+ "starter_mid_1": {
+  "frames": 3,
+  "radius_px": 54,
+  "arc_deg": 70,
+  "center": [
+   62,
+   62
+  ]
+ },
+ "starter_mid_2": {
+  "frames": 3,
+  "radius_px": 52,
+  "arc_deg": 120,
+  "center": [
+   60,
+   60
+  ]
+ },
+ "_alpha_ko": "초승달 공격선 진하기 30% (원본 알파 ×0.3, 사용자 2026-12-12)"
+}

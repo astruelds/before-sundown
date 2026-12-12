@@ -1,0 +1,102 @@
+{
+ "idle": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "walk": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "run": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "hurt": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "death": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "dodge_flip": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "guard_raise": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "atk1_shove": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "atk2_edge": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "원본"
+ },
+ "block": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ }
+}

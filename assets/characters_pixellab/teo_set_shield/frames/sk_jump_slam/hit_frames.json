@@ -1,0 +1,23 @@
+{
+ "note_ko": "방패 도약 내려찍기: 착지 프레임(h)을 한 장 더 넣음, 착지 충격 = impact_heavy. 남쪽은 옷이 진하게 나온 그림을 그대로 씀 (2026-12-08)",
+ "hit": {
+  "south": 6,
+  "south-east": 7,
+  "east": 6,
+  "north-east": 7,
+  "north": 6,
+  "north-west": 7,
+  "west": 6,
+  "south-west": 7
+ },
+ "report": {
+  "south": "원본 + 사용자 그림(Gemini)으로 옷 바꿈: 방패·머리는 원래 그림, 몸·옷은 사용자 그림 색",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "반전 ← north-west",
+  "north": "원본",
+  "north-west": "원본",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ }
+}

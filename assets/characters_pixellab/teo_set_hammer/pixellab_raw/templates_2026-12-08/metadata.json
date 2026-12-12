@@ -1,0 +1,364 @@
+{
+  "group_id": "2f0ed1cc-751e-4611-bafd-cd3ad8f144e5",
+  "states": [
+    {
+      "character": {
+        "id": "d07eb117-2594-4824-9bed-72f330af42b4",
+        "name": "pixel art RPG charac",
+        "prompt": "pixel art RPG character, chibi 3-head proportion, big head, clean dark 1px outline, soft shading, medieval rural fantasy, 16 year old farm boy, messy spiky dark brown hair with bangs over the eyes, big brown eyes, calm determined face, loose beige linen tunic with a small v-neck, brown leather belt with a small brass buckle, brown cloth wrist wraps, dark brown trousers, brown leather boots, large grey steel two-handed maul with long brown wooden haft and big heavy square iron hammer head,",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T07:21:35.716279+00:00"
+      },
+      "folder": "pixel_art_RPG_charac_2",
+      "frames": {
+        "rotations": {
+          "south": "pixel_art_RPG_charac_2/rotations/south.png",
+          "south-east": "pixel_art_RPG_charac_2/rotations/south-east.png",
+          "east": "pixel_art_RPG_charac_2/rotations/east.png",
+          "north-east": "pixel_art_RPG_charac_2/rotations/north-east.png",
+          "north": "pixel_art_RPG_charac_2/rotations/north.png",
+          "north-west": "pixel_art_RPG_charac_2/rotations/north-west.png",
+          "west": "pixel_art_RPG_charac_2/rotations/west.png",
+          "south-west": "pixel_art_RPG_charac_2/rotations/south-west.png"
+        },
+        "animations": {
+          "Falling_Back_Death": {
+            "east": [
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/east/frame_006.png"
+            ],
+            "south": [
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/south/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/south/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/south/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/south/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/south/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/south/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Falling_Back_Death/south/frame_006.png"
+            ]
+          },
+          "Throw_Object": {
+            "north-east": [
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north-east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north-east/frame_006.png"
+            ],
+            "east": [
+              "pixel_art_RPG_charac_2/animations/Throw_Object/east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/east/frame_006.png"
+            ],
+            "south": [
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south/frame_006.png"
+            ],
+            "south-east": [
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south-east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/south-east/frame_006.png"
+            ],
+            "north": [
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Throw_Object/north/frame_006.png"
+            ]
+          },
+          "Walking": {
+            "south": [
+              "pixel_art_RPG_charac_2/animations/Walking/south/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south/frame_007.png"
+            ],
+            "north-east": [
+              "pixel_art_RPG_charac_2/animations/Walking/north-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-east/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-east/frame_007.png"
+            ],
+            "north-west": [
+              "pixel_art_RPG_charac_2/animations/Walking/north-west/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-west/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-west/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-west/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-west/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-west/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-west/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north-west/frame_007.png"
+            ],
+            "north": [
+              "pixel_art_RPG_charac_2/animations/Walking/north/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Walking/north/frame_007.png"
+            ],
+            "east": [
+              "pixel_art_RPG_charac_2/animations/Walking/east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Walking/east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Walking/east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Walking/east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Walking/east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Walking/east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Walking/east/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Walking/east/frame_007.png"
+            ],
+            "south-east": [
+              "pixel_art_RPG_charac_2/animations/Walking/south-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south-east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south-east/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Walking/south-east/frame_007.png"
+            ]
+          },
+          "Taking_Punch": {
+            "north-east": [
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north-east/frame_005.png"
+            ],
+            "north": [
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/north/frame_005.png"
+            ],
+            "south": [
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south/frame_005.png"
+            ],
+            "south-east": [
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/south-east/frame_005.png"
+            ],
+            "east": [
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Taking_Punch/east/frame_005.png"
+            ]
+          },
+          "Front_Flip": {
+            "south-east": [
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south-east/frame_005.png"
+            ],
+            "north-east": [
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north-east/frame_005.png"
+            ],
+            "east": [
+              "pixel_art_RPG_charac_2/animations/Front_Flip/east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/east/frame_005.png"
+            ],
+            "north": [
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/north/frame_005.png"
+            ],
+            "south": [
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Front_Flip/south/frame_005.png"
+            ]
+          },
+          "Running": {
+            "east": [
+              "pixel_art_RPG_charac_2/animations/Running/east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Running/east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Running/east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Running/east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Running/east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Running/east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Running/east/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Running/east/frame_007.png"
+            ],
+            "west": [
+              "pixel_art_RPG_charac_2/animations/Running/west/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Running/west/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Running/west/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Running/west/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Running/west/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Running/west/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Running/west/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Running/west/frame_007.png"
+            ],
+            "north": [
+              "pixel_art_RPG_charac_2/animations/Running/north/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Running/north/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Running/north/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Running/north/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Running/north/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Running/north/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Running/north/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Running/north/frame_007.png"
+            ],
+            "south-east": [
+              "pixel_art_RPG_charac_2/animations/Running/south-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Running/south-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Running/south-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Running/south-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Running/south-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Running/south-east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Running/south-east/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Running/south-east/frame_007.png"
+            ],
+            "south": [
+              "pixel_art_RPG_charac_2/animations/Running/south/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Running/south/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Running/south/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Running/south/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Running/south/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Running/south/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Running/south/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Running/south/frame_007.png"
+            ],
+            "north-east": [
+              "pixel_art_RPG_charac_2/animations/Running/north-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Running/north-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Running/north-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Running/north-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Running/north-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Running/north-east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Running/north-east/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Running/north-east/frame_007.png"
+            ]
+          },
+          "Idle": {
+            "south": [
+              "pixel_art_RPG_charac_2/animations/Idle/south/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south/frame_007.png"
+            ],
+            "north-east": [
+              "pixel_art_RPG_charac_2/animations/Idle/north-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north-east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north-east/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north-east/frame_007.png"
+            ],
+            "south-east": [
+              "pixel_art_RPG_charac_2/animations/Idle/south-east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south-east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south-east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south-east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south-east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south-east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south-east/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Idle/south-east/frame_007.png"
+            ],
+            "east": [
+              "pixel_art_RPG_charac_2/animations/Idle/east/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Idle/east/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Idle/east/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Idle/east/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Idle/east/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Idle/east/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Idle/east/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Idle/east/frame_007.png"
+            ],
+            "north": [
+              "pixel_art_RPG_charac_2/animations/Idle/north/frame_000.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north/frame_001.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north/frame_002.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north/frame_003.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north/frame_004.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north/frame_005.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north/frame_006.png",
+              "pixel_art_RPG_charac_2/animations/Idle/north/frame_007.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-08T02:50:05.503680"
+}

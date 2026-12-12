@@ -1,0 +1,862 @@
+{
+  "group_id": "6a618e66-f0b9-4754-ad2d-11a8ce9f2795",
+  "states": [
+    {
+      "character": {
+        "id": "0e48918e-b7b0-4297-b5c3-d3ef4340ade7",
+        "name": "Idle",
+        "prompt": "adult male farmer in his thirties, short messy brown hair, plain linen tunic with rolled sleeves, simple rope belt, brown trousers and worn boots, sturdy build, medieval peasant village style, empty hands, holding nothing, east and west views in a perfect side profile",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-06T07:00:52.426334+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "Idle": {
+            "south": [
+              "Idle/animations/Idle/south/frame_000.png",
+              "Idle/animations/Idle/south/frame_001.png",
+              "Idle/animations/Idle/south/frame_002.png",
+              "Idle/animations/Idle/south/frame_003.png",
+              "Idle/animations/Idle/south/frame_004.png",
+              "Idle/animations/Idle/south/frame_005.png",
+              "Idle/animations/Idle/south/frame_006.png",
+              "Idle/animations/Idle/south/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/Idle/east/frame_000.png",
+              "Idle/animations/Idle/east/frame_001.png",
+              "Idle/animations/Idle/east/frame_002.png",
+              "Idle/animations/Idle/east/frame_003.png",
+              "Idle/animations/Idle/east/frame_004.png",
+              "Idle/animations/Idle/east/frame_005.png",
+              "Idle/animations/Idle/east/frame_006.png",
+              "Idle/animations/Idle/east/frame_007.png"
+            ],
+            "north": [
+              "Idle/animations/Idle/north/frame_000.png",
+              "Idle/animations/Idle/north/frame_001.png",
+              "Idle/animations/Idle/north/frame_002.png",
+              "Idle/animations/Idle/north/frame_003.png",
+              "Idle/animations/Idle/north/frame_004.png",
+              "Idle/animations/Idle/north/frame_005.png",
+              "Idle/animations/Idle/north/frame_006.png",
+              "Idle/animations/Idle/north/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/Idle/north-east/frame_000.png",
+              "Idle/animations/Idle/north-east/frame_001.png",
+              "Idle/animations/Idle/north-east/frame_002.png",
+              "Idle/animations/Idle/north-east/frame_003.png",
+              "Idle/animations/Idle/north-east/frame_004.png",
+              "Idle/animations/Idle/north-east/frame_005.png",
+              "Idle/animations/Idle/north-east/frame_006.png",
+              "Idle/animations/Idle/north-east/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Idle/south-east/frame_000.png",
+              "Idle/animations/Idle/south-east/frame_001.png",
+              "Idle/animations/Idle/south-east/frame_002.png",
+              "Idle/animations/Idle/south-east/frame_003.png",
+              "Idle/animations/Idle/south-east/frame_004.png",
+              "Idle/animations/Idle/south-east/frame_005.png",
+              "Idle/animations/Idle/south-east/frame_006.png",
+              "Idle/animations/Idle/south-east/frame_007.png"
+            ]
+          },
+          "crouching_low_covering_the_head_with_both_arms_tre": {
+            "north-east": [
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north-east/frame_000.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north-east/frame_001.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north-east/frame_002.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north-east/frame_003.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north-east/frame_004.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north-east/frame_005.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north-east/frame_006.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north-east/frame_007.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north-east/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north/frame_000.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north/frame_001.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north/frame_002.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north/frame_003.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north/frame_004.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north/frame_005.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north/frame_006.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north/frame_007.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/north/frame_008.png"
+            ],
+            "south-east": [
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south-east/frame_000.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south-east/frame_001.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south-east/frame_002.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south-east/frame_003.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south-east/frame_004.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south-east/frame_005.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south-east/frame_006.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south-east/frame_007.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south-east/frame_008.png"
+            ],
+            "south": [
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south/frame_000.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south/frame_001.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south/frame_002.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south/frame_003.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south/frame_004.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south/frame_005.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south/frame_006.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south/frame_007.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/south/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/east/frame_000.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/east/frame_001.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/east/frame_002.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/east/frame_003.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/east/frame_004.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/east/frame_005.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/east/frame_006.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/east/frame_007.png",
+              "Idle/animations/crouching_low_covering_the_head_with_both_arms_tre/east/frame_008.png"
+            ]
+          },
+          "running_in_panic_body_leaning_forward_arms_flailin": {
+            "north-east": [
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_000.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_001.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_002.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_003.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_004.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_005.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_006.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_007.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north-east/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_000.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_001.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_002.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_003.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_004.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_005.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_006.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_007.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/north/frame_008.png"
+            ],
+            "south-east": [
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_000.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_001.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_002.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_003.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_004.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_005.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_006.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_007.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south-east/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_000.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_001.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_002.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_003.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_004.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_005.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_006.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_007.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/east/frame_008.png"
+            ],
+            "south": [
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_000.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_001.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_002.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_003.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_004.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_005.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_006.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_007.png",
+              "Idle/animations/running_in_panic_body_leaning_forward_arms_flailin/south/frame_008.png"
+            ]
+          },
+          "standing_in_place_and_talking_one_hand_gesturing": {
+            "south": [
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_000.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_001.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_002.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_003.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_004.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_005.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_006.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_007.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_000.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_001.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_002.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_003.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_004.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_005.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_006.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_007.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north/frame_008.png"
+            ],
+            "south-east": [
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_000.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_001.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_002.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_003.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_004.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_005.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_006.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_007.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_000.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_001.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_002.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_003.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_004.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_005.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_006.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_007.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/north-east/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_000.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_001.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_002.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_003.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_004.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_005.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_006.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_007.png",
+              "Idle/animations/standing_in_place_and_talking_one_hand_gesturing/east/frame_008.png"
+            ]
+          },
+          "Walking": {
+            "south": [
+              "Idle/animations/Walking/south/frame_000.png",
+              "Idle/animations/Walking/south/frame_001.png",
+              "Idle/animations/Walking/south/frame_002.png",
+              "Idle/animations/Walking/south/frame_003.png",
+              "Idle/animations/Walking/south/frame_004.png",
+              "Idle/animations/Walking/south/frame_005.png",
+              "Idle/animations/Walking/south/frame_006.png",
+              "Idle/animations/Walking/south/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Walking/south-east/frame_000.png",
+              "Idle/animations/Walking/south-east/frame_001.png",
+              "Idle/animations/Walking/south-east/frame_002.png",
+              "Idle/animations/Walking/south-east/frame_003.png",
+              "Idle/animations/Walking/south-east/frame_004.png",
+              "Idle/animations/Walking/south-east/frame_005.png",
+              "Idle/animations/Walking/south-east/frame_006.png",
+              "Idle/animations/Walking/south-east/frame_007.png"
+            ],
+            "north": [
+              "Idle/animations/Walking/north/frame_000.png",
+              "Idle/animations/Walking/north/frame_001.png",
+              "Idle/animations/Walking/north/frame_002.png",
+              "Idle/animations/Walking/north/frame_003.png",
+              "Idle/animations/Walking/north/frame_004.png",
+              "Idle/animations/Walking/north/frame_005.png",
+              "Idle/animations/Walking/north/frame_006.png",
+              "Idle/animations/Walking/north/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/Walking/north-east/frame_000.png",
+              "Idle/animations/Walking/north-east/frame_001.png",
+              "Idle/animations/Walking/north-east/frame_002.png",
+              "Idle/animations/Walking/north-east/frame_003.png",
+              "Idle/animations/Walking/north-east/frame_004.png",
+              "Idle/animations/Walking/north-east/frame_005.png",
+              "Idle/animations/Walking/north-east/frame_006.png",
+              "Idle/animations/Walking/north-east/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/Walking/east/frame_000.png",
+              "Idle/animations/Walking/east/frame_001.png",
+              "Idle/animations/Walking/east/frame_002.png",
+              "Idle/animations/Walking/east/frame_003.png",
+              "Idle/animations/Walking/east/frame_004.png",
+              "Idle/animations/Walking/east/frame_005.png",
+              "Idle/animations/Walking/east/frame_006.png",
+              "Idle/animations/Walking/east/frame_007.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "41eca5af-6f12-4350-9cc0-3dda3ffc7d93",
+        "name": "young village man, s",
+        "prompt": "young village man, short messy brown hair, tanned skin, loose beige linen tunic with a laced v-neck and short rolled sleeves, dark leather bracer on the right forearm, braided rope belt with a hanging end, dark trousers and tall brown leather boots, sturdy build, medieval peasant village style, thick knobby wooden club held in the right hand, east and west views in a perfect side profile",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T04:27:32.504798+00:00"
+      },
+      "folder": "young_village_man_s",
+      "frames": {
+        "rotations": {
+          "south": "young_village_man_s/rotations/south.png",
+          "south-east": "young_village_man_s/rotations/south-east.png",
+          "east": "young_village_man_s/rotations/east.png",
+          "north-east": "young_village_man_s/rotations/north-east.png",
+          "north": "young_village_man_s/rotations/north.png",
+          "north-west": "young_village_man_s/rotations/north-west.png",
+          "west": "young_village_man_s/rotations/west.png",
+          "south-west": "young_village_man_s/rotations/south-west.png"
+        },
+        "animations": {
+          "idle_breathing": {
+            "north-west": [
+              "young_village_man_s/animations/idle_breathing/north-west/frame_000.png",
+              "young_village_man_s/animations/idle_breathing/north-west/frame_001.png",
+              "young_village_man_s/animations/idle_breathing/north-west/frame_002.png",
+              "young_village_man_s/animations/idle_breathing/north-west/frame_003.png",
+              "young_village_man_s/animations/idle_breathing/north-west/frame_004.png",
+              "young_village_man_s/animations/idle_breathing/north-west/frame_005.png",
+              "young_village_man_s/animations/idle_breathing/north-west/frame_006.png",
+              "young_village_man_s/animations/idle_breathing/north-west/frame_007.png"
+            ],
+            "south-west": [
+              "young_village_man_s/animations/idle_breathing/south-west/frame_000.png",
+              "young_village_man_s/animations/idle_breathing/south-west/frame_001.png",
+              "young_village_man_s/animations/idle_breathing/south-west/frame_002.png",
+              "young_village_man_s/animations/idle_breathing/south-west/frame_003.png",
+              "young_village_man_s/animations/idle_breathing/south-west/frame_004.png",
+              "young_village_man_s/animations/idle_breathing/south-west/frame_005.png",
+              "young_village_man_s/animations/idle_breathing/south-west/frame_006.png",
+              "young_village_man_s/animations/idle_breathing/south-west/frame_007.png"
+            ],
+            "east": [
+              "young_village_man_s/animations/idle_breathing/east/frame_000.png",
+              "young_village_man_s/animations/idle_breathing/east/frame_001.png",
+              "young_village_man_s/animations/idle_breathing/east/frame_002.png",
+              "young_village_man_s/animations/idle_breathing/east/frame_003.png",
+              "young_village_man_s/animations/idle_breathing/east/frame_004.png",
+              "young_village_man_s/animations/idle_breathing/east/frame_005.png",
+              "young_village_man_s/animations/idle_breathing/east/frame_006.png",
+              "young_village_man_s/animations/idle_breathing/east/frame_007.png"
+            ],
+            "north": [
+              "young_village_man_s/animations/idle_breathing/north/frame_000.png",
+              "young_village_man_s/animations/idle_breathing/north/frame_001.png",
+              "young_village_man_s/animations/idle_breathing/north/frame_002.png",
+              "young_village_man_s/animations/idle_breathing/north/frame_003.png",
+              "young_village_man_s/animations/idle_breathing/north/frame_004.png",
+              "young_village_man_s/animations/idle_breathing/north/frame_005.png",
+              "young_village_man_s/animations/idle_breathing/north/frame_006.png",
+              "young_village_man_s/animations/idle_breathing/north/frame_007.png"
+            ],
+            "south": [
+              "young_village_man_s/animations/idle_breathing/south/frame_000.png",
+              "young_village_man_s/animations/idle_breathing/south/frame_001.png",
+              "young_village_man_s/animations/idle_breathing/south/frame_002.png",
+              "young_village_man_s/animations/idle_breathing/south/frame_003.png",
+              "young_village_man_s/animations/idle_breathing/south/frame_004.png",
+              "young_village_man_s/animations/idle_breathing/south/frame_005.png",
+              "young_village_man_s/animations/idle_breathing/south/frame_006.png",
+              "young_village_man_s/animations/idle_breathing/south/frame_007.png"
+            ]
+          },
+          "Falling_Back_Death": {
+            "south-west": [
+              "young_village_man_s/animations/Falling_Back_Death/south-west/frame_000.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-west/frame_001.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-west/frame_002.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-west/frame_003.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-west/frame_004.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-west/frame_005.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-west/frame_006.png"
+            ],
+            "north-west": [
+              "young_village_man_s/animations/Falling_Back_Death/north-west/frame_000.png",
+              "young_village_man_s/animations/Falling_Back_Death/north-west/frame_001.png",
+              "young_village_man_s/animations/Falling_Back_Death/north-west/frame_002.png",
+              "young_village_man_s/animations/Falling_Back_Death/north-west/frame_003.png",
+              "young_village_man_s/animations/Falling_Back_Death/north-west/frame_004.png",
+              "young_village_man_s/animations/Falling_Back_Death/north-west/frame_005.png",
+              "young_village_man_s/animations/Falling_Back_Death/north-west/frame_006.png"
+            ],
+            "east": [
+              "young_village_man_s/animations/Falling_Back_Death/east/frame_000.png",
+              "young_village_man_s/animations/Falling_Back_Death/east/frame_001.png",
+              "young_village_man_s/animations/Falling_Back_Death/east/frame_002.png",
+              "young_village_man_s/animations/Falling_Back_Death/east/frame_003.png",
+              "young_village_man_s/animations/Falling_Back_Death/east/frame_004.png",
+              "young_village_man_s/animations/Falling_Back_Death/east/frame_005.png",
+              "young_village_man_s/animations/Falling_Back_Death/east/frame_006.png"
+            ],
+            "north": [
+              "young_village_man_s/animations/Falling_Back_Death/north/frame_000.png",
+              "young_village_man_s/animations/Falling_Back_Death/north/frame_001.png",
+              "young_village_man_s/animations/Falling_Back_Death/north/frame_002.png",
+              "young_village_man_s/animations/Falling_Back_Death/north/frame_003.png",
+              "young_village_man_s/animations/Falling_Back_Death/north/frame_004.png",
+              "young_village_man_s/animations/Falling_Back_Death/north/frame_005.png",
+              "young_village_man_s/animations/Falling_Back_Death/north/frame_006.png"
+            ],
+            "south": [
+              "young_village_man_s/animations/Falling_Back_Death/south/frame_000.png",
+              "young_village_man_s/animations/Falling_Back_Death/south/frame_001.png",
+              "young_village_man_s/animations/Falling_Back_Death/south/frame_002.png",
+              "young_village_man_s/animations/Falling_Back_Death/south/frame_003.png",
+              "young_village_man_s/animations/Falling_Back_Death/south/frame_004.png",
+              "young_village_man_s/animations/Falling_Back_Death/south/frame_005.png",
+              "young_village_man_s/animations/Falling_Back_Death/south/frame_006.png"
+            ],
+            "south-east": [
+              "young_village_man_s/animations/Falling_Back_Death/south-east/frame_000.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-east/frame_001.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-east/frame_002.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-east/frame_003.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-east/frame_004.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-east/frame_005.png",
+              "young_village_man_s/animations/Falling_Back_Death/south-east/frame_006.png"
+            ]
+          },
+          "Crouching": {
+            "south-west": [
+              "young_village_man_s/animations/Crouching/south-west/frame_000.png",
+              "young_village_man_s/animations/Crouching/south-west/frame_001.png",
+              "young_village_man_s/animations/Crouching/south-west/frame_002.png",
+              "young_village_man_s/animations/Crouching/south-west/frame_003.png",
+              "young_village_man_s/animations/Crouching/south-west/frame_004.png"
+            ],
+            "east": [
+              "young_village_man_s/animations/Crouching/east/frame_000.png",
+              "young_village_man_s/animations/Crouching/east/frame_001.png",
+              "young_village_man_s/animations/Crouching/east/frame_002.png",
+              "young_village_man_s/animations/Crouching/east/frame_003.png",
+              "young_village_man_s/animations/Crouching/east/frame_004.png"
+            ],
+            "north": [
+              "young_village_man_s/animations/Crouching/north/frame_000.png",
+              "young_village_man_s/animations/Crouching/north/frame_001.png",
+              "young_village_man_s/animations/Crouching/north/frame_002.png",
+              "young_village_man_s/animations/Crouching/north/frame_003.png",
+              "young_village_man_s/animations/Crouching/north/frame_004.png"
+            ],
+            "north-west": [
+              "young_village_man_s/animations/Crouching/north-west/frame_000.png",
+              "young_village_man_s/animations/Crouching/north-west/frame_001.png",
+              "young_village_man_s/animations/Crouching/north-west/frame_002.png",
+              "young_village_man_s/animations/Crouching/north-west/frame_003.png",
+              "young_village_man_s/animations/Crouching/north-west/frame_004.png"
+            ],
+            "south": [
+              "young_village_man_s/animations/Crouching/south/frame_000.png",
+              "young_village_man_s/animations/Crouching/south/frame_001.png",
+              "young_village_man_s/animations/Crouching/south/frame_002.png",
+              "young_village_man_s/animations/Crouching/south/frame_003.png",
+              "young_village_man_s/animations/Crouching/south/frame_004.png"
+            ]
+          },
+          "walking": {
+            "north-west": [
+              "young_village_man_s/animations/walking/north-west/frame_000.png",
+              "young_village_man_s/animations/walking/north-west/frame_001.png",
+              "young_village_man_s/animations/walking/north-west/frame_002.png",
+              "young_village_man_s/animations/walking/north-west/frame_003.png",
+              "young_village_man_s/animations/walking/north-west/frame_004.png",
+              "young_village_man_s/animations/walking/north-west/frame_005.png",
+              "young_village_man_s/animations/walking/north-west/frame_006.png",
+              "young_village_man_s/animations/walking/north-west/frame_007.png"
+            ],
+            "south-west": [
+              "young_village_man_s/animations/walking/south-west/frame_000.png",
+              "young_village_man_s/animations/walking/south-west/frame_001.png",
+              "young_village_man_s/animations/walking/south-west/frame_002.png",
+              "young_village_man_s/animations/walking/south-west/frame_003.png",
+              "young_village_man_s/animations/walking/south-west/frame_004.png",
+              "young_village_man_s/animations/walking/south-west/frame_005.png",
+              "young_village_man_s/animations/walking/south-west/frame_006.png",
+              "young_village_man_s/animations/walking/south-west/frame_007.png"
+            ],
+            "south-east": [
+              "young_village_man_s/animations/walking/south-east/frame_000.png",
+              "young_village_man_s/animations/walking/south-east/frame_001.png",
+              "young_village_man_s/animations/walking/south-east/frame_002.png",
+              "young_village_man_s/animations/walking/south-east/frame_003.png",
+              "young_village_man_s/animations/walking/south-east/frame_004.png",
+              "young_village_man_s/animations/walking/south-east/frame_005.png",
+              "young_village_man_s/animations/walking/south-east/frame_006.png",
+              "young_village_man_s/animations/walking/south-east/frame_007.png"
+            ],
+            "south": [
+              "young_village_man_s/animations/walking/south/frame_000.png",
+              "young_village_man_s/animations/walking/south/frame_001.png",
+              "young_village_man_s/animations/walking/south/frame_002.png",
+              "young_village_man_s/animations/walking/south/frame_003.png",
+              "young_village_man_s/animations/walking/south/frame_004.png",
+              "young_village_man_s/animations/walking/south/frame_005.png",
+              "young_village_man_s/animations/walking/south/frame_006.png",
+              "young_village_man_s/animations/walking/south/frame_007.png"
+            ],
+            "east": [
+              "young_village_man_s/animations/walking/east/frame_000.png",
+              "young_village_man_s/animations/walking/east/frame_001.png",
+              "young_village_man_s/animations/walking/east/frame_002.png",
+              "young_village_man_s/animations/walking/east/frame_003.png",
+              "young_village_man_s/animations/walking/east/frame_004.png",
+              "young_village_man_s/animations/walking/east/frame_005.png",
+              "young_village_man_s/animations/walking/east/frame_006.png",
+              "young_village_man_s/animations/walking/east/frame_007.png"
+            ],
+            "north": [
+              "young_village_man_s/animations/walking/north/frame_000.png",
+              "young_village_man_s/animations/walking/north/frame_001.png",
+              "young_village_man_s/animations/walking/north/frame_002.png",
+              "young_village_man_s/animations/walking/north/frame_003.png",
+              "young_village_man_s/animations/walking/north/frame_004.png",
+              "young_village_man_s/animations/walking/north/frame_005.png",
+              "young_village_man_s/animations/walking/north/frame_006.png",
+              "young_village_man_s/animations/walking/north/frame_007.png"
+            ]
+          },
+          "swinging_the_right_arm_down_hard_in_front_striking": {
+            "east": [
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/east/frame_000.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/east/frame_001.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/east/frame_002.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/east/frame_003.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/east/frame_004.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/east/frame_005.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/east/frame_006.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/east/frame_007.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/east/frame_008.png"
+            ],
+            "north": [
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_000.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_001.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_002.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_003.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_004.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_005.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_006.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_007.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_008.png"
+            ],
+            "north-west": [
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_000.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_001.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_002.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_003.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_004.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_005.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_006.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_007.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_008.png"
+            ],
+            "south": [
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_000.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_001.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_002.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_003.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_004.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_005.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_006.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_007.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_008.png"
+            ],
+            "south-west": [
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_000.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_001.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_002.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_003.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_004.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_005.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_006.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_007.png",
+              "young_village_man_s/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_008.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "c1cae4a5-f162-4cf5-ada0-0262d16a2392",
+        "name": "young village farmer",
+        "prompt": "young male village farmer, messy dark brown hair, tanned skin, light stubble, loose off-white linen tunic with short rolled sleeves, braided golden rope belt, dark brown trousers, brown leather boots, sturdy build, medieval peasant village style, small curved iron harvest sickle with a short wooden handle in the right hand, empty left hand, east and west views in a perfect side profile",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-07T04:28:40.822327+00:00"
+      },
+      "folder": "young_village_farmer",
+      "frames": {
+        "rotations": {
+          "south": "young_village_farmer/rotations/south.png",
+          "south-east": "young_village_farmer/rotations/south-east.png",
+          "east": "young_village_farmer/rotations/east.png",
+          "north-east": "young_village_farmer/rotations/north-east.png",
+          "north": "young_village_farmer/rotations/north.png",
+          "north-west": "young_village_farmer/rotations/north-west.png",
+          "west": "young_village_farmer/rotations/west.png",
+          "south-west": "young_village_farmer/rotations/south-west.png"
+        },
+        "animations": {
+          "swinging_the_right_arm_down_hard_in_front_striking": {
+            "south-west": [
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-west/frame_008.png"
+            ],
+            "south": [
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south/frame_008.png"
+            ],
+            "north-west": [
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-west/frame_008.png"
+            ],
+            "north": [
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north/frame_008.png"
+            ],
+            "south-east": [
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-east/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-east/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-east/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-east/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-east/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-east/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-east/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-east/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-east/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-east/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-east/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-east/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-east/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-east/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-east/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-east/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_down_hard_in_front_striking/north-east/frame_008.png"
+            ]
+          },
+          "swinging_the_right_arm_across_in_front_striking": {
+            "east": [
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/east/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/east/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/east/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/east/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/east/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/east/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/east/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/east/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/east/frame_008.png"
+            ],
+            "south": [
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south/frame_008.png"
+            ],
+            "north-west": [
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-west/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-west/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-west/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-west/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-west/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-west/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-west/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-west/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-west/frame_008.png"
+            ],
+            "north": [
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north/frame_008.png"
+            ],
+            "south-west": [
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-west/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-west/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-west/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-west/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-west/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-west/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-west/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-west/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-west/frame_008.png"
+            ],
+            "south-east": [
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-east/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-east/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-east/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-east/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-east/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-east/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-east/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-east/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-east/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-east/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-east/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-east/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-east/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-east/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-east/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-east/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_across_in_front_striking/north-east/frame_008.png"
+            ]
+          },
+          "swinging_the_right_arm_low_from_side_to_side_harve": {
+            "south-east": [
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-east/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-east/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-east/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-east/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-east/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-east/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-east/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-east/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-east/frame_008.png"
+            ],
+            "west": [
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/west/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/west/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/west/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/west/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/west/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/west/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/west/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/west/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/west/frame_008.png"
+            ],
+            "north-east": [
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-east/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-east/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-east/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-east/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-east/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-east/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-east/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-east/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-east/frame_008.png"
+            ],
+            "north": [
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north/frame_008.png"
+            ],
+            "south-west": [
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-west/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-west/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-west/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-west/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-west/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-west/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-west/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-west/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south-west/frame_008.png"
+            ],
+            "south": [
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/south/frame_008.png"
+            ],
+            "north-west": [
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-west/frame_000.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-west/frame_001.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-west/frame_002.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-west/frame_003.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-west/frame_004.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-west/frame_005.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-west/frame_006.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-west/frame_007.png",
+              "young_village_farmer/animations/swinging_the_right_arm_low_from_side_to_side_harve/north-west/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-12T04:44:36.261623"
+}

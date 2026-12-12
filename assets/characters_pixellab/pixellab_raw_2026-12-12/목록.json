@@ -1,0 +1,612 @@
+{
+ "검은_기사": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "1방향×8",
+    "Walking": "1방향×8"
+   }
+  },
+  "character_in_a_comba": {
+   "rot": 8,
+   "anims": {}
+  },
+  "knight_in_silver_hel": {
+   "rot": 8,
+   "anims": {
+    "character_raising_sword_high_above_head_with_right": "1방향×9"
+   }
+  },
+  "knight_in_silver_hel_2": {
+   "rot": 8,
+   "anims": {}
+  }
+ },
+ "경비병": {
+  "Idle": {
+   "rot": 8,
+   "anims": {}
+  }
+ },
+ "경비병2": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Walking": "5방향×8",
+    "character_bringing_a_long_spear_from_right_side_to": "5방향×9"
+   }
+  },
+  "character_standing_i": {
+   "rot": 8,
+   "anims": {
+    "attack_animation_character_holding_a_long_spear_wi": "5방향×9",
+    "idle_breathing": "5방향×8"
+   }
+  }
+ },
+ "떠돌이_상인": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Walking": "5방향×8"
+   }
+  },
+  "character_holding_ri": {
+   "rot": 8,
+   "anims": {
+    "character_extending_right_arm_forward_parallel_to": "5방향×9"
+   }
+  },
+  "sitting_on_the_groun": {
+   "rot": 8,
+   "anims": {
+    "idle_breathing": "5방향×8"
+   }
+  }
+ },
+ "마을_할머니": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8"
+   }
+  },
+  "haracter_reaching_ri": {
+   "rot": 8,
+   "anims": {
+    "nimation_character_extending_right_arm_forward_wit": "5방향×9"
+   }
+  },
+  "old_woman_with_a_cur": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Walking": "3방향×8",
+    "animation_character_extending_right_arm_forward_wi": "1방향×9",
+    "elderly_grandmother_straightening_her_back_from_a": "5방향×9",
+    "running_in_panic_body_leaning_forward_arms_flailin": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  }
+ },
+ "마을_할아버지": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Walking": "5방향×8",
+    "crouching_low_covering_the_head_with_both_arms_tre": "5방향×9",
+    "running_in_panic_body_leaning_forward_arms_flailin": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  },
+  "animation_character": {
+   "rot": 8,
+   "anims": {
+    "animation_character_reaching_both_clenched_hands_h": "5방향×9"
+   }
+  }
+ },
+ "마을남자1": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Walking": "5방향×8",
+    "crouching_low_covering_the_head_with_both_arms_tre": "5방향×9",
+    "running_in_panic_body_leaning_forward_arms_flailin": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  },
+  "young_village_farmer": {
+   "rot": 8,
+   "anims": {
+    "swinging_the_right_arm_across_in_front_striking": "7방향×9",
+    "swinging_the_right_arm_down_hard_in_front_striking": "6방향×9",
+    "swinging_the_right_arm_low_from_side_to_side_harve": "7방향×9"
+   }
+  },
+  "young_village_man_s": {
+   "rot": 8,
+   "anims": {
+    "Crouching": "5방향×5",
+    "Falling_Back_Death": "6방향×7",
+    "idle_breathing": "5방향×8",
+    "swinging_the_right_arm_down_hard_in_front_striking": "5방향×9",
+    "walking": "6방향×8"
+   }
+  }
+ },
+ "마을남자2": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Running": "5방향×8",
+    "Walking": "5방향×8",
+    "crouching_low_covering_the_head_with_both_arms_tre": "5방향×9",
+    "knocking_forward_repeatedly_with_one_fist": "5방향×9",
+    "running_in_panic_body_leaning_forward_arms_flailin": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  }
+ },
+ "마을아이1": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Running": "5방향×8",
+    "Walking": "5방향×8",
+    "running_in_panic_body_leaning_forward_arms_flailin": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  },
+  "character_raising_bo": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8"
+   }
+  },
+  "crouching_low_cover": {
+   "rot": 8,
+   "anims": {
+    "idle_breathing": "5방향×8"
+   }
+  }
+ },
+ "마을아이2": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Running": "5방향×8",
+    "Walking": "5방향×8",
+    "crouching_low_covering_the_head_with_both_arms_tre": "5방향×9",
+    "running_in_panic_body_leaning_forward_arms_flailin": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  }
+ },
+ "마을여자1": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Running": "5방향×8",
+    "Walking": "5방향×8",
+    "crouching_low_covering_the_head_with_both_arms_tre": "5방향×9",
+    "running_in_panic_body_leaning_forward_arms_flailin": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9",
+    "waving_the_arm_toward_the_body_calling_someone": "5방향×9"
+   }
+  },
+  "character_holding_ri": {
+   "rot": 8,
+   "anims": {
+    "animation_character_holding_right_arm_straight_out": "5방향×9"
+   }
+  },
+  "character_raising_ri": {
+   "rot": 8,
+   "anims": {
+    "waving_animation_character_raising_right_arm_high": "5방향×9"
+   }
+  }
+ },
+ "망자하몬": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Crouching": "5방향×5",
+    "Falling_Back_Death": "5방향×7",
+    "Idle": "5방향×8",
+    "Walking": "5방향×8",
+    "glowing_bright_red_eyes_in_every_frame_already_rai": "5방향×9"
+   }
+  },
+  "eyes_glow_bright_red": {
+   "rot": 8,
+   "anims": {
+    "animation": "6방향×9",
+    "eyes_glow_bright_red_raises_the_staff_in_the_right": "5방향×9"
+   }
+  },
+  "same_character_remo": {
+   "rot": 8,
+   "anims": {
+    "Picking_Up": "5방향×5"
+   }
+  },
+  "the_same_elderly_vil": {
+   "rot": 8,
+   "anims": {
+    "eyes_glow_bright_red_raises_the_left_arm_holding_t": "6방향×9"
+   }
+  }
+ },
+ "무기든_테오": {
+  "Idle": {
+   "rot": 8,
+   "anims": {}
+  },
+  "hammer_held_in_front": {
+   "rot": 8,
+   "anims": {
+    "Flying_Kick": "5방향×6"
+   }
+  },
+  "holding_a_long": {
+   "rot": 8,
+   "anims": {
+    "Idle": "1방향×8"
+   }
+  },
+  "holding_a_round": {
+   "rot": 8,
+   "anims": {
+    "Falling_Back_Death": "5방향×7",
+    "Flying_Kick": "5방향×6",
+    "Front_Flip": "5방향×6",
+    "Idle": "5방향×8",
+    "Jumping": "5방향×8",
+    "Running": "5방향×8",
+    "Running_Jump": "5방향×8",
+    "Taking_Punch": "5방향×6",
+    "Two-Footed_Jump": "1방향×7",
+    "Walking": "5방향×8",
+    "holding_both_arms_in_front_of_the_chest_crouching": "5방향×9",
+    "jumping_up_high_with_both_arms_raised_above_the_he": "5방향×9",
+    "jumping_up_high_with_both_arms_raised_then_driving": "2방향×9",
+    "raising_both_arms_to_lift_the_shield_up_to_the_chi": "5방향×9",
+    "shoving_both_arms_forward_hard_pushing_the_shield": "5방향×9",
+    "swinging_both_arms_across_in_front_from_right_to_l": "6방향×9"
+   }
+  },
+  "holding_a_thick_knob": {
+   "rot": 8,
+   "anims": {}
+  },
+  "holding_the_shield_f": {
+   "rot": 8,
+   "anims": {
+    "idle_breathing": "3방향×8",
+    "swinging_both_arms_in_a_wide_flat_arc_from_right_t": "5방향×9",
+    "thrusting_both_arms_straight_forward_hard_to_push": "6방향×9"
+   }
+  },
+  "large_grey_steel_gre": {
+   "rot": 8,
+   "anims": {
+    "Falling_Back_Death": "5방향×7",
+    "Flying_Kick": "5방향×6",
+    "Front_Flip": "5방향×6",
+    "Getting_Up": "5방향×5",
+    "Idle": "5방향×8",
+    "Jumping": "5방향×8",
+    "Leg_Sweep": "5방향×7",
+    "Running": "5방향×8",
+    "Swoop_Kick": "6방향×8",
+    "Walking": "5방향×8",
+    "getting_hit_in_the_chest_jerking_back_and_stumblin": "5방향×9",
+    "holding_the_sword_level_with_the_ground_tip_pointi": "7방향×9",
+    "raising_both_arms_high_above_the_head_then_swingin": "5방향×9",
+    "raising_both_arms_to_hold_the_sword_upright_in_fro": "5방향×9",
+    "shoulders_jerking_then_quickly_returning_to_a_read": "5방향×9",
+    "stepping_forward_with_the_front_knee_bent_and_thru": "8방향×9",
+    "swinging_both_arms_across_in_front_from_right_to_l": "5방향×9"
+   }
+  },
+  "long_rough_wooden_pl": {
+   "rot": 8,
+   "anims": {}
+  },
+  "pixel_art_RPG_charac": {
+   "rot": 8,
+   "anims": {
+    "Falling_Back_Death": "5방향×7",
+    "Flying_Kick": "5방향×6",
+    "Front_Flip": "5방향×6",
+    "Idle": "5방향×8",
+    "Running": "6방향×8",
+    "Taking_Punch": "5방향×6",
+    "Throw_Object": "5방향×7",
+    "Walking": "6방향×8"
+   }
+  },
+  "pixel_art_RPG_charac_2": {
+   "rot": 8,
+   "anims": {
+    "Falling_Back_Death": "5방향×7",
+    "Flying_Kick": "5방향×6",
+    "Front_Flip": "5방향×6",
+    "Idle": "5방향×8",
+    "Running": "5방향×8",
+    "Taking_Punch": "5방향×6",
+    "Throw_Object": "5방향×7",
+    "Walking": "5방향×8",
+    "dashing_forward_fast_with_the_body_low_then_slashi": "6방향×9",
+    "holding_both_arms_out_in_front_of_the_chest_grippi": "5방향×9",
+    "jumping_up_high_with_both_arms_raised_above_the_he": "6방향×9",
+    "raising_both_arms_high_above_the_head_and_holding": "5방향×9",
+    "raising_both_arms_high_above_the_head_then_swingin": "6방향×9",
+    "spinning_around_once_with_both_arms_swinging_the_w": "5방향×9",
+    "swinging_both_arms_across_in_front_from_right_to_l": "5방향×9"
+   }
+  },
+  "pixel_art_RPG_charac_3": {
+   "rot": 8,
+   "anims": {}
+  },
+  "short_thin_wooden_st": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Running": "5방향×8",
+    "Swoop_Kick": "5방향×8",
+    "Walking": "5방향×8"
+   }
+  }
+ },
+ "사제신부": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Walking": "5방향×8",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  },
+  "character_extending": {
+   "rot": 8,
+   "anims": {
+    "nimation_character_extending_right_arm_forward_wit": "5방향×9"
+   }
+  },
+  "character_giving_a_b": {
+   "rot": 8,
+   "anims": {
+    "Idle": "3방향×8"
+   }
+  },
+  "character_kneeling_o": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8"
+   }
+  },
+  "standing_character_p": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8"
+   }
+  }
+ },
+ "상점주인": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "1방향×8",
+    "Walking": "1방향×8",
+    "standing_in_place_and_talking_one_hand_gesturing": "1방향×9"
+   }
+  },
+  "character_extending": {
+   "rot": 8,
+   "anims": {
+    "character_extending_right_arm_forward_with_an_empt": "5방향×9"
+   }
+  },
+  "hammeting_downward_r": {
+   "rot": 8,
+   "anims": {
+    "character_holding_a_hammer_in_right_hand_hammering": "5방향×9"
+   }
+  },
+  "rubbing_both_hands_t": {
+   "rot": 8,
+   "anims": {
+    "character_extending_right_arm_forward_with_an_empt": "5방향×9",
+    "rubbing_both_hands_together_in_front_of_the_chest": "5방향×9"
+   }
+  }
+ },
+ "여관주인": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Walking": "5방향×8",
+    "bowing_animation_character_bending_upper_body_and": "5방향×9",
+    "character_extending_right_arm_forward_with_an_empt": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  },
+  "character_extending": {
+   "rot": 8,
+   "anims": {
+    "character_extending_right_arm_forward_with_an_empt": "5방향×9"
+   }
+  }
+ },
+ "역참지기": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  },
+  "character_extending": {
+   "rot": 8,
+   "anims": {
+    "character_holding_right_arm_out_forward_with_open": "5방향×9"
+   }
+  },
+  "character_raising_ri": {
+   "rot": 8,
+   "anims": {
+    "character_holding_right_arm_out_and_pointing_forwa": "5방향×9"
+   }
+  }
+ },
+ "일반기사": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Falling_Back_Death": "5방향×7",
+    "Idle": "5방향×8",
+    "Running": "5방향×8",
+    "Taking_Punch": "5방향×6",
+    "Walking": "5방향×8",
+    "knight_planting_sword_vertically_into_the_ground_w": "8방향×13"
+   }
+  },
+  "knight_in_silver_hel": {
+   "rot": 8,
+   "anims": {
+    "Idle": "8방향×8",
+    "Walking": "7방향×8",
+    "running": "8방향×8"
+   }
+  },
+  "knight_in_silver_hel_2": {
+   "rot": 8,
+   "anims": {
+    "sword_attack_animation_knight_in_silver_helmet_and": "8방향×9"
+   }
+  }
+ },
+ "젊은_여자": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Running": "5방향×8",
+    "Walking": "5방향×8",
+    "crouching_low_covering_the_head_with_both_arms_tre": "5방향×9",
+    "running_in_panic_body_leaning_forward_arms_flailin": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  },
+  "character_crying_co": {
+   "rot": 8,
+   "anims": {
+    "crying_animation_character_holding_both_hands_over": "5방향×9"
+   }
+  }
+ },
+ "젊은여자2": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Running": "5방향×8",
+    "Walking": "5방향×8",
+    "crouching_low_covering_the_head_with_both_arms_tre": "5방향×9",
+    "running_in_panic_body_leaning_forward_arms_flailin": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  },
+  "character_kneeling_o": {
+   "rot": 8,
+   "anims": {
+    "idle_breathing": "5방향×8"
+   }
+  }
+ },
+ "중년남자": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Running": "5방향×8",
+    "Walking": "5방향×8",
+    "crouching_low_covering_the_head_with_both_arms_tre": "5방향×9",
+    "running_in_panic_body_leaning_forward_arms_flailin": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9",
+    "walking_with_both_arms_raised_to_the_shoulder_carr": "5방향×9"
+   }
+  },
+  "character_holding_a": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "walking": "5방향×8"
+   }
+  },
+  "character_lifting_an": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "walking": "5방향×8"
+   }
+  }
+ },
+ "중년여자": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "Walking": "5방향×8",
+    "crouching_low_covering_the_head_with_both_arms_tre": "5방향×9",
+    "running_in_panic_body_leaning_forward_arms_flailin": "5방향×9",
+    "standing_in_place_and_talking_one_hand_gesturing": "5방향×9"
+   }
+  },
+  "animation_character": {
+   "rot": 8,
+   "anims": {
+    "character_extending_right_arm_forward_parallel_to": "5방향×9"
+   }
+  }
+ },
+ "해의_기사": {
+  "Idle": {
+   "rot": 8,
+   "anims": {
+    "Falling_Back_Death": "5방향×7",
+    "Idle": "5방향×8",
+    "Running": "5방향×8",
+    "Taking_Punch": "5방향×6",
+    "Walking": "5방향×8",
+    "animation_knight_planting_sword_vertically_into_th": "8방향×13"
+   }
+  },
+  "back_view_animation": {
+   "rot": 8,
+   "anims": {
+    "top-down_back_view_animation_knight_in_silver_helm": "8방향×9"
+   }
+  },
+  "knight_in_silver_hel": {
+   "rot": 8,
+   "anims": {
+    "Idle": "5방향×8",
+    "idle_guard_animation_knight_with_left_foot_forward": "6방향×9"
+   }
+  }
+ }
+}

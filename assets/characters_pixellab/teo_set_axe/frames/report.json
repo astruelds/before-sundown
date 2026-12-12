@@ -1,0 +1,151 @@
+{
+ "idle": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "walk": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "run": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "guard_raise": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "반전 ← north-west",
+  "north": "원본",
+  "north-west": "원본",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "atk1_chop": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "원본",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "atk2_cross": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "atk3_spin": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "sk_jump_slam": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "원본",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "sk_dash_slash": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "hurt": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "death": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east"
+ },
+ "_fix_2026_12_08": {
+  "axe_fill": "도끼가 거의 안 보이는 프레임(쇠 회색이 보통의 30% 아래)만 앞뒤 프레임의 도끼 머리를 사이 위치에 몸 뒤로 붙임: atk1 북·북동·남, atk2 북·남동·남서, atk3 동·서·북동·북서·남동·남서, guard_raise 북, 돌진 북, 점프 남동·남서",
+  "not_fixed_ko": "도끼가 몸·머리 뒤로 지나가며 가려지는 프레임은 원래 그런 움직임이라 그대로. 맞기·쓰러짐은 도끼를 놓치는 모습이라 그대로. 점프 남쪽은 도끼가 작아져 남동 그림으로 대신.",
+  "backup": "out_before_fill"
+ },
+ "block": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "반전 ← west",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "원본",
+  "south-west": "반전 ← south-east",
+  "note_ko": "F 막기. 4~8프레임을 반복하며 유지 (도끼를 가슴 앞에 가로로)"
+ },
+ "dodge_flip": {
+  "south": "원본",
+  "south-east": "원본",
+  "east": "원본",
+  "north-east": "원본",
+  "north": "원본",
+  "north-west": "반전 ← north-east",
+  "west": "반전 ← east",
+  "south-west": "반전 ← south-east",
+  "note_ko": "구르기(Space) = 앞구르기 공중제비. 가운데 프레임에서 도끼가 잠깐 안 보임 (0.35초라 괜찮음). 착지 마지막 프레임에 도끼가 없던 방향(south-east, east, west, south-west)은 대기 첫 프레임으로 바꿈"
+ },
+ "throw": {
+  "south": "원본 (놓는 프레임 4, 그 뒤 빈손)",
+  "south-east": "원본 (놓는 프레임 5, 그 뒤 도끼 다시 나오는 프레임은 빈손으로)",
+  "east": "원본 (놓는 프레임 4, 그 뒤 도끼 다시 나오는 프레임은 빈손으로)",
+  "north-east": "반전 ← north-west (놓는 프레임 5, 그 뒤 도끼 다시 나오는 프레임은 빈손으로)",
+  "north": "원본 (놓는 프레임 5, 그 뒤 빈손)",
+  "north-west": "원본 (놓는 프레임 5, 그 뒤 도끼 다시 나오는 프레임은 빈손으로)",
+  "west": "반전 ← east (놓는 프레임 4, 그 뒤 도끼 다시 나오는 프레임은 빈손으로)",
+  "south-west": "반전 ← south-east (놓는 프레임 5, 그 뒤 도끼 다시 나오는 프레임은 빈손으로)",
+  "note_ko": "새 Throw_Object(5방향)로 바꿈. 놓은 뒤 도끼가 다시 손에 나타나는 프레임은 빈손 프레임으로 바꿈. 놓은 뒤 남은 쇠 부스러기 지움"
+ },
+ "_unclip_2026_12_08": "64 틀에서 잘린 도끼 머리: 사용자가 고친 그림을 길잡이로 채움(tools/art_pipeline/weapon_ref_fill.py), 같은 방향 다른 동작에서 옮겨 붙임, 작은 잘림은 테두리로 닫음. 고친 원본 = pixellab_raw/unclip_round1"
+}

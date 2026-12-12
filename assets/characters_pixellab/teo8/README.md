@@ -15,7 +15,7 @@
 - 대각선으로 멈추면 down_right/up_right 숨 쉬기를 쓴다.
 
 ## punch_right / punch_left — 8프레임, 12fps
-- punch_right = 찌르기(오른손 무기). anchors_punch_right.json: 프레임별 주먹 위치(자동 추적), 무기 각도(방향별 고정: right 0°, down_right 45°, down 90°, up_right -45°, up -90°), up·up_right는 무기를 몸 뒤에.
+- punch_right = 찌르기(오른손 무기). **v2 (2026-12-07, `weapon_attach.py`)**: 남=화면 왼쪽 손·북=화면 오른쪽 손으로 오른손 고정(북쪽 반대 손 고침), 오른손이 안 보이는 프레임은 가장 가까운 프레임의 손 자리 (손잡이는 늘 손에), 남쪽 준비 자세는 칼끝을 바깥 위로(얼굴 가리지 않게), 칼 각도는 프레임마다(준비 땐 칼끝 위 → 찌를 때 바라보는 방향 → 끝 두 프레임 되돌림, 바닥에 닿지 않게), 남·북 찌르기는 칼 길이 60%(화면 앞뒤로 향함). 예전 값은 anchors_punch_right_v1.json. anchors_punch_right.json: 프레임별 주먹 위치(자동 추적), 무기 각도(방향별 고정: right 0°, down_right 45°, down 90°, up_right -45°, up -90°), up·up_right는 무기를 몸 뒤에.
 - punch_left = 방패 치기(왼손 방패) / 맨손 2연타.
 
 ## kick_high — 8프레임, 12fps: 밀쳐내기(달라붙은 망자 떼어 내기), 문 걷어차기
