@@ -1,13 +1,17 @@
 extends SceneTree
-## 1-1 테스트 맵을 한 번에 만드는 도구 (게임이 쓰는 스크립트가 아니다).
+## 테스트 맵을 한 번에 만드는 도구 (게임이 쓰는 스크립트가 아니다).
 ## 실행 (저장소 폴더에서): Godot --headless --path . --script "$PWD/tools/godot/make_test_map.gd"
 ## (tools/는 .gdignore로 Godot가 안 읽는 폴더라 res:// 대신 실제 경로로 부른다)
-##   → assets/tiles/test_tileset.tres, scenes/levels/test_map.tscn 을 새로 만든다.
+##   → assets/tiles/test_tileset.tres, scenes/levels/test_map.tscn 을 새로 만든다 (테오·카메라 포함).
 ## 맵을 만든 뒤에는 에디터에서 직접 칠해 고친다. 이 도구를 다시 돌리면 손으로 고친 것이 덮어써지니 주의.
+##
+## 1-1: 60x40칸 마을. 1-3 뒤(12-12): 화면(60x34칸)보다 커야 카메라가 보여서 120x70칸으로 넓힘.
+## 마을(예전 60x40 배치)은 그대로 가운데로 옮기고(VILLAGE 만큼), 둘레에 들판·숲 덩어리·나무를 붙였다.
 
 const T := 32
-const W := 60  # 맵 가로 칸
-const H := 40  # 맵 세로 칸
+const W := 120  # 맵 가로 칸 (화면 약 2배)
+const H := 70   # 맵 세로 칸 (화면 약 2배)
+const VILLAGE := Vector2i(30, 15)  # 마을 왼쪽 위 칸 (예전 맵의 0,0 자리)
 
 # test_color_tiles.png 안의 칸 번호 (가로로 한 줄)
 const GRASS := Vector2i(0, 0)
@@ -58,6 +62,14 @@ func _make_tileset() -> TileSet:
 	return ts
 
 
+## 마을 안 좌표(예전 60x40 맵 기준) → 이 맵의 칸 좌표
+func v(x: float, y: float) -> Vector2:
+	return Vector2(VILLAGE) + Vector2(x, y)
+
+func vr(x: int, y: int, w: int, h: int) -> Rect2i:
+	return Rect2i(VILLAGE.x + x, VILLAGE.y + y, w, h)
+
+
 func _make_map(ts: TileSet) -> Node2D:
 	var root := Node2D.new()
 	root.name = "TestMap"
@@ -65,7 +77,7 @@ func _make_map(ts: TileSet) -> Node2D:
 	var ground := _layer("Ground", ts, root, root)
 	var decor := _layer("Decor", ts, root, root)
 
-	# 앞뒤가 있는 것들은 모두 World 안에 (Y Sort). 테오도 나중에 여기 들어간다.
+	# 앞뒤가 있는 것들은 모두 World 안에 (Y Sort).
 	var world := Node2D.new()
 	world.name = "World"
 	world.y_sort_enabled = true
@@ -74,45 +86,56 @@ func _make_map(ts: TileSet) -> Node2D:
 	var walls := _layer("Walls", ts, world, root)
 	walls.y_sort_enabled = true
 
-	# --- 바닥: 풀 (가끔 다른 풀)
+	# ---------------- 바닥: 풀 (가끔 다른 풀)
 	for y in H:
 		for x in W:
 			ground.set_cell(Vector2i(x, y), 0, GRASS_ALT if rng.randf() < 0.15 else GRASS)
-	# 흙길: 가로 큰길 3칸, 세로 길 2칸
-	_fill(ground, Rect2i(2, 19, 57, 3), DIRT)
-	_fill(ground, Rect2i(29, 3, 2, 36), DIRT)
-	# 집 앞 골목
-	for hx in [10, 20, 40]:
-		_fill(ground, Rect2i(hx, 15, 1, 4), DIRT)
-	# 묘지 땅
-	_fill(ground, Rect2i(41, 27, 13, 9), GRAVE_SOIL)
-	# 십자가 탑 둘레 흙
-	_fill(ground, Rect2i(12, 29, 5, 4), DIRT)
-	_fill(ground, Rect2i(13, 22, 2, 7), DIRT)
+	# 흙길: 가로 큰길 3칸은 맵 끝에서 끝까지, 세로 길 2칸도 위에서 아래까지
+	_fill(ground, Rect2i(2, VILLAGE.y + 19, W - 3, 3), DIRT)
+	_fill(ground, Rect2i(VILLAGE.x + 29, 3, 2, H - 4), DIRT)
+	for hx in [10, 20, 40]:  # 집 앞 골목
+		_fill(ground, vr(hx, 15, 1, 4), DIRT)
+	_fill(ground, vr(41, 27, 13, 9), GRAVE_SOIL)  # 묘지 땅
+	_fill(ground, vr(12, 29, 5, 4), DIRT)          # 십자가 탑 둘레
+	_fill(ground, vr(13, 22, 2, 7), DIRT)
 
-	# --- 벽: 숲 가장자리(위·왼쪽), 울타리(오른쪽·아래)
+	# ---------------- 벽: 맵 가장자리 (위·왼쪽 숲, 오른쪽·아래 울타리)
 	_fill(walls, Rect2i(0, 0, W, 3), FOREST)
 	_fill(walls, Rect2i(0, 0, 2, H), FOREST)
 	_fill(walls, Rect2i(W - 1, 3, 1, H - 3), FENCE)
 	_fill(walls, Rect2i(2, H - 1, W - 3, 1), FENCE)
-	# 숲이 들쭉날쭉하게
-	for x in range(2, W - 1):
+	for x in range(2, W - 1):  # 숲이 들쭉날쭉하게
 		if rng.randf() < 0.35:
 			walls.set_cell(Vector2i(x, 3), 0, FOREST)
-	# 묘지 울타리 (위쪽 가운데는 입구)
-	_fill(walls, Rect2i(40, 26, 15, 1), FENCE)
-	_fill(walls, Rect2i(40, 36, 15, 1), FENCE)
-	_fill(walls, Rect2i(40, 26, 1, 11), FENCE)
-	_fill(walls, Rect2i(54, 26, 1, 11), FENCE)
-	for x in [46, 47, 48]:
-		walls.erase_cell(Vector2i(x, 26))
-	# 바위 몇 개
-	for c in [Vector2i(6, 10), Vector2i(7, 10), Vector2i(24, 30), Vector2i(52, 9), Vector2i(35, 33), Vector2i(8, 35)]:
-		walls.set_cell(c, 0, ROCK)
+	for y in range(3, H - 1):
+		if rng.randf() < 0.35:
+			walls.set_cell(Vector2i(2, y), 0, FOREST)
 
-	# --- 장식: 꽃, 긴 풀 (길·묘지·벽 위에는 두지 않음)
+	# 마을 바깥 숲 덩어리 (마을·길과 겹치지 않게)
+	var village_rect := Rect2i(VILLAGE - Vector2i(3, 3), Vector2i(66, 46))
+	var clumps := [Vector2i(12, 12), Vector2i(18, 48), Vector2i(8, 60), Vector2i(100, 10), Vector2i(108, 50),
+		Vector2i(95, 62), Vector2i(48, 63), Vector2i(75, 6), Vector2i(20, 30), Vector2i(112, 28)]
+	for c: Vector2i in clumps:
+		_forest_clump(walls, ground, c, rng.randi_range(3, 5), village_rect)
+
+	# 묘지 울타리 (위쪽 가운데는 입구)
+	_fill(walls, vr(40, 26, 15, 1), FENCE)
+	_fill(walls, vr(40, 36, 15, 1), FENCE)
+	_fill(walls, vr(40, 26, 1, 11), FENCE)
+	_fill(walls, vr(54, 26, 1, 11), FENCE)
+	for x in [46, 47, 48]:
+		walls.erase_cell(Vector2i(VILLAGE.x + x, VILLAGE.y + 26))
+	# 바위 (마을 안 + 들판에 몇 개)
+	for c in [Vector2i(6, 10), Vector2i(7, 10), Vector2i(24, 30), Vector2i(52, 9), Vector2i(35, 33), Vector2i(8, 35)]:
+		walls.set_cell(VILLAGE + c, 0, ROCK)
+	for i in 14:
+		var c := Vector2i(rng.randi_range(4, W - 3), rng.randi_range(5, H - 3))
+		if not village_rect.has_point(c) and ground.get_cell_atlas_coords(c) != DIRT:
+			walls.set_cell(c, 0, ROCK)
+
+	# ---------------- 장식: 꽃, 긴 풀 (풀 위, 벽 없는 곳만)
 	for y in range(4, H - 1):
-		for x in range(2, W - 1):
+		for x in range(3, W - 1):
 			var c := Vector2i(x, y)
 			if ground.get_cell_atlas_coords(c) != GRASS or walls.get_cell_source_id(c) != -1:
 				continue
@@ -122,31 +145,62 @@ func _make_map(ts: TileSet) -> Node2D:
 			elif r < 0.09:
 				decor.set_cell(c, 0, TALL_GRASS)
 
-	# --- 소품 (발밑 위치 = 칸 좌표 × 32)
+	# ---------------- 소품 (발밑 위치 = 칸 좌표 × 32)
 	var house_wall := Color(0.62, 0.55, 0.45)
-	_prop(world, root, "House1", ColorProp.Shape.BOX, Vector2(10, 15), Vector2(160, 128), house_wall, Color(0.55, 0.25, 0.18), Vector2(160, 40), "집 1")
-	_prop(world, root, "House2", ColorProp.Shape.BOX, Vector2(20, 15), Vector2(128, 128), house_wall, Color(0.45, 0.35, 0.2), Vector2(128, 40), "집 2")
-	_prop(world, root, "House3", ColorProp.Shape.BOX, Vector2(40, 15), Vector2(192, 144), house_wall, Color(0.35, 0.38, 0.45), Vector2(192, 40), "집 3 (이장)")
-	_prop(world, root, "CrossTower", ColorProp.Shape.CROSS, Vector2(14.5, 31), Vector2(48, 160), Color(0.56, 0.54, 0.5), Color(0.9, 0.78, 0.45), Vector2(48, 24), "십자가 탑")
+	_prop(world, root, "House1", ColorProp.Shape.BOX, v(10, 15), Vector2(160, 128), house_wall, Color(0.55, 0.25, 0.18), Vector2(160, 40), "집 1")
+	_prop(world, root, "House2", ColorProp.Shape.BOX, v(20, 15), Vector2(128, 128), house_wall, Color(0.45, 0.35, 0.2), Vector2(128, 40), "집 2")
+	_prop(world, root, "House3", ColorProp.Shape.BOX, v(40, 15), Vector2(192, 144), house_wall, Color(0.35, 0.38, 0.45), Vector2(192, 40), "집 3 (이장)")
+	_prop(world, root, "CrossTower", ColorProp.Shape.CROSS, v(14.5, 31), Vector2(48, 160), Color(0.56, 0.54, 0.5), Color(0.9, 0.78, 0.45), Vector2(48, 24), "십자가 탑")
 	for i in 5:
-		var gx := 43.5 + i * 2.2
 		var gy := 30.0 if i % 2 == 0 else 33.0
-		_prop(world, root, "Grave%d" % (i + 1), ColorProp.Shape.GRAVE, Vector2(gx, gy), Vector2(36, 36), Color(0.35, 0.28, 0.22), Color(0.6, 0.6, 0.62), Vector2(36, 12), "무덤 %d" % (i + 1))
-	var tree_spots := [Vector2(5, 6), Vector2(16, 7), Vector2(35, 6), Vector2(50, 6), Vector2(56, 14), Vector2(4, 24), Vector2(22, 26), Vector2(26, 36), Vector2(36, 28), Vector2(57, 31)]
+		_prop(world, root, "Grave%d" % (i + 1), ColorProp.Shape.GRAVE, v(43.5 + i * 2.2, gy), Vector2(36, 36), Color(0.35, 0.28, 0.22), Color(0.6, 0.6, 0.62), Vector2(36, 12), "무덤 %d" % (i + 1))
+	# 나무: 마을 안 10그루 + 들판에 흩어진 나무
+	var tree_spots: Array[Vector2] = []
+	for p in [Vector2(5, 6), Vector2(16, 7), Vector2(35, 6), Vector2(50, 6), Vector2(56, 14), Vector2(4, 24), Vector2(22, 26), Vector2(26, 36), Vector2(36, 28), Vector2(57, 31)]:
+		tree_spots.append(v(p.x, p.y))
+	var tries := 0
+	while tree_spots.size() < 40 and tries < 500:
+		tries += 1
+		var c := Vector2i(rng.randi_range(5, W - 4), rng.randi_range(6, H - 3))
+		if village_rect.has_point(c) or ground.get_cell_atlas_coords(c) == DIRT or walls.get_cell_source_id(c) != -1:
+			continue
+		tree_spots.append(Vector2(c) + Vector2(0.5, 1.0))
 	for i in tree_spots.size():
 		_prop(world, root, "Tree%d" % (i + 1), ColorProp.Shape.TREE, tree_spots[i], Vector2(64, 96), Color(0.36, 0.23, 0.15), Color(0.27, 0.42, 0.22), Vector2(16, 10), "")
 
-	# Y Sort 시험용 테오 크기 네모 (충돌 없음). 에디터에서 끌어 집 앞뒤로 옮겨 본다. 1-2에서 진짜 테오로 바꾼다.
-	var tester := _prop(world, root, "YSortTester", ColorProp.Shape.BOX, Vector2(30, 20), Vector2(32, 60), Color(0.3, 0.5, 0.9), Color(0.85, 0.75, 0.6), Vector2.ZERO, "테오 크기")
-	tester.collision_layer = 0
-
-	# 테오가 시작할 자리
+	# ---------------- 테오, 시작 자리, 카메라
 	var start := Marker2D.new()
 	start.name = "PlayerStart"
-	start.position = Vector2(30, 20) * T
+	start.position = v(30, 20) * T
 	root.add_child(start)
 	start.owner = root
+
+	var player: Node2D = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
+	player.name = "Player"
+	player.position = start.position
+	world.add_child(player)
+	player.owner = root
+
+	var cam: Camera2D = (load("res://scenes/camera/follow_camera.tscn") as PackedScene).instantiate()
+	cam.name = "FollowCamera"
+	root.add_child(cam)
+	cam.owner = root
+	cam.set("target", player)
+	cam.set("bounds_layer", ground)
 	return root
+
+
+## 둥근 숲 덩어리. 가운데 c, 반지름 r칸. 마을 칸과 흙길은 비켜 간다.
+func _forest_clump(walls: TileMapLayer, ground: TileMapLayer, c: Vector2i, r: int, avoid: Rect2i) -> void:
+	for y in range(c.y - r - 1, c.y + r + 2):
+		for x in range(c.x - r - 1, c.x + r + 2):
+			var p := Vector2i(x, y)
+			if x < 3 or y < 4 or x > W - 3 or y > H - 3 or avoid.has_point(p):
+				continue
+			if ground.get_cell_atlas_coords(p) == DIRT:
+				continue
+			if Vector2(p - c).length() <= r + rng.randf_range(-0.8, 0.8):
+				walls.set_cell(p, 0, FOREST)
 
 
 func _layer(n: String, ts: TileSet, parent: Node, owner_node: Node) -> TileMapLayer:
