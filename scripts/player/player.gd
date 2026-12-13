@@ -30,6 +30,7 @@ var _pending_time: float = 0.0
 @onready var attack: PlayerAttack = get_node_or_null("Attack")
 @onready var targeting: PlayerTarget = get_node_or_null("Target")
 @onready var block: PlayerBlock = get_node_or_null("Block")
+@onready var parry: PlayerParry = get_node_or_null("Parry")
 
 
 func _ready() -> void:
@@ -45,7 +46,9 @@ func _ready() -> void:
 ## 테오가 맞았을 때 (1-5: 불꽃과 흔들림만). HP 줄기·맞는 동작·쓰러짐은 1-9에서.
 ## 흔들림은 hit_feel.player_hit_ko대로 보통 등급의 절반.
 func _on_hit_taken(info: Dictionary) -> void:
-	if block:
+	if parry and parry.try_parry(info):
+		pass  # 패링 성공: 피해 0, 적 휘청, 반격 기회
+	elif block:
 		info = block.filter_hit(info)  # 막기·튕겨내기로 피해를 줄인다
 	var dmg := float(info.get("damage", 0.0))
 	HitFeel.spawn_impact(get_parent(), info.get("hit_point", global_position), "normal",
@@ -64,14 +67,21 @@ func _physics_process(delta: float) -> void:
 	velocity = input_dir * walk_speed
 	if attack and attack.is_attacking():
 		velocity = attack.get_move_velocity(velocity)  # 휘두르는 동안은 느리게, 4타는 달려감
+	elif parry and parry.is_parrying():
+		velocity *= attack.attack_move_mult if attack else 0.25  # 쳐내는 동안은 공격처럼 느리게
 	elif block and block.is_blocking():
 		velocity *= block.walk_mult  # 막는 동안은 걷기 절반
 	move_and_slide()  # 벽에 막히면 미끄러지듯 옆으로 비켜 간다
 
 	# 2) 바라보기: 커서 쪽 8방향 중 가장 가까운 것. 0.1초 동안 같은 방향이 유지될 때만 바꾼다.
 	# 공격 중에는 벤 방향을 바로 바라본다 (기다리지 않음)
+	var locked_dir := Vector2.ZERO
 	if attack and attack.is_attacking():
-		var attack_facing := direction_name(attack.get_attack_dir())
+		locked_dir = attack.get_attack_dir()
+	elif parry and parry.is_parrying():
+		locked_dir = parry.get_parry_dir()  # 쳐내는 동안도 그 방향을 본다
+	if locked_dir != Vector2.ZERO:
+		var attack_facing := direction_name(locked_dir)
 		if attack_facing != facing:
 			facing = attack_facing
 			queue_redraw()

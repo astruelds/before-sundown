@@ -47,6 +47,9 @@ var _outer_px: float = 0.0
 var _step_mult: float = 1.0       # 이번 타 피해 배율
 var _already_hit: Array[Hurtbox] = []
 var _queued: bool = false         # 휘두르는 중에 다음 타를 눌렀다
+var _is_counter: bool = false     # 지금 타가 패링 성공 뒤 반격인가 (반드시 치명타)
+var _counter_left: float = 0.0    # 반격할 수 있는 남은 시간 (패링 성공 뒤 0.6초)
+var _counter_target: HitBody = null
 var _toward_target: bool = false  # 이번 타는 대상(지정한 망자) 쪽으로 (아니면 커서 쪽)
 var _queued_toward_target: bool = false
 var _chain_left: float = 0.0      # 다음 타로 이어 칠 수 있는 남은 시간
@@ -105,14 +108,26 @@ func reset_combo() -> void:
 	_chain_left = 0.0
 	_kick_target = null
 	_dash_velocity = Vector2.ZERO
+	_is_counter = false
 	if _slash:
 		_slash.visible = false
+
+
+## 패링 성공 (PlayerParry가 부름): seconds 안에 좌클릭하면 target에게 반격
+func open_counter(target: HitBody, seconds: float) -> void:
+	_counter_left = seconds
+	_counter_target = target
+
+
+func can_counter() -> bool:
+	return _counter_left > 0.0 and not _attacking
 
 
 func _physics_process(delta: float) -> void:
 	_cooldown_left = max(0.0, _cooldown_left - delta)
 	_rest_left = max(0.0, _rest_left - delta)
 	_chain_left = max(0.0, _chain_left - delta)
+	_counter_left = max(0.0, _counter_left - delta)
 	if _zone_time_left > 0.0:
 		_zone_time_left -= delta
 		queue_redraw()
@@ -127,8 +142,11 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var blocking := _player.block != null and _player.block.is_blocking()
-	if blocking:
-		pass  # 막는 동안은 치지 않는다 (자동 공격도 쉼)
+	var parrying := _player.parry != null and _player.parry.is_parrying() and not can_counter()
+	if blocking or parrying:
+		pass  # 막는 동안·쳐내는 동안은 치지 않는다 (자동 공격도 쉼). 단 반격은 쳐내는 중에도 된다
+	elif Input.is_action_just_pressed("attack") and not weapon.is_empty() and can_counter():
+		_start_counter()
 	elif Input.is_action_just_pressed("attack") and not weapon.is_empty():
 		_on_click()
 	elif _should_auto_attack():
@@ -215,7 +233,13 @@ func _finish_step() -> void:
 	_attacking = false
 	_dash_velocity = Vector2.ZERO
 	_slash.visible = false
-	if step >= _max_step():
+	if _is_counter:
+		# 반격 뒤에는 연속 공격이 처음부터
+		_is_counter = false
+		step = 0
+		_queued = false
+		_chain_left = 0.0
+	elif step >= _max_step():
 		_rest_left = float(_combo.get("after_kick_rest_s", 0.5))
 		step = 0
 		_queued = false
@@ -263,6 +287,52 @@ func _start_step(n: int) -> void:
 	_zone_time_left = _total + zone_linger
 	_load_slash(n)
 	swung.emit(n)
+	queue_redraw()
+
+
+## 반격 (패링 성공 뒤): 2타 가로베기 그림의 남은 절반(5~8장)으로 친다. 피해 ×1.5, 반드시 치명타.
+## 범위는 2타와 같다. 방향은 휘청이는 적 쪽 (없으면 커서 쪽).
+func _start_counter() -> void:
+	var counter: Dictionary = GameData.weapons_all.get("parry_anim", {}).get("counter_on_success", {})
+	var info: Dictionary = _combo["steps"][1]
+	var zone: Dictionary = weapon_type.get("hit_zone", {})
+	var reach: float = float(info.get("reach_mult", 1.0))
+	step = 2
+	_is_counter = true
+	_counter_left = 0.0
+	_arc_deg = float(weapon_type.get("arc_deg_by_step", {}).get("2", info.get("arc_deg", 120)))
+	_outer_px = float(zone.get("outer_m", weapon.get("range_m", 1.5))) * reach * NoiseBus.METER
+	_inner_px = float(zone.get("inner_m", 0.0)) * reach * NoiseBus.METER
+	_step_mult = float(counter.get("dmg", 1.5))
+	_dir = _player.get_aim_direction()
+	if is_instance_valid(_counter_target):
+		var hb := _counter_target.get_node_or_null("Hurtbox") as Hurtbox
+		if hb and hb.get_center().distance_to(global_position) > 0.5:
+			_dir = (hb.get_center() - global_position).normalized()
+	# 시간표: atk2 중 반격 장(5~8)만. 첫 장과 다음 장 동안 판정
+	var frames: Array = _combo.get("frame_timing", {}).get("atk2", [])
+	var use: Array = counter.get("frames", [5, 6, 7, 8])
+	var t := 0.0
+	_hit_windows.clear()
+	for fr: Array in frames:
+		if int(fr[0]) in use:
+			var ms := float(fr[1]) / 1000.0
+			if _hit_windows.is_empty():
+				_hit_windows.append([t, t + ms])
+			elif (_hit_windows[0] as Array)[1] == t:
+				_hit_windows[0][1] = t + ms
+			t += ms
+	_total = max(t, 0.1)
+	if _hit_windows.is_empty():
+		_hit_windows = [[0.0, _total]]
+	_attacking = true
+	_time = 0.0
+	_window_index = -1
+	_already_hit.clear()
+	_chain_left = 0.0
+	_zone_time_left = _total + zone_linger
+	_load_slash(2, true)
+	swung.emit(0)  # 0 = 반격
 	queue_redraw()
 
 
@@ -352,7 +422,7 @@ func _check_hits() -> void:
 		if step == 3 and (_kick_target == null or not is_instance_valid(_kick_target) \
 				or dist < (_kick_target.get_center() - origin).length()):
 			_kick_target = hb  # 3타에 맞은 가장 가까운 적
-		var crit := randf() < float(weapon_type.get("crit_chance", 0.0))
+		var crit := _is_counter or randf() < float(weapon_type.get("crit_chance", 0.0))
 		var at_tip := angle > half_arc * float(weapon_type.get("hit_zone", {}).get("falloff", {}).get("center_part", 0.5))
 		var dmg := _damage(angle, half_arc)
 		if crit:
@@ -426,17 +496,18 @@ func _push_m(at_tip: bool, crit: bool) -> float:
 # ---------------------------------------------------------------- 초승달 공격선 (assets/fx/slash)
 
 ## 이번 타의 공격선 그림 3장을 읽는다. 무기 종류_타 번호 (각목은 1·2타만 있어 3타는 2타 그림). 4타(발차기)는 없음.
-func _load_slash(n: int) -> void:
+func _load_slash(n: int, crit: bool = false) -> void:
 	_slash_frames.clear()
 	_slash.visible = false
 	if n >= 4:
 		return
 	var type_id: String = weapon.get("type", "")
 	for k in [n, 2, 1]:
-		var first := "res://assets/fx/slash/slash_%s_%d_0.png" % [type_id, k]
+		var slash_name := "slash_%s_%d%s" % [type_id, k, "_crit" if crit else ""]  # 치명타는 금·붉은 공격선
+		var first := "res://assets/fx/slash/%s_0.png" % slash_name
 		if ResourceLoader.exists(first):
 			for f in 3:
-				_slash_frames.append(load("res://assets/fx/slash/slash_%s_%d_%d.png" % [type_id, k, f]))
+				_slash_frames.append(load("res://assets/fx/slash/%s_%d.png" % [slash_name, f]))
 			break
 	_slash.rotation = _dir.angle()  # 그림은 오른쪽(동쪽)을 향해 그려져 있다
 
