@@ -30,11 +30,16 @@ var _push_left: float = 0.0
 var _push_velocity: Vector2 = Vector2.ZERO
 var _down: bool = false
 var _fade: ColorRect
+var _since_combat: float = 99.0   # 마지막으로 맞거나 공격한 뒤 지난 시간
+var _regen_time: float = 0.0      # 배불러 회복: 다음 +1까지 모은 시간
 
 
 func _ready() -> void:
 	_player = get_parent() as Player
 	respawn_point = _player.global_position
+	_player.ready.connect(func():
+		if _player.attack:
+			_player.attack.swung.connect(func(_n: int): mark_combat()))  # 공격하면 "싸우는 중"
 	# 화면 전체를 덮는 검은 판 (평소엔 투명). CanvasLayer = 카메라와 상관없이 화면에 붙는 층
 	var layer := CanvasLayer.new()
 	layer.layer = 50
@@ -92,6 +97,7 @@ func get_defense() -> float:
 func apply_hit(info: Dictionary) -> float:
 	if is_invulnerable():
 		return 0.0
+	mark_combat()
 	var block: String = info.get("block", "hit")
 	var dmg := float(info.get("damage", 0.0)) * (1.0 - get_defense())
 	if block == "hit":
@@ -136,9 +142,33 @@ func _wear_armor(attack: float) -> void:
 	slot["durability"] = maxf(0.0, float(slot["durability"]) - wear)
 
 
+## 싸우는 중이라고 표시 (맞거나 공격할 때). 배불러 HP가 차는 것이 잠시 멈춘다
+func mark_combat() -> void:
+	_since_combat = 0.0
+	_regen_time = 0.0
+
+
 func _physics_process(delta: float) -> void:
 	_invuln_left = maxf(0.0, _invuln_left - delta)
 	_push_left = maxf(0.0, _push_left - delta)
+	_since_combat += delta
+	_well_fed_regen(delta)
+
+
+## 배가 부르면(공복률 70% 이상) 싸우지 않을 때 HP가 5초에 1씩 저절로 찬다
+## (player.json vitals_2026_12_08.hp.well_fed_regen: fullness_at_least 70, hp_per_5s 1, out_of_combat_s 4)
+func _well_fed_regen(delta: float) -> void:
+	var r: Dictionary = GameData.player.get("vitals_2026_12_08", {}).get("hp", {}).get("well_fed_regen", {})
+	if _down or GameState.energy >= GameState.energy_max \
+			or GameState.hunger < float(r.get("fullness_at_least", 70)) \
+			or _since_combat < float(r.get("out_of_combat_s", 4)):
+		_regen_time = 0.0
+		return
+	_regen_time += delta
+	if _regen_time >= 5.0:  # 데이터 이름이 "5초마다(hp_per_5s)"
+		_regen_time -= 5.0
+		GameState.energy = minf(GameState.energy_max, GameState.energy + float(r.get("hp_per_5s", 1)))
+		hp_changed.emit(GameState.energy, GameState.energy_max)
 
 
 # ---------------------------------------------------------------- 쓰러짐과 다시 시작
