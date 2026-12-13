@@ -1,7 +1,7 @@
 class_name PlayerParry
 extends Node2D
 ## 패링 (1-7b). Player 장면의 자식 "Parry"로 붙는다. 우클릭(parry)으로 커서 쪽을 쳐낸다.
-## 규칙 (CLAUDE.md 5절, weapons.json parry_anim, shields.json block_rules.parry):
+## 규칙 (CLAUDE.md 5절, weapons.json combo.parry_anim, shields.json block_rules.parry):
 ##   - 우클릭을 누른 뒤 0.2초(window_s) 안에 앞쪽에서 맞으면 패링 성공: 피해 0, 때린 적이 1초 휘청.
 ##   - 성공하면 0.6초 안에 좌클릭 = 2타 그림의 남은 절반으로 반격, 피해 ×1.5, **반드시 치명타** (PlayerAttack이 함).
 ##     저절로 반격하지 않는다. 놓치면 일반 연속 공격 1타부터.
@@ -10,7 +10,7 @@ extends Node2D
 
 ## 쳐내는 범위 (앞쪽 각도). 2타 가로베기와 같은 120°
 @export var parry_arc_deg: float = 120.0
-## 반격할 수 있는 시간 (초) — weapons.json parry_anim.counter_on_success "0.6초 안에 좌클릭"
+## 반격할 수 있는 시간 (초) — weapons.json combo.parry_anim.counter_on_success "0.6초 안에 좌클릭"
 @export var counter_window_s: float = 0.6
 ## 동작 그림(임시): 쳐내는 호의 반지름
 @export var swing_radius: float = 26.0
@@ -26,7 +26,7 @@ var _success_left: float = 0.0     # 성공 반짝 (그림)
 func _ready() -> void:
 	_player = get_parent() as Player
 	position = _player.aim_origin
-	var anim: Dictionary = GameData.weapons_all.get("parry_anim", {}).get("parry", {})
+	var anim: Dictionary = GameData.weapons_all.get("combo", {}).get("parry_anim", {}).get("parry", {})
 	var total := 0.0
 	for ms in anim.get("frame_ms", []):
 		total += float(ms) / 1000.0

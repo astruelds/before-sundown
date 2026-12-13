@@ -293,7 +293,7 @@ func _start_step(n: int) -> void:
 ## 반격 (패링 성공 뒤): 2타 가로베기 그림의 남은 절반(5~8장)으로 친다. 피해 ×1.5, 반드시 치명타.
 ## 범위는 2타와 같다. 방향은 휘청이는 적 쪽 (없으면 커서 쪽).
 func _start_counter() -> void:
-	var counter: Dictionary = GameData.weapons_all.get("parry_anim", {}).get("counter_on_success", {})
+	var counter: Dictionary = _combo.get("parry_anim", {}).get("counter_on_success", {})
 	var info: Dictionary = _combo["steps"][1]
 	var zone: Dictionary = weapon_type.get("hit_zone", {})
 	var reach: float = float(info.get("reach_mult", 1.0))
@@ -303,7 +303,11 @@ func _start_counter() -> void:
 	_arc_deg = float(weapon_type.get("arc_deg_by_step", {}).get("2", info.get("arc_deg", 120)))
 	_outer_px = float(zone.get("outer_m", weapon.get("range_m", 1.5))) * reach * NoiseBus.METER
 	_inner_px = float(zone.get("inner_m", 0.0)) * reach * NoiseBus.METER
+	# 반격 ×1.5는 치명타(+50%)를 포함한 합계 (사용자 2026-12-13). 치명타가 뒤에서 ×1.5를 곱하므로 여기서 나눠 둔다
+	var crit_mult := 1.0 + float(GameData.weapons_all.get("crit", {}).get("bonus_damage", 0.5))
 	_step_mult = float(counter.get("dmg", 1.5))
+	if counter.get("dmg_includes_crit", false):
+		_step_mult /= crit_mult
 	_dir = _player.get_aim_direction()
 	if is_instance_valid(_counter_target):
 		var hb := _counter_target.get_node_or_null("Hurtbox") as Hurtbox
