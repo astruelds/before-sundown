@@ -205,7 +205,7 @@
     },
     "note_ko": "2026-12-08: 공복률 = 체력의 바탕(빵 막대의 진한 부분). 음식으로만 찬다. 10% 이하 굶주림 규칙은 그대로.",
     "hud": {
-      "where": "under_hp_bar_bottom_left",
+      "where": "under_hp_bar_top_left",
       "icon": "bread",
       "color": "amber",
       "low_at": 30,
@@ -793,20 +793,19 @@
     "xp_gauge_end_icon": "sp_box_small",
     "boss_hp_bar": "top_center",
     "time_widget": "top_right",
-    "status_box": "bottom_left_corner (얼굴, 이름, 에너지 빨간 바, 공복률 바)",
-    "top_left": "empty (화면을 넓게)",
+    "status_box": "top_left_corner (2026-12-06 옮김: 얼굴, HP 빨간 바, 공복률 바, 레벨·경험치 줄. 그림 assets/ui/hud_status, 1.5배, (24,24))",
     "settings_button": "top_right_after_time_widget",
     "edit_in": "bag_tab"
   },
   "skill_bar": {
-    "note_ko": "화면 왼쪽 아래, 테오의 상태 바로 오른쪽에 기술 칸 4개. 칸 위에 단축키 글자. 클릭해도 쓴다",
+    "note_ko": "화면 왼쪽 아래에 기술 칸 3개 (테오의 상태는 왼쪽 위로 옮김). 칸 위에 단축키 글자. 클릭해도 쓴다",
     "slots": 3,
     "keys": [
       "Q",
       "E",
       "R"
     ],
-    "position": "bottom_left_after_status_box",
+    "position": "bottom_left",
     "slot_px": 64,
     "shows": [
       "key_label_on_top",
@@ -1646,7 +1645,22 @@
       "before_boss_door"
     ],
     "respawn": "last_checkpoint_or_shelter",
-    "death_penalty": null,
+    "death_penalty": {
+      "copper_lose_ratio": 0.2,
+      "copper_round": "floor",
+      "keeps": [
+        "silver",
+        "xp",
+        "level",
+        "sp",
+        "items",
+        "quests"
+      ],
+      "hp": "full",
+      "durability": "as_is",
+      "boss": "보스 문 앞 체크포인트에서, 보스 HP는 가득",
+      "note_ko": "2026-12-13: 쓰러지면 마지막 체크포인트나 쉼터에서 깨어나고, 가진 동화의 20%만 잃는다(내림). 은화·경험치·레벨·SP·아이템·퀘스트는 그대로. HP 가득, 내구도는 그대로. 많은 게임에 익숙한 '돈만 조금 잃는' 방식"
+    },
     "suspend": {
       "anywhere_from_menu": true,
       "deleted_on_load": true

@@ -188,6 +188,11 @@ func _make_map(ts: TileSet) -> Node2D:
 	cam.set("target", player)
 	cam.set("bounds_layer", ground)
 
+	# 화면 표시 (1-9b): 왼쪽 위 테오의 상태
+	var hud: Node = (load("res://scenes/ui/hud.tscn") as PackedScene).instantiate()
+	root.add_child(hud)
+	hud.owner = root
+
 	# 연습용 허수아비 (1-4): 시작 자리 오른쪽에 하나, 조금 더 가서 셋 (여럿 맞히기 시험)
 	var scarecrow_scene := load("res://scenes/props/scarecrow.tscn") as PackedScene
 	var spots := [Vector2(110, 0), Vector2(270, -40), Vector2(300, 5), Vector2(270, 50)]

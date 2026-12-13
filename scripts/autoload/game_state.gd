@@ -107,3 +107,12 @@ func get_copper_rest() -> int:
 
 func _copper_per_silver() -> int:
 	return int(GameData.currency.get("copper_per_silver", 10))
+
+
+## 다음 레벨까지 필요한 경험치. 식은 data/player.json experience.level.xp_to_next ("50 + 15 * (level - 1)")
+func xp_to_next() -> int:
+	var formula := str(GameData.player.get("experience", {}).get("level", {}).get("xp_to_next", "50"))
+	var e := Expression.new()  # 글자로 적힌 식을 계산해 주는 Godot 도구
+	if e.parse(formula, ["level"]) != OK:
+		return 50
+	return int(e.execute([level]))
