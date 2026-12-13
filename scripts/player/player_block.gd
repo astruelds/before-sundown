@@ -64,7 +64,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("block"):
 		_since_press = 0.0
 	# 구르는 동안은 막지 못한다 (F를 누르고 있으면 구르기가 끝나자마자 다시 막음)
-	_blocking = Input.is_action_pressed("block") and not (_player.dodge and _player.dodge.is_rolling())
+	_blocking = Input.is_action_pressed("block") and not (_player.dodge and _player.dodge.is_rolling()) \
+		and not (_player.health and _player.health.is_down())
 	if _blocking:
 		_dir = _player.get_aim_direction()
 	queue_redraw()

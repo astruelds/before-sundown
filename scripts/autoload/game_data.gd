@@ -9,6 +9,7 @@ const DATA_DIR := "res://data/"
 var weapons: Dictionary = {}
 var shields: Dictionary = {}
 var armors: Dictionary = {}
+var armors_all: Dictionary = {}   # data/armors.json 전체 (durability_rules, defense_cap …)
 var accessories: Dictionary = {}
 var foods: Dictionary = {}
 var medicines: Dictionary = {}
@@ -30,7 +31,8 @@ func _ready() -> void:
 	weapons = _index_by_id(weapons_all)
 	shields_all = _load_json("shields.json")
 	shields = _index_by_id(shields_all)
-	armors = _index_by_id(_load_json("armors.json"))
+	armors_all = _load_json("armors.json")
+	armors = _index_by_id(armors_all)
 	accessories = _index_by_id(_load_json("accessories.json"))
 	foods = _index_by_id(_load_json("foods.json"))
 	medicines = _index_by_id(_load_json("medicines.json"))

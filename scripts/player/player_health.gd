@@ -1,0 +1,171 @@
+class_name PlayerHealth
+extends Node
+## 테오의 HP·맞기·쓰러짐. 테오(Player)의 자식 노드 "Health".
+## HP 값은 GameState.energy / energy_max에 둔다 (저장되는 값, 화면에는 "HP").
+## 규칙 (docs/game_data.md "에너지와 쓰러짐", weapons.json hit_reaction.teo, armors.json durability_rules):
+##   - 맞으면 HP가 공격력 × (1 − 방어)만큼 준다. 방어 = 갑옷 방어 × 고유 방어력(1P = +1%), 최대 armors.json defense_cap
+##     막았으면 그 전에 막기가 피해를 줄여 놓는다 (PlayerBlock). 구르기 무적·패링이면 여기까지 오지 않는다
+##   - 막지 않고 맞으면 갑옷이 공격력 ÷ (방어×100)만큼 닳는다 (0.2~5). 0이면 찢어져 방어 절반
+##   - 맞은 뒤 0.6초 무적(깜빡임). 몬스터 등급만큼 뒤로 밀린다 (막으면 절반, 방패 30%, 튕겨내면 안 밀림)
+##   - 막지 않고 맞으면 하던 공격·쳐내기가 끊기고, 밀리는 동안(0.15초)은 움직이지 못한다
+##   - HP 0 → 쓰러짐 → 잠시 뒤 화면이 어두워지고 다시 시작 지점에서 HP 가득으로 일어난다 (벌칙 없음)
+
+signal hp_changed(hp: float, hp_max: float)
+signal went_down
+signal respawned
+
+## 쓰러진 뒤 화면이 어두워지기 시작할 때까지 (초)
+@export var down_wait_s: float = 1.2
+## 어두워지는 데·밝아지는 데 걸리는 시간 (초)
+@export var fade_s: float = 0.6
+## 무적 동안 깜빡이는 빠르기 (초당 번)
+@export var blink_hz: float = 12.0
+
+## 다시 시작하는 곳. 지금은 맵을 시작한 자리. 1-10 쉼터에서 "쉬었다"면 거기로 바뀐다.
+var respawn_point: Vector2 = Vector2.ZERO
+
+var _player: Player
+var _invuln_left: float = 0.0
+var _push_left: float = 0.0
+var _push_velocity: Vector2 = Vector2.ZERO
+var _down: bool = false
+var _fade: ColorRect
+
+
+func _ready() -> void:
+	_player = get_parent() as Player
+	respawn_point = _player.global_position
+	# 화면 전체를 덮는 검은 판 (평소엔 투명). CanvasLayer = 카메라와 상관없이 화면에 붙는 층
+	var layer := CanvasLayer.new()
+	layer.layer = 50
+	add_child(layer)
+	_fade = ColorRect.new()
+	_fade.color = Color(0, 0, 0, 0)
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_fade)
+
+
+func _teo_rules() -> Dictionary:
+	return GameData.weapons_all.get("hit_reaction", {}).get("teo", {})
+
+
+func is_down() -> bool:
+	return _down
+
+
+func is_invulnerable() -> bool:
+	return _invuln_left > 0.0 or _down
+
+
+## 밀리는 동안은 이 속도로만 움직인다
+func is_pushed() -> bool:
+	return _push_left > 0.0
+
+
+func get_push_velocity() -> Vector2:
+	return _push_velocity
+
+
+## 무적 깜빡임: 보일 때 true
+func blink_visible() -> bool:
+	if _invuln_left <= 0.0 or _down:
+		return true
+	return int(_invuln_left * blink_hz * 2.0) % 2 == 0
+
+
+## 지금 방어율 (0~cap). 찢어진 갑옷은 절반.
+func get_defense() -> float:
+	var slot: Dictionary = GameState.equipment.get("armor", {})
+	var armor := GameData.get_armor(slot.get("id", "")) if not slot.is_empty() else {}
+	if armor.is_empty():
+		return 0.0
+	var defense := float(armor.get("defense", 0.0))
+	if slot.has("durability") and float(slot["durability"]) <= 0.0:
+		defense *= float(GameData.armors_all.get("durability_rules", {}).get("at_zero", {}).get("defense_mult", 0.5))
+	var points := float(GameState.own_stats.get("defense", 0))
+	defense *= 1.0 + points * 0.01
+	return minf(defense, float(GameData.armors_all.get("defense_cap", 0.7)))
+
+
+## 막기·패링을 거친 뒤의 info로 HP를 줄인다. 실제로 깎인 HP를 돌려준다.
+func apply_hit(info: Dictionary) -> float:
+	if is_invulnerable():
+		return 0.0
+	var block: String = info.get("block", "hit")
+	var dmg := float(info.get("damage", 0.0)) * (1.0 - get_defense())
+	if block == "hit":
+		_wear_armor(float(info.get("damage", 0.0)))
+	GameState.energy = maxf(0.0, GameState.energy - dmg)
+	hp_changed.emit(GameState.energy, GameState.energy_max)
+
+	if block in ["deflect", "parry"]:
+		return dmg  # 튕겨냄: 밀리지도, 무적도 없음
+	var rules := _teo_rules()
+	_invuln_left = float(rules.get("invuln_s", 0.6))
+	# 밀림: 때린 몬스터 등급만큼 (막으면 줄어든다)
+	var attacker := info.get("attacker") as HitBody
+	var rank: String = attacker.rank if attacker else "normal"
+	var push_m := float(rules.get("push_m_by_rank", {}).get(rank, 0.5))
+	if block == "weapon":
+		push_m *= float(rules.get("block_mult", 0.5))
+	elif block == "shield":
+		push_m *= float(rules.get("shield_block_mult", 0.3))
+	var push_time := float(rules.get("push_time_s", 0.15))
+	var dir: Vector2 = info.get("dir", Vector2.ZERO)
+	_push_left = push_time
+	_push_velocity = dir.normalized() * push_m * NoiseBus.METER / push_time
+	if block == "hit" and _player.attack:
+		_player.attack.reset_combo()  # 맞으면 하던 공격이 끊긴다
+	if GameState.energy <= 0.0:
+		_go_down()
+	return dmg
+
+
+func _wear_armor(attack: float) -> void:
+	var slot: Dictionary = GameState.equipment.get("armor", {})
+	if slot.is_empty():
+		return
+	var armor := GameData.get_armor(slot.get("id", ""))
+	if armor.is_empty() or not armor.has("durability") or float(armor.get("defense", 0.0)) <= 0.0:
+		return  # 천옷: 내구도 없음
+	if not slot.has("durability"):
+		slot["durability"] = float(armor["durability"])
+	var r: Dictionary = GameData.armors_all.get("durability_rules", {})
+	var wear := clampf(attack / (float(armor["defense"]) * 100.0), float(r.get("hit_min", 0.2)), float(r.get("hit_max", 5)))
+	slot["durability"] = maxf(0.0, float(slot["durability"]) - wear)
+
+
+func _physics_process(delta: float) -> void:
+	_invuln_left = maxf(0.0, _invuln_left - delta)
+	_push_left = maxf(0.0, _push_left - delta)
+
+
+# ---------------------------------------------------------------- 쓰러짐과 다시 시작
+
+func _go_down() -> void:
+	_down = true
+	_push_left = 0.0
+	if _player.targeting:
+		_player.targeting.clear_target()
+	went_down.emit()
+	print("테오가 쓰러졌다")
+	_player.queue_redraw()
+	var t := create_tween()
+	t.tween_interval(down_wait_s)
+	t.tween_property(_fade, "color:a", 1.0, fade_s)
+	t.tween_callback(_respawn)
+	t.tween_interval(0.3)
+	t.tween_property(_fade, "color:a", 0.0, fade_s)
+
+
+func _respawn() -> void:
+	_player.global_position = respawn_point
+	_player.velocity = Vector2.ZERO
+	GameState.energy = GameState.energy_max
+	hp_changed.emit(GameState.energy, GameState.energy_max)
+	_down = false
+	_invuln_left = 0.0
+	respawned.emit()
+	print("다시 시작: HP %.0f" % GameState.energy)
+	_player.queue_redraw()

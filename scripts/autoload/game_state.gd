@@ -76,9 +76,9 @@ func new_game() -> void:
 
 	for slot: String in equipment:
 		equipment[slot] = {}
-	# 시제품 시작 장비: 브람이 쥐여 주는 각목 + 천옷 (CLAUDE.md 10절)
+	# 시제품 시작 장비: 브람이 쥐여 주는 각목 + 가죽옷 (CLAUDE.md 10절, armors.json armor_leather "프롤로그에서 브람이 준다")
 	equipment["hand_weapon"] = {"id": "club_wood", "quality": "normal", "appraised": true}
-	equipment["armor"] = {"id": "armor_cloth", "quality": "normal", "appraised": true}
+	equipment["armor"] = {"id": "armor_leather", "quality": "normal", "appraised": true}
 
 	chapter = 1
 	day = 1

@@ -74,6 +74,8 @@ func _can_start() -> bool:
 		return false
 	if _player.parry and _player.parry.is_parrying():
 		return false
+	if _player.health and _player.health.is_down():
+		return false
 	return true
 
 

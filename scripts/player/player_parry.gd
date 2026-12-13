@@ -50,7 +50,8 @@ func _physics_process(delta: float) -> void:
 	_since_press += delta
 	_motion_left = maxf(0.0, _motion_left - delta)
 	_success_left = maxf(0.0, _success_left - delta)
-	var rolling := _player.dodge != null and _player.dodge.is_rolling()
+	var rolling := (_player.dodge != null and _player.dodge.is_rolling()) \
+		or (_player.health != null and _player.health.is_down())
 	if Input.is_action_just_pressed("parry") and _motion_left <= 0.0 and not rolling:
 		_start()
 	queue_redraw()

@@ -203,6 +203,8 @@ func _center() -> Vector2:
 func _can_see_player() -> bool:
 	if not is_instance_valid(_player_hurtbox):
 		return false
+	if _player is Player and (_player as Player).health and (_player as Player).health.is_down():
+		return false  # 쓰러진 테오는 더 쫓지 않는다
 	var from := _center()
 	var to := _player_hurtbox.get_center()
 	if from.distance_to(to) > sight_px:

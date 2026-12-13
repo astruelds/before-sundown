@@ -32,6 +32,7 @@ var _pending_time: float = 0.0
 @onready var block: PlayerBlock = get_node_or_null("Block")
 @onready var parry: PlayerParry = get_node_or_null("Parry")
 @onready var dodge: PlayerDodge = get_node_or_null("Dodge")
+@onready var health: PlayerHealth = get_node_or_null("Health")
 
 
 func _ready() -> void:
@@ -44,9 +45,11 @@ func _ready() -> void:
 		hb.hit_taken.connect(_on_hit_taken)
 
 
-## 테오가 맞았을 때 (1-5: 불꽃과 흔들림만). HP 줄기·맞는 동작·쓰러짐은 1-9에서.
+## 테오가 맞았을 때: 구르기 무적 → 패링 → 막기 → HP(갑옷 방어·밀림·무적·쓰러짐) 순서로 거른다.
 ## 흔들림은 hit_feel.player_hit_ko대로 보통 등급의 절반.
 func _on_hit_taken(info: Dictionary) -> void:
+	if health and health.is_invulnerable():
+		return  # 맞은 뒤 0.6초 무적·쓰러진 동안: 아무 일 없음
 	if dodge and dodge.is_invincible():
 		# 구르기 무적: 피해 0, 밀리지 않음, 타격 표시 없음 (맞지 않았으니까 — 타격 표시 법칙)
 		print("테오가 구르기로 피함: 피해 0")
@@ -55,11 +58,14 @@ func _on_hit_taken(info: Dictionary) -> void:
 		pass  # 패링 성공: 피해 0, 적 휘청, 반격 기회
 	elif block:
 		info = block.filter_hit(info)  # 막기·튕겨내기로 피해를 줄인다
-	var dmg := float(info.get("damage", 0.0))
+	var lost := health.apply_hit(info) if health else float(info.get("damage", 0.0))
 	HitFeel.spawn_impact(get_parent(), info.get("hit_point", global_position), "normal",
-		HitFeel.power_index(dmg, float(GameState.energy_max), false))
+		HitFeel.power_index(lost, float(GameState.energy_max), GameState.energy <= 0.0))
 	HitFeel.shake_camera(get_tree(), HitFeel.grade("normal"), 0.5)
-	print("테오가 맞음: %s, 피해 %.1f%s (HP는 1-9에서 줄어든다)" % [info.get("block", "hit"), dmg,
+	var armor: Dictionary = GameState.equipment.get("armor", {})
+	print("테오가 맞음: %s, HP -%.1f → %.1f / %.0f%s%s" % [info.get("block", "hit"), lost, GameState.energy,
+		GameState.energy_max,
+		(", 갑옷 내구도 %.1f" % armor.durability) if armor.has("durability") else "",
 		(", 방패 내구도 %.1f" % info.shield_left) if info.has("shield_left") else ""])
 
 
@@ -70,7 +76,11 @@ func _physics_process(delta: float) -> void:
 	#    대각선이 더 빠르지 않다. 방향키·게임패드 스틱도 같은 액션이라 그대로 된다.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input_dir * walk_speed
-	if dodge and dodge.is_rolling():
+	if health and health.is_down():
+		velocity = Vector2.ZERO  # 쓰러져 있는 동안은 못 움직인다
+	elif health and health.is_pushed():
+		velocity = health.get_push_velocity()  # 맞아서 밀리는 중
+	elif dodge and dodge.is_rolling():
 		velocity = dodge.get_velocity()  # 구르는 동안은 정해진 방향·속도로만 (키로 꺾지 못함)
 		queue_redraw()
 	elif attack and attack.is_attacking():
@@ -80,6 +90,12 @@ func _physics_process(delta: float) -> void:
 	elif block and block.is_blocking():
 		velocity *= block.walk_mult  # 막는 동안은 걷기 절반
 	move_and_slide()  # 벽에 막히면 미끄러지듯 옆으로 비켜 간다
+	if health:
+		var a := 1.0 if health.blink_visible() else 0.35
+		if modulate.a != a:
+			modulate.a = a  # 맞은 뒤 무적 동안 깜빡임
+	if health and health.is_down():
+		return  # 쓰러져 있으면 방향도 바꾸지 않는다
 
 	# 2) 바라보기: 커서 쪽 8방향 중 가장 가까운 것. 0.1초 동안 같은 방향이 유지될 때만 바꾼다.
 	# 공격 중에는 벤 방향을 바로 바라본다 (기다리지 않음)
@@ -138,6 +154,11 @@ func _draw() -> void:
 	var w := body_size.x
 	var h := body_size.y
 	var color := body_color
+	if not Engine.is_editor_hint() and health and health.is_down():
+		# 쓰러짐 (임시 그림): 옆으로 누운 회색 네모
+		draw_rect(Rect2(-h * 0.5, -w * 0.6, h, w * 0.6), body_color.darkened(0.5))
+		draw_circle(Vector2(h * 0.5 + w * 0.2, -w * 0.3), w * 0.35, Color(0.6, 0.5, 0.42))
+		return
 	if not Engine.is_editor_hint() and dodge and dodge.is_rolling():
 		# 구르는 동안 납작하게 (임시 표시). 무적 동안은 반투명
 		w *= dodge.squash.x
