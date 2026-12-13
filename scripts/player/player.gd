@@ -31,6 +31,7 @@ var _pending_time: float = 0.0
 @onready var targeting: PlayerTarget = get_node_or_null("Target")
 @onready var block: PlayerBlock = get_node_or_null("Block")
 @onready var parry: PlayerParry = get_node_or_null("Parry")
+@onready var dodge: PlayerDodge = get_node_or_null("Dodge")
 
 
 func _ready() -> void:
@@ -46,6 +47,10 @@ func _ready() -> void:
 ## 테오가 맞았을 때 (1-5: 불꽃과 흔들림만). HP 줄기·맞는 동작·쓰러짐은 1-9에서.
 ## 흔들림은 hit_feel.player_hit_ko대로 보통 등급의 절반.
 func _on_hit_taken(info: Dictionary) -> void:
+	if dodge and dodge.is_invincible():
+		# 구르기 무적: 피해 0, 밀리지 않음, 타격 표시 없음 (맞지 않았으니까 — 타격 표시 법칙)
+		print("테오가 구르기로 피함: 피해 0")
+		return
 	if parry and parry.try_parry(info):
 		pass  # 패링 성공: 피해 0, 적 휘청, 반격 기회
 	elif block:
@@ -65,7 +70,10 @@ func _physics_process(delta: float) -> void:
 	#    대각선이 더 빠르지 않다. 방향키·게임패드 스틱도 같은 액션이라 그대로 된다.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input_dir * walk_speed
-	if attack and attack.is_attacking():
+	if dodge and dodge.is_rolling():
+		velocity = dodge.get_velocity()  # 구르는 동안은 정해진 방향·속도로만 (키로 꺾지 못함)
+		queue_redraw()
+	elif attack and attack.is_attacking():
 		velocity = attack.get_move_velocity(velocity)  # 휘두르는 동안은 느리게, 4타는 달려감
 	elif parry and parry.is_parrying():
 		velocity *= attack.attack_move_mult if attack else 0.25  # 쳐내는 동안은 공격처럼 느리게
@@ -76,7 +84,9 @@ func _physics_process(delta: float) -> void:
 	# 2) 바라보기: 커서 쪽 8방향 중 가장 가까운 것. 0.1초 동안 같은 방향이 유지될 때만 바꾼다.
 	# 공격 중에는 벤 방향을 바로 바라본다 (기다리지 않음)
 	var locked_dir := Vector2.ZERO
-	if attack and attack.is_attacking():
+	if dodge and dodge.is_rolling():
+		locked_dir = dodge.get_dodge_dir()  # 구르는 쪽을 본다
+	elif attack and attack.is_attacking():
 		locked_dir = attack.get_attack_dir()
 	elif parry and parry.is_parrying():
 		locked_dir = parry.get_parry_dir()  # 쳐내는 동안도 그 방향을 본다
@@ -127,13 +137,20 @@ static func is_mirrored(dir_name: String) -> bool:
 func _draw() -> void:
 	var w := body_size.x
 	var h := body_size.y
+	var color := body_color
+	if not Engine.is_editor_hint() and dodge and dodge.is_rolling():
+		# 구르는 동안 납작하게 (임시 표시). 무적 동안은 반투명
+		w *= dodge.squash.x
+		h *= dodge.squash.y
+		if dodge.is_invincible():
+			color.a = 0.55
 	# 발밑 그림자: 폭 = 몸 폭 × 0.9, 높이 = 폭 / 3 (handoff.md "그림자")
 	var sw := w * 0.9
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 1.0 / 3.0))
 	draw_circle(Vector2.ZERO, sw / 2.0, Color(0, 0, 0, 130.0 / 255.0))
 	draw_set_transform(Vector2.ZERO)
 	# 몸 + 머리 (3등신 느낌)
-	draw_rect(Rect2(-w / 2, -h * 0.66, w, h * 0.66), body_color)
+	draw_rect(Rect2(-w / 2, -h * 0.66, w, h * 0.66), color)
 	draw_circle(Vector2(0, -h * 0.78), w * 0.45, Color(0.93, 0.8, 0.66))
 	# 바라보는 방향 화살표 (몸 가운데에서)
 	var center := Vector2(0, -h * 0.4)

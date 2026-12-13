@@ -141,7 +141,8 @@ func _physics_process(delta: float) -> void:
 		reset_combo()
 		return
 
-	var blocking := _player.block != null and _player.block.is_blocking()
+	var blocking := (_player.block != null and _player.block.is_blocking()) \
+		or (_player.dodge != null and _player.dodge.is_rolling())  # 구르는 동안도 치지 않는다
 	var parrying := _player.parry != null and _player.parry.is_parrying() and not can_counter()
 	if blocking or parrying:
 		pass  # 막는 동안·쳐내는 동안은 치지 않는다 (자동 공격도 쉼). 단 반격은 쳐내는 중에도 된다

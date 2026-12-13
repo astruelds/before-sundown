@@ -63,7 +63,8 @@ func _physics_process(delta: float) -> void:
 		_flash_left -= delta
 	if Input.is_action_just_pressed("block"):
 		_since_press = 0.0
-	_blocking = Input.is_action_pressed("block")
+	# 구르는 동안은 막지 못한다 (F를 누르고 있으면 구르기가 끝나자마자 다시 막음)
+	_blocking = Input.is_action_pressed("block") and not (_player.dodge and _player.dodge.is_rolling())
 	if _blocking:
 		_dir = _player.get_aim_direction()
 	queue_redraw()
