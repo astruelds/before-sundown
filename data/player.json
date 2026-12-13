@@ -1844,9 +1844,37 @@
         "food",
         "herb",
         "medicine",
-        "holy_water"
+        "holy_water",
+        "holy_oil"
       ],
-      "place": "상태창 오른쪽 (x=상태창 끝+12, y=상태창 윗변 24)"
+      "place": "상태창 오른쪽 (x=상태창 끝+12, y=상태창 윗변 24)",
+      "default_layout": {
+        "1": "food",
+        "2": "medicine",
+        "3": "holy_water",
+        "4": null
+      },
+      "press_ko": "숫자 키 1~4 = 바로 쓰기 (지금처럼)",
+      "click_toggle_ko": "칸 클릭 = 켜기/끄기 (2026-12-13). 빵·약: 자동 사용 켜기/끄기(칸 모서리에 작은 A). 성수·성유: 효과 켜기/끄기(시계 테두리가 돌며 남은 시간, 다 쓰면 숫자 -1, 끄면 남은 시간 보존, 0개면 저절로 꺼짐)",
+      "auto_use": {
+        "food": {
+          "gauge": "fullness",
+          "threshold_default": 0.2
+        },
+        "medicine": {
+          "gauge": "hp",
+          "threshold_default": 0.2
+        },
+        "threshold_setting": {
+          "min": 0.1,
+          "max": 0.5,
+          "step": 0.05,
+          "where_ko": "설정 화면 > 게임 > 자동 사용 기준 (빵·약 따로)"
+        },
+        "repeat_block_seconds": 3,
+        "note_ko": "기준 이하로 떨어지면 하나를 저절로 쓴다. 3초 동안은 다시 자동으로 쓰지 않는다. 먹기 규칙(공복률 100%면 못 먹음, 70% 이상이면 HP 안 참)은 그대로"
+      },
+      "hiding_ko": "숨어 있는 동안에는 퀵슬롯이 모두 멈춘다: 숫자 키·클릭·자동 사용 모두 안 되고, 켜져 있던 성수·성유는 시간이 흐르지 않고 멈춰 있다가 숨기를 풀면 이어서 탄다 (움직이면 안 되니까, 2026-12-13)"
     },
     "frame": "assets/ui/hud_buttons/btn_frame_normal.png",
     "active_frame": "assets/ui/hud_buttons/btn_frame_hover.png",

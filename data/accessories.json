@@ -1,50 +1,156 @@
 {
   "items": [
     {
-      "id": "acc_leather_cord",
-      "name_ko": "가죽 매듭 팔찌",
+      "id": "neck_cord_amulet",
+      "name_ko": "나무 부적 목걸이",
+      "kind": "necklace",
       "tier": 1,
       "effect": {
-        "evasion_add": 0.03
+        "defense_add": 0.02
       },
-      "effect_ko": "회피율 +3%",
-      "weight": 0.1,
+      "effect_ko": "방어력 +2%",
       "holy": false,
       "sources": [
         "loot",
-        "craft"
+        "shop"
       ],
-      "price": 0,
-      "value": 20,
+      "price": 15,
+      "value": 15,
+      "weight": 0.05,
       "show_ko": "상태창 아이콘만"
     },
     {
       "id": "cross_necklace",
       "name_ko": "십자가 목걸이",
+      "kind": "necklace",
       "tier": 2,
       "effect": {
-        "holy_power_to_weapon": 0.3
+        "defense_add": 0.03,
+        "holy_power_lend": 0.3
       },
-      "effect_ko": "손에 든 성물이 아닌 무기에 신성력 0.3을 빌려준다",
-      "weight": 0.1,
+      "effect_ko": "방어력 +3%, 신성력 0인 무기에 신성력 0.3을 빌려줌",
       "holy": true,
       "sources": [
-        "loot",
+        "loot_monk_grave",
         "quest"
       ],
       "price": 0,
       "value": 150,
-      "show_ko": "밤에 망자가 4m 안에 오면 가슴께가 희미하게 빛난다"
+      "show_ko": "밤에 망자가 4m 안에 오면 가슴께가 희미하게 빛남 (어둠에 반발)",
+      "weight": 0.05
+    },
+    {
+      "id": "neck_bone_charm",
+      "name_ko": "뼈 목걸이",
+      "kind": "necklace",
+      "tier": 3,
+      "effect": {
+        "defense_add": 0.05,
+        "heal_mult": 1.15
+      },
+      "effect_ko": "방어력 +5%, 약·음식 회복량 +15%",
+      "holy": false,
+      "sources": [
+        "hunt",
+        "craft"
+      ],
+      "price": 0,
+      "value": 120,
+      "weight": 0.05,
+      "show_ko": "상태창 아이콘만"
+    },
+    {
+      "id": "neck_silver_chain",
+      "name_ko": "은 사슬 목걸이",
+      "kind": "necklace",
+      "tier": 4,
+      "effect": {
+        "defense_add": 0.06,
+        "spirit_damage_taken_mult": 0.85
+      },
+      "effect_ko": "방어력 +6%, 망령에게 받는 피해 -15%",
+      "holy": true,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 250,
+      "value": 250,
+      "weight": 0.05,
+      "show_ko": "상태창 아이콘만"
+    },
+    {
+      "id": "acc_mithril_pendant",
+      "name_ko": "미스릴 펜던트",
+      "kind": "necklace",
+      "tier": 5,
+      "effect": {
+        "defense_add": 0.08,
+        "spirit_damage_taken_mult": 0.7,
+        "night_defense_keep": true
+      },
+      "effect_ko": "방어력 +8%, 망령 피해 -30%, 밤에도 갑옷 방어가 줄지 않음",
+      "holy": true,
+      "sources": [
+        "craft",
+        "dungeon"
+      ],
+      "price": 0,
+      "value": 500,
+      "show_ko": "밤에 은은한 푸른 빛",
+      "weight": 0.05
+    },
+    {
+      "id": "ring_copper",
+      "name_ko": "구리 반지",
+      "kind": "ring",
+      "tier": 1,
+      "effect": {
+        "attack_add": 0.02
+      },
+      "effect_ko": "공격력 +2%",
+      "holy": false,
+      "sources": [
+        "loot",
+        "shop"
+      ],
+      "price": 15,
+      "value": 15,
+      "weight": 0.05,
+      "show_ko": "상태창 아이콘만"
+    },
+    {
+      "id": "ring_wolf_fang",
+      "name_ko": "늑대 송곳니 반지",
+      "kind": "ring",
+      "tier": 2,
+      "effect": {
+        "attack_add": 0.04,
+        "knockdown_add": 0.05
+      },
+      "effect_ko": "공격력 +4%, 넘어뜨리기 +5%",
+      "holy": false,
+      "sources": [
+        "hunt",
+        "craft"
+      ],
+      "price": 0,
+      "value": 80,
+      "note_ko": "늑대·변이 늑대 송곳니로 대장간에서",
+      "weight": 0.05,
+      "show_ko": "상태창 아이콘만"
     },
     {
       "id": "acc_silver_ring",
       "name_ko": "은반지",
+      "kind": "ring",
       "tier": 3,
       "effect": {
+        "attack_add": 0.03,
+        "undead_damage_mult": 1.08,
         "bite_wear_mult": 0.5
       },
-      "effect_ko": "물림을 막을 때 갑옷이 절반만 닳는다",
-      "weight": 0.05,
+      "effect_ko": "공격력 +3%, 망자·망령에게 피해 +8%, 물림 막을 때 갑옷 절반만 닳음",
       "holy": true,
       "sources": [
         "shop",
@@ -52,44 +158,154 @@
       ],
       "price": 300,
       "value": 300,
-      "show_ko": "은 무기로 벨 때 은빛 반짝임이 조금 더 난다"
+      "show_ko": "은 무기로 벨 때 은빛 반짝임이 더 남",
+      "weight": 0.05
+    },
+    {
+      "id": "ring_steel_signet",
+      "name_ko": "기사의 인장 반지",
+      "kind": "ring",
+      "tier": 4,
+      "effect": {
+        "attack_add": 0.06
+      },
+      "effect_ko": "공격력 +6%",
+      "holy": false,
+      "sources": [
+        "loot_knight_grave"
+      ],
+      "price": 0,
+      "value": 260,
+      "weight": 0.05,
+      "show_ko": "상태창 아이콘만"
+    },
+    {
+      "id": "ring_mithril",
+      "name_ko": "미스릴 반지",
+      "kind": "ring",
+      "tier": 5,
+      "effect": {
+        "attack_add": 0.05,
+        "undead_damage_mult": 1.12
+      },
+      "effect_ko": "공격력 +5%, 망자·망령에게 피해 +12%",
+      "holy": true,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 520,
+      "weight": 0.05,
+      "show_ko": "상태창 아이콘만"
+    },
+    {
+      "id": "acc_leather_cord",
+      "name_ko": "가죽 매듭 팔찌",
+      "kind": "bracelet",
+      "tier": 1,
+      "effect": {
+        "crit_add": 0.01,
+        "evasion_add": 0.02
+      },
+      "effect_ko": "치명타 +1%, 회피율 +2%",
+      "holy": false,
+      "sources": [
+        "loot",
+        "craft"
+      ],
+      "price": 0,
+      "value": 20,
+      "weight": 0.05,
+      "show_ko": "상태창 아이콘만"
+    },
+    {
+      "id": "bracelet_hawk_feather",
+      "name_ko": "매 깃털 팔찌",
+      "kind": "bracelet",
+      "tier": 2,
+      "effect": {
+        "crit_add": 0.02
+      },
+      "effect_ko": "치명타 +2%",
+      "holy": false,
+      "sources": [
+        "loot",
+        "shop"
+      ],
+      "price": 60,
+      "value": 60,
+      "show_ko": "치명타가 터지면 깃털 하나가 흩날림",
+      "weight": 0.05
+    },
+    {
+      "id": "bracelet_iron_guard",
+      "name_ko": "쇠 손목 보호대",
+      "kind": "bracelet",
+      "tier": 3,
+      "effect": {
+        "crit_add": 0.03,
+        "parry_window_add": 0.05
+      },
+      "effect_ko": "치명타 +3%, 패링 시간 +0.05초",
+      "holy": false,
+      "sources": [
+        "shop",
+        "craft"
+      ],
+      "price": 140,
+      "value": 140,
+      "weight": 0.05,
+      "show_ko": "상태창 아이콘만"
     },
     {
       "id": "acc_tribal_cloth",
       "name_ko": "부족의 천",
+      "kind": "bracelet",
       "tier": 4,
       "effect": {
+        "crit_add": 0.04,
         "breath_drain_mult": 0.7
       },
-      "effect_ko": "숨 게이지가 30% 덜 닳는다",
-      "weight": 0.2,
+      "effect_ko": "치명타 +4%, 숨(기운) 30% 덜 닳음",
       "holy": false,
       "sources": [
         "story"
       ],
       "price": 0,
-      "show_ko": "숨을 참을 때 숨 게이지가 천 무늬로 바뀐다",
-      "note_ko": "20장 브람의 대장간에서. 21장 봉인문의 단서"
+      "note_ko": "20장 브람의 대장간에서 손목에 감아 줌. 21장 봉인문의 단서",
+      "weight": 0.05,
+      "show_ko": "상태창 아이콘만"
     },
     {
-      "id": "acc_mithril_pendant",
-      "name_ko": "미스릴 펜던트",
+      "id": "bracelet_shadow_silk",
+      "name_ko": "그림자 비단 팔찌",
+      "kind": "bracelet",
       "tier": 5,
       "effect": {
-        "spirit_damage_taken_mult": 0.7,
-        "night_defense_keep": true
+        "crit_add": 0.05,
+        "evasion_add": 0.03
       },
-      "effect_ko": "망령에게 받는 피해 -30%, 밤에도 갑옷 방어가 줄지 않는다",
-      "weight": 0.1,
-      "holy": true,
+      "effect_ko": "치명타 +5%, 회피율 +3%",
+      "holy": false,
       "sources": [
-        "craft",
         "dungeon"
       ],
       "price": 0,
-      "show_ko": "밤에 은은한 푸른 빛"
+      "value": 480,
+      "weight": 0.05,
+      "show_ko": "상태창 아이콘만"
     }
   ],
-  "slots": 1,
-  "note_ko": "투구 대신 장신구. 그림에 그리지 않고 빛 효과·아이콘으로만 보인다"
+  "slots": {
+    "necklace": 1,
+    "ring": 1,
+    "bracelet": 1
+  },
+  "kinds_ko": {
+    "necklace": "목걸이 = 방어력 (보조: 치유력, 망령 피해 감소, 신성력 빌려주기)",
+    "ring": "반지 = 공격력 (보조: 넘어뜨리기, 망자에게 피해 +)",
+    "bracelet": "팔찌 = 치명타 (보조: 회피, 패링 시간, 숨)"
+  },
+  "rule_ko": "장신구 3칸: 목걸이·반지·팔찌 하나씩 (2026-12-13). 주 능력치는 종류마다 고정, 2등급 이상·특별한 것에 보조 효과 하나. 팔찌 치명타는 무기 치명타를 넘지 못하고 무기+팔찌 합계 35% 미만. 신성력 빌려주기는 목걸이만, 최대 0.3, 신성력 0인 무기에만. 그림에 그리지 않고 빛 효과·아이콘으로만",
+  "note_ko": "투구 대신 장신구. 2026-12-12 매 깃털 부적·늑대 송곳니 목걸이는 각각 매 깃털 팔찌·늑대 송곳니 반지로 바뀜"
 }

@@ -1,0 +1,32 @@
+{
+  "note_ko": "퀵슬롯에서 켜고 끄는 지속형 소모품 (2026-12-13). 켜면 칸에 시계 테두리가 돌고, 한 개를 다 쓰면 숫자가 1 줄고 다음 것이 이어서 탄다. 끄면 쓰던 것의 남은 시간이 남는다. 0개면 저절로 꺼지고 칸이 흐려진다",
+  "items": [
+    {
+      "id": "holy_water_anoint",
+      "name_ko": "성수 (무기에 뿌리기)",
+      "uses_item": "holy_water",
+      "seconds": 60,
+      "effect": {
+        "weapon_holy_min": 0.6
+      },
+      "effect_ko": "켜 있는 동안 손 무기의 신성력이 최소 0.6 (밤 신성 피해 9). 이미 더 높으면 그대로",
+      "sources_ko": "성수는 성당·수도원·성수 샘"
+    },
+    {
+      "id": "holy_oil",
+      "name_ko": "성유",
+      "seconds": 60,
+      "effect": {
+        "night_full_attack": true
+      },
+      "effect_ko": "켜 있는 동안 밤에도 무기 공격력이 망자에게 그대로 통한다 (낮처럼). 밤 보스·위기용 비상 수단",
+      "price": 15,
+      "sources": [
+        "shop_monastery",
+        "loot_monk_grave",
+        "quest"
+      ],
+      "stack_max": 5
+    }
+  ]
+}
