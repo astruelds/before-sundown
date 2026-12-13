@@ -21,13 +21,15 @@ var player: Dictionary = {}       # data/player.json (시작값, 키, 시간 …
 var currency: Dictionary = {}     # data/currency.json (은화·동화)
 var undead_all: Dictionary = {}   # data/undead.json 전체 (bosses, rules, stat_system …)
 var weapons_all: Dictionary = {}  # data/weapons.json 전체 (combo, hit_feel …)
+var shields_all: Dictionary = {}  # data/shields.json 전체 (block_rules …)
 var progression: Dictionary = {}  # data/progression.json (장별 적 배율, 난이도 …)
 
 
 func _ready() -> void:
 	weapons_all = _load_json("weapons.json")
 	weapons = _index_by_id(weapons_all)
-	shields = _index_by_id(_load_json("shields.json"))
+	shields_all = _load_json("shields.json")
+	shields = _index_by_id(shields_all)
 	armors = _index_by_id(_load_json("armors.json"))
 	accessories = _index_by_id(_load_json("accessories.json"))
 	foods = _index_by_id(_load_json("foods.json"))
