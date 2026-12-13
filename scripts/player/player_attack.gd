@@ -539,10 +539,13 @@ func _damage(angle: float, half_arc: float) -> float:
 		* (1.0 + power_points * 0.01) * place * randf_range(1.0 - jitter, 1.0 + jitter)
 
 
-## "치명!" 글자: 맞은 자리 위에서 label_rise_px만큼 떠오르며 label_time_s 뒤 사라진다 (weapons.json crit)
+## "CRITICAL!" 글자 (영어 그대로, 번역 안 함): 맞은 자리 위에서 label_rise_px만큼 떠오르며 label_time_s 뒤 사라진다 (weapons.json crit)
 func _spawn_crit_label(at: Vector2) -> void:
 	var c: Dictionary = GameData.weapons_all.get("crit", {})
-	var tex := load(str(c.get("label", ""))) as Texture2D
+	var path := str(c.get("label", ""))
+	if not path.begins_with("res://"):
+		path = "res://" + path  # data에는 프로젝트 폴더 기준 경로로 적혀 있다
+	var tex := load(path) as Texture2D
 	if tex == null:
 		return
 	var s := Sprite2D.new()
