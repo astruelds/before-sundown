@@ -152,8 +152,9 @@ func _act(delta: float) -> void:
 
 func _chase(delta: float, sees: bool) -> void:
 	var to_target := _last_seen - global_position
-	# 가까우면 예고 동작 시작 (방향은 이때 정해진다)
-	if sees and _in_attack_reach():
+	# 가까우면 예고 동작 시작 (방향은 이때 정해진다). 테오가 쉼터 안에 있으면 때리지 못한다
+	var player_safe := sees and ShelterCross.find_at(get_tree(), _player.global_position) != null
+	if sees and _in_attack_reach() and not player_safe:
 		_facing = (_player_hurtbox.get_center() - _center()).normalized()
 		velocity = Vector2.ZERO
 		_set_ai(AI.WINDUP)
@@ -164,7 +165,11 @@ func _chase(delta: float, sees: bool) -> void:
 		_goal = global_position
 		_set_ai(AI.SEARCH)
 		return
-	_walk_to(_last_seen, speed, delta)
+	# 마지막으로 본 곳이 쉼터 안이라 경계에 막혔고 테오도 안 보이면: 경계 둘레를 수색(서성임)
+	if _walk_to(_last_seen, speed, delta) and not sees:
+		_search_left = randf_range(search_time_min, search_time_max)
+		_goal = global_position
+		_set_ai(AI.SEARCH)
 
 
 ## center 둘레 radius_m 안에서 아무 곳이나 골라 걷고, 닿으면 잠깐 선다
@@ -187,6 +192,10 @@ func _walk_to(goal: Vector2, spd: float, _delta: float) -> bool:
 		return false
 	_facing = to_goal.normalized()
 	velocity = _facing * spd
+	# 십자가 쉼터: 동그라미 안으로는 못 들어간다 → 경계를 따라 서성인다
+	velocity = ShelterCross.keep_out(get_tree(), global_position, velocity, get_physics_process_delta_time(), goal)
+	if velocity == Vector2.ZERO:
+		return true  # 쉼터 경계에 막혔다 (배회는 다른 곳을 고른다)
 	move_and_slide()
 	return get_slide_collision_count() > 0 and get_real_velocity().length() < spd * 0.3
 
@@ -228,6 +237,8 @@ func _in_attack_reach() -> bool:
 func _try_hit_player() -> void:
 	if not is_instance_valid(_player_hurtbox):
 		return
+	if ShelterCross.find_at(get_tree(), _player.global_position) != null:
+		return  # 휘두르는 사이 테오가 쉼터 안으로 들어갔다: 안 맞음
 	var to := _player_hurtbox.get_center() - _center()
 	if to.length() > _reach_px() + _player_hurtbox.radius:
 		return

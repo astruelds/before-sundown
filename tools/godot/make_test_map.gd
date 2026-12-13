@@ -151,6 +151,14 @@ func _make_map(ts: TileSet) -> Node2D:
 	_prop(world, root, "House2", ColorProp.Shape.BOX, v(20, 15), Vector2(128, 128), house_wall, Color(0.45, 0.35, 0.2), Vector2(128, 40), "집 2")
 	_prop(world, root, "House3", ColorProp.Shape.BOX, v(40, 15), Vector2(192, 144), house_wall, Color(0.35, 0.38, 0.45), Vector2(192, 40), "집 3 (이장)")
 	_prop(world, root, "CrossTower", ColorProp.Shape.CROSS, v(14.5, 31), Vector2(48, 160), Color(0.56, 0.54, 0.5), Color(0.9, 0.78, 0.45), Vector2(48, 24), "십자가 탑")
+	# 십자가 쉼터 (1-10): 탑 발밑을 가운데로 반경 6m, 망자가 못 들어옴. 땅 위에 그려야 해서 World 밖(땅 바로 위)에 둔다
+	var shelter := ShelterCross.new()
+	shelter.name = "CrossShelter"
+	shelter.set_script(load("res://scripts/shelters/shelter_cross.gd"))
+	shelter.position = v(14.5, 31) * 32.0
+	root.add_child(shelter)
+	root.move_child(shelter, world.get_index())  # 바닥(Ground·Decor) 위, 캐릭터(World) 아래에 그려지게
+	shelter.owner = root
 	for i in 5:
 		var gy := 30.0 if i % 2 == 0 else 33.0
 		_prop(world, root, "Grave%d" % (i + 1), ColorProp.Shape.GRAVE, v(43.5 + i * 2.2, gy), Vector2(36, 36), Color(0.35, 0.28, 0.22), Color(0.6, 0.6, 0.62), Vector2(36, 12), "무덤 %d" % (i + 1))
