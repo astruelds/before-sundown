@@ -126,7 +126,10 @@ func _physics_process(delta: float) -> void:
 		reset_combo()
 		return
 
-	if Input.is_action_just_pressed("attack") and not weapon.is_empty():
+	var blocking := _player.block != null and _player.block.is_blocking()
+	if blocking:
+		pass  # 막는 동안은 치지 않는다 (자동 공격도 쉼)
+	elif Input.is_action_just_pressed("attack") and not weapon.is_empty():
 		_on_click()
 	elif _should_auto_attack():
 		_press(true)

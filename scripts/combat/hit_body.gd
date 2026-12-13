@@ -222,6 +222,16 @@ func _set_state(s: State) -> void:
 	queue_redraw()
 
 
+## 휘청 (튕겨내기를 당함 등): seconds 동안 굳고, 하던 공격이 끊긴다. 피해는 없다.
+func stagger(seconds: float) -> void:
+	if state != State.STAND:
+		return
+	_stun_left = max(_stun_left, seconds)
+	_lean_target = deg_to_rad(10.0) * (1.0 if randf() < 0.5 else -1.0)
+	_on_staggered()
+	queue_redraw()
+
+
 ## 쓰러진 몸을 다시 세운다 (HP 가득)
 func revive() -> void:
 	hp = max_hp
@@ -235,6 +245,10 @@ func _act(_delta: float) -> void:
 
 
 func _on_hit(_info: Dictionary) -> void:
+	pass
+
+
+func _on_staggered() -> void:
 	pass
 
 

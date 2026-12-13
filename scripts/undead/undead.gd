@@ -256,6 +256,12 @@ func _on_hit(info: Dictionary) -> void:
 	velocity = Vector2.ZERO
 
 
+## 튕겨내기를 당하면: 예고·휘두름이 끊기고, 풀리면 다시 쫓는다
+func _on_staggered() -> void:
+	velocity = Vector2.ZERO
+	_set_ai(AI.CHASE)
+
+
 # ---------------------------------------------------------------- 쓰러짐 (낮 규칙)
 
 func _on_dead_process(delta: float) -> void:
