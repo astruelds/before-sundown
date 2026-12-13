@@ -47,6 +47,8 @@ var _outer_px: float = 0.0
 var _step_mult: float = 1.0       # 이번 타 피해 배율
 var _already_hit: Array[Hurtbox] = []
 var _queued: bool = false         # 휘두르는 중에 다음 타를 눌렀다
+var _toward_target: bool = false  # 이번 타는 대상(지정한 망자) 쪽으로 (아니면 커서 쪽)
+var _queued_toward_target: bool = false
 var _chain_left: float = 0.0      # 다음 타로 이어 칠 수 있는 남은 시간
 var _rest_left: float = 0.0       # 4타 뒤 쉬는 시간
 var _cooldown_left: float = 0.0   # 1타를 새로 시작할 수 있을 때까지 (무기 cooldown)
@@ -125,7 +127,9 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if Input.is_action_just_pressed("attack") and not weapon.is_empty():
-		_on_attack_pressed()
+		_on_click()
+	elif _should_auto_attack():
+		_press(true)
 
 	_deliver_pending(delta)
 
@@ -143,11 +147,59 @@ func _physics_process(delta: float) -> void:
 			_finish_step()
 
 
+## 좌클릭: 망자 몸 위면 그 망자를 대상으로 지정하고 그쪽으로, 빈 곳이면 커서 쪽으로 벤다 (대상은 그대로)
+func _on_click() -> void:
+	var targeting := _player.targeting
+	var picked: HitBody = targeting.pick_at_mouse() if targeting else null
+	if picked:
+		targeting.set_target(picked)
+		if _target_in_reach():
+			_press(true)
+	else:
+		_press(false)
+
+
+## 자동 공격 (1-6): 대상이 있고, 무기가 닿고, 지금 휘두르는 중이 아니면 한 번 누른 것처럼.
+## 이어 치기 창이 열려 있으면 다음 타로 이어진다 (1 → 2 → 3 → 4타 → 쉬고 다시).
+func _should_auto_attack() -> bool:
+	return not _attacking and not weapon.is_empty() and _player.targeting != null \
+		and _player.targeting.has_target() and _target_in_reach()
+
+
+## 대상의 맞는 원이 1타 판정 띠의 바깥 반지름 안에 걸치는가
+func _target_in_reach() -> bool:
+	var targeting := _player.targeting
+	if targeting == null or not targeting.has_target():
+		return false
+	var hb := targeting.target.get_node_or_null("Hurtbox") as Hurtbox
+	if hb == null:
+		return false
+	var outer := float(weapon_type.get("hit_zone", {}).get("outer_m", weapon.get("range_m", 1.5))) * NoiseBus.METER
+	return global_position.distance_to(hb.get_center()) - hb.radius <= outer
+
+
+## 공격 방향: 대상 쪽이면 대상 몸통으로, 아니면 커서(get_aim_direction) 쪽
+func _aim_dir(toward_target: bool) -> Vector2:
+	if toward_target and _player.targeting and _player.targeting.has_target():
+		var hb := _player.targeting.target.get_node_or_null("Hurtbox") as Hurtbox
+		if hb:
+			var to := hb.get_center() - global_position
+			if to.length() > 0.5:
+				return to.normalized()
+	return _player.get_aim_direction()
+
+
 func _on_attack_pressed() -> void:
+	_press(false)
+
+
+func _press(toward_target: bool) -> void:
 	if _attacking:
 		if step < _max_step():
 			_queued = true  # 휘두르는 중: 기억했다가 끝나면 바로 다음 타
+			_queued_toward_target = toward_target
 		return
+	_toward_target = toward_target
 	if _rest_left > 0.0:
 		return
 	if step > 0 and _chain_left > 0.0 and step < _max_step():
@@ -166,6 +218,7 @@ func _finish_step() -> void:
 		_queued = false
 	elif _queued:
 		_queued = false
+		_toward_target = _queued_toward_target
 		_start_step(step + 1)
 	else:
 		_chain_left = float(_combo.get("chain_window_s", 0.5))
@@ -190,7 +243,7 @@ func _start_step(n: int) -> void:
 	# 두 번 치는 타(3타)는 한 번에 ×0.8 (combo.steps[3].hits_ko). 아니면 그 타의 dmg.
 	_step_mult = 0.8 if hits >= 2 else float(info.get("dmg", 1.0))
 
-	_dir = _player.get_aim_direction()
+	_dir = _aim_dir(_toward_target)
 	if n == 4:
 		_setup_kick()
 	else:

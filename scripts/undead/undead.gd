@@ -92,6 +92,11 @@ func _load_data() -> void:
 		sight_px = float(rules.get("sight_day_m", 6)) * NoiseBus.METER
 
 
+## 클릭 상자 = 몸 네모보다 사방 4px 넉넉하게 (머리 위 HP 막대까지는 아님)
+func get_click_rect() -> Rect2:
+	return Rect2(-body_size.x / 2 - 4, -body_size.y - 4, body_size.x + 8, body_size.y + 8)
+
+
 func _find_player() -> void:
 	if not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group("player") as Node2D

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/player/player_attack.gd" id="2_attack"]
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_hurt"]
+[ext_resource type="Script" path="res://scripts/player/player_target.gd" id="4_target"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
 size = Vector2(20, 10)
@@ -25,3 +26,6 @@ script = ExtResource("2_attack")
 position = Vector2(0, -28)
 script = ExtResource("3_hurt")
 radius = 14.0
+
+[node name="Target" type="Node" parent="."]
+script = ExtResource("4_target")

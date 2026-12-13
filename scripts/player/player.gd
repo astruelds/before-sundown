@@ -28,6 +28,7 @@ var _pending_facing: String = "down"
 var _pending_time: float = 0.0
 
 @onready var attack: PlayerAttack = get_node_or_null("Attack")
+@onready var targeting: PlayerTarget = get_node_or_null("Target")
 
 
 func _ready() -> void:

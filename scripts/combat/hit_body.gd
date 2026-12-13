@@ -17,6 +17,8 @@ extends CharacterBody2D
 @export var max_hp: float = 30.0
 ## 망자 등급처럼 밀림·넘어짐을 정한다: weak / normal / strong / elite / boss
 @export_enum("weak", "normal", "strong", "elite", "boss") var rank: String = "normal"
+## 클릭해서 대상으로 지정할 수 있는가 (1-6)
+@export var can_target: bool = true
 ## 머리 위 HP 막대 (시험용)
 @export var show_hp_bar: bool = true
 ## HP 막대 높이 (발밑에서 위로 px)
@@ -50,6 +52,20 @@ func _ready() -> void:
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)
+	if can_target:
+		add_to_group("targetable")
+
+
+## 클릭 상자: 발밑 기준으로 몸을 덮는 네모 (조금 넉넉하게). 마우스가 이 안이면 "이 몸을 클릭했다".
+func get_click_rect() -> Rect2:
+	return Rect2(-18, -60, 36, 62)
+
+
+## 맵 좌표의 점이 클릭 상자 안인가
+func contains_click(world_point: Vector2) -> bool:
+	var r := get_click_rect()
+	r.position += global_position
+	return r.has_point(world_point)
 
 
 ## 서 있고, 멈춤·굳음·밀림이 없는가 (= 스스로 움직일 수 있는가)
