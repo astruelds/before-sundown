@@ -260,6 +260,14 @@ func _max_step() -> int:
 # ---------------------------------------------------------------- 한 타 시작
 
 func _start_step(n: int) -> void:
+	# 빵 기운: 1·2·3타 4·5·7. 4타(날아 차기)는 값이 없어 3타 값을 쓴다. 숨 고르는 중이면 치지 못하고 연속 공격이 끊긴다
+	if _player.stamina:
+		var key := "attack_%d" % n
+		if _player.stamina.cost_of(key) <= 0.0:
+			key = "attack_3"
+		if not _player.stamina.try_spend(key):
+			reset_combo()
+			return
 	step = n
 	var info: Dictionary = _combo["steps"][n - 1]
 	var zone: Dictionary = weapon_type.get("hit_zone", {})
@@ -295,6 +303,8 @@ func _start_step(n: int) -> void:
 ## 반격 (패링 성공 뒤): 2타 가로베기 그림의 남은 절반(5~8장)으로 친다. 피해 ×1.5, 반드시 치명타.
 ## 범위는 2타와 같다. 방향은 휘청이는 적 쪽 (없으면 커서 쪽).
 func _start_counter() -> void:
+	if _player.stamina and not _player.stamina.try_spend("attack_2"):
+		return  # 숨 고르는 중: 반격 못 함
 	var counter: Dictionary = _combo.get("parry_anim", {}).get("counter_on_success", {})
 	var info: Dictionary = _combo["steps"][1]
 	var zone: Dictionary = weapon_type.get("hit_zone", {})

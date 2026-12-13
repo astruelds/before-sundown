@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_parry.gd" id="6_parry"]
 [ext_resource type="Script" path="res://scripts/player/player_dodge.gd" id="7_dodge"]
 [ext_resource type="Script" path="res://scripts/player/player_health.gd" id="8_health"]
+[ext_resource type="Script" path="res://scripts/player/player_stamina.gd" id="9_stamina"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
 size = Vector2(20, 10)
@@ -47,3 +48,6 @@ script = ExtResource("7_dodge")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("8_health")
+
+[node name="Stamina" type="Node" parent="."]
+script = ExtResource("9_stamina")

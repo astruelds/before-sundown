@@ -33,6 +33,7 @@ var _pending_time: float = 0.0
 @onready var parry: PlayerParry = get_node_or_null("Parry")
 @onready var dodge: PlayerDodge = get_node_or_null("Dodge")
 @onready var health: PlayerHealth = get_node_or_null("Health")
+@onready var stamina: PlayerStamina = get_node_or_null("Stamina")
 
 
 func _ready() -> void:

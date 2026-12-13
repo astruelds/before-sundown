@@ -15,6 +15,8 @@ const NAVY := Color8(20, 24, 44)
 @export var margin: Vector2 = Vector2(24, 24)
 ## 빵 막대가 이 아래면 주황, warn 아래면 빨갛게 깜빡 (player.json hunger.hud)
 @export var blink_hz: float = 2.0
+## 빵 막대 진한 부분(배부름)을 밝은 부분(기운)보다 얼마나 어둡게 (0~1)
+@export_range(0.0, 1.0, 0.05) var vigor_dark: float = 0.55
 
 var _layout: Dictionary = {}
 var _frame: Texture2D
@@ -110,7 +112,9 @@ func _draw() -> void:
 		col = Color(0.85, 0.12, 0.1) if int(_time * blink_hz * 2.0) % 2 == 0 else col.darkened(0.4)
 	elif h <= float(hud.get("low_at", 30)):
 		col = Color(0.95, 0.5, 0.1)
-	_draw_bar(bars.get("hunger", {}), h / hunger_max, col)
+	# 두 겹: 진한 부분 = 배부름, 밝은 부분 = 지금 쓸 수 있는 기운 (배부름을 넘지 않음)
+	_draw_bar(bars.get("hunger", {}), h / hunger_max, col.darkened(vigor_dark))
+	_draw_bar(bars.get("hunger", {}), GameState.vigor / hunger_max, col)
 	# 경험치
 	_draw_bar(bars.get("xp", {}), float(GameState.xp) / maxf(1.0, float(GameState.xp_to_next())), Color(bars.get("xp", {}).get("fill", "#ecd678")))
 	# SP 선물상자 (경험치 줄 끝 칸). 상자가 날아가는 연출은 경험치를 만들 때(2-x) 붙인다

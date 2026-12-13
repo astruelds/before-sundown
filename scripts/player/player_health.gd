@@ -163,6 +163,7 @@ func _respawn() -> void:
 	_player.global_position = respawn_point
 	_player.velocity = Vector2.ZERO
 	GameState.energy = GameState.energy_max
+	GameState.vigor = GameState.hunger  # 기운도 배부름까지 다시 참 (배부름은 그대로)
 	hp_changed.emit(GameState.energy, GameState.energy_max)
 	_down = false
 	_invuln_left = 0.0

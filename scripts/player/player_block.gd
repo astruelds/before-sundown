@@ -65,7 +65,8 @@ func _physics_process(delta: float) -> void:
 		_since_press = 0.0
 	# 구르는 동안은 막지 못한다 (F를 누르고 있으면 구르기가 끝나자마자 다시 막음)
 	_blocking = Input.is_action_pressed("block") and not (_player.dodge and _player.dodge.is_rolling()) \
-		and not (_player.health and _player.health.is_down())
+		and not (_player.health and _player.health.is_down()) \
+		and not (_player.stamina and _player.stamina.is_out_of_breath())  # 숨 고르는 중엔 막지 못함
 	if _blocking:
 		_dir = _player.get_aim_direction()
 	queue_redraw()
@@ -95,6 +96,7 @@ func filter_hit(info: Dictionary) -> Dictionary:
 		if attacker:
 			attacker.stagger(float(parry.get("enemy_stagger_s", 1.0)))
 		_flash(Color(1.0, 0.9, 0.4))
+		_spend("parry")  # 튕겨내기 3
 		return info
 	# 방패로 막기 (부서지지 않았을 때)
 	var shield := get_hand_shield()
@@ -109,12 +111,19 @@ func filter_hit(info: Dictionary) -> Dictionary:
 		info["block"] = "shield"
 		info["shield_left"] = slot["durability"]
 		_flash(Color.WHITE)
+		_spend("block_hit")  # 막아서 맞기 6
 		return info
 	# 무기로 막기
 	info["damage"] = dmg * float(rules.get("weapon_block_damage_taken", 0.5))
 	info["block"] = "weapon"
 	_flash(Color(0.85, 0.85, 0.85))
+	_spend("block_hit")
 	return info
+
+
+func _spend(action: String) -> void:
+	if _player.stamina:
+		_player.stamina.spend(_player.stamina.cost_of(action))
 
 
 func _flash(color: Color) -> void:

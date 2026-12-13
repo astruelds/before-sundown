@@ -76,6 +76,8 @@ func _can_start() -> bool:
 		return false
 	if _player.health and _player.health.is_down():
 		return false
+	if _player.stamina and not _player.stamina.can_act():
+		return false  # 숨 고르는 중
 	return true
 
 
@@ -85,6 +87,8 @@ func _start() -> void:
 	_dir = input_dir.normalized() if input_dir != Vector2.ZERO else -_player.get_aim_direction()
 	if _player.attack:
 		_player.attack.reset_combo()
+	if _player.stamina:
+		_player.stamina.try_spend("dodge")  # 빵 기운 10
 	_rolling = true
 	_time = 0.0
 	_player.queue_redraw()

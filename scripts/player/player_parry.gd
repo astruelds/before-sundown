@@ -53,7 +53,8 @@ func _physics_process(delta: float) -> void:
 	var rolling := (_player.dodge != null and _player.dodge.is_rolling()) \
 		or (_player.health != null and _player.health.is_down())
 	if Input.is_action_just_pressed("parry") and _motion_left <= 0.0 and not rolling:
-		_start()
+		if _player.stamina == null or _player.stamina.try_spend("parry"):  # 빵 기운 3, 숨 고르는 중엔 못 함
+			_start()
 	queue_redraw()
 
 
