@@ -1,11 +1,12 @@
 {
-  "note_ko": "성장·적 강함·길목 (2026-12-06 확정). 유명한 게임 방식 기준: 레벨 곡선(디아블로식), 장마다 적 레벨(포켓몬·위쳐), 레벨 차 경험치 보정(디아블로 2·위쳐 3), 보스는 권장+2(소울류). 숫자 근거: 권장 레벨·권장 장비·포인트 고르게(파괴력 30%·방어력 20%·체력 20%) 기준으로 일반 망자 3~5방, 한 대 HP 8~13%, 보스 큰 공격 HP 약 25%.",
+  "note_ko": "성장·적 강함·길목 (2026-12-06 확정). 유명한 게임 방식 기준: 레벨 곡선(디아블로식), 장마다 적 레벨(포켓몬·위쳐), 레벨 차 경험치 보정(디아블로 2·위쳐 3), 보스는 권장+2(소울류). 숫자 근거: 권장 레벨·권장 장비·포인트 고르게(파괴력 30%·방어력 20%·체력 20%) 기준으로 일반 망자 3~5방, 한 대 HP 8~13%, 보스 큰 공격 HP 약 25%. 2026-12-14: 레벨업 자동 성장(공격 +2%, HP +3%, 방어 +0.5%), 포인트 레벨당 10 고정, 200% 한도 대신 소프트캡(50P·100P), 적 성장 다시 맞춤.",
   "enemy_scaling": {
     "level": "chapter_rec_level (엘리트 +1, 보스 +2)",
-    "hp_mult": "1 + 0.15 * (level - 1)",
-    "damage_mult": "1 + 0.12 * (level - 1)",
+    "hp_mult": "1 + 0.17 * x + 0.002 * x^2 (x = level - 1)",
+    "damage_mult": "1 + 0.08 * x + 0.007 * x^2 (x = level - 1)",
     "xp_mult": "1 + 0.10 * (level - 1)",
-    "replaces": "undead.json rules.region_mult (부 배율) — 더 세밀한 레벨 배율로 바꿈"
+    "replaces": "undead.json rules.region_mult (부 배율) — 더 세밀한 레벨 배율로 바꿈",
+    "changed_2026_12_14_ko": "레벨업 자동 성장·포인트 고정 10·소프트캡으로 바꾸면서 적 성장도 다시 맞춤 (전: 체력 1+0.15x, 공격 1+0.12x). 권장 레벨에서 일반 망자 3~5방, 한 대 HP 8~13%가 장마다 고르게 나오도록 계산"
   },
   "xp_level_diff": [
     {
@@ -114,7 +115,9 @@
       "7": 0.22,
       "11": 0.3,
       "15": 0.46
-    }
+    },
+    "points_per_level": 10,
+    "teo_formula_ko": "한 방 = 무기 × (1 + 0.02×(L−1)) × (1 + 파괴력 소프트캡%) / HP = 100 × (1 + 0.03×(L−1)) × (1 + 체력 소프트캡%) / 방어 = 갑옷 + 0.5%×(L−1) + 방어 포인트(소프트캡) × 0.2%, 최대 70%. 포인트 = 10 × (L−1), 파괴력 30%·방어 20%·체력 20%로 나눈 기준"
   },
   "chapters": [
     {
@@ -144,13 +147,13 @@
       "xp_total_at_rec": 50,
       "avg_points_at_rec": 10,
       "enemy_level": 2,
-      "enemy_hp_mult": 1.15,
-      "enemy_dmg_mult": 1.12,
+      "enemy_hp_mult": 1.17,
+      "enemy_dmg_mult": 1.09,
       "enemy_xp_mult": 1.1,
       "teo_ref": {
-        "hit": 6.2,
-        "hp": 102,
-        "defense": 0.08
+        "hit": 6.3,
+        "hp": 105,
+        "defense": 0.09
       },
       "gate": {
         "block_ko": "마을 북쪽 길에 망자가 된 이장 하몬이 서성인다",
@@ -162,15 +165,15 @@
       "part": 1,
       "rec_level": 3,
       "xp_total_at_rec": 115,
-      "avg_points_at_rec": 19,
+      "avg_points_at_rec": 20,
       "enemy_level": 3,
-      "enemy_hp_mult": 1.3,
-      "enemy_dmg_mult": 1.24,
+      "enemy_hp_mult": 1.35,
+      "enemy_dmg_mult": 1.19,
       "enemy_xp_mult": 1.2,
       "teo_ref": {
-        "hit": 11.6,
-        "hp": 104,
-        "defense": 0.08
+        "hit": 12.1,
+        "hp": 110,
+        "defense": 0.1
       },
       "gate": {
         "block_ko": "오크링으로 가는 개울 나무다리가 부서져 있다",
@@ -182,15 +185,15 @@
       "part": 1,
       "rec_level": 4,
       "xp_total_at_rec": 195,
-      "avg_points_at_rec": 29,
+      "avg_points_at_rec": 30,
       "enemy_level": 4,
-      "enemy_hp_mult": 1.45,
-      "enemy_dmg_mult": 1.36,
+      "enemy_hp_mult": 1.53,
+      "enemy_dmg_mult": 1.3,
       "enemy_xp_mult": 1.3,
       "teo_ref": {
-        "hit": 12.0,
-        "hp": 106,
-        "defense": 0.16
+        "hit": 12.7,
+        "hp": 116,
+        "defense": 0.18
       },
       "gate": {
         "block_ko": "동굴로 가는 산길을 마을 자경단이 막는다: \"교회를 지켜 주면 길을 알려 주지\"",
@@ -202,15 +205,15 @@
       "part": 1,
       "rec_level": 5,
       "xp_total_at_rec": 290,
-      "avg_points_at_rec": 38,
+      "avg_points_at_rec": 40,
       "enemy_level": 5,
-      "enemy_hp_mult": 1.6,
-      "enemy_dmg_mult": 1.48,
+      "enemy_hp_mult": 1.71,
+      "enemy_dmg_mult": 1.43,
       "enemy_xp_mult": 1.4,
       "teo_ref": {
-        "hit": 16.7,
-        "hp": 108,
-        "defense": 0.16
+        "hit": 18.1,
+        "hp": 121,
+        "defense": 0.19
       },
       "gate": {
         "block_ko": "동굴 무기고의 돌문",
@@ -222,15 +225,15 @@
       "part": 2,
       "rec_level": 6,
       "xp_total_at_rec": 400,
-      "avg_points_at_rec": 48,
+      "avg_points_at_rec": 50,
       "enemy_level": 6,
-      "enemy_hp_mult": 1.75,
-      "enemy_dmg_mult": 1.6,
+      "enemy_hp_mult": 1.9,
+      "enemy_dmg_mult": 1.57,
       "enemy_xp_mult": 1.5,
       "teo_ref": {
-        "hit": 17.2,
-        "hp": 110,
-        "defense": 0.16
+        "hit": 19.0,
+        "hp": 126,
+        "defense": 0.19
       },
       "gate": {
         "block_ko": "숲으로 난 사냥꾼 울타리 문이 잠겨 있다",
@@ -242,15 +245,15 @@
       "part": 2,
       "rec_level": 7,
       "xp_total_at_rec": 525,
-      "avg_points_at_rec": 58,
+      "avg_points_at_rec": 60,
       "enemy_level": 7,
-      "enemy_hp_mult": 1.9,
-      "enemy_dmg_mult": 1.72,
+      "enemy_hp_mult": 2.09,
+      "enemy_dmg_mult": 1.73,
       "enemy_xp_mult": 1.6,
       "teo_ref": {
-        "hit": 17.6,
-        "hp": 112,
-        "defense": 0.25
+        "hit": 19.8,
+        "hp": 132,
+        "defense": 0.27
       },
       "gate": {
         "block_ko": "숲 끝 나루로 가는 길에 쓰러진 큰 나무",
@@ -262,15 +265,15 @@
       "part": 2,
       "rec_level": 8,
       "xp_total_at_rec": 665,
-      "avg_points_at_rec": 67,
+      "avg_points_at_rec": 70,
       "enemy_level": 8,
-      "enemy_hp_mult": 2.05,
-      "enemy_dmg_mult": 1.84,
+      "enemy_hp_mult": 2.29,
+      "enemy_dmg_mult": 1.9,
       "enemy_xp_mult": 1.7,
       "teo_ref": {
-        "hit": 18.0,
-        "hp": 113,
-        "defense": 0.25
+        "hit": 20.7,
+        "hp": 138,
+        "defense": 0.28
       },
       "gate": {
         "block_ko": "강",
@@ -282,15 +285,15 @@
       "part": 2,
       "rec_level": 10,
       "xp_total_at_rec": 990,
-      "avg_points_at_rec": 86,
+      "avg_points_at_rec": 90,
       "enemy_level": 10,
-      "enemy_hp_mult": 2.35,
-      "enemy_dmg_mult": 2.08,
+      "enemy_hp_mult": 2.69,
+      "enemy_dmg_mult": 2.29,
       "enemy_xp_mult": 1.9,
       "teo_ref": {
-        "hit": 22.6,
-        "hp": 117,
-        "defense": 0.26
+        "hit": 27.0,
+        "hp": 150,
+        "defense": 0.3
       },
       "gate": {
         "block_ko": "리벤 북문 경비병: \"통행증 없이는 못 나간다\"",
@@ -302,15 +305,15 @@
       "part": 3,
       "rec_level": 11,
       "xp_total_at_rec": 1175,
-      "avg_points_at_rec": 96,
+      "avg_points_at_rec": 100,
       "enemy_level": 11,
-      "enemy_hp_mult": 2.5,
-      "enemy_dmg_mult": 2.2,
+      "enemy_hp_mult": 2.9,
+      "enemy_dmg_mult": 2.5,
       "enemy_xp_mult": 2.0,
       "teo_ref": {
-        "hit": 23.2,
-        "hp": 119,
-        "defense": 0.26
+        "hit": 28.1,
+        "hp": 156,
+        "defense": 0.31
       },
       "gate": {
         "block_ko": "산길을 산적이 막고 낙석이 쌓여 있다",
@@ -322,15 +325,15 @@
       "part": 3,
       "rec_level": 12,
       "xp_total_at_rec": 1375,
-      "avg_points_at_rec": 106,
+      "avg_points_at_rec": 110,
       "enemy_level": 12,
-      "enemy_hp_mult": 2.65,
-      "enemy_dmg_mult": 2.32,
+      "enemy_hp_mult": 3.11,
+      "enemy_dmg_mult": 2.73,
       "enemy_xp_mult": 2.1,
       "teo_ref": {
-        "hit": 23.7,
-        "hp": 121,
-        "defense": 0.36
+        "hit": 29.2,
+        "hp": 162,
+        "defense": 0.4
       },
       "gate": {
         "block_ko": "성채 성문 검문 (심문관의 병사)",
@@ -342,15 +345,15 @@
       "part": 3,
       "rec_level": 14,
       "xp_total_at_rec": 1820,
-      "avg_points_at_rec": 125,
+      "avg_points_at_rec": 130,
       "enemy_level": 14,
-      "enemy_hp_mult": 2.95,
-      "enemy_dmg_mult": 2.56,
+      "enemy_hp_mult": 3.55,
+      "enemy_dmg_mult": 3.22,
       "enemy_xp_mult": 2.3,
       "teo_ref": {
-        "hit": 33.0,
-        "hp": 125,
-        "defense": 0.38
+        "hit": 42.0,
+        "hp": 175,
+        "defense": 0.42
       },
       "gate": {
         "block_ko": "광산 깊은 곳 무너진 갱도",
@@ -362,15 +365,15 @@
       "part": 3,
       "rec_level": 15,
       "xp_total_at_rec": 2065,
-      "avg_points_at_rec": 134,
+      "avg_points_at_rec": 140,
       "enemy_level": 15,
-      "enemy_hp_mult": 3.1,
-      "enemy_dmg_mult": 2.68,
+      "enemy_hp_mult": 3.77,
+      "enemy_dmg_mult": 3.49,
       "enemy_xp_mult": 2.4,
       "teo_ref": {
-        "hit": 33.6,
-        "hp": 127,
-        "defense": 0.38
+        "hit": 43.6,
+        "hp": 182,
+        "defense": 0.43
       },
       "gate": {
         "block_ko": "늪을 덮은 짙은 안개 (길이 안 보인다)",
@@ -382,15 +385,15 @@
       "part": 4,
       "rec_level": 16,
       "xp_total_at_rec": 2325,
-      "avg_points_at_rec": 144,
+      "avg_points_at_rec": 150,
       "enemy_level": 16,
-      "enemy_hp_mult": 3.25,
-      "enemy_dmg_mult": 2.8,
+      "enemy_hp_mult": 4.0,
+      "enemy_dmg_mult": 3.78,
       "enemy_xp_mult": 2.5,
       "teo_ref": {
-        "hit": 34.4,
-        "hp": 129,
-        "defense": 0.39
+        "hit": 45.2,
+        "hp": 188,
+        "defense": 0.43
       },
       "gate": {
         "block_ko": "수도원 문을 그레이브가 막는다",
@@ -402,14 +405,14 @@
       "part": 4,
       "rec_level": 17,
       "xp_total_at_rec": 2600,
-      "avg_points_at_rec": 154,
+      "avg_points_at_rec": 160,
       "enemy_level": 17,
-      "enemy_hp_mult": 3.4,
-      "enemy_dmg_mult": 2.92,
+      "enemy_hp_mult": 4.23,
+      "enemy_dmg_mult": 4.07,
       "enemy_xp_mult": 2.6,
       "teo_ref": {
-        "hit": 35.1,
-        "hp": 131,
+        "hit": 46.9,
+        "hp": 195,
         "defense": 0.6
       },
       "gate": {
@@ -422,14 +425,14 @@
       "part": 4,
       "rec_level": 19,
       "xp_total_at_rec": 3195,
-      "avg_points_at_rec": 173,
+      "avg_points_at_rec": 180,
       "enemy_level": 19,
-      "enemy_hp_mult": 3.7,
-      "enemy_dmg_mult": 3.16,
+      "enemy_hp_mult": 4.71,
+      "enemy_dmg_mult": 4.71,
       "enemy_xp_mult": 2.8,
       "teo_ref": {
-        "hit": 36.5,
-        "hp": 135,
+        "hit": 49.6,
+        "hp": 209,
         "defense": 0.62
       },
       "gate": {
@@ -442,14 +445,14 @@
       "part": 4,
       "rec_level": 21,
       "xp_total_at_rec": 3850,
-      "avg_points_at_rec": 192,
+      "avg_points_at_rec": 200,
       "enemy_level": 21,
-      "enemy_hp_mult": 4.0,
-      "enemy_dmg_mult": 3.4,
+      "enemy_hp_mult": 5.2,
+      "enemy_dmg_mult": 5.4,
       "enemy_xp_mult": 3.0,
       "teo_ref": {
-        "hit": 37.8,
-        "hp": 138,
+        "hit": 52.1,
+        "hp": 224,
         "defense": 0.64
       },
       "gate": {
@@ -462,15 +465,15 @@
       "part": 4,
       "rec_level": 23,
       "xp_total_at_rec": 4565,
-      "avg_points_at_rec": 211,
+      "avg_points_at_rec": 220,
       "enemy_level": 23,
-      "enemy_hp_mult": 4.3,
-      "enemy_dmg_mult": 3.64,
+      "enemy_hp_mult": 5.71,
+      "enemy_dmg_mult": 6.15,
       "enemy_xp_mult": 3.2,
       "teo_ref": {
-        "hit": 39.2,
-        "hp": 142,
-        "defense": 0.65
+        "hit": 54.6,
+        "hp": 239,
+        "defense": 0.66
       },
       "gate": {
         "block_ko": "왕성 안뜰",
@@ -482,15 +485,15 @@
       "part": 5,
       "rec_level": 25,
       "xp_total_at_rec": 5340,
-      "avg_points_at_rec": 230,
+      "avg_points_at_rec": 240,
       "enemy_level": 25,
-      "enemy_hp_mult": 4.6,
-      "enemy_dmg_mult": 3.88,
+      "enemy_hp_mult": 6.23,
+      "enemy_dmg_mult": 6.95,
       "enemy_xp_mult": 3.4,
       "teo_ref": {
-        "hit": 40.6,
-        "hp": 146,
-        "defense": 0.67
+        "hit": 57.2,
+        "hp": 255,
+        "defense": 0.68
       },
       "gate": {
         "block_ko": "가도 검문소 (부하 병사의 순찰)",
@@ -502,14 +505,14 @@
       "part": 5,
       "rec_level": 26,
       "xp_total_at_rec": 5750,
-      "avg_points_at_rec": 240,
+      "avg_points_at_rec": 250,
       "enemy_level": 26,
-      "enemy_hp_mult": 4.75,
-      "enemy_dmg_mult": 4.0,
+      "enemy_hp_mult": 6.5,
+      "enemy_dmg_mult": 7.38,
       "enemy_xp_mult": 3.5,
       "teo_ref": {
-        "hit": 44.7,
-        "hp": 148,
+        "hit": 63.4,
+        "hp": 262,
         "defense": 0.68
       },
       "gate": {
@@ -522,14 +525,14 @@
       "part": 5,
       "rec_level": 28,
       "xp_total_at_rec": 6615,
-      "avg_points_at_rec": 259,
+      "avg_points_at_rec": 270,
       "enemy_level": 28,
-      "enemy_hp_mult": 5.05,
-      "enemy_dmg_mult": 4.24,
+      "enemy_hp_mult": 7.05,
+      "enemy_dmg_mult": 8.26,
       "enemy_xp_mult": 3.7,
       "teo_ref": {
-        "hit": 46.2,
-        "hp": 152,
+        "hit": 66.3,
+        "hp": 275,
         "defense": 0.7
       },
       "gate": {
@@ -546,9 +549,9 @@
       "level": 4,
       "hp": 100,
       "defense": 0,
-      "attack_big": 28,
-      "attack_normal": 14,
-      "attack_grab": 33,
+      "attack_big": 29,
+      "attack_normal": 15,
+      "attack_grab": 34,
       "xp": 130,
       "hits_to_kill_at_rec": 16
     },
@@ -557,11 +560,11 @@
       "name_ko": "청동기 전사",
       "chapter": 5,
       "level": 7,
-      "hp": 490,
+      "hp": 530,
       "defense": 0.25,
-      "attack_big": 32,
-      "attack_normal": 17,
-      "attack_grab": 38,
+      "attack_big": 37,
+      "attack_normal": 20,
+      "attack_grab": 44,
       "xp": 160,
       "hits_to_kill_at_rec": 22
     },
@@ -570,11 +573,11 @@
       "name_ko": "수로의 부풀어 오른 망자",
       "chapter": 9,
       "level": 12,
-      "hp": 590,
+      "hp": 700,
       "defense": 0,
-      "attack_big": 39,
-      "attack_normal": 21,
-      "attack_grab": 47,
+      "attack_big": 53,
+      "attack_normal": 28,
+      "attack_grab": 64,
       "xp": 210,
       "hits_to_kill_at_rec": 26
     },
@@ -583,11 +586,11 @@
       "name_ko": "검은 기사",
       "chapter": 12,
       "level": 16,
-      "hp": 1520,
+      "hp": 1930,
       "defense": 0.35,
-      "attack_big": 50,
-      "attack_normal": 26,
-      "attack_grab": 60,
+      "attack_big": 75,
+      "attack_normal": 39,
+      "attack_grab": 90,
       "xp": 250,
       "hits_to_kill_at_rec": 30
     },
@@ -596,11 +599,11 @@
       "name_ko": "늪의 파수꾼",
       "chapter": 13,
       "level": 17,
-      "hp": 940,
+      "hp": 1220,
       "defense": 0,
-      "attack_big": 51,
-      "attack_normal": 27,
-      "attack_grab": 61,
+      "attack_big": 79,
+      "attack_normal": 42,
+      "attack_grab": 95,
       "xp": 260,
       "hits_to_kill_at_rec": 28
     },
@@ -609,11 +612,11 @@
       "name_ko": "묘지기",
       "chapter": 16,
       "level": 21,
-      "hp": 1460,
+      "hp": 1980,
       "defense": 0.15,
-      "attack_big": 88,
-      "attack_normal": 46,
-      "attack_grab": 106,
+      "attack_big": 136,
+      "attack_normal": 71,
+      "attack_grab": 164,
       "xp": 300,
       "hits_to_kill_at_rec": 34
     },
@@ -622,11 +625,11 @@
       "name_ko": "부하 사제장",
       "chapter": 18,
       "level": 25,
-      "hp": 1650,
+      "hp": 2300,
       "defense": 0.1,
-      "attack_big": 103,
-      "attack_normal": 53,
-      "attack_grab": 123,
+      "attack_big": 178,
+      "attack_normal": 92,
+      "attack_grab": 213,
       "xp": 340,
       "hits_to_kill_at_rec": 38
     },
@@ -635,11 +638,11 @@
       "name_ko": "네크로맨서 칼렙",
       "chapter": 21,
       "level": 30,
-      "hp": 3180,
+      "hp": 4560,
       "defense": 0.2,
-      "attack_big": 126,
-      "attack_normal": 65,
-      "attack_grab": 151,
+      "attack_big": 228,
+      "attack_normal": 118,
+      "attack_grab": 273,
       "xp": 390,
       "hits_to_kill_at_rec": 55
     }

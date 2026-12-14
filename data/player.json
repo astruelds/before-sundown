@@ -315,7 +315,7 @@
     "anim": "pray"
   },
   "experience": {
-    "note_ko": "레벨제(2026-12-04). 경험치가 차면 레벨이 오르고 SP 선물상자 1개가 가방에 들어온다. 다음 레벨까지 필요한 경험치는 50에서 시작해 레벨마다 15씩 늘어난다. 최대 30레벨. 원할 때 열면 S~D 등급으로 능력치 포인트(20~5)가 나오고, 원하는 능력에 직접 나눠 준다. 1포인트 = 고유 +1%",
+    "note_ko": "레벨제(2026-12-04, 2026-12-14 바꿈). 경험치가 차면 레벨이 오르고 HP·공격·방어가 저절로 조금 오르며, SP 선물상자 1개가 가방에 들어온다. 상자를 열면 능력치 포인트 10(늘 같음)과 덤 하나. 포인트는 원하는 능력에 직접 나눈다. 다음 레벨까지 50 + 15 × (레벨 − 1), 최대 30레벨",
     "xp_by_tier": {
       "veil": 5,
       "beast": 8,
@@ -339,12 +339,17 @@
       "on_level_up": {
         "anim": "jump_happy",
         "sp_box": 1,
-        "toast_ko": "레벨 {n}!",
+        "toast_ko": "LEVEL UP! — Lv {n}",
         "sound": "level_up"
       },
       "at_max_ko": "30레벨이 되면 경험치 줄이 가득 찬 채 멈추고, 더는 상자가 나오지 않는다",
-      "auto_stat_growth": null,
-      "auto_stat_growth_note_ko": "2026-12-06 확정: 레벨업 자동 성장 없음. 능력치는 SP 포인트와 장비로만",
+      "auto_stat_growth": {
+        "attack_mult_per_level": 0.02,
+        "max_hp_mult_per_level": 0.03,
+        "defense_add_per_level": 0.005,
+        "note_ko": "레벨이 오를 때마다 저절로: 공격 +2%, 최대 HP +3%, 기본 방어 +0.5% (갑옷과 상관없이 더함). 28레벨이면 공격 +54%, HP +81%, 방어 +13.5%"
+      },
+      "auto_stat_growth_note_ko": "2026-12-14 바꿈: 많은 게임에 익숙한 '레벨업 자동 성장 + 포인트 나누기'. (2026-12-06의 '자동 성장 없음'은 버림)",
       "part_cap": "data/progression.json part_level_cap (1부 8, 2부 13, 3부 18, 4부 26, 5부 30)"
     },
     "sp_box": {
@@ -379,78 +384,155 @@
       ],
       "open_all_button": true,
       "open_anim_seconds": 1.2,
-      "result_decided_on_open": true,
-      "note_ko": "등급은 상자를 여는 순간 정해진다. 열지 않은 상자는 등급이 없으니, 열기 전에 불러오기를 해도 불이익이 없다. 불운 보정 횟수(연속 C·D)는 저장 파일에 함께 남는다",
-      "grades": [
-        {
-          "id": "S",
-          "points": 20,
-          "weight": 5
-        },
-        {
-          "id": "A",
-          "points": 15,
-          "weight": 15
-        },
-        {
-          "id": "B",
-          "points": 10,
-          "weight": 35
-        },
-        {
-          "id": "C",
-          "points": 7,
-          "weight": 30
-        },
-        {
-          "id": "D",
-          "points": 5,
-          "weight": 15
-        }
-      ],
-      "expected_points": 9.6,
-      "pity": {
-        "after_d_or_c_in_row": 3,
-        "guarantee_at_least": "B"
-      },
-      "pity_counter_saved": true
+      "note_ko": "2026-12-14 바꿈: 포인트는 늘 10 (운으로 정하지 않음 — 레벨업 포인트가 같은 것은 대부분 게임의 공통 규칙). 운은 덤 하나에만. 등급(S~D)·불운 보정은 없앰",
+      "points": 10,
+      "bonus": {
+        "count": 1,
+        "pool": [
+          {
+            "kind": "food",
+            "weight": 40
+          },
+          {
+            "kind": "medicine",
+            "weight": 25
+          },
+          {
+            "kind": "copper",
+            "amount": [
+              3,
+              8
+            ],
+            "weight": 25
+          },
+          {
+            "kind": "holy_water",
+            "weight": 10
+          }
+        ],
+        "pool_note_ko": "음식·약은 지금 장에서 파는 것 중 하나. 덤은 여는 순간 정함"
+      }
     },
     "stats": {
       "damage": {
         "ko": "파괴력",
-        "per_point": 0.01,
-        "effect_ko": "무기 공격력 × 고유%"
+        "per_point": null,
+        "effect_ko": "무기 공격력 × (1 + 포인트%) × 레벨 성장",
+        "bands": [
+          {
+            "to": 50,
+            "per_point": 0.01
+          },
+          {
+            "to": 100,
+            "per_point": 0.005
+          },
+          {
+            "to": null,
+            "per_point": 0.0025
+          }
+        ]
       },
       "attack_speed": {
         "ko": "공격속도",
-        "per_point": 0.01,
-        "effect_ko": "무기 공격 간격 ÷ 고유% (가장 빨라도 0.2초)"
+        "per_point": null,
+        "effect_ko": "공격 동작 속도 × (1 + 포인트%), 최대 1.4배 (가장 빨라도 0.2초)",
+        "bands": [
+          {
+            "to": 50,
+            "per_point": 0.01
+          },
+          {
+            "to": 100,
+            "per_point": 0.005
+          },
+          {
+            "to": null,
+            "per_point": 0.0025
+          }
+        ]
       },
       "evasion": {
         "ko": "회피율",
-        "per_point": 0.01,
-        "effect_ko": "기본 5% × 고유% (총합 최대 25%)"
+        "per_point": null,
+        "effect_ko": "기본 5% × (1 + 포인트%) (총합 최대 25%)",
+        "bands": [
+          {
+            "to": 50,
+            "per_point": 0.01
+          },
+          {
+            "to": 100,
+            "per_point": 0.005
+          },
+          {
+            "to": null,
+            "per_point": 0.0025
+          }
+        ]
       },
       "defense": {
         "ko": "방어력",
-        "per_point": 0.01,
-        "effect_ko": "갑옷 방어 × 고유% (총합 최대 70%)"
+        "per_point": null,
+        "effect_ko": "갑옷 방어 + 레벨 0.5%×(L−1) + 포인트마다 +0.2%(소프트캡) — 더하기 (총합 최대 70%). 갑옷이 없어도 효과가 난다",
+        "bands": [
+          {
+            "to": 50,
+            "per_point": 0.002
+          },
+          {
+            "to": 100,
+            "per_point": 0.001
+          },
+          {
+            "to": null,
+            "per_point": 0.0005
+          }
+        ]
       },
       "vitality": {
         "ko": "체력",
-        "per_point": 0.01,
-        "effect_ko": "에너지(HP) 최대치 × 고유%"
+        "per_point": null,
+        "effect_ko": "최대 HP × (1 + 포인트%) × 레벨 성장",
+        "bands": [
+          {
+            "to": 50,
+            "per_point": 0.01
+          },
+          {
+            "to": 100,
+            "per_point": 0.005
+          },
+          {
+            "to": null,
+            "per_point": 0.0025
+          }
+        ]
       },
       "breath": {
         "ko": "숨",
-        "per_point": 0.01,
-        "effect_ko": "숨 참기 8초 × 고유% (최대 16초)"
+        "per_point": null,
+        "effect_ko": "숨 참기 8초 × (1 + 포인트%) (최대 16초)",
+        "bands": [
+          {
+            "to": 50,
+            "per_point": 0.01
+          },
+          {
+            "to": 100,
+            "per_point": 0.005
+          },
+          {
+            "to": null,
+            "per_point": 0.0025
+          }
+        ]
       }
     },
     "own_stat_start": 1.0,
-    "own_stat_max": 2.0,
-    "max_points_per_stat": 100,
-    "display": "points (예: 파괴력 24P). 효과는 1P = +1% (마우스를 올리면 '공격력 +24%')",
+    "own_stat_max": null,
+    "max_points_per_stat": null,
+    "display": "points (예: 파괴력 24P). 마우스를 올리면 '공격력 +24%'. 50P를 넘으면 효과가 줄어드는 것을 함께 보여 준다",
     "spend": {
       "where": "status_tab_anytime",
       "confirm_button": true,
@@ -485,6 +567,10 @@
       "strong": 12,
       "elite": 25,
       "note_ko": "2026-12-07: 몬스터 경험치는 등급으로 (× 레벨 배율). xp_by_tier는 짐승·사냥·낚시 값만 씀"
+    },
+    "soft_cap": {
+      "bands_ko": "한 능력에 1~50P는 1P = +1%, 51~100P는 +0.5%, 101P부터 +0.25%. 한도(잠김)는 없다 (다크소울식 소프트캡)",
+      "show_ko": "50P·100P를 넘으면 [+] 옆에 '효과 절반'·'효과 1/4'을 작게 표시"
     }
   },
   "status": {
@@ -503,6 +589,10 @@
       "cooldown_min": 0.2,
       "max_mult": 1.4,
       "note_2026_12_08_ko": "기본 공격이 이미 빨라져서 능력치로 오르는 최대치는 1.6배 → 1.4배 (100P에서 1.4배, 3타까지 약 0.8초)"
+    },
+    "hidden_bonus": {
+      "cap_per_stat": 0.2,
+      "rule_ko": "히든 미션 능력치 보상은 소프트캡과 상관없이 그대로 더한다 (능력마다 합계 +20%까지, 공격속도 제외). 장비 능력치도 그대로 더하고, total_caps는 그대로 (2026-12-14, data/hidden_missions.json)"
     }
   },
   "prompts": {
@@ -1666,7 +1756,6 @@
       "deleted_on_load": true
     },
     "lock_random_on_gain": [
-      "sp_box_grade",
       "gear_quality"
     ],
     "file": "user://save_<slot>.json",
@@ -1981,7 +2070,7 @@
         "line_ko": "배가 좀 고프네."
       },
       "empty_vigor_ko": "기운이 0이면 공격·구르기·막기를 못 하고 숨을 고른다 (1초)",
-        "empty_breath_s": 1.0,
+      "empty_breath_s": 1.0,
       "replaces_ko": "예전 숨 게이지(달리기·구르기·막기)를 대신한다. 숨어 있을 때 숨 참기(8초)는 그대로 따로 보인다."
     }
   },

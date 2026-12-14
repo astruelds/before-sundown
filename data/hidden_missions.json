@@ -1,0 +1,170 @@
+{
+  "note_ko": "히든 미션 (2026-12-14 사용자 결정). 목록에 드러나지 않는 숨은 목표. 이루면 화면 위에 금색으로 \"히든 미션 달성! — <이름>\"과 짧은 소리, 보상이 바로 들어간다. 힌트는 NPC가 소문처럼 흘린다(브람의 저녁 이야기 '소문 한 줄', 마을 사람 대사, 일지). 기록장 '히든 미션' 쪽: 힌트를 들은 것은 흐린 글, 못 들은 것은 ???.",
+  "rules": {
+    "hidden_bonus_cap_per_stat_pct": 20,
+    "rule_ko": "히든 미션 능력치 보상은 포인트 소프트캡과 상관없이 그대로 더한다 (능력마다 히든 보너스 합계 +20%까지). 장신구·무기·갑옷 능력치도 그대로 더한다. 마지막 총합 한도(방어 70%, 회피 25%, 치명타 35% 미만, 공격 동작 1.4배)는 그대로 지킨다.",
+    "no_hidden_bonus_stats": [
+      "attack_speed"
+    ],
+    "no_hidden_bonus_note_ko": "공격속도는 동작 속도 최대 1.4배가 정해져 있어 히든 보상으로 주지 않는다",
+    "show_ko": "상태창에서 히든 보너스는 금색 숫자로 따로 (예: 파괴력 +38% +2%)",
+    "reward_kinds": [
+      "stat",
+      "accessory"
+    ],
+    "reward_mix_ko": "능력치 보상과 고유 장신구 보상을 반씩. 장신구는 가게 최고급보다 강하지 않은 중간 등급 + 미션과 이어진 작은 덤 효과. 팔 수 없다. 이름 금색, 짧은 사연",
+    "announce": {
+      "text_ko": "히든 미션 달성! — {name}",
+      "color": "gold",
+      "sound": "hidden_mission",
+      "show_s": 3.0
+    }
+  },
+  "missions": [
+    {
+      "id": "hm_scarecrow_100",
+      "name_ko": "허수아비 백 개",
+      "goal": {
+        "count": "scarecrow_knockdown",
+        "n": 100
+      },
+      "goal_ko": "훈련장 허수아비를 100번 넘어뜨리기 (넘어진 허수아비는 다음 날 다시 세워진다)",
+      "hint_by": "bram",
+      "hint_ko": "\"옛 기사단에선 허수아비를 백 개는 넘어뜨려야 갑옷을 내줬다더구나.\"",
+      "reward": {
+        "kind": "stat",
+        "stat": "damage",
+        "pct": 2
+      },
+      "reward_ko": "파괴력 +2%"
+    },
+    {
+      "id": "hm_full_belly_chapter",
+      "name_ko": "배곯지 않은 한 장",
+      "goal": {
+        "chapter_min_fullness": 0.3
+      },
+      "goal_ko": "한 장을 끝날 때까지 공복률이 30% 밑으로 떨어지지 않기",
+      "hint_by": "innkeeper",
+      "hint_ko": "\"배부른 군인이 오래 산다니까. 한 철 내내 굶지 않은 녀석은 몸이 달라지지.\"",
+      "reward": {
+        "kind": "stat",
+        "stat": "vitality",
+        "pct": 3
+      },
+      "reward_ko": "체력 +3%"
+    },
+    {
+      "id": "hm_all_cross_prayers",
+      "name_ko": "모든 탑에서 드린 기도",
+      "goal": {
+        "pray_all_cross_towers": true
+      },
+      "goal_ko": "모든 십자가 탑 쉼터에서 기도하기",
+      "hint_by": "monk_journal",
+      "hint_ko": "수도사 일지: \"탑마다 무릎을 꿇은 순례자는 어둠 앞에서도 흔들리지 않았다.\"",
+      "reward": {
+        "kind": "stat",
+        "stat": "defense",
+        "pct": 2
+      },
+      "reward_ko": "방어력 +2%"
+    },
+    {
+      "id": "hm_dodge_100",
+      "name_ko": "백 번 굴러 피하기",
+      "goal": {
+        "count": "dodge_avoid_hit",
+        "n": 100
+      },
+      "goal_ko": "구르기 무적으로 공격을 100번 피하기",
+      "hint_by": "wanderer",
+      "hint_ko": "\"맞지 않는 게 제일 좋은 갑옷이야. 백 번쯤 굴러 보면 알게 돼.\"",
+      "reward": {
+        "kind": "stat",
+        "stat": "evasion",
+        "pct": 2
+      },
+      "reward_ko": "회피율 +2%"
+    },
+    {
+      "id": "hm_hidden_pass_30",
+      "name_ko": "숨죽인 서른 번",
+      "goal": {
+        "count": "hide_undead_passed",
+        "n": 30
+      },
+      "goal_ko": "숨어서 들키지 않고 망자를 30번 지나보내기",
+      "hint_by": "hunter",
+      "hint_ko": "\"사냥꾼은 숨 참는 법부터 배운다. 놈들이 코앞을 지나가도 말이야.\"",
+      "reward": {
+        "kind": "stat",
+        "stat": "breath",
+        "pct": 2
+      },
+      "reward_ko": "숨 +2%"
+    },
+    {
+      "id": "hm_parry_50",
+      "name_ko": "쳐낸 칼날 쉰 번",
+      "goal": {
+        "count": "parry_success",
+        "n": 50
+      },
+      "goal_ko": "패링 50번 성공",
+      "hint_by": "blacksmith",
+      "hint_ko": "\"칼을 쉰 번 쳐낸 놈한테 주려고 남겨 둔 게 있지. 아직 아무도 못 가져갔어.\"",
+      "reward": {
+        "kind": "accessory",
+        "id": "hm_ring_broken_blade"
+      },
+      "reward_ko": "부러진 칼날 반지"
+    },
+    {
+      "id": "hm_unseen_night",
+      "name_ko": "들키지 않은 밤",
+      "goal": {
+        "night_undetected_until_dawn": true
+      },
+      "goal_ko": "밤 동안 한 번도 들키지 않고 아침 맞기",
+      "hint_by": "wanderer",
+      "hint_ko": "\"올빼미처럼 밤을 지나 본 적 있나? 그런 녀석은 깃털 하나쯤 얻더군.\"",
+      "reward": {
+        "kind": "accessory",
+        "id": "hm_bracelet_owl_feather"
+      },
+      "reward_ko": "올빼미 깃털 팔찌"
+    },
+    {
+      "id": "hm_undead_record_30",
+      "name_ko": "이름을 기억한 서른",
+      "goal": {
+        "undead_record_kinds": 30
+      },
+      "goal_ko": "망자 기록장에 30종 기록하기",
+      "hint_by": "priest",
+      "hint_ko": "\"망자도 한때는 이름이 있었단다. 그들을 기억해 주는 아이에게 주님이 갚아 주실 거야.\"",
+      "reward": {
+        "kind": "accessory",
+        "id": "hm_necklace_named_wood"
+      },
+      "reward_ko": "이름 새긴 나무 목걸이"
+    },
+    {
+      "id": "hm_bram_talks_50",
+      "name_ko": "쉰 번의 저녁",
+      "goal": {
+        "count": "evening_talk",
+        "n": 50
+      },
+      "goal_ko": "쉼터 모닥불에서 브람과 이야기 나누기 50번",
+      "hint_by": "bram",
+      "hint_ko": "\"…이 반지 말이냐. 언젠가 너한테 줄 날이 오겠지.\"",
+      "reward": {
+        "kind": "accessory",
+        "id": "hm_ring_bram_old"
+      },
+      "reward_ko": "브람의 낡은 반지"
+    }
+  ]
+}

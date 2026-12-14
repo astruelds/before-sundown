@@ -294,6 +294,94 @@
       "value": 480,
       "weight": 0.05,
       "show_ko": "상태창 아이콘만"
+    },
+    {
+      "id": "hm_ring_broken_blade",
+      "name_ko": "부러진 칼날 반지",
+      "kind": "ring",
+      "tier": 3,
+      "effect": {
+        "attack_add": 0.03,
+        "parry_counter_dmg_mult": 1.1
+      },
+      "effect_ko": "공격력 +3%, 패링 반격 피해 +10%",
+      "story_ko": "대장장이가 처음 부러뜨린 칼날을 녹여 만든 반지.",
+      "holy": false,
+      "sources": [
+        "hidden_mission"
+      ],
+      "price": 0,
+      "value": 0,
+      "sellable": false,
+      "weight": 0.05,
+      "name_color": "gold",
+      "show_ko": "상태창 아이콘만"
+    },
+    {
+      "id": "hm_bracelet_owl_feather",
+      "name_ko": "올빼미 깃털 팔찌",
+      "kind": "bracelet",
+      "tier": 3,
+      "effect": {
+        "crit_add": 0.02,
+        "night_footstep_m_add": -1.0
+      },
+      "effect_ko": "치명타 +2%, 밤 발소리 거리 −1m",
+      "story_ko": "밤새 소리 없이 날던 새의 깃털. 가볍다.",
+      "holy": false,
+      "sources": [
+        "hidden_mission"
+      ],
+      "price": 0,
+      "value": 0,
+      "sellable": false,
+      "weight": 0.05,
+      "name_color": "gold",
+      "show_ko": "상태창 아이콘만"
+    },
+    {
+      "id": "hm_necklace_named_wood",
+      "name_ko": "이름 새긴 나무 목걸이",
+      "kind": "necklace",
+      "tier": 3,
+      "effect": {
+        "defense_add": 0.03,
+        "undead_damage_taken_mult": 0.95
+      },
+      "effect_ko": "방어력 +3%, 망자에게 받는 피해 −5%",
+      "story_ko": "작은 나무판에 이름 서른 개가 빼곡히 새겨져 있다.",
+      "holy": false,
+      "sources": [
+        "hidden_mission"
+      ],
+      "price": 0,
+      "value": 0,
+      "sellable": false,
+      "weight": 0.05,
+      "name_color": "gold",
+      "show_ko": "상태창 아이콘만"
+    },
+    {
+      "id": "hm_ring_bram_old",
+      "name_ko": "브람의 낡은 반지",
+      "kind": "ring",
+      "tier": 3,
+      "effect": {
+        "attack_add": 0.04,
+        "companion_bram_dmg_mult": 1.1
+      },
+      "effect_ko": "공격력 +4%, 브람과 함께 싸울 때 브람 피해 +10%",
+      "story_ko": "브람이 젊을 때 끼던 반지. 안쪽에 누군가의 이름이 지워져 있다.",
+      "holy": false,
+      "sources": [
+        "hidden_mission"
+      ],
+      "price": 0,
+      "value": 0,
+      "sellable": false,
+      "weight": 0.05,
+      "name_color": "gold",
+      "show_ko": "상태창 아이콘만"
     }
   ],
   "slots": {
