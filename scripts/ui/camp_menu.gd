@@ -82,6 +82,10 @@ func open(on_choose: Callable) -> void:
 	_opened_frame = Engine.get_process_frames()
 	visible = true
 	get_tree().paused = true
+	# 자기: 밤이면 "자기 (아침까지)", 낮이면 "밤까지 쉬기" (player.json time.shelter_rest_options)
+	for i in _items.size():
+		if str(_items[i]) == "sleep":
+			_buttons[i].text = "CAMP_SLEEP" if GameState.is_night else "CAMP_SLEEP_UNTIL_NIGHT"
 	_layout()
 	# 처음 고른 칸 = 되는 것 중 첫째 (자기)
 	for i in _buttons.size():

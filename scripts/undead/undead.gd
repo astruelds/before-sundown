@@ -46,6 +46,7 @@ enum AI { WANDER, CHASE, SEARCH, WINDUP, SWING, RECOVER }
 
 var ai: AI = AI.WANDER
 var damage: float = 10.0
+var _base_damage: float = 10.0    # 낮 약함(day_weakness)을 곱하기 전 공격력
 var speed: float = 32.0           # 지금 걷는 빠르기 (px/초)
 var sight_px: float = 192.0
 
@@ -75,6 +76,7 @@ func _ready() -> void:
 	_goal = global_position
 	_wait_left = randf_range(0.5, 2.0)
 	NoiseBus.noise_made.connect(_on_noise)  # 소리를 듣는다 (1-11)
+	TimeManager.phase_changed.connect(_apply_time_rules)  # 낮밤이 바뀌면 빠르기·시야·공격력 다시 (1-12)
 
 
 ## undead.json 수치 × 장 배율(progression.json chapters) × 난이도(적에게만). 낮에는 공격력 × day_weakness.
@@ -82,11 +84,17 @@ func _load_data() -> void:
 	_data = GameData.get_undead(kind)
 	var chapter := GameData.get_chapter(GameState.chapter)
 	var diff := GameData.get_difficulty(GameState.difficulty)
-	var rules: Dictionary = GameData.undead_all.get("rules", {}).get("perception", {})
 	max_hp = float(_data.get("hp", 30)) * float(chapter.get("enemy_hp_mult", 1.0)) * float(diff.get("enemy_hp", 1.0))
 	hp = max_hp
 	rank = _data.get("rank", "normal")
-	damage = float(_data.get("damage", 10)) * float(chapter.get("enemy_dmg_mult", 1.0)) * float(diff.get("enemy_damage", 1.0))
+	_base_damage = float(_data.get("damage", 10)) * float(chapter.get("enemy_dmg_mult", 1.0)) * float(diff.get("enemy_damage", 1.0))
+	_apply_time_rules()
+
+
+## 낮·밤에 따라 빠르기·시야·공격력을 맞춘다. 처음과, 때가 바뀔 때마다 (TimeManager.phase_changed, 1-12)
+func _apply_time_rules(_night: bool = false) -> void:
+	var rules: Dictionary = GameData.undead_all.get("rules", {}).get("perception", {})
+	damage = _base_damage
 	if GameState.is_night:
 		speed = float(_data.get("speed_night_mps", 2.6)) * NoiseBus.METER
 		sight_px = float(rules.get("sight_night_m", 4)) * NoiseBus.METER

@@ -47,6 +47,8 @@ func _ready() -> void:
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)
+	# 낮이 끝나기 2분 전: 머리 위 말풍선 "해가 진다. 쉼터로 가야 해." (1-12)
+	TimeManager.dusk_warning.connect(func(): SpeechBubble.say(self, "bark_dusk"))
 
 
 ## 소리를 낸다 (player.json noise_m.{kind}의 낮·밤 거리 × 갑옷 배율). 반경 안 망자가 그 자리로 와서 수색한다.

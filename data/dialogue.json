@@ -23,5 +23,15 @@
         "en": "Thank you for keeping us safe today."
       }
     ]
+  },
+  "bark_dusk": {
+    "note_ko": "낮이 끝나기 2분 전 종소리와 함께 테오 머리 위 말풍선 (game_data.md 1-1, player.json time.dusk_warning_line_ko)",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "해가 진다. 쉼터로 가야 해.",
+        "en": "The sun is going down. I need to get to the shelter."
+      }
+    ]
   }
 }

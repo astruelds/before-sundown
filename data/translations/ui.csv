@@ -19,7 +19,8 @@ PROMPT_PRAY,기도,Pray
 PROMPT_CAMPFIRE,모닥불,Campfire
 CAMP_TITLE,모닥불,Campfire
 CAMP_TALK,이야기 나누기,Talk
-CAMP_SLEEP,자기,Sleep
+CAMP_SLEEP,자기 (아침까지),Sleep (until morning)
+CAMP_SLEEP_UNTIL_NIGHT,밤까지 쉬기,Rest until night
 CAMP_LOAD,불러오기,Load
 CAMP_LATER,(저장을 만들면 열려요),(opens with saving)
 PRAY_MAX_HP_UP,최대 HP가 {n} 늘었다.,Max HP increased by {n}.
