@@ -196,7 +196,8 @@
     "wear_max": 5,
     "at_zero": "broken_cannot_block",
     "warn_at": 0.25,
-    "weapon_guard_damage_taken": 0.75,
+    "weapon_guard_damage_taken": 0.5,
+    "weapon_guard_note_ko": "옛 이름. weapon_block_damage_taken과 같은 값 (2026-12-14 50% 확정, 코드는 weapon_block_damage_taken을 읽음)",
     "hit_star_on_block": true,
     "weapon_block_damage_taken": 0.5,
     "parry": {

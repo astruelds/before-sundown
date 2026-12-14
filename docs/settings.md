@@ -58,6 +58,8 @@
 - 음식 HP `foods.json` hp_rule (배부름의 1/4, 70% 이상이면 없음)
 - 성수·성유 시간 `consumables.json` (60초)
 - 각목 거리 1.2m
+- 무기 막기 피해 `shields.json` block_rules.weapon_block_damage_taken (50%, 2026-12-14 확정)
+- 최대 방어율 `armors.json`·`player.json` defense_cap, `player.json` status.total_caps.defense (70%, 2026-12-14 확정)
 - 레벨 차 피해 `progression.json` dmg_level_diff (90·80·65·50%), 레벨 차 HP hp_level_diff (×1.1·1.3·1.6·2.0), 버팀 기준 5레벨 stagger_level_diff
 - 패링 슬로우 0.3초·세상 0.5배·테오 0.8배, 재패링 3초 `combo.parry_anim.success_fx`
 - 쓰러짐 동화 손실 20% `player.json` save.death_penalty

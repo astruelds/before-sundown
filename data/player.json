@@ -434,7 +434,7 @@
       "defense": {
         "ko": "방어력",
         "per_point": 0.01,
-        "effect_ko": "갑옷 방어 × 고유% (총합 최대 75%)"
+        "effect_ko": "갑옷 방어 × 고유% (총합 최대 70%)"
       },
       "vitality": {
         "ko": "체력",
@@ -491,7 +491,7 @@
     "note_ko": "상태창은 고유(포인트) / 장비 / 총합 세 줄. 총합 = 장비 값 × 고유 %",
     "base_evasion": 0.05,
     "total_caps": {
-      "defense": 0.75,
+      "defense": 0.7,
       "evasion": 0.25,
       "attack_interval_min": 0.2
     },
