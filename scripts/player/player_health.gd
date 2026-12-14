@@ -189,6 +189,31 @@ func _go_down() -> void:
 	t.tween_property(_fade, "color:a", 0.0, fade_s)
 
 
+## 쉼터에서 자기 (모닥불 메뉴): 어두워졌다 밝아지는 사이 HP 가득, 이 자리가 다시 시작하는 곳이 된다.
+## 잠을 자면 배가 꺼진다 (player.json hunger.drain_per_rest), 기운은 남은 배부름까지 참.
+## 낮→밤 / 밤→아침 넘기기는 시간을 만들 때(1-12).
+func sleep_at(wake_point: Vector2) -> void:
+	respawn_point = wake_point
+	get_tree().paused = true  # 자는 동안 세상이 멈춘다
+	get_tree().set_meta("pause_hold", true)  # 메뉴를 닫은 쪽이 멈춤을 풀지 않게
+	var t := create_tween()
+	t.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)  # 멈춘 동안에도 어두워졌다 밝아짐
+	t.tween_property(_fade, "color:a", 1.0, fade_s)
+	t.tween_callback(func():
+		_player.global_position = wake_point
+		_player.velocity = Vector2.ZERO
+		GameState.hunger = maxf(0.0, GameState.hunger - float(GameData.player.get("hunger", {}).get("drain_per_rest", 20)))
+		GameState.energy = GameState.energy_max
+		GameState.vigor = GameState.hunger
+		hp_changed.emit(GameState.energy, GameState.energy_max)
+		print("쉼터에서 잤다: HP %.0f, 공복률 %.0f, 다시 시작 자리 %s" % [GameState.energy, GameState.hunger, wake_point]))
+	t.tween_interval(0.5)
+	t.tween_property(_fade, "color:a", 0.0, fade_s)
+	t.tween_callback(func():
+		get_tree().set_meta("pause_hold", false)
+		DialogBox.resume_when_released(get_tree()))
+
+
 func _respawn() -> void:
 	_player.global_position = respawn_point
 	_player.velocity = Vector2.ZERO

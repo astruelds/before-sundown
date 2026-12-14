@@ -19,6 +19,7 @@ var undead: Dictionary = {}  # 종류(kind) → 정보. 예: undead["veil_farmer
 
 # 목록이 아닌 규칙 묶음은 파일 통째로 둔다.
 var player: Dictionary = {}       # data/player.json (시작값, 키, 시간 …)
+var dialogue: Dictionary = {}     # data/dialogue.json (이야기 글자, 대사마다 ko·en)
 var currency: Dictionary = {}     # data/currency.json (은화·동화)
 var undead_all: Dictionary = {}   # data/undead.json 전체 (bosses, rules, stat_system …)
 var weapons_all: Dictionary = {}  # data/weapons.json 전체 (combo, hit_feel …)
@@ -44,6 +45,7 @@ func _ready() -> void:
 
 	# undead.json은 맨 위에 망자 종류가 바로 있고, 그 사이에 규칙 묶음(bosses 등)이 섞여 있다.
 	# "tier"(계층)가 있는 것만 망자 종류로 모은다.
+	dialogue = _load_json("dialogue.json")
 	undead_all = _load_json("undead.json")
 	for kind: String in undead_all:
 		var entry: Variant = undead_all[kind]

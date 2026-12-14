@@ -159,6 +159,18 @@ func _make_map(ts: TileSet) -> Node2D:
 	root.add_child(shelter)
 	root.move_child(shelter, world.get_index())  # 바닥(Ground·Decor) 위, 캐릭터(World) 아래에 그려지게
 	shelter.owner = root
+	# 십자가 앞 기도 (1-10b): 탑 발밑, G 1.5m
+	var prayer: Node2D = (load("res://scenes/shelters/cross_prayer.tscn") as PackedScene).instantiate()
+	prayer.name = "CrossPrayer"
+	prayer.position = v(14.5, 31) * 32.0
+	root.add_child(prayer)
+	prayer.owner = root
+	# 쉼터 모닥불 (1-10b): 십자가 오른쪽 아래, 반경 안. 앞뒤 가림이 있어 World 안에
+	var fire: Node2D = (load("res://scenes/shelters/campfire.tscn") as PackedScene).instantiate()
+	fire.name = "Campfire"
+	fire.position = v(17.5, 33) * 32.0
+	world.add_child(fire)
+	fire.owner = root
 	for i in 5:
 		var gy := 30.0 if i % 2 == 0 else 33.0
 		_prop(world, root, "Grave%d" % (i + 1), ColorProp.Shape.GRAVE, v(43.5 + i * 2.2, gy), Vector2(36, 36), Color(0.35, 0.28, 0.22), Color(0.6, 0.6, 0.62), Vector2(36, 12), "무덤 %d" % (i + 1))

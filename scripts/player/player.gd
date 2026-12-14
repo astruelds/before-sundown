@@ -19,6 +19,8 @@ const DIRS: Array[String] = ["right", "down_right", "down", "down_left", "left",
 @export var aim_origin: Vector2 = Vector2(0, -28)
 ## 0이 아니면 마우스 대신 이 방향을 본다 (연출 장면·자동 시험용. 평소엔 0)
 var aim_override: Vector2 = Vector2.ZERO
+## 특별한 자세 (""= 평소, "pray" = 무릎 꿇고 기도). 자세 중에는 움직이지 않는다
+var pose: String = ""
 
 ## 걷는 속도 (픽셀/초). data/player.json walk_speed_mps × METER. _ready에서 채운다.
 var walk_speed: float = 0.0
@@ -34,6 +36,7 @@ var _pending_time: float = 0.0
 @onready var dodge: PlayerDodge = get_node_or_null("Dodge")
 @onready var health: PlayerHealth = get_node_or_null("Health")
 @onready var stamina: PlayerStamina = get_node_or_null("Stamina")
+@onready var interact: PlayerInteract = get_node_or_null("Interact")
 
 
 func _ready() -> void:
@@ -77,8 +80,8 @@ func _physics_process(delta: float) -> void:
 	#    대각선이 더 빠르지 않다. 방향키·게임패드 스틱도 같은 액션이라 그대로 된다.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input_dir * walk_speed
-	if health and health.is_down():
-		velocity = Vector2.ZERO  # 쓰러져 있는 동안은 못 움직인다
+	if (health and health.is_down()) or pose != "":
+		velocity = Vector2.ZERO  # 쓰러져 있는 동안·기도하는 동안은 못 움직인다
 	elif health and health.is_pushed():
 		velocity = health.get_push_velocity()  # 맞아서 밀리는 중
 	elif dodge and dodge.is_rolling():
@@ -155,6 +158,14 @@ func _draw() -> void:
 	var w := body_size.x
 	var h := body_size.y
 	var color := body_color
+	if not Engine.is_editor_hint() and pose == "pray":
+		# 기도 (임시 그림): 무릎 꿇어 키가 낮아진 몸 + 숙인 머리
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 1.0 / 3.0))
+		draw_circle(Vector2.ZERO, w * 0.45, Color(0, 0, 0, 130.0 / 255.0))
+		draw_set_transform(Vector2.ZERO)
+		draw_rect(Rect2(-w / 2, -h * 0.45, w, h * 0.45), body_color)
+		draw_circle(Vector2(0, -h * 0.52), w * 0.42, Color(0.93, 0.8, 0.66))
+		return
 	if not Engine.is_editor_hint() and health and health.is_down():
 		# 쓰러짐 (임시 그림): 옆으로 누운 회색 네모
 		draw_rect(Rect2(-h * 0.5, -w * 0.6, h, w * 0.6), body_color.darkened(0.5))

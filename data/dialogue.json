@@ -1,0 +1,27 @@
+{
+  "note_ko": "이야기 글자 (CLAUDE.md 4절 다국어: 대사마다 ko, en). 주인공 이름은 {name}과 조사 표시로 (TextUtil.fill). 기도 대사의 마지막 줄 \"예수님 이름으로 기도합니다. 아멘.\"은 여기 쓰지 않고 player.json prayer.ending_ko/en에서 읽어 붙인다.",
+  "shelter_prayer": {
+    "note_ko": "쉼터 십자가 앞 첫 기도 (테오 혼자). docs/characters.md 기도 예시. 이 뒤에 최대 HP +10",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "오늘도 무사히 해 지기 전에 닿았어요.",
+        "en": "We made it safely before sundown again today."
+      },
+      {
+        "ko": "내일도 다 같이 걷게 해 주세요.",
+        "en": "Please let us all walk on together tomorrow, too."
+      }
+    ]
+  },
+  "shelter_prayer_again": {
+    "note_ko": "같은 쉼터에서 두 번째부터 (효과 없음, 기도만)",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "오늘도 지켜 주셔서 고맙습니다.",
+        "en": "Thank you for keeping us safe today."
+      }
+    ]
+  }
+}
