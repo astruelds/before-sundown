@@ -78,6 +78,8 @@ func _can_start() -> bool:
 		return false
 	if _player.stamina and not _player.stamina.can_act():
 		return false  # 숨 고르는 중
+	if _player.attack and not _player.attack.can_cancel():
+		return false  # 공격의 타격 프레임 전에는 끊고 구를 수 없다 (combo.cancel)
 	return true
 
 

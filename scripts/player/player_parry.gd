@@ -51,7 +51,8 @@ func _physics_process(delta: float) -> void:
 	_motion_left = maxf(0.0, _motion_left - delta)
 	_success_left = maxf(0.0, _success_left - delta)
 	var rolling := (_player.dodge != null and _player.dodge.is_rolling()) \
-		or (_player.health != null and _player.health.is_down())
+		or (_player.health != null and _player.health.is_down()) \
+		or (_player.attack != null and not _player.attack.can_cancel())  # 타격 프레임 전엔 끊고 쳐낼 수 없다
 	if Input.is_action_just_pressed("parry") and _motion_left <= 0.0 and not rolling:
 		if _player.stamina == null or _player.stamina.try_spend("parry"):  # 빵 기운 3, 숨 고르는 중엔 못 함
 			_start()
@@ -85,11 +86,41 @@ func try_parry(info: Dictionary) -> bool:
 		if _player.attack:
 			_player.attack.open_counter(attacker, counter_window_s)
 	_success_left = 0.15
-	# 쳐낸 자리에 불꽃 + 짧은 흔들림
+	# 쳐낸 자리에 큰 불꽃 + 짧은 흔들림
 	var at: Vector2 = info.get("hit_point", global_position + _dir * 16.0)
 	HitFeel.spawn_impact(_player.get_parent(), at, "heavy", 2)
 	HitFeel.shake_camera(get_tree(), HitFeel.grade("normal"))
+	_success_fx(attacker)
 	return true
+
+
+## 패링 성공 연출 (weapons.json combo.parry_anim.success_fx):
+##   "챙—!" 소리 → 둘 다 0.08초 멈춤 → 0.3초 느리게(세상 0.5배, 테오 0.8배) → 그 사이 좌클릭하면 바로 풀리며 반격.
+##   3초 안에 다시 패링하면 느리게는 없이 소리·멈춤만. 설정 parry_slow를 끄면 멈춤만. 휘청이는 적 몸에 노란 테두리.
+func _success_fx(attacker: HitBody) -> void:
+	var fx: Dictionary = GameData.weapons_all.get("combo", {}).get("parry_anim", {}).get("success_fx", {})
+	if attacker:
+		attacker.mark_parried()
+	_play_sound(str(fx.get("sound", "")))
+	var settings := get_node_or_null("/root/Settings")
+	var allow_slow: bool = settings == null or bool(settings.get("parry_slow"))
+	TimeFx.parry_sequence(get_tree(), float(fx.get("hitstop_s", 0.08)), fx.get("slow", {}), allow_slow)
+
+
+## 소리 자리: assets/audio/sfx/defend/{이름}_01~04 (hit_sfx.defend_files_ko). 파일이 아직 없으면 조용히 넘어간다
+func _play_sound(sound_name: String) -> void:
+	if sound_name == "":
+		return
+	for ext in ["ogg", "wav"]:
+		var path := "res://assets/audio/sfx/defend/%s_%02d.%s" % [sound_name, randi_range(1, 4), ext]
+		if ResourceLoader.exists(path):
+			var p := AudioStreamPlayer2D.new()
+			p.stream = load(path)
+			p.global_position = global_position
+			_player.get_parent().add_child(p)
+			p.finished.connect(p.queue_free)
+			p.play()
+			return
 
 
 ## 임시 그림: 누른 뒤 0.2초 동안 앞쪽 호를 빠르게 긋고, 성공하면 금빛으로 번쩍

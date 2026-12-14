@@ -23,7 +23,7 @@
 | 밝기 | 100% | 70~130% | `game_data.md` 환경 설정 |
 | 화면 흔들림 | 보통 | 끔 / 약하게 / 보통 | `weapons.json` hit_feel (어지러우면 가로부터 줄임) |
 | 타격 순간 짧은 확대 | 켬 | 켬 / 끔 | `weapons.json` hit_feel.punch_zoom — 정예·보스에게만 |
-| 패링 슬로우 | 켬 | 켬 / 끔 | `weapons.json` combo.parry_anim.success_fx.slow (멀미 나면 끔) |
+| 패링 슬로우 | 켬 | 켬 / 끔 | `weapons.json` combo.parry_anim.success_fx.slow (멀미 나면 끔). 코드: `Settings.parry_slow` (user://settings.cfg [video]) |
 | 기본 줌 | 보통 | 보통 / 가깝게 (정수 배율만) | 제안 (2026-12-13, 아직 규칙 없음) |
 
 ## 3. 소리

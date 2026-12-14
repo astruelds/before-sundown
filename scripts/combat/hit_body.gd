@@ -42,6 +42,7 @@ var _lift: float = 0.0          # 날아갈 때 떠오른 높이 (그림만)
 var _jitter: float = 0.0
 var _pending_down: bool = false # 멈춤이 끝나면 쓰러짐
 var _pending_fly: bool = false  # 멈춤이 끝나면 날아감
+var _parried: bool = false      # 패링당해 휘청이는 중: 노란 테두리 (반격하라는 표시)
 
 
 func _ready() -> void:
@@ -187,6 +188,9 @@ func _update_stand(delta: float) -> void:
 		_jitter = 1.0 if int(_stun_left * 60.0) % 2 == 0 else -1.0
 		_lean = _lean_target
 		return
+	if _parried:
+		_parried = false  # 휘청임이 끝나면 노란 테두리도 사라진다
+		queue_redraw()
 	_jitter = 0.0
 	_lean = move_toward(_lean, 0.0, delta * 3.0)  # 젖힌 몸이 돌아옴
 	if _push_left <= 0.0:
@@ -223,6 +227,12 @@ func _set_state(s: State) -> void:
 
 
 ## 휘청 (튕겨내기를 당함 등): seconds 동안 굳고, 하던 공격이 끊긴다. 피해는 없다.
+## 패링당했다: 휘청이는 동안 몸에 노란 테두리 (success_fx.hint_ko)
+func mark_parried() -> void:
+	_parried = true
+	queue_redraw()
+
+
 func stagger(seconds: float) -> void:
 	if state != State.STAND:
 		return
@@ -286,5 +296,7 @@ func _draw() -> void:
 	var squash := Vector2(1.06, 0.94) if _stun_left > 0.0 else Vector2.ONE
 	draw_set_transform(offset, rot, squash)
 	_draw_shape(_flash_white if _flash_left > 0.0 else 0.0, 0.3 if state == State.DEAD else 0.0)
+	if _parried:
+		draw_rect(get_click_rect().grow(1.0), Color(1.0, 0.88, 0.2), false, 2.0)
 	draw_set_transform(Vector2.ZERO)
 	_draw_overlay()

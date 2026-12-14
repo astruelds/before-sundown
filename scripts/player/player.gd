@@ -93,6 +93,7 @@ func _physics_process(delta: float) -> void:
 		velocity *= attack.attack_move_mult if attack else 0.25  # 쳐내는 동안은 공격처럼 느리게
 	elif block and block.is_blocking():
 		velocity *= block.walk_mult  # 막는 동안은 걷기 절반
+	velocity *= TimeFx.player_speed_mult()  # 패링 슬로우: 세상 0.5배일 때 테오는 0.8배로
 	move_and_slide()  # 벽에 막히면 미끄러지듯 옆으로 비켜 간다
 	if health:
 		var a := 1.0 if health.blink_visible() else 0.35

@@ -87,6 +87,19 @@ func is_attacking() -> bool:
 	return _attacking
 
 
+## 지금 막기·패링·구르기로 공격을 끊을 수 있나 (weapons.json combo.cancel)
+##   1·2타·반격: 그 타의 타격 프레임이 지난 뒤 / 3타: 두 번째 타격 뒤 / 4타 날아 차기: 착지 뒤(동작이 끝난 뒤)
+func can_cancel() -> bool:
+	if not _attacking:
+		return true
+	if step >= 4 and not _is_counter:
+		return false  # 날아 차는 중: 착지할 때까지
+	if _hit_windows.is_empty():
+		return true
+	var last: Array = _hit_windows[_hit_windows.size() - 1]
+	return _time > float(last[1])
+
+
 ## 공격 중이면 그 방향, 아니면 Vector2.ZERO (Player가 바라보는 방향을 고정할 때 쓴다)
 func get_attack_dir() -> Vector2:
 	return _dir if _attacking else Vector2.ZERO
@@ -127,7 +140,7 @@ func _physics_process(delta: float) -> void:
 	_cooldown_left = max(0.0, _cooldown_left - delta)
 	_rest_left = max(0.0, _rest_left - delta)
 	_chain_left = max(0.0, _chain_left - delta)
-	_counter_left = max(0.0, _counter_left - delta)
+	_counter_left = max(0.0, _counter_left - TimeFx.real_delta(delta))  # 반격 창은 실제 시간으로 (느려져도 0.6초)
 	if _zone_time_left > 0.0:
 		_zone_time_left -= delta
 		queue_redraw()
@@ -136,10 +149,15 @@ func _physics_process(delta: float) -> void:
 		show_hit_zone = not show_hit_zone
 		queue_redraw()
 
-	# 막기·구르기를 누르면 연속 공격을 바로 끊는다
-	if Input.is_action_just_pressed("block") or Input.is_action_just_pressed("dodge"):
-		reset_combo()
-		return
+	# 막기·패링·구르기로 공격 끊기 (weapons.json combo.cancel): 맞는 순간(마지막 타격 프레임)까지는 못 끊고,
+	# 그 뒤(돌아오는 동작)부터 끊을 수 있다. 끊으면 연속 공격은 1타부터. 못 끊을 때 누른 것은 무시된다
+	var wants_cancel := Input.is_action_just_pressed("block") or Input.is_action_just_pressed("dodge") \
+		or Input.is_action_just_pressed("parry") or (_attacking and Input.is_action_pressed("block"))
+	if wants_cancel and can_cancel():
+		if _attacking or step > 0:
+			reset_combo()
+		if not Input.is_action_just_pressed("parry"):
+			return
 
 	var blocking := (_player.block != null and _player.block.is_blocking()) \
 		or (_player.dodge != null and _player.dodge.is_rolling()) \
@@ -305,6 +323,7 @@ func _start_step(n: int) -> void:
 func _start_counter() -> void:
 	if _player.stamina and not _player.stamina.try_spend("attack_2"):
 		return  # 숨 고르는 중: 반격 못 함
+	TimeFx.end()  # 패링 슬로우는 반격을 시작하면 바로 풀린다 (success_fx.slow.ends_on_attack)
 	var counter: Dictionary = _combo.get("parry_anim", {}).get("counter_on_success", {})
 	var info: Dictionary = _combo["steps"][1]
 	var zone: Dictionary = weapon_type.get("hit_zone", {})
