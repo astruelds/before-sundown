@@ -11,6 +11,11 @@ extends Campfire
 @export var pace_m: float = 1.5
 ## 빛 세기 (PointLight2D energy). 밤 화면(1-12)에서 다시 맞춘다
 @export var light_energy: float = 0.9
+## 불 자리 둘레 돌 개수
+@export var stone_count: int = 8
+## 꺼졌을 때 연기가 피어오르는 높이(픽셀)와 빠르기(1초에 몇 번)
+@export var smoke_height: float = 40.0
+@export var smoke_speed: float = 0.5
 
 const LURE_GROUP := "light_lure"
 
@@ -86,10 +91,31 @@ func _on_interact(_player: Player) -> void:
 
 
 func _draw() -> void:
+	# 불 자리: 풀밭과 구별되게 맨흙 자리 + 돌 둘레 (켜져 있든 꺼져 있든 늘 보인다)
+	_draw_ellipse(Vector2(0, -4), Vector2(34, 16), Color(0.33, 0.26, 0.18, 0.9))
+	for i in stone_count:
+		var a := TAU * float(i) / float(stone_count)
+		var p := Vector2(cos(a) * 30.0, -4.0 + sin(a) * 13.0)
+		draw_circle(p + Vector2(0, 2), 5.5, Color(0.22, 0.2, 0.2))  # 돌 그림자
+		draw_circle(p, 5.0, Color(0.68, 0.66, 0.62))
+		draw_circle(p + Vector2(-1.5, -1.5), 2.0, Color(0.82, 0.8, 0.76))  # 윗면 밝은 점
 	if lit:
 		super._draw()
 		return
-	# 꺼진 불: 장작과 재만
-	draw_line(Vector2(-18, -2), Vector2(16, -10), Color(0.3, 0.2, 0.12), 7.0)
-	draw_line(Vector2(-16, -10), Vector2(18, -2), Color(0.36, 0.24, 0.13), 7.0)
-	draw_circle(Vector2(0, -6), 6.0, Color(0.25, 0.25, 0.25, 0.8))
+	# 꺼진 불: 장작과 재, 위로 피어오르는 가는 연기 (멀리서도 "여기 불 자리가 있다"가 보이게)
+	draw_line(Vector2(-18, -2), Vector2(16, -10), Color(0.4, 0.27, 0.15), 7.0)
+	draw_line(Vector2(-16, -10), Vector2(18, -2), Color(0.47, 0.31, 0.17), 7.0)
+	draw_circle(Vector2(0, -6), 6.0, Color(0.55, 0.55, 0.55, 0.9))
+	draw_circle(Vector2(1, -7), 2.0, Color(0.85, 0.35, 0.1, 0.6 + 0.3 * sin(_time * 2.0)))  # 남은 불씨
+	for k in 3:
+		var t := fmod(_time * smoke_speed + float(k) / 3.0, 1.0)
+		var sp := Vector2(sin(t * 5.0 + k) * 5.0, -12.0 - t * smoke_height)
+		draw_circle(sp, 3.0 + t * 6.0, Color(0.8, 0.8, 0.82, 0.55 * (1.0 - t)))
+
+
+func _draw_ellipse(c: Vector2, r: Vector2, col: Color) -> void:
+	var pts := PackedVector2Array()
+	for i in 20:
+		var a := TAU * float(i) / 20.0
+		pts.append(c + Vector2(cos(a) * r.x, sin(a) * r.y))
+	draw_colored_polygon(pts, col)
