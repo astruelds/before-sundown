@@ -61,6 +61,9 @@ var _last_seen: Vector2
 var _facing: Vector2 = Vector2.DOWN
 var _swing_done: bool = false
 var _fade: float = 0.0            # 사라지기 (0 → 1)
+var _lure: Node2D = null          # 지금 끌려가는 불빛 (켜진 모닥불)
+var _lure_check: float = 0.0      # 불빛 찾기 간격
+var _search_center_radius_m: float = 0.0  # 지금 수색 반경 (0이면 search_radius_m)
 
 
 func _ready() -> void:
@@ -71,6 +74,7 @@ func _ready() -> void:
 	_home = global_position
 	_goal = global_position
 	_wait_left = randf_range(0.5, 2.0)
+	NoiseBus.noise_made.connect(_on_noise)  # 소리를 듣는다 (1-11)
 
 
 ## undead.json 수치 × 장 배율(progression.json chapters) × 난이도(적에게만). 낮에는 공격력 × day_weakness.
@@ -103,6 +107,41 @@ func _find_player() -> void:
 		_player_hurtbox = _player.get_node_or_null("Hurtbox") as Hurtbox if _player else null
 
 
+## 소리가 났다: 반경 안이면 그 자리로 가서 수색 (테오를 쫓는 중이면 무시).
+## 망자는 눈이 흐려 소리와 불빛을 따라간다 (game_data.md 망자 감각)
+func _on_noise(at: Vector2, radius_px: float) -> void:
+	if state != State.STAND or ai not in [AI.WANDER, AI.SEARCH]:
+		return
+	if global_position.distance_to(at) > radius_px:
+		return
+	_go_search(at, search_radius_m)
+
+
+## at으로 곧장 걸어간 뒤 그 둘레를 수색한다
+func _go_search(at: Vector2, radius_m: float) -> void:
+	_last_seen = at
+	_search_center_radius_m = radius_m
+	_search_left = randf_range(search_time_min, search_time_max)
+	_goal = at
+	_wait_left = 0.0
+	_set_ai(AI.SEARCH)
+
+
+## 켜진 불빛(그룹 "light_lure", lure_radius_px()·lure_point() 가진 것) 가운데 반경 안 가장 가까운 것
+func _find_lure() -> Node2D:
+	var best: Node2D = null
+	var best_d := INF
+	for n in get_tree().get_nodes_in_group("light_lure"):
+		var lure := n as Node2D
+		if lure == null or not lure.call("is_lit"):
+			continue
+		var d := global_position.distance_to(lure.global_position)
+		if d <= float(lure.call("lure_radius_px")) and d < best_d:
+			best = lure
+			best_d = d
+	return best
+
+
 func _set_ai(a: AI) -> void:
 	ai = a
 	_ai_time = 0.0
@@ -117,6 +156,17 @@ func _act(delta: float) -> void:
 	var sees := _can_see_player()
 	if sees:
 		_last_seen = _player.global_position
+	# 불빛: 켜진 모닥불이 반경 안에 있으면 그 둘레로 와서 서성인다 (0.5초마다 살핌, 테오를 쫓을 때는 무시)
+	_lure_check -= delta
+	if _lure_check <= 0.0 and ai in [AI.WANDER, AI.SEARCH] and not sees:
+		_lure_check = 0.5
+		var lure := _find_lure()
+		if lure != _lure:
+			_lure = lure
+			if lure:
+				_go_search(lure.call("lure_point"), float(lure.call("lure_pace_m")))
+		elif lure and ai == AI.SEARCH:
+			_search_left = maxf(_search_left, 1.0)  # 불이 켜져 있는 동안은 떠나지 않는다
 	match ai:
 		AI.WANDER:
 			if sees:
@@ -128,9 +178,11 @@ func _act(delta: float) -> void:
 				_set_ai(AI.CHASE)
 			else:
 				_search_left -= delta
-				_wander(delta, _last_seen, search_radius_m, wander_speed_mult)
+				var r := _search_center_radius_m if _search_center_radius_m > 0.0 else search_radius_m
+				_wander(delta, _last_seen, r, wander_speed_mult)
 				if _search_left <= 0.0:
 					_goal = _home
+					_search_center_radius_m = 0.0
 					_set_ai(AI.WANDER)
 		AI.CHASE:
 			_chase(delta, sees)
@@ -162,12 +214,14 @@ func _chase(delta: float, sees: bool) -> void:
 	# 놓쳤고 마지막으로 본 곳에 닿았으면 수색
 	if not sees and to_target.length() < 6.0:
 		_search_left = randf_range(search_time_min, search_time_max)
+		_search_center_radius_m = 0.0
 		_goal = global_position
 		_set_ai(AI.SEARCH)
 		return
 	# 마지막으로 본 곳이 쉼터 안이라 경계에 막혔고 테오도 안 보이면: 경계 둘레를 수색(서성임)
 	if _walk_to(_last_seen, speed, delta) and not sees:
 		_search_left = randf_range(search_time_min, search_time_max)
+		_search_center_radius_m = 0.0
 		_goal = global_position
 		_set_ai(AI.SEARCH)
 

@@ -498,6 +498,7 @@ func _deliver_pending(delta: float) -> void:
 		var info: Dictionary = p.info
 		var g := HitFeel.grade(info.grade)
 		hb.take_hit(info)
+		_player.make_noise("attack_block")  # 맞힌 소리 (noise_m.attack_block, 낮 4m·밤 8m)
 		if info.crit:
 			_spawn_crit_label(hb.get_center())
 		# ③ 함께 멈춤 (여럿 맞으면 가장 긴 것)

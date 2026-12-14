@@ -171,6 +171,12 @@ func _make_map(ts: TileSet) -> Node2D:
 	fire.position = v(17.5, 33) * 32.0
 	world.add_child(fire)
 	fire.owner = root
+	# 들판 모닥불 (1-11): 쉼터 밖, 망자들 가까이. G로 켜고 끄고, 켜면 6m 안 망자가 다가온다
+	var field_fire: Node2D = (load("res://scenes/shelters/field_fire.tscn") as PackedScene).instantiate()
+	field_fire.name = "FieldFire"
+	field_fire.position = v(40, 32) * 32.0
+	world.add_child(field_fire)
+	field_fire.owner = root
 	for i in 5:
 		var gy := 30.0 if i % 2 == 0 else 33.0
 		_prop(world, root, "Grave%d" % (i + 1), ColorProp.Shape.GRAVE, v(43.5 + i * 2.2, gy), Vector2(36, 36), Color(0.35, 0.28, 0.22), Color(0.6, 0.6, 0.62), Vector2(36, 12), "무덤 %d" % (i + 1))

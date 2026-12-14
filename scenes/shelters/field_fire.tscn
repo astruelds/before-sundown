@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shelters/field_fire.gd" id="1"]
+
+[node name="FieldFire" type="Node2D"]
+script = ExtResource("1")

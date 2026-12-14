@@ -23,3 +23,5 @@ CAMP_SLEEP,자기,Sleep
 CAMP_LOAD,불러오기,Load
 CAMP_LATER,(저장을 만들면 열려요),(opens with saving)
 PRAY_MAX_HP_UP,최대 HP가 {n} 늘었다.,Max HP increased by {n}.
+PROMPT_FIRE_LIGHT,불 피우기,Light fire
+PROMPT_FIRE_PUT_OUT,불 끄기,Put out fire

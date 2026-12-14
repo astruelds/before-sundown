@@ -49,6 +49,18 @@ func _ready() -> void:
 		hb.hit_taken.connect(_on_hit_taken)
 
 
+## 소리를 낸다 (player.json noise_m.{kind}의 낮·밤 거리 × 갑옷 배율). 반경 안 망자가 그 자리로 와서 수색한다.
+## kind 예: "attack_block"(때리거나 막을 때), "dig"(파기), "sprint", "dodge"
+func make_noise(kind: String) -> void:
+	var table: Dictionary = GameData.player.get("noise_m", {})
+	var entry: Dictionary = table.get(kind, {})
+	var meters := float(entry.get("night" if GameState.is_night else "day", 0.0))
+	var armor_id: String = GameState.equipment.get("armor", {}).get("id", "")
+	meters *= float(table.get("armor_mult", {}).get(armor_id, 1.0))
+	if meters > 0.0:
+		NoiseBus.make_noise(global_position, meters)
+
+
 ## 테오가 맞았을 때: 구르기 무적 → 패링 → 막기 → HP(갑옷 방어·밀림·무적·쓰러짐) 순서로 거른다.
 ## 흔들림은 hit_feel.player_hit_ko대로 보통 등급의 절반.
 func _on_hit_taken(info: Dictionary) -> void:
@@ -62,6 +74,8 @@ func _on_hit_taken(info: Dictionary) -> void:
 		pass  # 패링 성공: 피해 0, 적 휘청, 반격 기회
 	elif block:
 		info = block.filter_hit(info)  # 막기·튕겨내기로 피해를 줄인다
+	if info.get("block", "") in ["weapon", "shield", "deflect", "parry"]:
+		make_noise("attack_block")  # 막은 소리 (쇳소리·나무 소리)
 	var lost := health.apply_hit(info) if health else float(info.get("damage", 0.0))
 	HitFeel.spawn_impact(get_parent(), info.get("hit_point", global_position), "normal",
 		HitFeel.power_index(lost, float(GameState.energy_max), GameState.energy <= 0.0))

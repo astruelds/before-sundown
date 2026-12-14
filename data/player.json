@@ -1661,6 +1661,11 @@
       "day": 2.0,
       "night": 4.0
     },
+    "dig": {
+      "day": 4.0,
+      "night": 8.0,
+      "note_ko": "2026-12-14 사용자: 무덤·땅 파기 소리. 1-13에서 무덤을 만들 때 삽질마다 낸다"
+    },
     "armor_mult": {
       "armor_cloth": 1.0,
       "armor_leather": 1.0,
