@@ -33,8 +33,7 @@ var bag: Array = []                # 가방 칸 목록 (2-4 가방에서 채운�
 var level: int = 1
 var xp: int = 0
 var unopened_sp_boxes: int = 0
-var sp_pity_count: int = 0         # 연속 C·D 횟수 (불운 보정, 저장한다)
-var own_stats: Dictionary = {}     # 능력치 이름 → 나눈 포인트(P). 1P = 고유 +1%
+var own_stats: Dictionary = {}     # 능력치 이름 → 나눈 포인트(P). 효과는 GameData.stat_bonus (소프트캡)
 
 # ---------------------------------------------------------------- 이야기와 하루
 var chapter: int = 1               # 장 진행은 여기 한 곳에서만

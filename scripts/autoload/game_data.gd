@@ -83,6 +83,22 @@ func get_undead(kind: String) -> Dictionary:
 	return _find(undead, kind, "망자")
 
 ## 장 정보 (권장 레벨, 적 체력·공격 배율 …). 없으면 빈 Dictionary.
+## 능력치 포인트가 주는 효과 (소프트캡, player.json experience.stats.{이름}.bands).
+## 예: 파괴력 60P → 50P × 1% + 10P × 0.5% = 0.55 (+55%). 방어력 60P → 50 × 0.2% + 10 × 0.1% = 0.11 (+11%p)
+func stat_bonus(stat_name: String, points: int) -> float:
+	var bands: Array = player.get("experience", {}).get("stats", {}).get(stat_name, {}).get("bands", [])
+	var total := 0.0
+	var from := 0
+	for band: Dictionary in bands:
+		var to: int = points if band.get("to") == null else mini(points, int(band["to"]))
+		if to > from:
+			total += float(to - from) * float(band.get("per_point", 0.0))
+			from = to
+		if from >= points:
+			break
+	return total
+
+
 func get_chapter(n: int) -> Dictionary:
 	for c: Dictionary in progression.get("chapters", []):
 		if int(c.get("chapter", 0)) == n:

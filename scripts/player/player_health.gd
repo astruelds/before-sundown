@@ -3,7 +3,7 @@ extends Node
 ## 테오의 HP·맞기·쓰러짐. 테오(Player)의 자식 노드 "Health".
 ## HP 값은 GameState.energy / energy_max에 둔다 (저장되는 값, 화면에는 "HP").
 ## 규칙 (docs/game_data.md "에너지와 쓰러짐", weapons.json hit_reaction.teo, armors.json durability_rules):
-##   - 맞으면 HP가 공격력 × (1 − 방어)만큼 준다. 방어 = 갑옷 방어 × 고유 방어력(1P = +1%), 최대 armors.json defense_cap
+##   - 맞으면 HP가 공격력 × (1 − 방어)만큼 준다. 방어 = 갑옷 방어 + 레벨 성장 + 방어 포인트 (더하기), 최대 armors.json defense_cap
 ##     막았으면 그 전에 막기가 피해를 줄여 놓는다 (PlayerBlock). 구르기 무적·패링이면 여기까지 오지 않는다
 ##   - 막지 않고 맞으면 갑옷이 공격력 ÷ (방어×100)만큼 닳는다 (0.2~5). 0이면 찢어져 방어 절반
 ##   - 맞은 뒤 0.6초 무적(깜빡임). 몬스터 등급만큼 뒤로 밀린다 (막으면 절반, 방패 30%, 튕겨내면 안 밀림)
@@ -79,18 +79,21 @@ func blink_visible() -> bool:
 	return int(_invuln_left * blink_hz * 2.0) % 2 == 0
 
 
-## 지금 방어율 (0~cap). 찢어진 갑옷은 절반.
+## 지금 방어율 (0~cap). 2026-12-14 새 규칙 (player.json experience.stats.defense): 모두 더하기
+##   갑옷 방어 (찢어지면 절반) + 레벨 성장 0.5% × (레벨 − 1) + 방어 포인트 (소프트캡: 50P까지 1P = 0.2%, 100P까지 0.1%, 그 뒤 0.05%)
+##   합이 armors.json defense_cap(70%)을 넘지 않는다. 갑옷이 없어도 레벨·포인트 몫은 들어간다
 func get_defense() -> float:
+	var defense := 0.0
 	var slot: Dictionary = GameState.equipment.get("armor", {})
 	var armor := GameData.get_armor(slot.get("id", "")) if not slot.is_empty() else {}
-	if armor.is_empty():
-		return 0.0
-	var defense := float(armor.get("defense", 0.0))
-	if slot.has("durability") and float(slot["durability"]) <= 0.0:
-		defense *= float(GameData.armors_all.get("durability_rules", {}).get("at_zero", {}).get("defense_mult", 0.5))
-	var points := float(GameState.own_stats.get("defense", 0))
-	defense *= 1.0 + points * 0.01
-	return minf(defense, float(GameData.armors_all.get("defense_cap", 0.7)))
+	if not armor.is_empty():
+		defense = float(armor.get("defense", 0.0))
+		if slot.has("durability") and float(slot["durability"]) <= 0.0:
+			defense *= float(GameData.armors_all.get("durability_rules", {}).get("at_zero", {}).get("defense_mult", 0.5))
+	var growth: Dictionary = GameData.player.get("experience", {}).get("level", {}).get("auto_stat_growth", {})
+	defense += float(growth.get("defense_add_per_level", 0.005)) * float(GameState.level - 1)
+	defense += GameData.stat_bonus("defense", int(GameState.own_stats.get("defense", 0)))
+	return clampf(defense, 0.0, float(GameData.armors_all.get("defense_cap", 0.7)))
 
 
 ## 막기·패링을 거친 뒤의 info로 HP를 줄인다. 실제로 깎인 HP를 돌려준다.
