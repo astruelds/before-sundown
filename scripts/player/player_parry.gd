@@ -1,6 +1,10 @@
 class_name PlayerParry
 extends Node2D
-## 패링 (1-7b). Player 장면의 자식 "Parry"로 붙는다. 우클릭(parry)으로 커서 쪽을 쳐낸다.
+## 패링 (1-7b, 1-9c). Player 장면의 자식 "Parry"로 붙는다.
+## 2026-12-14 세키로식: F(block)를 맞기 직전 0.2초 안에 누르기 시작하면 패링, 계속 누르고 있으면 막기 (PlayerBlock이 판정해 succeed()를 부름).
+## 우클릭(parry)도 당분간 같은 패링으로 남긴다 (쳐내는 동작 0.61초).
+## 성공 표시: 부딪힌 자리 위 "PARRY!" 0.5초, 흰 불꽃 크게 + 바깥으로 퍼지는 고리, '띵' 소리(파일이 없으면 코드로 만든 소리).
+## 시험용 표시: 화면 구석 "패링 성공 (0.12초 전) / 너무 늦음 / 너무 이름" (설정 parry_timing_hint).
 ## 규칙 (CLAUDE.md 5절, weapons.json combo.parry_anim, shields.json block_rules.parry):
 ##   - 우클릭을 누른 뒤 0.2초(window_s) 안에 앞쪽에서 맞으면 패링 성공: 피해 0, 때린 적이 1초 휘청.
 ##   - 성공하면 0.6초 안에 좌클릭 = 2타 그림의 남은 절반으로 반격, 피해 ×1.5, **반드시 치명타** (PlayerAttack이 함).
@@ -48,11 +52,17 @@ func _window_s() -> float:
 
 func _physics_process(delta: float) -> void:
 	_since_press += delta
+	if _hint_left > 0.0:
+		_hint_left -= TimeFx.real_delta(delta)
+		if _hint_left <= 0.0 and _hint_label:
+			_hint_label.visible = false
 	_motion_left = maxf(0.0, _motion_left - delta)
 	_success_left = maxf(0.0, _success_left - delta)
 	var rolling := (_player.dodge != null and _player.dodge.is_rolling()) \
 		or (_player.health != null and _player.health.is_down()) \
 		or (_player.attack != null and not _player.attack.can_cancel())  # 타격 프레임 전엔 끊고 쳐낼 수 없다
+	if Input.is_action_just_pressed("parry") or Input.is_action_just_pressed("block"):
+		note_press()
 	if Input.is_action_just_pressed("parry") and _motion_left <= 0.0 and not rolling:
 		if _player.stamina == null or _player.stamina.try_spend("parry"):  # 빵 기운 3, 숨 고르는 중엔 못 함
 			_start()
@@ -69,7 +79,11 @@ func _start() -> void:
 
 ## 테오가 맞기 직전에 부른다. 패링에 성공하면 true (info의 피해를 0으로 바꾸고 "block" = "parry").
 func try_parry(info: Dictionary) -> bool:
-	if _motion_left <= 0.0 or _since_press > _window_s():
+	if _motion_left <= 0.0:
+		return false
+	if _since_press > _window_s():
+		if not info.get("unblockable", false):
+			note_too_early(_since_press)  # 우클릭이 너무 일렀다 (헛친 틈에 맞음)
 		return false
 	if info.get("unblockable", false):
 		return false
@@ -77,6 +91,13 @@ func try_parry(info: Dictionary) -> bool:
 	var to_attacker := from - global_position
 	if to_attacker.length() > 0.5 and abs(_dir.angle_to(to_attacker)) > deg_to_rad(parry_arc_deg) / 2.0:
 		return false
+	succeed(info, _since_press)
+	return true
+
+
+## 패링 성공 (우클릭·F 공통): 피해 0, 때린 적 1초 휘청, 0.6초 반격 기회, 성공 연출.
+## pressed_ago = 누른 뒤 맞기까지 걸린 시간 (시험용 표시)
+func succeed(info: Dictionary, pressed_ago: float) -> void:
 	var rule: Dictionary = GameData.shields_all.get("block_rules", {}).get("parry", {})
 	info["damage"] = float(info.get("damage", 0.0)) * float(rule.get("damage_taken", 0.0))
 	info["block"] = "parry"
@@ -86,12 +107,13 @@ func try_parry(info: Dictionary) -> bool:
 		if _player.attack:
 			_player.attack.open_counter(attacker, counter_window_s)
 	_success_left = 0.15
-	# 쳐낸 자리에 큰 불꽃 + 짧은 흔들림
-	var at: Vector2 = info.get("hit_point", global_position + _dir * 16.0)
-	HitFeel.spawn_impact(_player.get_parent(), at, "heavy", 2)
+	var from: Vector2 = info.get("from", global_position)
+	var at: Vector2 = info.get("hit_point", global_position + (from - global_position).limit_length(16.0))
+	HitFeel.spawn_parry(_player.get_parent(), at)     # 흰 불꽃 크게 + 퍼지는 고리
+	_spawn_label(at)                                   # "PARRY!"
 	HitFeel.shake_camera(get_tree(), HitFeel.grade("normal"))
 	_success_fx(attacker)
-	return true
+	show_timing("PARRY_HINT_OK", pressed_ago)
 
 
 ## 패링 성공 연출 (weapons.json combo.parry_anim.success_fx):
@@ -101,16 +123,17 @@ func _success_fx(attacker: HitBody) -> void:
 	var fx: Dictionary = GameData.weapons_all.get("combo", {}).get("parry_anim", {}).get("success_fx", {})
 	if attacker:
 		attacker.mark_parried()
-	_play_sound(str(fx.get("sound", "")))
+	if not _play_sound(str(fx.get("sound", ""))):
+		_play_ting()  # 소리 파일이 아직 없다: 코드로 만든 임시 '띵'
 	var settings := get_node_or_null("/root/Settings")
 	var allow_slow: bool = settings == null or bool(settings.get("parry_slow"))
 	TimeFx.parry_sequence(get_tree(), float(fx.get("hitstop_s", 0.08)), fx.get("slow", {}), allow_slow)
 
 
-## 소리 자리: assets/audio/sfx/defend/{이름}_01~04 (hit_sfx.defend_files_ko). 파일이 아직 없으면 조용히 넘어간다
-func _play_sound(sound_name: String) -> void:
+## 소리 자리: assets/audio/sfx/defend/{이름}_01~04 (hit_sfx.defend_files_ko). 파일이 없으면 false
+func _play_sound(sound_name: String) -> bool:
 	if sound_name == "":
-		return
+		return false
 	for ext in ["ogg", "wav"]:
 		var path := "res://assets/audio/sfx/defend/%s_%02d.%s" % [sound_name, randi_range(1, 4), ext]
 		if ResourceLoader.exists(path):
@@ -120,7 +143,105 @@ func _play_sound(sound_name: String) -> void:
 			_player.get_parent().add_child(p)
 			p.finished.connect(p.queue_free)
 			p.play()
-			return
+			return true
+	return false
+
+
+static var _ting: AudioStreamWAV
+
+
+## 임시 '띵' 소리: 높은 사인파 두 개(2.4kHz·3.6kHz)를 빠르게 줄어들게 섞어 코드로 만든다 (0.35초, 한 번 만들어 둠)
+func _play_ting() -> void:
+	if _ting == null:
+		var rate := 22050
+		var n := int(rate * 0.35)
+		var bytes := PackedByteArray()
+		bytes.resize(n * 2)
+		for i in n:
+			var t := float(i) / rate
+			var v := (0.6 * sin(TAU * 2400.0 * t) + 0.3 * sin(TAU * 3600.0 * t)) * exp(-t * 14.0) * 0.5
+			bytes.encode_s16(i * 2, int(clampf(v, -1.0, 1.0) * 32767.0))
+		_ting = AudioStreamWAV.new()
+		_ting.format = AudioStreamWAV.FORMAT_16_BITS
+		_ting.mix_rate = rate
+		_ting.data = bytes
+	var p := AudioStreamPlayer.new()
+	p.stream = _ting
+	p.volume_db = -6.0
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+
+
+## "PARRY!" 글자 (영어 그대로): 부딪힌 자리 위에서 조금 떠오르며 0.5초 뒤 사라진다 (weapons.json parry_anim.success_fx.label)
+func _spawn_label(at: Vector2) -> void:
+	var fx: Dictionary = GameData.weapons_all.get("combo", {}).get("parry_anim", {}).get("success_fx", {})
+	var path := str(fx.get("label", "assets/fx/parry/parry_label.png"))
+	if not path.begins_with("res://"):
+		path = "res://" + path
+	var tex := load(path) as Texture2D
+	if tex == null:
+		return
+	var sp := Sprite2D.new()
+	sp.texture = tex
+	sp.z_index = 10
+	sp.global_position = at + Vector2(0, -24)
+	_player.get_parent().add_child(sp)
+	var time := float(fx.get("label_time_s", 0.5))
+	var tw := sp.create_tween()
+	tw.set_ignore_time_scale(true)  # 슬로우 중에도 실제 0.5초
+	tw.tween_property(sp, "global_position:y", sp.global_position.y - 10.0, time)
+	tw.parallel().tween_property(sp, "modulate:a", 0.0, time).set_ease(Tween.EASE_IN)
+	tw.tween_callback(sp.queue_free)
+
+
+# ---------------------------------------------------------------- 시험용 타이밍 표시
+
+var _hint_layer: CanvasLayer
+var _hint_label: Label
+var _hint_left: float = 0.0
+var _last_unparried_ms: int = -100000   # 패링 못 하고 앞에서 맞은 때 (너무 늦음 판정)
+
+
+## 화면 구석에 "패링 성공 (0.12초 전)" 같은 글을 1.5초 보여 준다. 설정 parry_timing_hint가 꺼져 있으면 안 보임
+func show_timing(key: String, seconds: float) -> void:
+	var settings := get_node_or_null("/root/Settings")
+	if settings and not bool(settings.get("parry_timing_hint")):
+		return
+	if _hint_label == null:
+		_hint_layer = CanvasLayer.new()
+		_hint_layer.layer = 11
+		add_child(_hint_layer)
+		_hint_label = Label.new()
+		_hint_label.position = Vector2(24, 200)  # 왼쪽, 상태창 아래
+		_hint_label.add_theme_font_size_override("font_size", 26)
+		_hint_label.add_theme_constant_override("outline_size", 6)
+		_hint_label.add_theme_color_override("font_outline_color", Color(0.05, 0.06, 0.12))
+		_hint_layer.add_child(_hint_label)
+	_hint_label.text = tr(key).replace("{s}", "%.2f" % seconds)
+	_hint_label.add_theme_color_override("font_color", Color(0.6, 0.9, 1.0) if key == "PARRY_HINT_OK" else Color(1.0, 0.8, 0.4))
+	_hint_label.visible = true
+	_hint_left = 1.5
+	print("패링 표시: ", _hint_label.text)
+
+
+## 막기 상태로 맞았지만 누른 지 0.2초가 지났다 (F를 너무 일찍 누름)
+func note_too_early(pressed_ago: float) -> void:
+	if pressed_ago < 1.0:  # 1초 넘게 누르고 있었으면 그냥 막기 (표시 안 함)
+		show_timing("PARRY_HINT_EARLY", pressed_ago)
+
+
+## 패링·막기 없이 맞았다: 이 직후 F·우클릭을 누르면 "너무 늦음"
+func note_unparried_hit() -> void:
+	_last_unparried_ms = Time.get_ticks_msec()
+
+
+## F·우클릭을 막 눌렀다: 방금(0.3초 안) 맞았으면 "너무 늦음 (0.08초 늦음)"
+func note_press() -> void:
+	var late := float(Time.get_ticks_msec() - _last_unparried_ms) / 1000.0
+	if late <= 0.3:
+		show_timing("PARRY_HINT_LATE", late)
+		_last_unparried_ms = -100000
 
 
 ## 임시 그림: 누른 뒤 0.2초 동안 앞쪽 호를 빠르게 긋고, 성공하면 금빛으로 번쩍

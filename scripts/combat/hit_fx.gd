@@ -4,8 +4,9 @@ extends Node2D
 ## IMPLODE: 축소형 — 고리가 크게→점으로, 줄기가 밖에서 안으로 (0.04초)
 ## IMPACT : 충격 — 불꽃 그림(assets/fx/impact) + 고리 + 줄기, 세기 단계만큼 크게 (0.06초)
 ## ALERT  : 머리 위 빨간 "!" — 작게 튀어 올랐다 0.3초 안에 사라짐
+## PARRY  : 패링 성공 — 흰 불꽃(굵은 빛줄기) 크게 터지고, 하늘빛 고리가 바깥으로 퍼지며 흐려짐
 
-enum Kind { IMPLODE, IMPACT, ALERT }
+enum Kind { IMPLODE, IMPACT, ALERT, PARRY }
 
 const LIGHT := Color(1.0, 0.97, 0.85)
 const ALERT_RED := Color(0.9, 0.12, 0.1)
@@ -18,12 +19,13 @@ var power_scale: float = 1.0
 var line_px: int = 1
 var lines: int = 10
 var texture: Texture2D
+var real_time: bool = false  # 슬로우·멈춤과 상관없이 실제 시간으로 흐름 (패링)
 
 var _age: float = 0.0
 
 
 func _process(delta: float) -> void:
-	_age += delta
+	_age += TimeFx.real_delta(delta) if real_time else delta
 	if _age >= life:
 		queue_free()
 		return
@@ -50,6 +52,19 @@ func _draw() -> void:
 			for i in lines:
 				var d2 := Vector2.from_angle(TAU * i / lines + 0.2)
 				draw_line(d2 * r2 * 1.1, d2 * r2 * 1.6, Color(LIGHT, 1.0 - t), float(line_px))
+		Kind.PARRY:
+			var ease_out := 1.0 - pow(1.0 - t, 3.0)
+			# 흰 불꽃: 12갈래 빛줄기가 처음에 길게 뻗었다 짧아진다 (긴 줄·짧은 줄 번갈아)
+			var spark := lerpf(1.0, 0.0, clampf(t / 0.6, 0.0, 1.0))
+			if spark > 0.0:
+				for i in 12:
+					var d := Vector2.from_angle(TAU * i / 12.0 + 0.13)
+					var ray := (34.0 if i % 2 == 0 else 20.0) * spark
+					draw_line(d * 4.0, d * (4.0 + ray), Color(1, 1, 1, spark), 3.0 if i % 2 == 0 else 2.0)
+				draw_circle(Vector2.ZERO, 9.0 * spark, Color(1, 1, 1, spark))
+			# 바깥으로 퍼지는 고리 (하늘빛, 8px → 56px)
+			draw_arc(Vector2.ZERO, lerpf(ring_px, 56.0, ease_out), 0, TAU, 40, Color(0.7, 0.9, 1.0, 1.0 - t), 3.0)
+			draw_arc(Vector2.ZERO, lerpf(ring_px, 40.0, ease_out), 0, TAU, 32, Color(1, 1, 1, (1.0 - t) * 0.6), 1.0)
 		Kind.ALERT:
 			# 처음 0.08초 동안 6px 튀어 오르고, 끝 0.1초에 흐려짐
 			var y := -6.0 * minf(_age / 0.08, 1.0)

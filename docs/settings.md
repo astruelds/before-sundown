@@ -24,6 +24,7 @@
 | 화면 흔들림 | 보통 | 끔 / 약하게 / 보통 | `weapons.json` hit_feel (어지러우면 가로부터 줄임) |
 | 타격 순간 짧은 확대 | 켬 | 켬 / 끔 | `weapons.json` hit_feel.punch_zoom — 정예·보스에게만 |
 | 패링 슬로우 | 켬 | 켬 / 끔 | `weapons.json` combo.parry_anim.success_fx.slow (멀미 나면 끔). 코드: `Settings.parry_slow` (user://settings.cfg [video]) |
+| 패링 타이밍 표시 (시험용) | 켬 | 켬 / 끔 | 화면 왼쪽에 "패링 성공 (0.12초 전) / 너무 늦음 / 너무 이름". 코드: `Settings.parry_timing_hint` (settings.cfg [game]), `weapons.json` success_fx.timing_hint |
 | 기본 줌 | 보통 | 보통 / 가깝게 (정수 배율만) | 제안 (2026-12-13, 아직 규칙 없음) |
 
 ## 3. 소리

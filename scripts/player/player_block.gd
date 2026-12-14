@@ -6,7 +6,8 @@ extends Node2D
 ##   - 방패로 막으면 HP 손실 0. 대신 방패가 공격력 ÷ (막기 점수 × 100)만큼 닳는다 (0.2~5). 0이면 부서져 못 막는다.
 ##     밤에 성물이 아닌 방패는 두 배로 닳는다.
 ##   - 방패가 없으면 무기를 두 손으로 가로 들고 막는다: 피해의 50%를 받는다. 무기는 닳지 않는다.
-##   - 튕겨내기: F를 누른 지 0.2초 안에 맞으면 피해 0, 때린 적이 1초 휘청 (방패·무기 모두).
+##   - 패링 (세키로식, 2026-12-14): F를 누른 지 0.2초 안에 맞으면 패링 성공 (PlayerParry.succeed: 피해 0, 적 1초 휘청,
+##     반격 기회, "PARRY!"). 그보다 오래 누르고 있으면 막기.
 ##   - 막는 동안 걷기 절반, 공격 못 함.
 
 ## 막는 동안 걷는 속도 배율 (game_data.md "막는 동안은 걷는 속도가 절반")
@@ -74,7 +75,7 @@ func _physics_process(delta: float) -> void:
 
 
 ## 테오가 맞기 직전에 부른다. info를 고쳐(피해 줄이기) 돌려주고, "block" 칸에 결과를 적는다:
-##   "hit" 안 막음 / "shield" 방패로 막음 / "weapon" 무기로 막음 / "deflect" 튕겨냄
+##   "hit" 안 막음 / "shield" 방패로 막음 / "weapon" 무기로 막음 / "parry" 패링
 func filter_hit(info: Dictionary) -> Dictionary:
 	info["block"] = "hit"
 	if not _blocking:
@@ -89,16 +90,18 @@ func filter_hit(info: Dictionary) -> Dictionary:
 	var rules := _rules()
 	var parry: Dictionary = rules.get("parry", {})
 	var dmg := float(info.get("damage", 0.0))
-	# 튕겨내기: F를 막 눌렀다
+	# 패링 (세키로식, 2026-12-14): F를 맞기 직전 0.2초 안에 누르기 시작했다 → 우클릭 패링과 똑같이 성공
 	if _since_press <= float(parry.get("window_s", 0.2)):
-		info["damage"] = dmg * float(parry.get("damage_taken", 0.0))
-		info["block"] = "deflect"
-		var attacker := info.get("attacker") as HitBody
-		if attacker:
-			attacker.stagger(float(parry.get("enemy_stagger_s", 1.0)))
-		_flash(Color(1.0, 0.9, 0.4))
-		_spend("parry")  # 튕겨내기 3
+		if _player.parry:
+			_player.parry.succeed(info, _since_press)
+		else:
+			info["damage"] = dmg * float(parry.get("damage_taken", 0.0))
+			info["block"] = "parry"
+		_flash(Color(0.75, 0.92, 1.0))
+		_spend("parry")  # 패링 3
 		return info
+	if _player.parry:
+		_player.parry.note_too_early(_since_press)  # 막기는 됐지만 패링엔 너무 일찍 누름
 	# 방패로 막기 (부서지지 않았을 때)
 	var shield := get_hand_shield()
 	var slot: Dictionary = GameState.equipment.get("shield", {})

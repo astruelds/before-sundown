@@ -16,6 +16,8 @@ var volume_sfx: float = 1.0
 var screen_shake: float = 1.0
 ## 패링 성공 슬로우 (0.3초 느리게) 켜기/끄기. 멀미 나면 끔 (docs/settings.md, weapons.json success_fx.slow.setting)
 var parry_slow: bool = true
+## 시험용: 패링 타이밍 표시 ("패링 성공 (0.12초 전) / 너무 늦음 / 너무 이름"). 시제품 점검 동안 켬
+var parry_timing_hint: bool = true
 
 
 func _ready() -> void:
@@ -42,6 +44,7 @@ func save_settings() -> void:
 	cfg.set_value("audio", "sfx", volume_sfx)
 	cfg.set_value("video", "screen_shake", screen_shake)
 	cfg.set_value("video", "parry_slow", parry_slow)
+	cfg.set_value("game", "parry_timing_hint", parry_timing_hint)
 	var err := cfg.save(FILE_PATH)
 	if err != OK:
 		push_error("Settings: 저장 실패 (%d)" % err)
@@ -61,3 +64,4 @@ func load_settings() -> void:
 	volume_sfx = cfg.get_value("audio", "sfx", volume_sfx)
 	screen_shake = cfg.get_value("video", "screen_shake", screen_shake)
 	parry_slow = cfg.get_value("video", "parry_slow", parry_slow)
+	parry_timing_hint = cfg.get_value("game", "parry_timing_hint", parry_timing_hint)

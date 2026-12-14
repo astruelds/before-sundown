@@ -52,13 +52,13 @@
       "chapter": "ch1",
       "scene_ko": "같은 망자의 두 번째 공격",
       "action": "parry",
-      "hint_ko": "맞기 직전에 오른쪽 클릭! 튕겨 내면 적이 휘청해."
+      "hint_ko": "맞기 직전에 F를 눌러! 딱 맞춰 누르면 패링, 적이 휘청해. 계속 누르고 있으면 그냥 막기야."
     },
     {
       "chapter": "ch1",
       "scene_ko": "휘청한 망자",
       "action": "parry_counter",
-      "hint_ko": "지금 왼쪽 클릭! 튕겨 낸 뒤 반격은 꼭 치명타야."
+      "hint_ko": "지금 왼쪽 클릭! 패링한 뒤 반격은 꼭 치명타야."
     },
     {
       "chapter": "ch1",

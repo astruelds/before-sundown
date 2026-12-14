@@ -25,3 +25,6 @@ CAMP_LATER,(저장을 만들면 열려요),(opens with saving)
 PRAY_MAX_HP_UP,최대 HP가 {n} 늘었다.,Max HP increased by {n}.
 PROMPT_FIRE_LIGHT,불 피우기,Light fire
 PROMPT_FIRE_PUT_OUT,불 끄기,Put out fire
+PARRY_HINT_OK,패링 성공 ({s}초 전),Parry! ({s}s before)
+PARRY_HINT_LATE,너무 늦음 ({s}초 늦음),Too late ({s}s late)
+PARRY_HINT_EARLY,너무 이름 ({s}초 전),Too early ({s}s before)

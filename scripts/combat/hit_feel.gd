@@ -73,6 +73,12 @@ static func spawn_alert(parent: Node, at: Vector2) -> void:
 	_spawn(parent, at, HitFx.Kind.ALERT, 0.3, 0.0, 1.0, 1)
 
 
+## 패링 성공: 흰 불꽃 크게 + 바깥으로 퍼지는 고리 (0.35초, 실제 시간). weapons.json parry_anim.success_fx
+static func spawn_parry(parent: Node, at: Vector2) -> void:
+	var fx := _spawn(parent, at, HitFx.Kind.PARRY, 0.35, 8.0, 1.0, 2)
+	fx.real_time = true
+
+
 static func _spawn(parent: Node, at: Vector2, kind: HitFx.Kind, time_s: float, ring: float, scale_: float, line: int) -> HitFx:
 	var fx := HitFx.new()
 	fx.kind = kind

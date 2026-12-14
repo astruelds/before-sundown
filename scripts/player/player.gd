@@ -76,10 +76,13 @@ func _on_hit_taken(info: Dictionary) -> void:
 		info = block.filter_hit(info)  # 막기·튕겨내기로 피해를 줄인다
 	if info.get("block", "") in ["weapon", "shield", "deflect", "parry"]:
 		make_noise("attack_block")  # 막은 소리 (쇳소리·나무 소리)
+	elif parry and not info.get("unblockable", false):
+		parry.note_unparried_hit()  # 이 직후 F·우클릭을 누르면 "너무 늦음"
 	var lost := health.apply_hit(info) if health else float(info.get("damage", 0.0))
-	HitFeel.spawn_impact(get_parent(), info.get("hit_point", global_position), "normal",
-		HitFeel.power_index(lost, float(GameState.energy_max), GameState.energy <= 0.0))
-	HitFeel.shake_camera(get_tree(), HitFeel.grade("normal"), 0.5)
+	if info.get("block", "") != "parry":  # 패링은 자기 연출(흰 불꽃·고리·PARRY!)이 따로 있다
+		HitFeel.spawn_impact(get_parent(), info.get("hit_point", global_position), "normal",
+			HitFeel.power_index(lost, float(GameState.energy_max), GameState.energy <= 0.0))
+		HitFeel.shake_camera(get_tree(), HitFeel.grade("normal"), 0.5)
 	var armor: Dictionary = GameState.equipment.get("armor", {})
 	print("테오가 맞음: %s, HP -%.1f → %.1f / %.0f%s%s" % [info.get("block", "hit"), lost, GameState.energy,
 		GameState.energy_max,
