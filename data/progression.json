@@ -30,6 +30,61 @@
     }
   ],
   "xp_level_diff_note_ko": "diff = 적 레벨 − 테오 레벨. 위에서부터 diff ≥ diff_min 인 첫 줄",
+  "dmg_level_diff": [
+    {
+      "diff_min": 7,
+      "mult": 0.5
+    },
+    {
+      "diff_min": 5,
+      "mult": 0.65
+    },
+    {
+      "diff_min": 3,
+      "mult": 0.8
+    },
+    {
+      "diff_min": 1,
+      "mult": 0.9
+    },
+    {
+      "diff_min": -99,
+      "mult": 1.0
+    }
+  ],
+  "dmg_level_diff_note_ko": "2026-12-13: 맞으면 항상 들어간다 (빗나감·MISS 없음, 최근 액션 게임 방식). 레벨이 높은 적에게는 피해만 줄어든다: +1~+2 90%, +3~+4 80%, +5~+6 65%, +7 이상 50%. 낮은 적에게 더 세지지는 않는다 (대신 경험치가 적다). 치명타·패링 반격·신성 피해에도 이 배율을 곱한다. diff = 적 레벨 − 테오 레벨, 위에서부터 diff ≥ diff_min 인 첫 줄",
+  "hp_level_diff": [
+    {
+      "diff_min": 7,
+      "mult": 2.0
+    },
+    {
+      "diff_min": 5,
+      "mult": 1.6
+    },
+    {
+      "diff_min": 3,
+      "mult": 1.3
+    },
+    {
+      "diff_min": 1,
+      "mult": 1.1
+    },
+    {
+      "diff_min": -99,
+      "mult": 1.0
+    }
+  ],
+  "hp_level_diff_note_ko": "2026-12-13: 테오보다 레벨이 높은 적은 HP가 더 많다 (enemy_scaling.hp_mult 위에 곱함): +1~+2 ×1.1, +3~+4 ×1.3, +5~+6 ×1.6, +7 이상 ×2.0. 낮은 적은 그대로. 피해 감소(dmg_level_diff)와 합치면 잡는 데 드는 타수: +2 약 1.2배, +4 약 1.6배, +6 약 2.5배, +7↑ 4배. MISS는 없다 — 강한 적은 '오래 버티고 잘 안 밀리는 적'. HP는 테오와 처음 마주칠 때의 레벨 차로 정한다",
+  "stagger_level_diff": {
+    "diff_min": 5,
+    "breaks_on": [
+      "heavy",
+      "crit",
+      "parry_counter"
+    ],
+    "rule_ko": "적이 테오보다 5레벨 이상 높으면 보통 타격(1·2타)에는 맞는 동작·밀림 없이 버틴다 (weapons.json hit_feel.reaction 버팀과 같은 연출: 회색 테두리, 둔탁한 소리). 강함(3·4타)·치명타·패링 반격에는 끊긴다. '강한 적'은 덜 맞는 적이 아니라 잘 안 밀리는 적"
+  },
   "enemy_defense": {
     "note_ko": "공격력 × (1 − 방어). 메이스·워해머(armor_pierce)는 armored의 방어를 무시. 방패 든 적은 정면 공격을 60% 막는다",
     "none": 0.0,
