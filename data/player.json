@@ -807,7 +807,7 @@
       "color": false
     },
     "edge_fade_m": 1.5,
-    "outside": "black",
+    "outside": "moonlight",
     "day": "full_color",
     "applies_to": [
       "night",
@@ -819,6 +819,18 @@
       "changes_color": false,
       "undead_call_radius_unchanged": true,
       "note_ko": "잉크의 밤눈: 검은 고양이는 밤눈이 밝고 유대가 깊은 주인에게도 영향이 미친다. 잉크가 함께 있으면 시야 반경 1.5배, 흑백/컬러는 그대로"
+    },
+    "moonlight": {
+      "brightness": 0.18,
+      "color": "grayscale",
+      "tint": "#5a4a7a",
+      "tint_strength": 0.35,
+      "applies_to": [
+        "night"
+      ],
+      "dark_dungeon_outside": "black",
+      "undead_in_dark_ko": "시야 밖 망자는 검은 그림자로만 보이고, 눈만 희미한 보라색 점 (2m 깜빡임 없음)",
+      "note_ko": "2026-12-15 사용자: 밤 바깥이 완전히 검으면 답답하다. 보라 달이 떠 있으니 시야 밖도 흐릿하게 보인다 — 밝기 18%, 흑백 + 보라빛. 길·나무·건물 윤곽은 보이고 자세한 것(아이템, 망자 얼굴)은 안 보인다. 달이 없는 어두운 던전·동굴 안은 지금처럼 완전 검정. 설정 '밝기'가 이 값에도 곱해진다"
     }
   },
   "light_slot": {
