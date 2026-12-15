@@ -6,7 +6,7 @@ extends Interactable
 ##   - 옆에서 G → 2초 동안 연다. 뒤적이는 동안 소리가 난다 (player.json noise_m.dig: 낮 4m · 밤 8m)
 ##   - 움직이거나 공격·막기·구르기를 누르면, 또는 맞으면 멈춘다. 연 만큼은 남아서 다시 G로 이어 연다
 ##   - 다 열면 열린 모양이 되고 다시 못 연다 (GameState.opened_caches에 cache_id)
-##   - 나오는 것: loot.json caches[cache_type] (지금은 동전만. 2단계에서 땅에 떨어지는 동전, 물건은 가방을 만들 때)
+##   - 나오는 것: loot.json caches[cache_type] (지금은 동전만, 땅에 떨어져 지나가면 주움. 물건은 가방을 만들 때)
 ## 땅에 묻힌 보따리(buried_bundle, 발리가 찾음, 파내기)는 따로 만든다 (그때 테오 dig 동작을 쓴다).
 
 enum Look { CHEST, BUNDLE, WAGON }
@@ -133,9 +133,22 @@ func _loot() -> void:
 	var silver := _roll(table.get("silver", []))
 	if silver == 0 and randf() < float(table.get("silver_chance", 0.0)):
 		silver = 1
-	gs.add_money(copper + silver * int(_auto("GameData").currency.get("copper_per_silver", 10)))
-	print("짐을 열었다: %s — 은화 %d, 동화 %d (지금 은화 %d 동화 %d)" % [cache_id, silver, copper, gs.get_silver(), gs.get_copper_rest()])
+	_drop_coins(true, silver)
+	_drop_coins(false, copper)
+	print("짐을 열었다: %s — 은화 %d, 동화 %d (땅에 떨어짐)" % [cache_id, silver, copper])
 
+
+## 동전을 짐 앞 땅에 톡 튀어나오게 떨어뜨린다 (테오가 지나가면 저절로 주움, CoinPickup)
+## CoinPickup은 이름(class_name) 대신 파일로 불러온다: 시험 맵 만드는 도구에서도 이 파일이 읽히게
+func _drop_coins(is_silver: bool, n: int) -> void:
+	if n <= 0:
+		return
+	var coin: Node2D = load("res://scripts/props/coin_pickup.gd").new()
+	coin.set("silver", is_silver)
+	coin.set("count", n)
+	get_parent().add_child(coin)
+	coin.global_position = global_position + Vector2(-14.0 if is_silver else 14.0, 22)
+	coin.call("pop_from", global_position + Vector2(0, -10))
 
 ## [최소, 최대] 사이 정수 하나 (없으면 0)
 func _roll(span: Array) -> int:
