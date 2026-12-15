@@ -26,9 +26,10 @@
       "tier": 2,
       "effect": {
         "defense_add": 0.03,
-        "holy_power_lend": 0.3
+        "finish_downed_undead": true,
+        "spirit_touch_ratio": 0.3
       },
-      "effect_ko": "방어력 +3%, 신성력 0인 무기에 신성력 0.3을 빌려줌",
+      "effect_ko": "방어력 +3%, 보통 무기로도 밤에 넘어진 망자를 마무리할 수 있다, 망령에게 공격력의 30%로 닿는다",
       "holy": true,
       "sources": [
         "loot_monk_grave",

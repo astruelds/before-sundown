@@ -53,8 +53,8 @@
 ## 시제품 점검 때 다시 볼 숫자 (설정이 아니라 데이터)
 
 설정 창에는 넣지 않고, 직접 해 보고 문제가 되면 데이터에서 고친다.
-- 밤 신성 피해 배율 `weapons.json` holy_rule.night_mult (15, 12~18 사이에서)
-- 낮 신성 추가 `holy_rule.day_bonus_ratio` (0.3)
+- 신성 옵션 비율 `weapons.json` holy_rule.holy_pct_per_power (신성력 × 25%), 낮 비율 day_ratio (0.3)
+- 밤 망자 공격 ×1.3·방어 +15% `undead.json` rules.night (너무 아프면 ×1.2)
 - 치명타 한도 `crit.cap` (35% 미만), 무기 종류 기본값
 - 음식 HP `foods.json` hp_rule (배부름의 1/4, 70% 이상이면 없음)
 - 성수·성유 시간 `consumables.json` (60초)

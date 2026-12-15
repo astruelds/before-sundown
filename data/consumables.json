@@ -7,19 +7,21 @@
       "uses_item": "holy_water",
       "seconds": 60,
       "effect": {
-        "weapon_holy_min": 0.6
+        "weapon_becomes_holy": true,
+        "holy_pct": 0.15
       },
-      "effect_ko": "켜 있는 동안 손 무기의 신성력이 최소 0.6 (밤 신성 피해 9). 이미 더 높으면 그대로",
+      "effect_ko": "켜 있는 동안 손 무기가 성물이 된다: 망자를 끝낼 수 있고 신성 +15% (밤 그대로, 낮 30%). 이미 더 높은 성물이면 그 값",
       "sources_ko": "성수는 성당·수도원·성수 샘"
     },
     {
       "id": "holy_oil",
       "name_ko": "성유",
-      "seconds": 60,
+      "seconds": 180,
       "effect": {
-        "night_full_attack": true
+        "weapon_becomes_holy": true,
+        "holy_pct": 0.15
       },
-      "effect_ko": "켜 있는 동안 밤에도 무기 공격력이 망자에게 그대로 통한다 (낮처럼). 밤 보스·위기용 비상 수단",
+      "effect_ko": "켜 있는 동안(3분) 손 무기가 성물이 된다: 망자를 끝낼 수 있고 신성 +15%. 성수보다 오래 간다 — 밤길·보스용",
       "price": 15,
       "sources": [
         "shop_monastery",

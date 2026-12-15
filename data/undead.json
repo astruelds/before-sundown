@@ -1666,21 +1666,32 @@
       "dies_at_zero_hp": true
     },
     "night": {
-      "normal_weapon": "knockdown_then_revive",
+      "normal_weapon": "knockdown_then_revive_full_hp",
       "revive_seconds": 4.0,
-      "holy_weapon": "damage_x_holy_power_and_dies",
+      "holy_weapon": "attack_x_holy_pct_and_dies",
       "non_holy_armor_defense_mult": 0.5,
       "non_holy_shield_block_mult": 0.5,
       "applies_to_tiers": [
         "veil",
         "beast",
         "thrall"
-      ]
+      ],
+      "finish_downed_with": [
+        "holy_weapon",
+        "holy_water_anoint",
+        "holy_oil",
+        "cross_necklace"
+      ],
+      "undead_attack_mult": 1.3,
+      "undead_defense_add": 0.15,
+      "holy_armor_exempt_from_half": true,
+      "note_ko": "2026-12-15: 밤의 망자는 공격 ×1.3, 방어 +15% (맨몸 0 → 15%, 갑옷 20 → 35%), 더 빠르고 멀리 듣는다. 테오의 성물이 아닌 갑옷·방패는 방어 절반 (신성 장비는 빠짐). 보통 무기로 HP 0이면 넘어졌다 4초 뒤 HP 가득 일어남, 신성 무기로는 죽는다"
     },
     "spirit": {
       "holy_only": true,
-      "damage": "damage_x_max(holy_power, 0.5) — 성물이면 낮에도 밤에도 같은 계산",
-      "necklace_partial": 0.3
+      "damage": "attack_x_(1+holy_pct x night1.0/day0.3) — 성물일 때만",
+      "necklace_partial": 0.3,
+      "note_ko": "망령은 성물로만 벤다. 십자가 목걸이면 보통 무기로 공격력의 30%"
     },
     "human": {
       "night_rule": "없음 (보통 무기로 쓰러뜨리고 다시 일어나지 않음)",
