@@ -16,6 +16,8 @@ extends CanvasLayer
 @export var radius_change_s: float = 0.3
 ## 흑백 시야의 색 (회색에 곱한다: 조금 푸르게)
 @export var gray_tint: Color = Color(0.78, 0.85, 1.0)
+## 빛 없는 흑백 시야의 밝기 (1 = 낮과 같은 밝기의 흑백)
+@export var inside_brightness: float = 0.85
 ## 시야 가운데 = 발밑에서 이만큼 위 (몸통)
 @export var center_offset: Vector2 = Vector2(0, -28)
 
@@ -35,6 +37,7 @@ uniform int light_count;
 uniform vec4 lights[8];         // xy = 다른 불빛 자리, z = 반경 (픽셀)
 uniform vec3 moon_tint;         // 달빛 보라
 uniform float moon_tint_strength;
+uniform float inside_gain;       // 시야 안 흑백 밝기: 밤 하늘색으로 어두워진 만큼 되돌린다 (또렷하게)
 uniform float moon_gain;        // 시야 밖 밝기 (0이면 완전 검정). 밤 하늘색(CanvasModulate)으로 어두워진 만큼 되돌려 곱한다
 
 void fragment() {
@@ -43,7 +46,7 @@ void fragment() {
 	// 테오 둘레: 가운데 1, 가장자리 fade 동안 0으로
 	float see = 1.0 - smoothstep(radius - fade, radius, distance(px, center));
 	float g = dot(c, vec3(0.299, 0.587, 0.114));
-	vec3 inside = mix(g * gray_tint, c, color_amount);
+	vec3 inside = mix(min(vec3(1.0), g * inside_gain * gray_tint), c, color_amount);
 	// 다른 불빛 둘레: 컬러로 보인다
 	float lit = 0.0;
 	for (int i = 0; i < 8; i++) {
@@ -78,6 +81,12 @@ func _ready() -> void:
 	add_child(_rect)
 
 
+## 밤 하늘색(CanvasModulate)의 밝기. 화면이 이만큼 어두워져 있다
+func _sky_lum() -> float:
+	var sky: Color = TimeManager.sky_color()
+	return maxf(0.05, sky.r * 0.299 + sky.g * 0.587 + sky.b * 0.114)
+
+
 ## 어두운 던전·동굴 맵인가: 맵의 어느 노드든 그룹 "dark_dungeon"에 넣어 두면 (Node > Groups)
 func _is_dark_dungeon() -> bool:
 	return get_tree().get_first_node_in_group("dark_dungeon") != null
@@ -105,8 +114,12 @@ func _process(_delta: float) -> void:
 	var light: PlayerLight = player.light
 	var radius_m := float(nv.get("no_light", {}).get("radius_m", 3.0))
 	var color := 1.0 if bool(nv.get("no_light", {}).get("color", false)) else 0.0
+	# 밤눈 물약: 빛 없는 시야가 넓어진다 (흑백 그대로)
+	var eye: Dictionary = player.night_eye.effect() if player.night_eye else {}
+	radius_m = maxf(radius_m, float(eye.get("no_light_radius_m", 0.0)))
+	# 빛을 켜면 빛과 물약 중 넓은 쪽. 빛이 켜져 있으면 컬러
 	if light and light.vision_radius_m() > 0.0:
-		radius_m = light.vision_radius_m()
+		radius_m = maxf(radius_m, light.vision_radius_m())
 		color = 1.0 if light.shows_color() else 0.0
 	# 잉크의 밤눈: 반경만 1.5배
 	var ink: Dictionary = nv.get("companion_ink", {})
@@ -117,7 +130,7 @@ func _process(_delta: float) -> void:
 	var to_screen := player.get_global_transform_with_canvas()
 	_mat.set_shader_parameter("view_size", get_viewport().get_visible_rect().size)
 	_mat.set_shader_parameter("center", to_screen * center_offset)
-	_mat.set_shader_parameter("radius", _radius_px)
+	_mat.set_shader_parameter("radius", _radius_px * (light.radius_wobble() if light else 1.0))
 	_mat.set_shader_parameter("fade", float(nv.get("edge_fade_m", 1.5)) * NoiseBus.METER)
 	_mat.set_shader_parameter("color_amount", _color)
 	_mat.set_shader_parameter("gray_tint", Vector3(gray_tint.r, gray_tint.g, gray_tint.b))
@@ -127,12 +140,14 @@ func _process(_delta: float) -> void:
 	var gain := 0.0
 	if not _is_dark_dungeon():
 		gain = float(moon.get("brightness", 0.18))
+		if eye.has("moonlight_brightness"):  # 밤눈 물약: 달빛 18% → 30%
+			gain = float(eye["moonlight_brightness"])
 		# 밤 하늘색이 이미 화면을 어둡게 했으니, 그만큼 나눠서 "원래 밝기의 18%"가 되게
-		var sky: Color = TimeManager.sky_color()
-		gain /= maxf(0.05, sky.r * 0.299 + sky.g * 0.587 + sky.b * 0.114)
+		gain /= _sky_lum()
 		var settings := get_node_or_null("/root/Settings")
 		if settings and settings.get("brightness") != null:
 			gain *= float(settings.get("brightness"))  # 설정 '밝기' (아직 없음, 생기면 저절로 곱해짐)
+	_mat.set_shader_parameter("inside_gain", inside_brightness / _sky_lum())
 	var tint := Color.html(str(moon.get("tint", "#5a4a7a")))
 	_mat.set_shader_parameter("moon_tint", Vector3(tint.r, tint.g, tint.b))
 	_mat.set_shader_parameter("moon_tint_strength", float(moon.get("tint_strength", 0.35)))

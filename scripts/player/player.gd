@@ -39,6 +39,8 @@ var _pending_time: float = 0.0
 @onready var interact: PlayerInteract = get_node_or_null("Interact")
 ## 빛 칸 (C로 켜고 끔, 1-12c). _ready에서 만든다
 var light: PlayerLight
+## 밤눈 물약 (퀵슬롯에서 켜고 끔). _ready에서 만든다
+var night_eye: PlayerNightEye
 
 
 func _ready() -> void:
@@ -49,6 +51,9 @@ func _ready() -> void:
 	light = PlayerLight.new()
 	light.name = "Light"
 	add_child(light)
+	night_eye = PlayerNightEye.new()
+	night_eye.name = "NightEye"
+	add_child(night_eye)
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)

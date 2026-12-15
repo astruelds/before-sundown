@@ -15,6 +15,7 @@ var foods: Dictionary = {}
 var medicines: Dictionary = {}
 var materials: Dictionary = {}
 var throwables: Dictionary = {}
+var consumables: Dictionary = {}  # 퀵슬롯에서 켜고 끄는 지속형 (성수·성유·밤눈 물약)
 var undead: Dictionary = {}  # 종류(kind) → 정보. 예: undead["veil_farmer"]
 
 # 목록이 아닌 규칙 묶음은 파일 통째로 둔다.
@@ -39,6 +40,7 @@ func _ready() -> void:
 	medicines = _index_by_id(_load_json("medicines.json"))
 	materials = _index_by_id(_load_json("materials.json"))
 	throwables = _index_by_id(_load_json("throwables.json"))
+	consumables = _index_by_id(_load_json("consumables.json"))
 	player = _load_json("player.json")
 	currency = _load_json("currency.json")
 	progression = _load_json("progression.json")
@@ -78,6 +80,10 @@ func get_material(id: String) -> Dictionary:
 
 func get_throwable(id: String) -> Dictionary:
 	return _find(throwables, id, "던질 것")
+
+func get_consumable(id: String) -> Dictionary:
+	return _find(consumables, id, "지속형 소모품")
+
 
 func get_undead(kind: String) -> Dictionary:
 	return _find(undead, kind, "망자")

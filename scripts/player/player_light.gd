@@ -1,7 +1,9 @@
 class_name PlayerLight
 extends Node2D
 ## 빛 칸 (1-12c, docs/game_data.md "밤의 시야", player.json light_slot).
-## 손에 들지 않고 허리에 단다 → 방패·무기는 그대로. C(toggle_light)로 켜고 끈다.
+## 그림은 없다 (2026-12-15, player.json light_slot.visual "light_only"): 테오 둘레만 밝아진다 (디아블로식).
+## 종류는 빛 모양으로 구별: light_color(색)와 flicker(일렁임 세기). 횃불 주황·크게 일렁, 등잔 노랑·조금, 등불 하양·거의 안.
+## C(toggle_light)로 켜고 끈다.
 ## - 켜면 밤 시야가 컬러로 넓어진다 (횃불 5m, 광부의 등잔 6m, 등불 7m). 밤 시야 셰이더(NightVision)가 이 값을 읽는다.
 ## - 켠 빛은 망자를 부른다 (attracts_undead_m, 횃불 10m): 망자가 불빛 쪽(테오)으로 온다. 그룹 "light_lure".
 ## - 켜 둔 동안 탄다 (burn_minutes). 다 타면 꺼지고 빛 칸이 빈다. 가방의 같은 빛으로 저절로 바꾸기는 가방(2-4)에서.
@@ -16,13 +18,16 @@ const LURE_GROUP := "light_lure"
 
 var lit: bool = false
 var _glow: PointLight2D
+var _time: float = 0.0
+var _wobble: float = 0.0   # 지금 일렁임 (-1 ~ 1)
 
 
 func _ready() -> void:
 	add_to_group(LURE_GROUP)
 	var grad := Gradient.new()
-	grad.set_color(0, Color(1.0, 0.78, 0.45, 1.0))
-	grad.set_color(1, Color(1.0, 0.6, 0.3, 0.0))
+	# 흰 둥근 빛 그림 + PointLight2D.color로 종류마다 색을 입힌다
+	grad.set_color(0, Color(1, 1, 1, 1))
+	grad.set_color(1, Color(1, 1, 1, 0))
 	var tex := GradientTexture2D.new()
 	tex.gradient = grad
 	tex.fill = GradientTexture2D.FILL_RADIAL
@@ -68,8 +73,25 @@ func set_lit(on: bool) -> void:
 	lit = on and has_light()
 	_glow.enabled = lit
 	if lit:
-		_glow.texture_scale = vision_radius_m() * NoiseBus.METER * 2.0 / 256.0
+		_glow.color = Color.html(str(item().get("light_color", "#ffa040")))
+		_apply_wobble()
 	print("빛: ", "켬" if lit else "끔")
+
+
+## 일렁임: 빠르기가 다른 sin 세 개를 더해 불규칙하게 (-1 ~ 1). 세기는 flicker (횃불 0.12 = ±12%)
+func flicker() -> float:
+	return float(item().get("flicker", 0.0))
+
+
+## 밤 시야 반경에 곱할 값 (빛 세기보다 약하게, 1/4만 흔들린다)
+func radius_wobble() -> float:
+	return 1.0 + flicker() * 0.25 * _wobble if lit else 1.0
+
+
+func _apply_wobble() -> void:
+	var f := flicker()
+	_glow.energy = glow_energy * (1.0 + f * _wobble)
+	_glow.texture_scale = vision_radius_m() * NoiseBus.METER * 2.0 / 256.0 * (1.0 + f * 0.3 * _wobble)
 
 
 func _process(delta: float) -> void:
@@ -77,6 +99,9 @@ func _process(delta: float) -> void:
 		toggle()
 	if not lit:
 		return
+	_time += delta
+	_wobble = (sin(_time * 11.0) * 0.5 + sin(_time * 17.3 + 1.3) * 0.3 + sin(_time * 5.1 + 2.1) * 0.2)
+	_apply_wobble()
 	# 켜 둔 동안 탄다 (게임이 멈추면 이 노드도 멈춰서 안 탄다)
 	var slot: Dictionary = GameState.equipment.get("light", {})
 	var left := float(slot.get("burn_left_s", float(item().get("burn_minutes", 8)) * 60.0))

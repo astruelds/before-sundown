@@ -28,6 +28,7 @@ var equipment: Dictionary = {
 	"accessory": {},
 	"light": {},       # 빛 칸 (허리): {"id": "torch", "burn_left_s": 남은 초}
 }
+var quick_items: Dictionary = {}   # 소모품 퀵슬롯 1~4: 칸 → {"id", "count", "left_s", "on"} (가방·아이템 바 단계에서 채운다)
 var bag: Array = []                # 가방 칸 목록 (2-4 가방에서 채운다)
 
 # ---------------------------------------------------------------- 성장
@@ -83,6 +84,8 @@ func new_game() -> void:
 	equipment["armor"] = {"id": "armor_leather", "quality": "normal", "appraised": true}
 	# 시험용 (1-12c): 빛 칸에 횃불 하나. 이야기에서 언제 얻는지는 1장을 만들 때 정한다
 	equipment["light"] = {"id": "torch"}
+	# 시험용 (1-12c): 퀵슬롯 4번에 밤눈 물약 2병. 4 키로 켜고 끔
+	quick_items = {"4": {"id": "night_eye_potion", "count": 2, "left_s": 0.0, "on": false}}
 
 	chapter = 1
 	day = 1
