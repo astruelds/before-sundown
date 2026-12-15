@@ -6,7 +6,8 @@ extends Node
 ##   한 때가 끝나기 전 sky_transition_minutes(1분) 동안 다음 때의 색으로 넘어간다
 ##   (낮 → 붉은 노을 → 보라 밤 / 밤 → 푸른 새벽 → 낮).
 ## - 낮이 끝나기 dusk_warning_before_night_minutes(2분) 전에 dusk_warning 시그널 (종소리·테오 말풍선).
-## - 시험용: F2를 누르고 있으면 시간이 fast_forward_mult배로 흐른다.
+## - 시험용: F2를 누르고 있으면 시간이 fast_forward_mult배로 흐른다 (맥북은 fn+F2).
+##          N을 누르면 낮 ↔ 밤이 바로 바뀐다. 둘 다 개발 중(디버그 빌드)에만 된다.
 
 ## 때가 바뀌었다 (밤이 되면 true)
 signal phase_changed(is_night: bool)
@@ -60,7 +61,10 @@ func progress() -> float:
 
 
 func _process(delta: float) -> void:
-	var mult := fast_forward_mult if Input.is_action_pressed("debug_time_fast") else 1.0
+	var debug := OS.is_debug_build()
+	if debug and Input.is_action_just_pressed("debug_time_toggle"):
+		start_phase(not GameState.is_night)
+	var mult := fast_forward_mult if debug and Input.is_action_pressed("debug_time_fast") else 1.0
 	# 패링 슬로우(Engine.time_scale)와 상관없이 실제 시간으로 흐른다
 	elapsed_s += TimeFx.real_delta(delta) * mult
 	var t: Dictionary = GameData.player.get("time", {})
