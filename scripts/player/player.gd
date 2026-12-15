@@ -41,6 +41,8 @@ var _pending_time: float = 0.0
 var light: PlayerLight
 ## 밤눈 포션 (퀵슬롯에서 켜고 끔). _ready에서 만든다
 var night_eye: PlayerNightEye
+## 발소리·숨소리·달리기 (1-12-1). _ready에서 만든다
+var steps: PlayerSteps
 
 
 func _ready() -> void:
@@ -54,6 +56,9 @@ func _ready() -> void:
 	night_eye = PlayerNightEye.new()
 	night_eye.name = "NightEye"
 	add_child(night_eye)
+	steps = PlayerSteps.new()
+	steps.name = "Steps"
+	add_child(steps)
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)
@@ -108,7 +113,7 @@ func _physics_process(delta: float) -> void:
 	# 1) 이동: 네 키를 하나의 방향으로 합친다. 두 키를 함께 누르면 대각선, 길이는 1로 맞춰져
 	#    대각선이 더 빠르지 않다. 방향키·게임패드 스틱도 같은 액션이라 그대로 된다.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = input_dir * walk_speed
+	velocity = input_dir * walk_speed * (steps.speed_mult() if steps else 1.0)  # Shift 달리기 1.6배
 	if (health and health.is_down()) or pose != "":
 		velocity = Vector2.ZERO  # 쓰러져 있는 동안·기도하는 동안은 못 움직인다
 	elif health and health.is_pushed():
