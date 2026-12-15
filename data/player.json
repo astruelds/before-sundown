@@ -1747,6 +1747,293 @@
       "aura": "보라 연기 파티클 (몸 둘레, 위로)",
       "eye_light": "작은 PointLight2D 붉은빛 (반경 0.5m)",
       "calm_down_s": 1.0
+    },
+    "spot_kinds": {
+      "behind": {
+        "ko": "뒤에 숨기 — 물건 옆에서 Ctrl로 앉는다. 망자 쪽에서 물건에 가려져 있어야 안 보인다 (반대편에서 오면 보인다)",
+        "enter_s": 0.2
+      },
+      "inside": {
+        "ko": "속에 숨기 — 들어가면 어느 쪽에서도 안 보인다. 들어가고 나올 때 0.5초, 작은 소리(2m)",
+        "enter_s": 0.5,
+        "noise_m": 2
+      },
+      "stand_cover": {
+        "ko": "서서 가리기 — 큰 물건 뒤는 서 있어도 가려진다 (Ctrl 없이). 움직이면 보인다"
+      }
+    },
+    "spots_catalog": {
+      "note_ko": "2026-12-15 사용자: Ctrl 숨기는 숨을 곳(지형지물)이 있어야만 된다. 맨땅에서는 안 됨. 맵마다 숨을 곳이 많아야 한다 — 밤에 쉼터까지 달리는 길에 15~20m마다 하나 이상",
+      "town": [
+        [
+          "cart",
+          "수레 뒤·밑",
+          "behind"
+        ],
+        [
+          "barrel",
+          "통",
+          "behind"
+        ],
+        [
+          "crate_stack",
+          "상자 더미",
+          "behind"
+        ],
+        [
+          "haystack",
+          "건초더미",
+          "inside"
+        ],
+        [
+          "woodpile",
+          "장작더미",
+          "behind"
+        ],
+        [
+          "open_door",
+          "열린 문 뒤",
+          "behind"
+        ],
+        [
+          "well",
+          "우물 뒤",
+          "behind"
+        ],
+        [
+          "laundry_line",
+          "빨래 널린 줄 뒤",
+          "behind"
+        ],
+        [
+          "wardrobe",
+          "옷장 (집 안)",
+          "inside"
+        ],
+        [
+          "chest",
+          "궤짝 (집 안)",
+          "inside"
+        ],
+        [
+          "low_wall",
+          "낮은 담",
+          "behind"
+        ],
+        [
+          "market_stall",
+          "시장 좌판 밑",
+          "behind"
+        ],
+        [
+          "wall",
+          "벽·모퉁이",
+          "stand_cover"
+        ]
+      ],
+      "field": [
+        [
+          "bush",
+          "수풀",
+          "behind"
+        ],
+        [
+          "tall_grass",
+          "키 큰 풀숲",
+          "inside"
+        ],
+        [
+          "rock",
+          "바위",
+          "behind"
+        ],
+        [
+          "big_tree",
+          "큰 나무",
+          "stand_cover"
+        ],
+        [
+          "fallen_tree",
+          "쓰러진 나무",
+          "behind"
+        ],
+        [
+          "hay_bale",
+          "건초 더미 (밭)",
+          "behind"
+        ],
+        [
+          "scarecrow_post",
+          "허수아비 기둥 뒤",
+          "behind"
+        ]
+      ],
+      "forest": [
+        [
+          "thicket",
+          "덤불",
+          "inside"
+        ],
+        [
+          "fallen_tree",
+          "쓰러진 나무",
+          "behind"
+        ],
+        [
+          "big_tree",
+          "큰 나무·뿌리",
+          "stand_cover"
+        ],
+        [
+          "rock",
+          "바위",
+          "behind"
+        ]
+      ],
+      "mountain": [
+        [
+          "rock",
+          "바위",
+          "behind"
+        ],
+        [
+          "boulder",
+          "큰 바위",
+          "stand_cover"
+        ],
+        [
+          "ruin_wall",
+          "무너진 담",
+          "behind"
+        ]
+      ],
+      "mine": [
+        [
+          "minecart",
+          "광차",
+          "behind"
+        ],
+        [
+          "timber_pile",
+          "갱목 더미",
+          "behind"
+        ],
+        [
+          "ore_pile",
+          "광석 더미",
+          "behind"
+        ],
+        [
+          "pillar",
+          "갱도 기둥",
+          "stand_cover"
+        ]
+      ],
+      "swamp": [
+        [
+          "reeds",
+          "갈대숲",
+          "inside"
+        ],
+        [
+          "dead_tree",
+          "죽은 나무",
+          "stand_cover"
+        ],
+        [
+          "mud_mound",
+          "진흙 둔덕",
+          "behind"
+        ]
+      ],
+      "graveyard": [
+        [
+          "gravestone",
+          "비석",
+          "behind"
+        ],
+        [
+          "sarcophagus",
+          "석관",
+          "behind"
+        ],
+        [
+          "mausoleum",
+          "납골당 벽",
+          "stand_cover"
+        ]
+      ],
+      "city": [
+        [
+          "crate_stack",
+          "골목 상자",
+          "behind"
+        ],
+        [
+          "barrel",
+          "통",
+          "behind"
+        ],
+        [
+          "market_stall",
+          "좌판 밑",
+          "behind"
+        ],
+        [
+          "cart",
+          "수레",
+          "behind"
+        ],
+        [
+          "pillar",
+          "기둥",
+          "stand_cover"
+        ],
+        [
+          "open_door",
+          "열린 문 뒤",
+          "behind"
+        ]
+      ],
+      "church": [
+        [
+          "pew",
+          "긴 의자 밑",
+          "behind"
+        ],
+        [
+          "pillar",
+          "기둥",
+          "stand_cover"
+        ],
+        [
+          "confessional",
+          "고해소",
+          "inside"
+        ]
+      ]
+    },
+    "map_rule_ko": "숨을 곳은 맵을 만들 때 '숨을 곳' 노드(HideSpot, kind·방향)로 놓는다. 쉼터로 가는 길에는 15~20m마다 하나 이상. 숨을 곳 옆이면 행동 안내 [Ctrl] 숨기, 아니면 Ctrl은 아무것도 안 함",
+    "art_ko": "숨을 곳 소품 그림이 많이 필요하다: 마을·들판부터 먼저 (수레, 통, 상자 더미, 건초더미, 장작더미, 열린 문, 우물, 수풀, 바위, 쓰러진 나무). PixelLab 크레딧 뒤 또는 직접",
+    "detection": {
+      "note_ko": "2026-12-15 사용자: 숨었는지는 '망자가 테오를 볼 수 있느냐'로 정한다. 물건 이름이나 방향 값이 아니라 실제 시야로 계산",
+      "vision_cone_deg": 120,
+      "vision_m": {
+        "day": 6,
+        "night": 4
+      },
+      "seen_if_ko": "① 테오가 망자의 앞쪽 부채꼴(120°) 안, ② 보는 거리 안(낮 6m, 밤 4m), ③ 망자 눈에서 테오까지 선이 물건에 막히지 않음 — 셋 다면 보인다. 하나라도 아니면 안 보인다",
+      "occluder_height": {
+        "low": "앉으면 가려짐 (통, 상자, 낮은 담, 수레, 수풀, 비석)",
+        "tall": "서 있어도 가려짐 (벽, 큰 나무, 큰 바위, 기둥)"
+      },
+      "crouch_ko": "Ctrl로 앉으면 테오 높이가 낮아져 낮은 물건에도 가려진다. 서 있으면 큰 물건만 가린다",
+      "flank_ko": "망자가 돌아 들어와 옆이나 뒤에서 보면 선이 막히지 않으니 들킨다 — 망자의 움직임을 보며 물건 반대편으로 옮겨 앉아야 한다",
+      "inside_ko": "속에 숨기(건초더미·옷장 등)는 어느 쪽에서도 선이 막힌다. 단, 들어가는 0.5초를 망자가 보고 있었으면 그 자리를 뒤진다",
+      "behind_back_ko": "망자의 뒤쪽(부채꼴 밖)은 가까워도 안 보인다. 대신 소리(발소리·숨소리)로는 알아챈다",
+      "noise_still_counts": true,
+      "show_cone_ko": "숨어 있는 동안(Ctrl) 가까운 망자의 시야 부채꼴을 바닥에 옅게 보여 준다 (테오가 들어가면 붉게). 설정 '시야 표시'로 끌 수 있음",
+      "suspicious_ko": "부채꼴 가장자리에서 잠깐 보이면 반쯤 뜬 노란 눈(두리번, 그쪽으로 걸어옴), 1초 넘게 보이면 붉은 눈(추격)"
     }
   },
   "save": {
