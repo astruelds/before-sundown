@@ -19,7 +19,7 @@ PROMPT_PRAY,기도,Pray
 PROMPT_CAMPFIRE,모닥불,Campfire
 PROMPT_HIDE,숨기,Hide
 PROMPT_HIDE_IN,속에 숨기,Hide inside
-PROMPT_DIG,파기,Dig
+PROMPT_OPEN,열기,Open
 SNEAK_READY,잠입 연습: 밤에 깃발까지 들키지 않고 가 보세요,Sneak practice: reach the flag unseen at night
 SNEAK_GO,출발!,Go!
 SNEAK_FAIL,들켰다! 출발 자리로 돌아가 다시 해 보세요,Spotted! Go back to the start and try again

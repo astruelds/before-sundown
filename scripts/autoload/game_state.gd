@@ -50,7 +50,7 @@ var joined_companions: Array = []
 var quests: Dictionary = {}        # 퀘스트 id → 상태
 var flags: Dictionary = {}         # 이야기 표시 (예: "met_bram": true)
 var prayed_shelters: Array = []
-var looted_graves: Array = []
+var opened_caches: Array = []      # 연 버려진 짐 (cache_id, 다시 못 연다)
 var repaired_forges: Array = []
 
 var demo_last_chapter: int = 0     # 0이면 제한 없음
@@ -96,7 +96,7 @@ func new_game() -> void:
 	flags.clear()
 	today_log.clear()
 	prayed_shelters.clear()
-	looted_graves.clear()
+	opened_caches.clear()
 	repaired_forges.clear()
 
 

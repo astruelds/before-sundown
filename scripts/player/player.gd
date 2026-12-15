@@ -211,8 +211,21 @@ func _draw() -> void:
 		draw_rect(Rect2(-w / 2, -h * 0.45, w, h * 0.45), body_color)
 		draw_circle(Vector2(0, -h * 0.52), w * 0.42, Color(0.93, 0.8, 0.66))
 		return
+	if not Engine.is_editor_hint() and pose == "open":
+		# 버려진 짐 열기 (임시 그림): 몸을 숙이고 손을 앞으로 뻗어 뒤적인다
+		var t2 := fmod(Time.get_ticks_msec() / 500.0, 1.0)
+		var reach := absf(sin(t2 * PI))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 1.0 / 3.0))
+		draw_circle(Vector2.ZERO, w * 0.45, Color(0, 0, 0, 130.0 / 255.0))
+		draw_set_transform(Vector2.ZERO)
+		var oh := h * 0.75
+		draw_rect(Rect2(-w / 2, -oh, w, oh), body_color)
+		draw_circle(Vector2(0, -oh - w * 0.3), w * 0.42, Color(0.93, 0.8, 0.66))
+		draw_circle(Vector2(w * 0.2, -oh * 0.35 - 4.0 * reach), w * 0.18, Color(0.93, 0.8, 0.66))  # 뻗은 손
+		queue_redraw()
+		return
 	if not Engine.is_editor_hint() and pose == "dig":
-		# 무덤 파기 (임시 그림): 몸을 숙였다 폈다 + 삽 (0.75초에 한 번)
+		# 땅 파기 (임시 그림, 묻힌 보따리 파내기용으로 남김): 몸을 숙였다 폈다 + 삽 (0.75초에 한 번)
 		var t := fmod(Time.get_ticks_msec() / 750.0, 1.0)
 		var bend := absf(sin(t * PI))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 1.0 / 3.0))
