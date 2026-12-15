@@ -34,6 +34,11 @@ func _ready() -> void:
 	dusk_warning.connect(_ring_bell)
 
 
+## 지금 하늘색 (세상에 곱해진 색). 밤 시야가 달빛 밝기를 맞출 때 쓴다
+func sky_color() -> Color:
+	return _modulate.color if _modulate else Color.WHITE
+
+
 func is_night() -> bool:
 	return GameState.is_night
 

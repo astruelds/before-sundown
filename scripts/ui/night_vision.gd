@@ -1,7 +1,9 @@
 class_name NightVision
 extends CanvasLayer
 ## 밤 시야 (1-12c, docs/game_data.md "밤의 시야 — 흑백과 빛", player.json night_vision).
-## 밤에는 테오를 가운데 둔 동그란 시야만 보인다. 가장자리 1.5m는 그라데이션, 그 밖은 검정.
+## 밤에는 테오를 가운데 둔 동그란 시야가 또렷하다. 가장자리 1.5m는 그라데이션.
+## 시야 밖: 바깥 밤은 보라 달빛 (night_vision.moonlight: 밝기 18%, 흑백 + 보라빛 #5a4a7a 35%) → 윤곽만 흐릿하게.
+##          어두운 던전·동굴(그룹 "dark_dungeon"에 든 노드가 있는 맵)은 완전 검정, 낮에도.
 ## - 빛이 없으면 3m, 흑백(푸른 회색). 빛 칸에 빛을 켜면 컬러로 넓어진다 (PlayerLight).
 ## - 켠 모닥불 같은 다른 불빛 둘레도 컬러로 보인다 (그룹 "light_lure", 최대 8개).
 ## - 잉크가 함께 있으면 반경 1.5배 (흑백/컬러는 그대로).
@@ -31,6 +33,9 @@ uniform vec3 gray_tint;
 uniform float strength;         // 0 = 낮(효과 없음), 1 = 밤
 uniform int light_count;
 uniform vec4 lights[8];         // xy = 다른 불빛 자리, z = 반경 (픽셀)
+uniform vec3 moon_tint;         // 달빛 보라
+uniform float moon_tint_strength;
+uniform float moon_gain;        // 시야 밖 밝기 (0이면 완전 검정). 밤 하늘색(CanvasModulate)으로 어두워진 만큼 되돌려 곱한다
 
 void fragment() {
 	vec2 px = SCREEN_UV * view_size;
@@ -45,7 +50,8 @@ void fragment() {
 		if (i >= light_count) { break; }
 		lit = max(lit, 1.0 - smoothstep(lights[i].z - fade, lights[i].z, distance(px, lights[i].xy)));
 	}
-	vec3 col = mix(inside, c, lit) * max(see, lit);
+	vec3 moon = mix(vec3(g), moon_tint, moon_tint_strength) * moon_gain;  // 시야 밖: 흑백 + 보라, 어둡게
+	vec3 col = mix(moon, mix(inside, c, lit), max(see, lit));
 	COLOR = vec4(mix(c, col, strength), 1.0);
 }
 """
@@ -72,8 +78,15 @@ func _ready() -> void:
 	add_child(_rect)
 
 
-## 지금 어둠의 세기: 밤 1, 낮 0. 바뀌기 전 1분(sky_transition_minutes) 동안 서서히
+## 어두운 던전·동굴 맵인가: 맵의 어느 노드든 그룹 "dark_dungeon"에 넣어 두면 (Node > Groups)
+func _is_dark_dungeon() -> bool:
+	return get_tree().get_first_node_in_group("dark_dungeon") != null
+
+
+## 지금 어둠의 세기: 밤 1, 낮 0. 바뀌기 전 1분(sky_transition_minutes) 동안 서서히. 어두운 던전은 늘 1
 func _strength() -> float:
+	if _is_dark_dungeon():
+		return 1.0
 	var blend_s := float(GameData.player.get("time", {}).get("sky_transition_minutes", 1)) * 60.0
 	var k := clampf(1.0 - TimeManager.remaining_s() / blend_s, 0.0, 1.0)
 	return 1.0 - k if GameState.is_night else k
@@ -109,6 +122,21 @@ func _process(_delta: float) -> void:
 	_mat.set_shader_parameter("color_amount", _color)
 	_mat.set_shader_parameter("gray_tint", Vector3(gray_tint.r, gray_tint.g, gray_tint.b))
 	_mat.set_shader_parameter("strength", s)
+	# 시야 밖 달빛 (바깥 밤) / 검정 (어두운 던전)
+	var moon: Dictionary = nv.get("moonlight", {})
+	var gain := 0.0
+	if not _is_dark_dungeon():
+		gain = float(moon.get("brightness", 0.18))
+		# 밤 하늘색이 이미 화면을 어둡게 했으니, 그만큼 나눠서 "원래 밝기의 18%"가 되게
+		var sky: Color = TimeManager.sky_color()
+		gain /= maxf(0.05, sky.r * 0.299 + sky.g * 0.587 + sky.b * 0.114)
+		var settings := get_node_or_null("/root/Settings")
+		if settings and settings.get("brightness") != null:
+			gain *= float(settings.get("brightness"))  # 설정 '밝기' (아직 없음, 생기면 저절로 곱해짐)
+	var tint := Color.html(str(moon.get("tint", "#5a4a7a")))
+	_mat.set_shader_parameter("moon_tint", Vector3(tint.r, tint.g, tint.b))
+	_mat.set_shader_parameter("moon_tint_strength", float(moon.get("tint_strength", 0.35)))
+	_mat.set_shader_parameter("moon_gain", gain)
 	# 다른 불빛 (켠 모닥불 등. 테오의 빛은 위에서 따로 셈)
 	var lights: Array[Vector4] = []
 	for n in get_tree().get_nodes_in_group("light_lure"):
