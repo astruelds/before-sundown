@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/ui/hud_status.gd" id="1_status"]
 [ext_resource type="Script" path="res://scripts/ui/dialog_box.gd" id="2_dialog"]
 [ext_resource type="Script" path="res://scripts/ui/camp_menu.gd" id="3_camp"]
+[ext_resource type="Script" path="res://scripts/ui/hud_time.gd" id="4_time"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -11,6 +12,10 @@ layer = 10
 layout_mode = 3
 mouse_filter = 2
 script = ExtResource("1_status")
+
+[node name="Time" type="TextureRect" parent="."]
+mouse_filter = 2
+script = ExtResource("4_time")
 
 [node name="DialogBox" type="Control" parent="."]
 layout_mode = 3
