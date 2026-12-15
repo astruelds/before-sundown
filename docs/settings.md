@@ -66,4 +66,4 @@
 - 패링 슬로우 0.3초·세상 0.5배·테오 0.8배, 재패링 3초 `combo.parry_anim.success_fx`
 - 쓰러짐 동화 손실 20% `player.json` save.death_penalty
 - 레벨 차가 잘 안 느껴지면: +5 이상에서만 MISS(명중 90%·75%) 검토 (2026-12-13 보류)
-- 달의 주기 11일·위상별 달빛(0~25%)·망자 강화(×1.0~1.4) `player.json` moon_cycle
+- 달의 주기 11일·위상별 달빛(10~25%, 삭 10%)·망자 강화(×1.0~1.4) `player.json` moon_cycle
