@@ -4,7 +4,8 @@ extends Node2D
 ## 규칙 (docs/game_data.md "숨기", data/player.json hiding):
 ##   - 숨을 곳(HidingSpot) 옆에서만 Ctrl(crouch)이 된다 (맨땅에서는 아무것도 안 함, hiding.map_rule_ko)
 ##     뒤에 숨기(behind): 그 자리에 앉는다. 망자와 테오 사이에 물건이 있어야 가려진다 (Undead._can_see_player)
-##     속에 숨기(inside): 0.5초 동안 들어가며 작은 소리(2m) → 어느 쪽에서도 안 보인다. 나오면 들어간 자리로
+##     속에 숨기(inside): 0.5초 동안 들어가며 작은 소리(2m) → 어느 쪽에서도 안 보인다. 나오면 들어간 자리로.
+##       들어가는 0.5초를 본 망자는 그 숨을 곳으로 와서 둘레를 뒤진다 (Undead.search_spot)
 ##   - 숨어 있는 동안: 움직이지 못하고, 공격·막기·패링·구르기·G를 못 한다. 몸이 어두워진다 (modulate 0.8, CLAUDE.md)
 ##   - 앉으면 키가 낮아져 낮은 물건(6번 층 props)에도 가려진다. 서 있으면 큰 물건(1번 층 world)만 가린다
 ##   - 다시 Ctrl, 또는 이동 키를 누르면 조용히 일어선다 (소리 없음)
@@ -32,6 +33,7 @@ var _inside: bool = false     # 속에 들어가 있다 (다 들어간 뒤)
 var _enter_left: float = 0.0  # 속에 들어가는 중 남은 시간 (0.5초)
 var _entry_pos: Vector2       # 들어가기 전 자리 (나올 때 돌아옴)
 var _crouch_x: float = 0.0    # 앉은 자리 x (떨림 기준)
+var _watchers: Array[Undead] = []  # 속에 들어가는 동안 테오를 본 망자들 (다 들어가면 그 자리를 뒤진다)
 
 
 func _ready() -> void:
@@ -89,6 +91,7 @@ func hide_in(s: HidingSpot) -> void:
 	if s.hide_kind == "inside":
 		var k := _kind_rules("inside")
 		_enter_left = float(k.get("enter_s", 0.5))
+		_watchers.clear()
 		_entry_pos = _player.global_position
 		NoiseBus.make_noise(_player.global_position, float(k.get("noise_m", 2)))  # 부스럭 (2m)
 		print("숨는 중: %s 속으로 들어감" % s.name)
@@ -103,6 +106,10 @@ func _finish_enter() -> void:
 	_player.add_collision_exception_with(spot.cover_body())
 	_player.global_position = spot.inside_point()
 	_crouch_x = _player.global_position.x
+	for u in _watchers:
+		if is_instance_valid(u):
+			u.search_spot(spot.global_position)
+	_watchers.clear()
 	_player.queue_redraw()
 	print("숨음: %s 속" % spot.name)
 
@@ -142,6 +149,10 @@ func _physics_process(delta: float) -> void:
 		breath_left = minf(breath_max(), breath_left + breath_max() / float(_rules().get("recover_seconds", 4.0)) * delta)
 		return
 	if _enter_left > 0.0:
+		for body in get_tree().get_nodes_in_group("targetable"):  # 들어가는 걸 보는 망자가 있나
+			var u := body as Undead
+			if u and not _watchers.has(u) and u._can_see_player():
+				_watchers.append(u)
 		_enter_left -= delta
 		if _enter_left <= 0.0:
 			_finish_enter()

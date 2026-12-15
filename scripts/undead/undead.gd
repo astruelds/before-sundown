@@ -43,6 +43,14 @@ enum AI { WANDER, CHASE, SEARCH, WINDUP, SWING, RECOVER }
 ## 수색: 놓친 곳 둘레 이 반지름 안을 돌아다님 (미터)
 @export var search_radius_m: float = 2.0
 
+@export_group("알아채기")
+## 이만큼(초) 넘게 테오를 보면 붉은 눈(추격). 그 전에는 노란 눈으로 그쪽으로 다가온다 (hiding.detection.suspicious_ko)
+@export var alert_after_s: float = 1.0
+## 안 보이는 동안 본 시간이 줄어드는 빠르기 (초당). 잠깐씩 여러 번 보이면 쌓인다
+@export var see_decay_per_s: float = 0.5
+## 속에 들어가는 걸 본 숨을 곳을 뒤지는 시간 (초)
+@export var spot_search_s: float = 8.0
+
 @export_group("그림 (임시 네모)")
 @export var body_size: Vector2 = Vector2(26, 52):
 	set(v): body_size = v; queue_redraw()
@@ -71,7 +79,8 @@ var _lure: Node2D = null          # 지금 끌려가는 불빛 (켜진 모닥불
 var _lure_check: float = 0.0      # 불빛 찾기 간격
 var _search_center_radius_m: float = 0.0  # 지금 수색 반경 (0이면 search_radius_m)
 var _last_holy: bool = false      # 마지막으로 맞은 공격이 성물이었나 (밤 규칙)
-var _last_finish: bool = false    # 마지막 공격이 넘어진 망자를 끝낼 수 있나 (성물·십자가 목걸이)
+var _last_finish: bool = false
+var _see_time: float = 0.0        # 테오를 본 시간 (1초 넘으면 추격)    # 마지막 공격이 넘어진 망자를 끝낼 수 있나 (성물·십자가 목걸이)
 var _will_revive: bool = false    # 밤에 보통 무기로 넘어졌다: 다시 일어난다
 
 
@@ -140,6 +149,24 @@ func _on_noise(at: Vector2, radius_px: float) -> void:
 	_go_search(at, search_radius_m)
 
 
+## 테오가 보인다 (배회·수색 중): 1초 넘게 보면 추격(붉은 눈), 그 전에는 본 곳으로 다가가며 두리번(노란 눈)
+func _notice(delta: float) -> void:
+	if _see_time >= alert_after_s:
+		_set_ai(AI.CHASE)
+		return
+	_go_search(_last_seen, search_radius_m)
+	_walk_to(_last_seen, speed * wander_speed_mult, delta)
+
+
+## 속에 들어가는 걸 봤다: 그 숨을 곳으로 가서 둘레를 오래 뒤진다 (hiding.detection.inside_ko)
+func search_spot(at: Vector2) -> void:
+	if state != State.STAND or ai in [AI.CHASE, AI.WINDUP, AI.SWING, AI.RECOVER]:
+		return
+	_go_search(at, 0.8)
+	_search_left = spot_search_s
+	print("%s: 숨는 걸 봤다 — 그 자리를 뒤진다" % name)
+
+
 ## 알아챘다 (숨이 다해 헉헉거리는 테오 등): 그 자리를 향해 바로 쫓는다 (붉은 눈)
 func alert_to(at: Vector2) -> void:
 	if state != State.STAND:
@@ -188,6 +215,9 @@ func _act(delta: float) -> void:
 	var sees := _can_see_player()
 	if sees:
 		_last_seen = _player.global_position
+		_see_time += delta
+	else:
+		_see_time = maxf(0.0, _see_time - see_decay_per_s * delta)
 	# 불빛: 켜진 모닥불이 반경 안에 있으면 그 둘레로 와서 서성인다 (0.5초마다 살핌, 테오를 쫓을 때는 무시)
 	_lure_check -= delta
 	if _lure_check <= 0.0 and ai in [AI.WANDER, AI.SEARCH] and not sees:
@@ -206,12 +236,12 @@ func _act(delta: float) -> void:
 	match ai:
 		AI.WANDER:
 			if sees:
-				_set_ai(AI.CHASE)
+				_notice(delta)
 			else:
 				_wander(delta, _home, wander_radius_m, wander_speed_mult)
 		AI.SEARCH:
 			if sees:
-				_set_ai(AI.CHASE)
+				_notice(delta)
 			else:
 				_search_left -= delta
 				var r := _search_center_radius_m if _search_center_radius_m > 0.0 else search_radius_m
