@@ -13,6 +13,8 @@ signal interacted(player: Player)
 @export var kind: String = "cross"
 ## 안내에 쓰는 글자의 번역 키 (data/translations/ui.csv)
 @export var label_key: String = "PROMPT_PRAY"
+## 누르는 키의 Input Map 이름 (보통 interact = G, 숨을 곳은 crouch = Ctrl). 안내의 키 글자도 여기서 읽는다
+@export var action: String = "interact"
 ## 안내가 뜨는 자리 (이 노드 위치에서 얼마나 위)
 @export var prompt_offset: Vector2 = Vector2(0, -80)
 ## 지금 할 수 없으면 false (예: 이미 쓰는 중)

@@ -43,6 +43,8 @@ var light: PlayerLight
 var night_eye: PlayerNightEye
 ## 발소리·숨소리·달리기 (1-12-1). _ready에서 만든다
 var steps: PlayerSteps
+## 숨기 (1-12-1, 숨을 곳 옆에서 Ctrl). _ready에서 만든다
+var hiding: PlayerHide
 
 
 func _ready() -> void:
@@ -59,6 +61,9 @@ func _ready() -> void:
 	steps = PlayerSteps.new()
 	steps.name = "Steps"
 	add_child(steps)
+	hiding = PlayerHide.new()
+	hiding.name = "Hide"
+	add_child(hiding)
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)
@@ -114,8 +119,8 @@ func _physics_process(delta: float) -> void:
 	#    대각선이 더 빠르지 않다. 방향키·게임패드 스틱도 같은 액션이라 그대로 된다.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input_dir * walk_speed * (steps.speed_mult() if steps else 1.0)  # Shift 달리기 1.6배
-	if (health and health.is_down()) or pose != "":
-		velocity = Vector2.ZERO  # 쓰러져 있는 동안·기도하는 동안은 못 움직인다
+	if (health and health.is_down()) or pose != "" or is_hidden():
+		velocity = Vector2.ZERO  # 쓰러져 있는 동안·기도하는 동안·숨어 있는 동안은 못 움직인다
 	elif health and health.is_pushed():
 		velocity = health.get_push_velocity()  # 맞아서 밀리는 중
 	elif dodge and dodge.is_rolling():
@@ -165,6 +170,11 @@ func _physics_process(delta: float) -> void:
 			queue_redraw()
 
 
+## 숨을 곳 뒤에 숨어 있는가 (1-12-1)
+func is_hidden() -> bool:
+	return hiding != null and hiding.is_hidden()
+
+
 ## 바라보는 방향(길이 1). **방향은 여기 한 곳에서만 정한다** (CLAUDE.md 5절 "플랫폼").
 ## PC = 마우스 커서 쪽. 나중에 폰에서는 이 함수만 "이동 방향 + 가까운 적"으로 바꾼다.
 func get_aim_direction() -> Vector2:
@@ -206,6 +216,8 @@ func _draw() -> void:
 		draw_rect(Rect2(-h * 0.5, -w * 0.6, h, w * 0.6), body_color.darkened(0.5))
 		draw_circle(Vector2(h * 0.5 + w * 0.2, -w * 0.3), w * 0.35, Color(0.6, 0.5, 0.42))
 		return
+	if not Engine.is_editor_hint() and is_hidden():
+		h *= hiding.crouch_height  # 숨기 (임시 그림): 웅크려 키가 반쯤
 	if not Engine.is_editor_hint() and dodge and dodge.is_rolling():
 		# 구르는 동안 납작하게 (임시 표시). 무적 동안은 반투명
 		w *= dodge.squash.x

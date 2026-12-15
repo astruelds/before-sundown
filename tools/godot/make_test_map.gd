@@ -177,6 +177,20 @@ func _make_map(ts: TileSet) -> Node2D:
 	field_fire.position = v(40, 32) * 32.0
 	world.add_child(field_fire)
 	field_fire.owner = root
+	# 숨을 곳 (1-12-1): 시작 자리 옆 수풀 하나, 묘지 둘레에 수풀·건초더미·통
+	var hide_spots := [[v(27, 22), HidingSpot.Look.BUSH], [v(38, 29), HidingSpot.Look.HAYSTACK],
+		[v(46.5, 35), HidingSpot.Look.BUSH], [v(53, 34), HidingSpot.Look.BARREL], [v(42, 28), HidingSpot.Look.BUSH]]
+	for i in hide_spots.size():
+		var hs := HidingSpot.new()
+		hs.name = "HidingSpot%d" % (i + 1)
+		hs.look = hide_spots[i][1]
+		if hs.look == HidingSpot.Look.BARREL:
+			hs.body_size = Vector2(32, 40)
+		elif hs.look == HidingSpot.Look.HAYSTACK:
+			hs.body_size = Vector2(60, 40)
+		hs.position = hide_spots[i][0] * 32.0
+		world.add_child(hs)
+		hs.owner = root
 	for i in 5:
 		var gy := 30.0 if i % 2 == 0 else 33.0
 		_prop(world, root, "Grave%d" % (i + 1), ColorProp.Shape.GRAVE, v(43.5 + i * 2.2, gy), Vector2(36, 36), Color(0.35, 0.28, 0.22), Color(0.6, 0.6, 0.62), Vector2(36, 12), "무덤 %d" % (i + 1))

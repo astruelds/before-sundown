@@ -24,7 +24,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_time += delta
 	current = _find() if _can_use() else null
-	if current and Input.is_action_just_pressed("interact"):
+	if current and Input.is_action_just_pressed(current.action):
 		current.interact(_player)
 	queue_redraw()
 
@@ -38,6 +38,8 @@ func _can_use() -> bool:
 		return false
 	if _player.attack and _player.attack.is_attacking():
 		return false
+	if _player.is_hidden():
+		return false  # 숨어 있는 동안은 안내를 띄우지 않는다 (일어서기 안내는 PlayerHide가 그린다)
 	return true
 
 
@@ -69,10 +71,14 @@ static func key_text(action: String) -> String:
 func _draw() -> void:
 	if current == null:
 		return
+	draw_prompt(self, current.action, current.get_label(),
+		current.global_position + current.prompt_offset + Vector2(0, sin(_time * TAU * bob_hz) * bob_px), font_size)
+
+
+## 행동 안내 하나 그리기: 키 모양 상자 [Ctrl] + 글자. 숨기의 "일어서기" 안내도 이 함수를 쓴다
+static func draw_prompt(canvas: CanvasItem, action: String, label: String, pos: Vector2, font_size: int) -> void:
 	var font := ThemeDB.fallback_font
-	var key := key_text("interact")
-	var label := current.get_label()
-	var pos := current.global_position + current.prompt_offset + Vector2(0, sin(_time * TAU * bob_hz) * bob_px)
+	var key := key_text(action)
 	var key_w := font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var label_w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var pad := 6.0
@@ -82,11 +88,11 @@ func _draw() -> void:
 	var top := pos.y - key_box.y / 2.0
 	# 키 모양 상자 [G]: 짙은 남색 + 얇은 금빛 테두리 (UI 공통 모양)
 	var r := Rect2(left, top, key_box.x, key_box.y)
-	draw_rect(r, Color8(20, 24, 44, 228))
-	draw_rect(r, Color(0.88, 0.75, 0.44), false, 2.0)
-	draw_string(font, Vector2(left + (key_box.x - key_w) / 2.0, top + key_box.y - 7.0), key,
+	canvas.draw_rect(r, Color8(20, 24, 44, 228))
+	canvas.draw_rect(r, Color(0.88, 0.75, 0.44), false, 2.0)
+	canvas.draw_string(font, Vector2(left + (key_box.x - key_w) / 2.0, top + key_box.y - 7.0), key,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(1, 0.94, 0.75))
 	# 글자 (검은 테두리로 어디서나 읽히게)
 	var text_pos := Vector2(left + key_box.x + 6.0, top + key_box.y - 7.0)
-	draw_string_outline(font, text_pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 4, Color(0, 0, 0, 0.85))
-	draw_string(font, text_pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.WHITE)
+	canvas.draw_string_outline(font, text_pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 4, Color(0, 0, 0, 0.85))
+	canvas.draw_string(font, text_pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.WHITE)

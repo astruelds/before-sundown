@@ -59,7 +59,7 @@ func _physics_process(delta: float) -> void:
 	_motion_left = maxf(0.0, _motion_left - delta)
 	_success_left = maxf(0.0, _success_left - delta)
 	var rolling := (_player.dodge != null and _player.dodge.is_rolling()) \
-		or (_player.health != null and _player.health.is_down()) \
+		or (_player.health != null and _player.health.is_down()) or _player.is_hidden() \
 		or (_player.attack != null and not _player.attack.can_cancel())  # 타격 프레임 전엔 끊고 쳐낼 수 없다
 	if Input.is_action_just_pressed("parry") or Input.is_action_just_pressed("block"):
 		note_press()
