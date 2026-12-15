@@ -33,5 +33,70 @@
         "en": "The sun is going down. I need to get to the shelter."
       }
     ]
+  },
+  "poison_warn": {
+    "note_ko": "2026-12-15 사용자: 독이 있는 장에 들어가기 전에 NPC·동료가 해독 포션을 챙기라고 말해 준다. 처음 한 번씩만. 해독 포션이 가방에 3개 이상이면 마지막 줄은 '잘 챙겼네'로 바뀐다",
+    "ch9_apothecary": {
+      "who": "riven_apothecary",
+      "when": "9장 리벤 약방 처음 들를 때",
+      "lines": [
+        {
+          "ko": "수로에 내려간다고? 깊은 데 부풀어 오른 놈이 산다더라. 독을 토한대.",
+          "en": "Going down to the waterways? They say a bloated thing lives deep inside. It spits poison."
+        },
+        {
+          "ko": "해독 포션 몇 병은 꼭 챙겨 가. 독이 오르면 피가 저절로 줄어들거든.",
+          "en": "Take a few cure potions. Once the poison takes hold, your blood drains on its own."
+        }
+      ]
+    },
+    "ch9_pip": {
+      "who": "pip",
+      "when": "9장 수로 입구 교회(쉼터)에서 핍을 데려갈 때",
+      "lines": [
+        {
+          "ko": "수로 냄새 맡았어? 저건 독 냄새야. 해독 포션 있지? 없으면 해독 허브라도.",
+          "en": "Smell that? That's poison. You've got cure potions, right? Or at least some cure herbs."
+        }
+      ],
+      "if_ready": {
+        "ko": "오, 잘 챙겼네. 그럼 가자!",
+        "en": "Oh, you came prepared. Let's go!"
+      }
+    },
+    "ch13_bram": {
+      "who": "bram",
+      "when": "12장 광부 예배당 저녁 이야기 (13장 늪으로 가기 전날)",
+      "lines": [
+        {
+          "ko": "광부들이 그러는데, 늪 두꺼비 침에 독이 있단다. 늪물이 보라색인 곳은 밟지 말고.",
+          "en": "The miners say the swamp toads spit poison. And don't step where the water's purple."
+        },
+        {
+          "ko": "해독 포션 챙겨 가라, 테오. 독은 칼로 막을 수가 없어.",
+          "en": "Bring cure potions, Teo. You can't block poison with a sword."
+        }
+      ]
+    },
+    "ch13_pip": {
+      "who": "pip",
+      "when": "13장 늪 들어설 때 핍이 함께면",
+      "lines": [
+        {
+          "ko": "두꺼비 조심! 침 맞으면 보라색으로 변해. 그땐 바로 해독!",
+          "en": "Watch the toads! If their spit hits you, you'll turn purple. Cure it right away!"
+        }
+      ]
+    },
+    "first_poisoned": {
+      "who": "teo",
+      "when": "처음 중독됐을 때 한 번",
+      "lines": [
+        {
+          "ko": "윽… 몸이 저려. 피가 저절로 빠지는 것 같아.",
+          "en": "Ugh… I feel numb. It's like my blood is draining out."
+        }
+      ]
+    }
   }
 }

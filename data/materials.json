@@ -149,8 +149,13 @@
       "id": "herb_cure",
       "name_ko": "해독 허브",
       "weight": 0.1,
-      "note_ko": "물린 동료의 보라 상처를 치료한다",
-      "price": 20
+      "note_ko": "2026-12-15: 바르면 테오의 중독을 고친다 (퀵슬롯에 넣어 씀). 동료에게는 다가가 G 1초로 중독·보라 상처를 고친다. 재료로 5개 + 빈 병 = 해독 포션",
+      "price": 20,
+      "effect": {
+        "cure_poison": true,
+        "cure_purple_wound_on_companion": true
+      },
+      "use_seconds": 0.8
     },
     {
       "id": "evening_primrose",

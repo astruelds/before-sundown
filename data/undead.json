@@ -754,12 +754,12 @@
   },
   "beast_toad": {
     "tier": "beast",
-    "name_ko": "변이 두꺼비",
+    "name_ko": "독 두꺼비",
     "hp": 22,
     "damage": 10,
     "bite": 2,
     "speed_day_mps": 1.2,
-    "speed_night_mps": 2.2,
+    "speed_night_mps": 1.6,
     "day_weakness": 0.8,
     "places": [
       13
@@ -774,7 +774,21 @@
     ],
     "hp_old": 30,
     "damage_old": 9,
-    "first_level": 15
+    "first_level": 15,
+    "mutated": false,
+    "wild_rule": {
+      "territory_m": 5,
+      "flee_below_hp": 0.3,
+      "chase_m": 8,
+      "warn_first": true,
+      "warn_ko": "영역 가장자리(7m)에 들어서면 먹기를 멈추고 몸을 부풀리며 '꾸르륵' 경고. 그래도 5m 안으로 오면 침을 뱉는다",
+      "calm_after_s": 4
+    },
+    "note_ko": "2026-12-15 사용자: 변이가 아닌 보통 늪 두꺼비. 평소에는 벌레·작은 물고기를 잡아먹으며 지내고, 자기 영역에 들어오는 것을 싫어한다. 7m에서 경고(부풀기·꾸르륵), 5m 안이면 침(중독). 8m 넘게는 쫓지 않고, 영역 밖으로 나가면 4초 뒤 다시 먹기로 돌아간다. HP 30% 밑이면 물로 도망. 밤에도 일반 무기가 통하고 다시 일어나지 않는다",
+    "idle": {
+      "kind": "feeding",
+      "ko": "평소에는 물가에서 혀를 내밀어 벌레·작은 물고기를 잡아먹는다 (몇 초마다 한 번). 테오를 신경 쓰지 않는다"
+    }
   },
   "thrall_black_knight": {
     "tier": "thrall",
@@ -1703,7 +1717,18 @@
     "sight_day_m": 6,
     "sight_night_m": 4,
     "region_mult_note_ko": "2026-12-06: 부 배율 대신 장 레벨 배율을 쓴다 (data/progression.json enemy_scaling). region_mult는 옛 값으로 남겨 둠",
-    "scaling": "data/progression.json"
+    "scaling": "data/progression.json",
+    "wild_animal": {
+      "note_ko": "2026-12-15 사용자: '보통 짐승'(변이가 아닌 야생 동물) 공통 규칙. 평소에는 먹이를 먹거나(물고기·작은 동물·벌레) 쉬며 자기 생활을 하고, 테오를 먼저 노리지 않는다. 자기 영역에 들어오는 것을 싫어한다: 영역 가장자리에서 경고 → 더 들어오면 공격 → 영역 밖으로 나가면 조금 뒤 원래 생활로. HP 30% 밑이면 도망. 변이 짐승(장막에 미친 짐승)은 이와 달리 먼저 달려들고 끝까지 쫓는다. 둘 다 장막과 상관없어 밤에도 일반 무기가 통한다",
+      "states": [
+        "idle_feeding",
+        "warn",
+        "attack",
+        "return_calm",
+        "flee"
+      ],
+      "applies_to_mutated_false": true
+    }
   },
   "stat_system": {
     "note_ko": "몬스터 능력치 체계 (2026-12-07). 1레벨 기본값 = 등급 × 역할 (tools/monster_stats.py). 실제 값 = 기본값 × 레벨 배율 (progression.json enemy_scaling: HP +15%, 공격 +12%, 경험치 +10%/레벨). 레벨 = 그 장의 적 레벨 (정예 +1, 보스 +2). 같은 몬스터가 뒤 장에 나오면 그 장 레벨로 강해진다. 방어는 레벨로 오르지 않고 등급·역할로만 (최대 60%). 동화·경험치도 등급으로.",
