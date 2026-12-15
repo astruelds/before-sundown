@@ -167,16 +167,23 @@
         "cures_bite": true
       },
       "sources": [
+        "peddler",
         "shop_apothecary",
         "monastery"
       ],
       "craft": null,
       "craft_note_ko": "만들 수 없다. 수도원에서 만든다 (14장 수도원, 15장 피난민 마을). 물린 상처까지 치료한다",
       "effect": {
-        "cure_poison": true,
-        "cure_purple_wound_on_companion": true
+        "cure_purple_wound": true
       },
-      "effect_ko": "HP 80% + 중독 치료. 동료에게 G로 주면 보라 상처까지 고친다. 수도원에서 만든 것"
+      "effect_ko": "HP 80% + 물린 보라 상처(변이 위험)를 완전히 고치는 유일한 약. 테오는 변하지 않으니 주로 동료·사람에게 G로 준다. 수도원에서 만든 것",
+      "shop_ko": "먼 수도원에서 흘러온 귀한 약: 4장 오크링 행상 50은화(가끔 1병), 9장 리벤 약방 40은화(1병, 사흘마다), 11장 성채 아래 마을 약방 30은화(2병), 14장 수도원부터 15은화(넉넉히)",
+      "price_by_place": {
+        "peddler_ch4": 500,
+        "riven_ch9": 400,
+        "citadel_town_ch11": 300,
+        "monastery_ch14": 150
+      }
     },
     {
       "id": "cure_potion",
@@ -186,10 +193,9 @@
       "cooldown": true,
       "effect": {
         "cure_poison": true,
-        "poison_immune_s": 60,
-        "cure_purple_wound_on_companion": true
+        "poison_immune_s": 60
       },
-      "effect_ko": "마시면 중독을 고치고 60초 동안 독에 걸리지 않는다 (피해는 받음). 동료에게 G로 주면 중독·보라 상처를 고치고 60초 동안 막아 준다. 독 늪·9장 보스·독 두꺼비 앞에서 미리 마신다",
+      "effect_ko": "마시면 중독을 고치고 60초 동안 독에 걸리지 않는다 (피해는 받음). 동료에게 G로 주면 같은 효과. 물린 상처는 못 고친다",
       "sources": [
         "craft",
         "shop_apothecary"
@@ -229,5 +235,5 @@
     "note_ko": "마시면 빈 병 1개가 가방에 남는다 (가방이 꽉 차 있으면 발밑에 떨어짐)"
   },
   "craft_rule_ko": "2026-12-15: 모든 포션 = 재료 5개 + 빈 병 1개",
-  "companion_use_ko": "회복 포션·해독 포션·해독 허브는 동료에게 다가가 G로 줄 수 있다 (companions.json care). 퀵슬롯은 늘 테오에게"
+  "companion_use_ko": "회복 포션·해독 포션·해독 허브·최상급 회복 포션은 동료에게 다가가 G로 줄 수 있다 (companions.json care). 퀵슬롯은 늘 테오에게. 중독 = 해독 허브·해독 포션, 물린 보라 상처 = 최상급 회복 포션만"
 }
