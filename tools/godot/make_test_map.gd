@@ -12,6 +12,7 @@ const T := 32
 const W := 120  # 맵 가로 칸 (화면 약 2배)
 const H := 70   # 맵 세로 칸 (화면 약 2배)
 const VILLAGE := Vector2i(30, 15)  # 마을 왼쪽 위 칸 (예전 맵의 0,0 자리)
+const SNEAK_YARD := Rect2i(94, 39, 24, 17)  # 잠입 연습 마당 (1-12-1 5단계): 마을 오른쪽 아래 들판, 숲·나무 없이 비움
 
 # test_color_tiles.png 안의 칸 번호 (가로로 한 줄)
 const GRASS := Vector2i(0, 0)
@@ -117,6 +118,10 @@ func _make_map(ts: TileSet) -> Node2D:
 		Vector2i(95, 62), Vector2i(48, 63), Vector2i(75, 6), Vector2i(20, 30), Vector2i(112, 28)]
 	for c: Vector2i in clumps:
 		_forest_clump(walls, ground, c, rng.randi_range(3, 5), village_rect)
+	# 잠입 연습 마당: 숲을 걷어 내고, 위·아래를 울타리로 (위쪽 왼편은 큰길에서 들어오는 입구)
+	_fill_clear(walls, SNEAK_YARD)
+	_fill(walls, Rect2i(SNEAK_YARD.position.x + 4, SNEAK_YARD.position.y, SNEAK_YARD.size.x - 4, 1), FENCE)
+	_fill(walls, Rect2i(SNEAK_YARD.position.x, SNEAK_YARD.end.y - 1, SNEAK_YARD.size.x, 1), FENCE)
 
 	# 묘지 울타리 (위쪽 가운데는 입구)
 	_fill(walls, vr(40, 26, 15, 1), FENCE)
@@ -210,7 +215,7 @@ func _make_map(ts: TileSet) -> Node2D:
 	while tree_spots.size() < 40 and tries < 500:
 		tries += 1
 		var c := Vector2i(rng.randi_range(5, W - 4), rng.randi_range(6, H - 3))
-		if village_rect.has_point(c) or ground.get_cell_atlas_coords(c) == DIRT or walls.get_cell_source_id(c) != -1:
+		if village_rect.has_point(c) or SNEAK_YARD.grow(1).has_point(c) or ground.get_cell_atlas_coords(c) == DIRT or walls.get_cell_source_id(c) != -1:
 			continue
 		tree_spots.append(Vector2(c) + Vector2(0.5, 1.0))
 	for i in tree_spots.size():
@@ -260,7 +265,67 @@ func _make_map(ts: TileSet) -> Node2D:
 		u.position = undead_spots[i] * 32.0
 		world.add_child(u)
 		u.owner = root
+	_make_sneak_yard(root, world, undead_scene)
 	return root
+
+
+## 잠입 연습 마당 (1-12-1 5단계): 왼쪽 출발 → 오른쪽 깃발. 가운데를 망자 셋이 순찰하고, 사이사이 숨을 곳.
+## 좌표는 칸 단위 (× 32 = 픽셀)
+func _make_sneak_yard(root: Node2D, world: Node2D, undead_scene: PackedScene) -> void:
+	var course := SneakCourse.new()
+	course.name = "SneakCourse"
+	course.position = Vector2(96, 44) * T
+	course.start_rect = Rect2(0, 0, 3 * T, 6 * T)       # 칸 96~98, 44~49
+	course.goal_rect = Rect2(17 * T, 0, 3 * T, 6 * T)   # 칸 113~115, 44~49
+	root.add_child(course)
+	root.move_child(course, world.get_index())  # 바닥 위, World(캐릭터·소품) 아래
+	course.owner = root
+	# 숨을 곳: [칸 자리, 모양, 숨는 방식, 몸 크기, 바닥 띠]
+	var spots := [
+		[Vector2(100.5, 47), HidingSpot.Look.LOW_WALL, "behind", Vector2(96, 22), Vector2(96, 12)],
+		[Vector2(103, 43), HidingSpot.Look.BARREL, "behind", Vector2(32, 40), Vector2(28, 14)],
+		[Vector2(103.5, 51.5), HidingSpot.Look.BUSH, "behind", Vector2(56, 36), Vector2(48, 16)],
+		[Vector2(106.5, 47.5), HidingSpot.Look.HAYSTACK, "inside", Vector2(60, 40), Vector2(56, 18)],
+		[Vector2(109.5, 43.5), HidingSpot.Look.CRATE, "behind", Vector2(52, 34), Vector2(48, 16)],
+		[Vector2(109, 52), HidingSpot.Look.BARREL, "behind", Vector2(32, 40), Vector2(28, 14)],
+		[Vector2(111.5, 48), HidingSpot.Look.LOW_WALL, "behind", Vector2(96, 22), Vector2(96, 12)],
+	]
+	for i in spots.size():
+		var hs := HidingSpot.new()
+		hs.name = "SneakSpot%d" % (i + 1)
+		hs.look = spots[i][1]
+		hs.hide_kind = spots[i][2]
+		hs.body_size = spots[i][3]
+		hs.foot_size = spots[i][4]
+		hs.position = spots[i][0] * T
+		world.add_child(hs)
+		hs.owner = root
+	_prop(world, root, "SneakPillar1", ColorProp.Shape.PILLAR, Vector2(106.5, 42.5), Vector2(34, 84), Color(0.5, 0.5, 0.52), Color(0.62, 0.62, 0.64), Vector2(30, 16), "돌기둥 (큰 가림)")
+	_prop(world, root, "SneakPillar2", ColorProp.Shape.PILLAR, Vector2(106.5, 53), Vector2(34, 84), Color(0.5, 0.5, 0.52), Color(0.62, 0.62, 0.64), Vector2(30, 16), "돌기둥 (큰 가림)")
+	# 순찰하는 망자 셋: 왼쪽 세로 길, 가운데 네모 길, 오른쪽 세로 길 (서로 엇갈리게)
+	var patrols := [
+		[Vector2(101.5, 41), Vector2(101.5, 53.5)],
+		[Vector2(104.5, 45), Vector2(108.5, 45), Vector2(108.5, 50), Vector2(104.5, 50)],
+		[Vector2(110.5, 53.5), Vector2(110.5, 41)],
+	]
+	for i in patrols.size():
+		var u: Node2D = undead_scene.instantiate()
+		u.name = "SneakGuard%d" % (i + 1)
+		var pts := PackedVector2Array()
+		for c: Vector2 in patrols[i]:
+			pts.append(c * T)
+		u.position = pts[0]
+		course.guard_routes.append(pts)  # 망자 스크립트는 이 도구에서 안 읽혀서, 게임 시작 때 마당이 나눠 준다
+		u.add_to_group("sneak_guard", true)
+		world.add_child(u)
+		u.owner = root
+
+
+## 칸을 비운다 (숲 걷어 내기)
+func _fill_clear(layer: TileMapLayer, r: Rect2i) -> void:
+	for y in range(r.position.y, r.end.y):
+		for x in range(r.position.x, r.end.x):
+			layer.erase_cell(Vector2i(x, y))
 
 
 ## 둥근 숲 덩어리. 가운데 c, 반지름 r칸. 마을 칸과 흙길은 비켜 간다.

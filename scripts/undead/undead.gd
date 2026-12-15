@@ -42,6 +42,10 @@ enum AI { WANDER, CHASE, SEARCH, WINDUP, SWING, RECOVER }
 @export var search_time_max: float = 10.0
 ## 수색: 놓친 곳 둘레 이 반지름 안을 돌아다님 (미터)
 @export var search_radius_m: float = 2.0
+## 순찰 길 (세상 좌표 점들). 비어 있으면 집 둘레를 아무렇게나 배회, 있으면 점을 차례로 돌고 끝에서 처음으로
+@export var patrol_points: PackedVector2Array = PackedVector2Array()
+## 순찰 점마다 서서 둘러보는 시간 (초)
+@export var patrol_wait_s: float = 1.5
 
 @export_group("알아채기")
 ## 이만큼(초) 넘게 테오를 보면 붉은 눈(추격). 그 전에는 노란 눈으로 그쪽으로 다가온다 (hiding.detection.suspicious_ko)
@@ -80,7 +84,8 @@ var _lure_check: float = 0.0      # 불빛 찾기 간격
 var _search_center_radius_m: float = 0.0  # 지금 수색 반경 (0이면 search_radius_m)
 var _last_holy: bool = false      # 마지막으로 맞은 공격이 성물이었나 (밤 규칙)
 var _last_finish: bool = false
-var _see_time: float = 0.0        # 테오를 본 시간 (1초 넘으면 추격)    # 마지막 공격이 넘어진 망자를 끝낼 수 있나 (성물·십자가 목걸이)
+var _see_time: float = 0.0        # 테오를 본 시간 (1초 넘으면 추격)
+var _patrol_i: int = 0            # 지금 가는 순찰 점 번호    # 마지막 공격이 넘어진 망자를 끝낼 수 있나 (성물·십자가 목걸이)
 var _will_revive: bool = false    # 밤에 보통 무기로 넘어졌다: 다시 일어난다
 
 
@@ -237,6 +242,8 @@ func _act(delta: float) -> void:
 		AI.WANDER:
 			if sees:
 				_notice(delta)
+			elif not patrol_points.is_empty():
+				_patrol(delta)
 			else:
 				_wander(delta, _home, wander_radius_m, wander_speed_mult)
 		AI.SEARCH:
@@ -302,6 +309,18 @@ func _wander(delta: float, center: Vector2, radius_m: float, speed_mult: float) 
 		return
 	if global_position.distance_to(_goal) < 4.0 or _walk_to(_goal, speed * speed_mult, delta):
 		_wait_left = randf_range(1.0, 2.5)
+
+
+## 순찰: 점을 차례로 걸어가고, 점에 닿으면 잠깐 서서 둘러본다 (걷는 방향 = 보는 방향)
+func _patrol(delta: float) -> void:
+	if _wait_left > 0.0:
+		_wait_left -= delta
+		velocity = Vector2.ZERO
+		return
+	var goal := patrol_points[_patrol_i % patrol_points.size()]
+	if global_position.distance_to(goal) < 4.0 or _walk_to(goal, speed * wander_speed_mult, delta):
+		_patrol_i = (_patrol_i + 1) % patrol_points.size()
+		_wait_left = patrol_wait_s
 
 
 ## goal 쪽으로 걷는다. 무언가에 막히면 true (배회는 다른 곳을 고른다)
