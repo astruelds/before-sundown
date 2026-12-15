@@ -475,6 +475,9 @@ func _check_hits() -> void:
 			"knockdown": step == 4,
 			"hit_point": HitFeel.hit_point(hb.get_center(), hb.radius, dir),
 			"attacker": _player,
+			# 신성력 (1-12): 망자가 밤에는 신성 피해만, 낮에는 30% 더 받는다. holy_scale = 이번 타·치명타·자리 배율
+			"holy_power": float(weapon.get("holy_power", 0.0)),
+			"holy_scale": dmg / maxf(0.01, float(weapon.get("damage", 1)) * float(weapon_type.get("dmg", 1.0))),
 		}
 		# ① 축소 효과를 먼저 보여 주고, implode_ms 뒤에 실제로 맞힌다
 		var g := HitFeel.grade(grade_name)

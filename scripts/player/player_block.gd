@@ -110,7 +110,8 @@ func filter_hit(info: Dictionary) -> Dictionary:
 		var block_score := float(shield.get("block", 0.4)) * 100.0
 		var wear: float = clampf(dmg / block_score, float(rules.get("wear_min", 0.2)), float(rules.get("wear_max", 5)))
 		if GameState.is_night and not shield.get("holy", false):
-			wear *= 2.0  # 밤엔 성물이 아닌 방패의 막기가 절반 → 두 배로 닳음
+			# 밤엔 성물이 아닌 방패의 막기 점수가 절반 → 두 배로 닳음 (undead.json rules.night)
+			wear /= float(GameData.undead_all.get("rules", {}).get("night", {}).get("non_holy_shield_block_mult", 0.5))
 		slot["durability"] = maxf(0.0, float(slot["durability"]) - wear)
 		info["block"] = "shield"
 		info["shield_left"] = slot["durability"]

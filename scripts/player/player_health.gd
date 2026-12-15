@@ -80,7 +80,7 @@ func blink_visible() -> bool:
 
 
 ## 지금 방어율 (0~cap). 2026-12-14 새 규칙 (player.json experience.stats.defense): 모두 더하기
-##   갑옷 방어 (찢어지면 절반) + 레벨 성장 0.5% × (레벨 − 1) + 방어 포인트 (소프트캡: 50P까지 1P = 0.2%, 100P까지 0.1%, 그 뒤 0.05%)
+##   갑옷 방어 (찢어지면 절반, 밤엔 성물이 아닌 갑옷 절반) + 레벨 성장 0.5% × (레벨 − 1) + 방어 포인트 (소프트캡: 50P까지 1P = 0.2%, 100P까지 0.1%, 그 뒤 0.05%)
 ##   합이 armors.json defense_cap(70%)을 넘지 않는다. 갑옷이 없어도 레벨·포인트 몫은 들어간다
 func get_defense() -> float:
 	var defense := 0.0
@@ -90,6 +90,8 @@ func get_defense() -> float:
 		defense = float(armor.get("defense", 0.0))
 		if slot.has("durability") and float(slot["durability"]) <= 0.0:
 			defense *= float(GameData.armors_all.get("durability_rules", {}).get("at_zero", {}).get("defense_mult", 0.5))
+		if GameState.is_night and not armor.get("holy", false):
+			defense *= float(_night_rules().get("non_holy_armor_defense_mult", 0.5))  # 밤엔 성물이 아닌 갑옷 방어가 절반 (1-12)
 	var growth: Dictionary = GameData.player.get("experience", {}).get("level", {}).get("auto_stat_growth", {})
 	defense += float(growth.get("defense_add_per_level", 0.005)) * float(GameState.level - 1)
 	defense += GameData.stat_bonus("defense", int(GameState.own_stats.get("defense", 0)))
@@ -229,3 +231,8 @@ func _respawn() -> void:
 	respawned.emit()
 	print("다시 시작: HP %.0f" % GameState.energy)
 	_player.queue_redraw()
+
+
+## undead.json rules.night (밤 규칙: 다시 일어나기, 성물이 아닌 갑옷·방패 절반)
+func _night_rules() -> Dictionary:
+	return GameData.undead_all.get("rules", {}).get("night", {})

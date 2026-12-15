@@ -90,9 +90,9 @@ func _knockdown_flight() -> Dictionary:
 # ---------------------------------------------------------------- 맞음
 
 func _on_hit_taken(info: Dictionary) -> void:
-	if state == State.DEAD:
+	if state == State.DEAD and not _can_hit_while_down():
 		return
-	var dmg := float(info.get("damage", 0.0))
+	var dmg := _adjust_damage(info)
 	hp = max(0.0, hp - dmg)
 	var killed := hp <= 0.0
 	var grade_name: String = info.get("grade", "normal")
@@ -264,6 +264,16 @@ func _on_staggered() -> void:
 
 func _on_dead_process(_delta: float) -> void:
 	pass
+
+
+## 맞은 피해를 고친다 (망자: 밤에는 신성 피해만, 낮에는 신성 피해 30% 더함). 기본은 그대로
+func _adjust_damage(info: Dictionary) -> float:
+	return float(info.get("damage", 0.0))
+
+
+## 쓰러진 뒤에도 맞을 수 있는가 (망자: 밤에 넘어져 다시 일어나려는 몸은 성물로 마무리할 수 있다)
+func _can_hit_while_down() -> bool:
+	return false
 
 
 func _draw_shape(_white: float, _dark: float) -> void:
