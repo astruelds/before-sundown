@@ -87,6 +87,7 @@ var _last_finish: bool = false
 var _see_time: float = 0.0        # 테오를 본 시간 (1초 넘으면 추격)
 var _patrol_i: int = 0            # 지금 가는 순찰 점 번호    # 마지막 공격이 넘어진 망자를 끝낼 수 있나 (성물·십자가 목걸이)
 var _will_revive: bool = false    # 밤에 보통 무기로 넘어졌다: 다시 일어난다
+var _coins_dropped: bool = false  # 진짜 쓰러져 동전을 떨어뜨렸다 (한 번만)
 
 
 func _ready() -> void:
@@ -501,12 +502,51 @@ func _on_dead_process(delta: float) -> void:
 			_set_ai(AI.CHASE)
 			print("망자: 다시 일어남")
 		return
-	# death_ko: 쓰러짐 → 2초 뒤 흐려지며 사라짐 (동전은 1-13에서)
+	# 진짜 쓰러졌다 (낮, 또는 성물로): 동전을 한 번 떨어뜨린다. 다시 일어날 몸은 떨어뜨리지 않는다
+	if not _coins_dropped:
+		_coins_dropped = true
+		_drop_coins()
+	# death_ko: 쓰러짐 → 2초 뒤 흐려지며 사라짐
 	if _state_time >= 2.0:
 		_fade += delta / 0.5
 		modulate.a = 1.0 - _fade
 		if _fade >= 1.0:
 			queue_free()
+
+
+## 동전 떨어뜨리기 (loot.json coin_drops): 등급(undead.json rank)의 동화 × 부 배수는 반드시,
+## 강함·정예·보스는 확률로 은화, 무덤 쪽 망자(grave_silver)는 20%로 은화 1. 짐승 등(no_coins)은 없음
+func _drop_coins() -> void:
+	var rules: Dictionary = GameData.loot.get("coin_drops", {})
+	for pat in rules.get("no_coins", []):
+		if kind.match(str(pat)):
+			return
+	var data: Dictionary = GameData.undead.get(kind, {})
+	var grade: Dictionary = rules.get("grades", {}).get(str(data.get("rank", "normal")), {})
+	var copper := int(grade.get("copper", 0)) * _part_mult(rules)
+	var silver := 0
+	if randf() < float(grade.get("silver_chance", 0.0)):
+		var span: Array = grade.get("silver", [1, 1])
+		silver = randi_range(int(span[0]), int(span[1]))
+	var gs: Dictionary = rules.get("grave_silver", {})
+	if silver == 0 and kind in gs.get("members", []) and randf() < float(gs.get("silver_chance", 0.0)):
+		silver = 1
+	print("%s 동전: 동화 %d, 은화 %d" % [name, copper, silver])
+	var at := global_position
+	if copper > 0:
+		CoinPickup.drop(get_parent(), at, at + Vector2(10 if silver > 0 else 0, 16), false, copper)
+	if silver > 0:
+		CoinPickup.drop(get_parent(), at, at + Vector2(-10, 16), true, silver)
+
+
+## 지금 장이 몇 부인지로 동화 배수 (progression.json parts, loot.json coin_drops.part_mult)
+func _part_mult(rules: Dictionary) -> int:
+	var parts: Dictionary = GameData.progression.get("parts", {})
+	for part in parts:
+		var span: Array = parts[part]
+		if GameState.chapter >= int(span[0]) and GameState.chapter <= int(span[1]):
+			return int(rules.get("part_mult", {}).get(part, 1))
+	return 1
 
 
 # ---------------------------------------------------------------- 그림

@@ -24,12 +24,29 @@ var _pop_to: Vector2
 var _t: float = 0.0
 
 
+## 동전 더미를 하나 만들어 from에서 to로 톡 튀어나오게 떨어뜨린다 (짐·망자가 부름)
+static func drop(parent: Node, from: Vector2, to: Vector2, is_silver: bool, n: int) -> CoinPickup:
+	if n <= 0 or parent == null:
+		return null
+	var coin := CoinPickup.new()
+	coin.silver = is_silver
+	coin.count = n
+	parent.add_child(coin)
+	coin.global_position = to
+	coin.pop_from(from)
+	return coin
+
+
 ## from에서 지금 자리로 톡 튀어나오게 한다 (add_child 뒤에 부른다)
 func pop_from(from: Vector2) -> void:
 	_pop_from = from
 	_pop_to = global_position
 	_pop_left = pop_s
 	global_position = from
+
+
+func _ready() -> void:
+	add_to_group("coin_pickup")
 
 
 func _coins_rule() -> Dictionary:
@@ -43,6 +60,8 @@ func _process(delta: float) -> void:
 		var k := 1.0 - _pop_left / pop_s
 		global_position = _pop_from.lerp(_pop_to, k) + Vector2(0, -sin(k * PI) * pop_height)
 		queue_redraw()
+		if _pop_left <= 0.0:
+			_merge_nearby()
 		return
 	if _player == null or not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group("player") as Node2D
@@ -61,6 +80,19 @@ func _process(delta: float) -> void:
 			_take()
 			return
 	queue_redraw()
+
+
+## 1m 안에 같은 돈 더미가 있으면 하나로 합쳐 숫자만 늘린다 (loot.json coin_drops.ground.merge_ko)
+func _merge_nearby() -> void:
+	for other in get_tree().get_nodes_in_group("coin_pickup"):
+		var o := other as CoinPickup
+		if o == null or o == self or o.silver != silver or o._flying >= 0.0 or o._pop_left > 0.0:
+			continue
+		if o.global_position.distance_to(global_position) <= NoiseBus.METER:
+			o.count += count
+			o.queue_redraw()
+			queue_free()
+			return
 
 
 ## 돈에 더하고 알림을 띄운다
