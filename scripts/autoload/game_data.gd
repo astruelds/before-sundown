@@ -15,7 +15,7 @@ var foods: Dictionary = {}
 var medicines: Dictionary = {}
 var materials: Dictionary = {}
 var throwables: Dictionary = {}
-var consumables: Dictionary = {}  # 퀵슬롯에서 켜고 끄는 지속형 (성수·성유·밤눈 물약)
+var consumables: Dictionary = {}  # 퀵슬롯에서 켜고 끄는 지속형 (성수·성유·밤눈 포션)
 var undead: Dictionary = {}  # 종류(kind) → 정보. 예: undead["veil_farmer"]
 
 # 목록이 아닌 규칙 묶음은 파일 통째로 둔다.

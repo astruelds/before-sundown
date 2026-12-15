@@ -114,10 +114,10 @@ func _process(_delta: float) -> void:
 	var light: PlayerLight = player.light
 	var radius_m := float(nv.get("no_light", {}).get("radius_m", 3.0))
 	var color := 1.0 if bool(nv.get("no_light", {}).get("color", false)) else 0.0
-	# 밤눈 물약: 빛 없는 시야가 넓어진다 (흑백 그대로)
+	# 밤눈 포션: 빛 없는 시야가 넓어진다 (흑백 그대로)
 	var eye: Dictionary = player.night_eye.effect() if player.night_eye else {}
 	radius_m = maxf(radius_m, float(eye.get("no_light_radius_m", 0.0)))
-	# 빛을 켜면 빛과 물약 중 넓은 쪽. 빛이 켜져 있으면 컬러
+	# 빛을 켜면 빛과 포션 중 넓은 쪽. 빛이 켜져 있으면 컬러
 	if light and light.vision_radius_m() > 0.0:
 		radius_m = maxf(radius_m, light.vision_radius_m())
 		color = 1.0 if light.shows_color() else 0.0
@@ -140,7 +140,7 @@ func _process(_delta: float) -> void:
 	var gain := 0.0
 	if not _is_dark_dungeon():
 		gain = float(moon.get("brightness", 0.18))
-		if eye.has("moonlight_brightness"):  # 밤눈 물약: 달빛 18% → 30%
+		if eye.has("moonlight_brightness"):  # 밤눈 포션: 달빛 18% → 30%
 			gain = float(eye["moonlight_brightness"])
 		# 밤 하늘색이 이미 화면을 어둡게 했으니, 그만큼 나눠서 "원래 밝기의 18%"가 되게
 		gain /= _sky_lum()

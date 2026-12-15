@@ -1,11 +1,11 @@
 {
-  "note_ko": "HP를 채우는 것은 약초·붕대·약뿐 (2026-12-08: 음식은 체력만). 약초(줍기) < 붕대(천으로 만듦) < 허브 찜질(핍) < 약 1~4단계(상점). 약은 대기시간 8초를 함께 쓰고, 약초·붕대는 대기시간 없음.",
+  "note_ko": "HP를 채우는 것은 약초·붕대·약뿐 (2026-12-08: 음식은 체력만). 허브(캐기) < 붕대(천으로 만듦) < 포션 1~4단계(만들기·상점, 핍은 쉼터에서 2병씩). 약은 대기시간 8초를 함께 쓰고, 약초·붕대는 대기시간 없음.",
   "shared_cooldown_seconds": 8,
   "stack_max": 10,
   "items": [
     {
       "id": "herb_wound",
-      "name_ko": "상처 허브",
+      "name_ko": "하급 허브",
       "heal_pct": 15,
       "over_seconds": 8,
       "use_seconds": 0.8,
@@ -16,23 +16,47 @@
       ],
       "price": 3,
       "value": 1,
-      "forage_ko": "들판·숲·산·버려진 마을 텃밭, 한 곳에서 1~2개, 하루 지나면 다시 자람",
-      "icon_color": "green"
+      "forage_ko": "들판·버려진 마을 텃밭(1부부터), 한 곳 1~2개, 하루 지나면 다시 자람",
+      "icon_color": "green",
+      "tier": 1,
+      "craft_into": "potion_1"
     },
     {
-      "id": "herb_poultice",
-      "name_ko": "허브 찜질",
-      "heal_pct": 30,
-      "over_seconds": 6,
+      "id": "herb_mid",
+      "name_ko": "중급 허브",
+      "tier": 2,
+      "heal_pct": 25,
+      "over_seconds": 8,
       "use_seconds": 0.8,
       "cooldown": false,
       "sources": [
-        "pip_craft"
+        "forage",
+        "shop_apothecary"
       ],
-      "craft": {
-        "herb_wound": 3
-      },
-      "note_ko": "쉼터에서 핍이 만들어 준다"
+      "price": 8,
+      "value": 3,
+      "forage_ko": "숲·산(2부부터), 한 곳 1개, 하루 지나면 다시 자람",
+      "icon_color": "teal",
+      "craft_into": "potion_2"
+    },
+    {
+      "id": "herb_high",
+      "name_ko": "상급 허브",
+      "tier": 3,
+      "heal_pct": 35,
+      "over_seconds": 8,
+      "use_seconds": 0.8,
+      "cooldown": false,
+      "sources": [
+        "forage",
+        "loot_rare",
+        "monastery_herb_room"
+      ],
+      "price": null,
+      "value": 10,
+      "forage_ko": "깊은 산·던전·수도원 약초실(3부부터), 드물게 나는 곳에서 한 곳 1개, 사흘 지나야 다시 자람",
+      "icon_color": "gold_green",
+      "craft_into": "potion_3"
     },
     {
       "id": "bandage",
@@ -55,7 +79,7 @@
     {
       "id": "potion_1",
       "tier": 1,
-      "name_ko": "쓴 회복약",
+      "name_ko": "하급 회복 포션",
       "heal_pct": 35,
       "over_seconds": 1,
       "use_seconds": 0.5,
@@ -65,12 +89,22 @@
       "sources": [
         "peddler",
         "shop_apothecary"
-      ]
+      ],
+      "craft": {
+        "where": "bag_anytime",
+        "seconds": 2,
+        "not_while_hiding": true,
+        "needs": {
+          "herb_wound": 5,
+          "empty_bottle": 1
+        },
+        "makes": 1
+      }
     },
     {
       "id": "potion_2",
       "tier": 2,
-      "name_ko": "치유 물약",
+      "name_ko": "중급 회복 포션",
       "heal_pct": 50,
       "over_seconds": 1,
       "use_seconds": 0.5,
@@ -79,12 +113,22 @@
       "price": 30,
       "sources": [
         "shop_apothecary"
-      ]
+      ],
+      "craft": {
+        "where": "bag_anytime",
+        "seconds": 2,
+        "not_while_hiding": true,
+        "needs": {
+          "herb_mid": 5,
+          "empty_bottle": 1
+        },
+        "makes": 1
+      }
     },
     {
       "id": "potion_3",
       "tier": 3,
-      "name_ko": "진한 치유 물약",
+      "name_ko": "상급 회복 포션",
       "heal_pct": 65,
       "over_seconds": 1,
       "use_seconds": 0.5,
@@ -97,7 +141,17 @@
       },
       "sources": [
         "shop_apothecary"
-      ]
+      ],
+      "craft": {
+        "where": "bag_anytime",
+        "seconds": 2,
+        "not_while_hiding": true,
+        "needs": {
+          "herb_high": 5,
+          "empty_bottle": 1
+        },
+        "makes": 1
+      }
     },
     {
       "id": "potion_4",
@@ -115,7 +169,58 @@
       "sources": [
         "shop_apothecary",
         "monastery"
-      ]
+      ],
+      "craft": null,
+      "craft_note_ko": "만들 수 없는 특별한 약 (이름 그대로)"
+    },
+    {
+      "id": "cure_potion",
+      "name_ko": "해독 포션",
+      "heal_pct": 0,
+      "use_seconds": 0.5,
+      "cooldown": true,
+      "effect": {
+        "cure_bite": true,
+        "bite_immune_s": 60
+      },
+      "effect_ko": "물린 보라 상처를 고치고, 60초 동안 새로 물려도 보라 상처가 생기지 않는다 (피해는 받음). 해독 허브는 고치기만",
+      "sources": [
+        "craft",
+        "shop_apothecary"
+      ],
+      "price": 30,
+      "craft": {
+        "where": "bag_anytime",
+        "seconds": 2,
+        "not_while_hiding": true,
+        "needs": {
+          "herb_cure": 5,
+          "empty_bottle": 1
+        },
+        "makes": 1
+      },
+      "icon_color": "purple",
+      "note_ko": "2026-12-15 새로. 값·시간은 시제품 점검 때 다시"
     }
-  ]
+  ],
+  "pip_brew": {
+    "where": "shelter",
+    "needs_ko": "같은 단계 허브 5 + 빈 병 2",
+    "makes": 2,
+    "ready": "next_morning",
+    "note_ko": "쉼터에서 핍에게 맡기면 허브 5개로 포션 2병 (혼자 만들면 1병). 회복 포션 하급·중급·상급과 해독 포션"
+  },
+  "naming_ko": "2026-12-15: 재료는 '○○ 허브'·'○○꽃'(하급·중급·상급 허브, 해독 허브, 달맞이꽃), 마시는 약은 '○○ 포션'(하급·중급·상급 회복 포션, 해독 포션, 밤눈 포션). 만들기는 재료 5개(허브·해독 허브·달맞이꽃 모두 같음) + 빈 병 1개 — 포션을 마시면 빈 병이 남아 다시 쓸 수 있다. 만들면 싸지만 허브를 모으는 손이 가고, 사면 비싸지만 편하다. 높은 단계 허브일수록 귀해서 상급 포션은 주로 산다. 수녀의 영약만 이름 그대로(특별한 약). 허브 찜질은 없앰",
+  "bottle_return": {
+    "on_drink": "empty_bottle",
+    "applies_to": [
+      "potion_1",
+      "potion_2",
+      "potion_3",
+      "potion_4",
+      "cure_potion"
+    ],
+    "note_ko": "마시면 빈 병 1개가 가방에 남는다 (가방이 꽉 차 있으면 발밑에 떨어짐)"
+  },
+  "craft_rule_ko": "2026-12-15: 모든 포션 = 재료 5개 + 빈 병 1개"
 }

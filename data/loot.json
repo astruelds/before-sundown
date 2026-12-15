@@ -205,7 +205,11 @@
           "food_cheese": 10,
           "cloth": 15,
           "club_wood": 8,
-          "club_studded": 5
+          "club_studded": 5,
+          "junk_wood_spoon": 12,
+          "junk_cracked_bowl": 10,
+          "junk_yarn": 8,
+          "junk_wood_doll": 5
         }
       },
       "grave": {
@@ -224,7 +228,12 @@
           "bronze_mace": 12,
           "hilt": 15,
           "cross_necklace": 6,
-          "gem": 10
+          "gem": 10,
+          "junk_rusty_key": 10,
+          "junk_copper_button": 10,
+          "junk_cracked_candlestick": 6,
+          "junk_rosary_bead": 6,
+          "junk_silver_thread": 2
         }
       },
       "water": {
@@ -240,7 +249,9 @@
           "rusted_iron_axe_1h": 10,
           "acc_silver_ring": 5,
           "gem": 10,
-          "leather_strap": 30
+          "leather_strap": 30,
+          "junk_boot": 12,
+          "junk_shell_necklace": 6
         }
       },
       "soldier": {
@@ -259,7 +270,9 @@
           "steel_sword_1h": 5,
           "shield_wood_iron": 10,
           "leather_strap": 20,
-          "hilt": 9
+          "hilt": 9,
+          "junk_plume": 8,
+          "junk_rusty_medal": 4
         }
       },
       "miner": {
@@ -275,7 +288,9 @@
           "charcoal": 20,
           "lamp_oil": 20,
           "miner_lamp": 5,
-          "gem": 10
+          "gem": 10,
+          "junk_ore_chips": 12,
+          "junk_broken_pick": 8
         }
       },
       "church": {
@@ -291,7 +306,8 @@
           "herb_wound": 30,
           "herb_cure": 25,
           "cross_necklace": 10,
-          "cloth": 5
+          "cloth": 5,
+          "junk_old_prayer_book": 6
         }
       },
       "thrall": {
@@ -351,6 +367,129 @@
           "acc_silver_ring": 5
         }
       }
+    }
+  },
+  "junk_items": {
+    "note_ko": "2026-12-15 사용자: 파밍하다 나오는 쓸모없는 물건 = 잡동사니. 팔기 전용(만들기·쓰기 없음). 이름은 회색, 설명 끝에 '팔면 돈이 된다'. 모든 상점이 제값(value 그대로, 30%가 아님)에 사 준다. 동화 값",
+    "items": [
+      {
+        "id": "junk_wood_spoon",
+        "name_ko": "나무 숟가락",
+        "value": 1,
+        "pool": "village"
+      },
+      {
+        "id": "junk_cracked_bowl",
+        "name_ko": "금 간 그릇",
+        "value": 1,
+        "pool": "village"
+      },
+      {
+        "id": "junk_yarn",
+        "name_ko": "실타래",
+        "value": 2,
+        "pool": "village"
+      },
+      {
+        "id": "junk_wood_doll",
+        "name_ko": "나무 인형",
+        "value": 3,
+        "pool": "village"
+      },
+      {
+        "id": "junk_rusty_key",
+        "name_ko": "녹슨 열쇠",
+        "value": 2,
+        "pool": "grave"
+      },
+      {
+        "id": "junk_copper_button",
+        "name_ko": "구리 단추",
+        "value": 2,
+        "pool": "grave"
+      },
+      {
+        "id": "junk_cracked_candlestick",
+        "name_ko": "금 간 촛대",
+        "value": 4,
+        "pool": "grave"
+      },
+      {
+        "id": "junk_rosary_bead",
+        "name_ko": "묵주알",
+        "value": 3,
+        "pool": "grave"
+      },
+      {
+        "id": "junk_silver_thread",
+        "name_ko": "은실 장식",
+        "value": 8,
+        "pool": "grave",
+        "note_ko": "드묾"
+      },
+      {
+        "id": "junk_boot",
+        "name_ko": "낡은 장화",
+        "value": 1,
+        "pool": "water",
+        "note_ko": "낚시에서도"
+      },
+      {
+        "id": "junk_shell_necklace",
+        "name_ko": "조개껍데기 목걸이",
+        "value": 3,
+        "pool": "water"
+      },
+      {
+        "id": "junk_plume",
+        "name_ko": "꺾인 투구 깃털",
+        "value": 3,
+        "pool": "soldier"
+      },
+      {
+        "id": "junk_rusty_medal",
+        "name_ko": "녹슨 훈장",
+        "value": 6,
+        "pool": "soldier"
+      },
+      {
+        "id": "junk_ore_chips",
+        "name_ko": "광석 부스러기",
+        "value": 2,
+        "pool": "miner"
+      },
+      {
+        "id": "junk_broken_pick",
+        "name_ko": "부러진 곡괭이 날",
+        "value": 2,
+        "pool": "miner"
+      },
+      {
+        "id": "junk_old_prayer_book",
+        "name_ko": "낡은 기도서",
+        "value": 5,
+        "pool": "church"
+      }
+    ]
+  },
+  "empty_bottle_pickup": {
+    "how": "world_object",
+    "note_ko": "2026-12-15 사용자: 빈 병은 망자가 떨어뜨리지 않는다. 마을을 돌아다니다 골목 모퉁이·여관 뒤·선술집 앞·우물가·헛간·약방 뒤 같은 곳에 **실제 빈 병 그림**이 놓여 있고, 다가가 G로 줍는다 (1개). 마을마다 6~10곳. 사람들이 또 버리니 주운 자리는 3일 뒤 다시 생긴다. 사람 없는 폐허 마을은 다시 생기지 않는다(한 번만)",
+    "per_town": [
+      6,
+      10
+    ],
+    "respawn_days": 3,
+    "ruined_town_respawn": false,
+    "interact": "G",
+    "art": {
+      "file_ko": "assets/props/empty_bottle.png (만들 것)",
+      "size_px": [
+        16,
+        16
+      ],
+      "look_ko": "바닥에 쓰러지거나 세워진 작은 갈색·초록 유리병, 달빛에 살짝 반짝 (밤에도 보이게 1픽셀 하이라이트)",
+      "variants": 3
     }
   }
 }

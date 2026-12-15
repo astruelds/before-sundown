@@ -1,6 +1,6 @@
 class_name PlayerNightEye
 extends Node
-## 밤눈 물약 (2026-12-15, data/consumables.json night_eye_potion). 1-12c에 맞춘 효과만.
+## 밤눈 포션 (2026-12-15, data/consumables.json night_eye_potion). 1-12c에 맞춘 효과만.
 ## - 퀵슬롯 칸(지금은 시험용으로 4번, 숫자 키 4)을 누르면 켜기/끄기.
 ## - 켜 있는 동안 한 병에 실제 시간 3분씩 줄고, 다 쓰면 병 수가 1 줄며 다음 병이 저절로 이어진다.
 ##   끄면 쓰던 병의 남은 시간은 남는다. 0병이면 저절로 꺼진다.
@@ -10,7 +10,7 @@ extends Node
 ## 상태: GameState.quick_items["4"] = {"id": "night_eye_potion", "count": 병 수, "left_s": 쓰던 병의 남은 초, "on": 켜짐}
 
 const ID := "night_eye_potion"
-## 시험용으로 물약을 둔 퀵슬롯 칸과 그 키
+## 시험용으로 포션을 둔 퀵슬롯 칸과 그 키
 @export var slot: String = "4"
 @export var key_action: String = "item_4"
 
@@ -36,12 +36,12 @@ func effect() -> Dictionary:
 func toggle() -> void:
 	var e := _entry()
 	if e.is_empty() or int(e.get("count", 0)) <= 0:
-		print("밤눈 물약이 없다")
+		print("밤눈 포션이 없다")
 		return
 	e["on"] = not bool(e.get("on", false))
 	if e["on"] and float(e.get("left_s", 0.0)) <= 0.0:
 		e["left_s"] = float(_data().get("seconds", 180))
-	print("밤눈 물약: %s (%d병, 이 병 %.0f초 남음)" % ["켬" if e["on"] else "끔", e["count"], e["left_s"]])
+	print("밤눈 포션: %s (%d병, 이 병 %.0f초 남음)" % ["켬" if e["on"] else "끔", e["count"], e["left_s"]])
 
 
 func _process(delta: float) -> void:
@@ -56,9 +56,9 @@ func _process(delta: float) -> void:
 		e["count"] = int(e.get("count", 0)) - 1
 		if e["count"] > 0:
 			e["left_s"] = float(_data().get("seconds", 180))
-			print("밤눈 물약: 다음 병 (%d병 남음)" % e["count"])
+			print("밤눈 포션: 다음 병 (%d병 남음)" % e["count"])
 		else:
 			e["count"] = 0
 			e["left_s"] = 0.0
 			e["on"] = false
-			print("밤눈 물약을 다 썼다")
+			print("밤눈 포션을 다 썼다")

@@ -11,7 +11,9 @@
       ],
       "buys": [
         "food",
-        "hunt_byproduct"
+        "hunt_byproduct",
+        "junk",
+        "empty_bottle"
       ],
       "price_mult": 1.2
     },
@@ -28,7 +30,8 @@
       ],
       "buys": [
         "material",
-        "junk"
+        "junk",
+        "empty_bottle"
       ]
     },
     "apothecary": {
@@ -39,7 +42,9 @@
         "potion_up_to_local_tier"
       ],
       "buys": [
-        "herb"
+        "herb",
+        "junk",
+        "empty_bottle"
       ]
     },
     "smithy": {
@@ -51,7 +56,9 @@
       ],
       "buys": [
         "weapon",
-        "shield"
+        "shield",
+        "junk",
+        "empty_bottle"
       ],
       "services": [
         "appraise_5",
@@ -65,7 +72,9 @@
         "leather_armor"
       ],
       "buys": [
-        "hide"
+        "hide",
+        "junk",
+        "empty_bottle"
       ],
       "services": [
         "craft_from_hide"
@@ -165,5 +174,19 @@
       ],
       "chance": 0.2
     }
-  ]
+  ],
+  "selling": {
+    "tab_ko": "상점 화면에 [사기] [팔기] 두 탭. 팔기 탭은 가방과 같은 칸 배치, 값은 마우스를 올리면 보임",
+    "price_rule_ko": "장비·재료 = 값의 30% (중고가, 7절). **잡동사니 = 제값**, 빈 병 = 1동화",
+    "sell_all_junk_button": true,
+    "sell_all_junk_ko": "[잡동사니 모두 팔기] 버튼 하나로 회색 물건을 한 번에 판다",
+    "all_shops_buy_junk": true,
+    "buyback": {
+      "count": 10,
+      "until": "leave_shop",
+      "ko": "실수로 판 물건은 상점을 떠나기 전까지 판 값 그대로 되살 수 있다 (최근 10개). 고유품을 잘못 팔았을 때를 막는다"
+    },
+    "confirm_ko": "고유품·성물·장착 중인 것을 팔 때만 확인 창",
+    "note_ko": "2026-12-15 사용자: 파밍한 쓸모없는 물건을 상점에 판다 (대부분 게임의 공통 규칙)"
+  }
 }
