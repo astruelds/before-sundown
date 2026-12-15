@@ -294,11 +294,19 @@ func _center() -> Vector2:
 
 ## 시야 안(낮 6m)이고, 사이에 벽이 없으면 보인다.
 ## 벽 검사 = "광선 쏘기"(raycast): 내 몸통에서 테오 몸통까지 보이지 않는 선을 그어, 월드 층(1번) 물건에 걸리는지 본다.
+## "보임" (1-12-1 4단계): 테오가 시야 거리(낮 6m·밤 4m) 안 + 벽·나무에 가리지 않음 + 숨지 않음.
+## "들림"은 따로: NoiseBus 소리(발소리·숨소리·헉헉·싸우는 소리)가 반경 안이면 그 자리로 와서 수색(_on_noise).
+## 그래서 숨어서 숨을 참고 있으면(소리 0) 바로 옆을 지나가도 모른다.
 func _can_see_player() -> bool:
 	if not is_instance_valid(_player_hurtbox):
 		return false
 	if _player is Player and (_player as Player).health and (_player as Player).health.is_down():
 		return false  # 쓰러진 테오는 더 쫓지 않는다
+	# 숨을 곳 뒤에 숨은 테오는 보이지 않는다. 단 빛을 켜고 숨으면 빛 때문에 들킨다 (hiding.torch_lit_reveals)
+	if _player is Player and (_player as Player).is_hidden():
+		var lit := (_player as Player).light != null and (_player as Player).light.is_lit()
+		if not (lit and GameData.player.get("hiding", {}).get("torch_lit_reveals", true)):
+			return false
 	var from := _center()
 	var to := _player_hurtbox.get_center()
 	if from.distance_to(to) > sight_px:
@@ -461,21 +469,27 @@ func _draw_shape(white: float, dark: float) -> void:
 		draw_line(shoulder, hand, outline, 1.0)
 
 
-## 머리 위 표시: 추격 중 빨간 "!", 수색 중 노란 "?"
-func _draw_overlay() -> void:
-	super._draw_overlay()
+## 알아챔 정도 (머리 위 눈 표시, player.json hiding.awareness_icons): "" / "suspicious"(노란 반쯤 뜬 눈) / "alerted"(붉은 눈)
+## 눈 표시는 밤 시야 셰이더보다 위에서 그려야 밤에도 색이 보여서 AwarenessIcons(화면 층 6)가 그린다
+func awareness() -> String:
 	if Engine.is_editor_hint() or state != State.STAND:
-		return
-	var mark := ""
-	var color := Color.WHITE
+		return ""
 	if ai in [AI.CHASE, AI.WINDUP, AI.SWING, AI.RECOVER]:
-		mark = "!"
-		color = Color(0.9, 0.12, 0.1)
-	elif ai == AI.SEARCH:
-		mark = "?"
-		color = Color(0.95, 0.8, 0.2)
-	if mark != "":
-		var font := ThemeDB.fallback_font
-		var pos := Vector2(-4, hp_bar_y - 4)
-		draw_string_outline(font, pos, mark, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 4, Color(0.15, 0.05, 0.05))
-		draw_string(font, pos, mark, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, color)
+		return "alerted"
+	if ai == AI.SEARCH:
+		return "suspicious"
+	return ""
+
+
+## 머리 위 눈 표시 자리 (발밑 기준)
+func awareness_icon_offset() -> Vector2:
+	return Vector2(0, hp_bar_y - 12)
+
+
+## 알아챈 망자의 붉은 눈 두 점 (발밑 기준). 몸 그림의 눈 자리와 같다 (_draw_shape)
+func eye_offsets() -> Array[Vector2]:
+	if _facing.y <= -0.5:
+		return []  # 위를 보면 눈이 안 보임
+	var ex := roundf(_facing.x * body_size.x * 0.25)
+	var y := -body_size.y + 11.5
+	return [Vector2(ex - 4.5, y), Vector2(ex + 4.5, y)]

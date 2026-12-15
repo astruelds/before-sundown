@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/ui/camp_menu.gd" id="3_camp"]
 [ext_resource type="Script" path="res://scripts/ui/hud_time.gd" id="4_time"]
 [ext_resource type="Script" path="res://scripts/ui/night_vision.gd" id="5_night"]
+[ext_resource type="Script" path="res://scripts/ui/awareness_icons.gd" id="6_aware"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -12,6 +13,10 @@ layer = 10
 [node name="NightVision" type="CanvasLayer" parent="."]
 layer = 5
 script = ExtResource("5_night")
+
+[node name="AwarenessIcons" type="CanvasLayer" parent="."]
+layer = 6
+script = ExtResource("6_aware")
 
 [node name="Status" type="Control" parent="."]
 layout_mode = 3

@@ -77,6 +77,7 @@ func stand_up() -> void:
 	spot = null
 	_player.modulate = Color(1, 1, 1, _player.modulate.a)
 	_player.queue_redraw()
+	queue_redraw()  # 일어서기 안내·숨 게이지 지우기
 	print("일어섬")
 
 
@@ -141,7 +142,7 @@ func _draw() -> void:
 	# 숨 게이지: 하늘색 막대, 2초 남으면 빨강
 	var w := 48.0
 	var r := Rect2(head.x - w / 2, head.y + 18, w, 5)
-	var ratio := breath_left / maxf(0.01, breath_max())
+	var ratio := clampf(breath_left / maxf(0.01, breath_max()), 0.0, 1.0)
 	draw_rect(r.grow(1), Color(0.05, 0.06, 0.12, 0.85))
 	draw_rect(Rect2(r.position, Vector2(w * ratio, r.size.y)),
 		Color(0.9, 0.25, 0.2) if breath_left <= shake_last_s else Color(0.55, 0.8, 1.0))
