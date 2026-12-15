@@ -50,6 +50,9 @@ func _process(delta: float) -> void:
 	var e := _entry()
 	if e.is_empty() or not e.get("on", false):
 		return
+	var player := get_parent() as Player
+	if player and player.is_hidden():
+		return  # 숨어 있는 동안은 퀵슬롯 시간이 멈춘다 (CLAUDE.md "숨어 있으면 모두 멈춤")
 	# 실제 시간으로 준다 (패링 슬로우와 상관없이). 게임이 멈추면(창·대화) 이 노드도 멈춘다
 	e["left_s"] = float(e.get("left_s", 0.0)) - TimeFx.real_delta(delta)
 	if e["left_s"] <= 0.0:

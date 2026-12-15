@@ -6,12 +6,23 @@ extends Node2D
 ##   - 숨어 있는 동안: 움직이지 못하고, 공격·막기·패링·구르기·G를 못 한다. 몸이 어두워진다 (modulate 0.8, CLAUDE.md)
 ##   - 앉으면 형체가 작아진다 (그림은 반쯤 낮게, 망자 눈에 보이는 크기도 절반 — 4단계에서 씀)
 ##   - 다시 Ctrl, 또는 이동 키를 누르면 조용히 일어선다 (소리 없음)
-##   - 숨 참기(8초)는 3단계, 망자가 못 보는 것은 4단계에서 붙인다
+##   - 숨으면 저절로 숨을 참는다 (player.json breath): 숨 게이지 8초 × (1 + 숨 포인트%), 한도 16초.
+##     게이지가 다 닳으면 **무조건 일어서며 헉헉**(gasp 소리) → 6m 안 망자가 바로 알아채고 쫓아온다.
+##     닳기 전에 Ctrl·이동으로 일어서면 조용하다. 서 있으면 4초 만에 다시 가득 찬다.
+##     마지막 2초는 몸이 1px 좌우로 떨린다 (CLAUDE.md "오래 참으면 1픽셀 좌우 떨림")
+##   - 숨어 있는 동안 퀵슬롯(밤눈 포션 등)의 시간도 멈춘다 (CLAUDE.md "숨어 있으면 모두 멈춤")
+##   - 망자가 숨은 테오를 못 보는 것은 4단계에서 붙인다
 
 ## 숨어 있는 동안 몸 밝기 (CLAUDE.md "숨기 중: 테오 modulate 0.8로 어둡게")
 @export var hidden_brightness: float = 0.8
 ## 앉은 몸 키 배율 (그림·형체 크기)
 @export var crouch_height: float = 0.5
+## 숨 참기가 이만큼(초) 남으면 몸이 떨린다
+@export var shake_last_s: float = 2.0
+## 숨 게이지 한도 (초). player.json "숨 16초" 총합 한도
+@export var breath_cap_s: float = 16.0
+
+var breath_left: float = 0.0  # 숨 게이지 남은 초 (_ready에서 가득)
 
 var spot: HidingSpot = null   # 지금 숨어 있는 곳 (없으면 null)
 var _player: Player
@@ -22,6 +33,22 @@ func _ready() -> void:
 	_player = get_parent() as Player
 	top_level = true  # 일어서기 안내를 세상 좌표로 그린다
 	z_index = 50
+	breath_left = breath_max()
+
+
+func _rules() -> Dictionary:
+	return GameData.player.get("breath", {})
+
+
+## 숨 게이지 최대 (초) = 8 × (1 + 숨 포인트 효과), 16초 한도
+func breath_max() -> float:
+	var bonus := GameData.stat_bonus("breath", int(GameState.own_stats.get("breath", 0)))
+	return minf(float(_rules().get("hold_seconds", 8.0)) * (1.0 + bonus), breath_cap_s)
+
+
+## 지금 숨을 참는 중인가 (숨어 있으면 저절로)
+func is_holding_breath() -> bool:
+	return is_hidden() and bool(_rules().get("auto_when_hidden", true))
 
 
 func is_hidden() -> bool:
@@ -65,9 +92,18 @@ func _can_hide() -> bool:
 	return p.pose == ""
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not is_hidden():
+		# 서 있으면 recover_seconds(4초) 만에 다시 가득
+		breath_left = minf(breath_max(), breath_left + breath_max() / float(_rules().get("recover_seconds", 4.0)) * delta)
 		return
+	if is_holding_breath():
+		breath_left = maxf(0.0, breath_left - delta)
+		_player.global_position.x = spot.hide_point().x + (1.0 if int(breath_left * 30.0) % 2 == 0 else -1.0) \
+			* (1.0 if breath_left <= shake_last_s else 0.0)  # 마지막 2초 1px 떨림
+		if breath_left <= 0.0:
+			_gasp()
+			return
 	if _just_hid:
 		_just_hid = false
 	elif Input.is_action_just_pressed("crouch") \
@@ -80,9 +116,32 @@ func _physics_process(_delta: float) -> void:
 	queue_redraw()
 
 
-## 숨어 있는 동안 머리 위에 "[Ctrl] 일어서기"
+## 숨이 다했다: 무조건 일어서며 헉헉 → 6m 안 망자가 알아채고 쫓아온다 (breath.on_empty)
+func _gasp() -> void:
+	stand_up()
+	_player.make_noise("gasp")
+	var on_empty: Dictionary = _rules().get("on_empty", {})
+	var r := float(on_empty.get("nearby_undead_alerted_m", 6)) * NoiseBus.METER
+	var n := 0
+	for body in get_tree().get_nodes_in_group("targetable"):
+		var u := body as Undead
+		if u and u.global_position.distance_to(_player.global_position) <= r:
+			u.alert_to(_player.global_position)
+			n += 1
+	print("숨이 다했다! 헉헉 — 망자 %d마리가 알아챔" % n)
+
+
+## 숨어 있는 동안 머리 위에 "[Ctrl] 일어서기"와 숨 게이지
+## (나중에 아이템 바가 생기면 게이지는 바 위로 옮긴다: player.json item_bar.breath_gauge)
 func _draw() -> void:
 	if not is_hidden():
 		return
-	PlayerInteract.draw_prompt(self, "crouch", tr("PROMPT_STAND_UP"),
-		_player.global_position + Vector2(0, -_player.body_size.y * crouch_height - 30), 18)
+	var head := _player.global_position + Vector2(0, -_player.body_size.y * crouch_height - 30)
+	PlayerInteract.draw_prompt(self, "crouch", tr("PROMPT_STAND_UP"), head, 18)
+	# 숨 게이지: 하늘색 막대, 2초 남으면 빨강
+	var w := 48.0
+	var r := Rect2(head.x - w / 2, head.y + 18, w, 5)
+	var ratio := breath_left / maxf(0.01, breath_max())
+	draw_rect(r.grow(1), Color(0.05, 0.06, 0.12, 0.85))
+	draw_rect(Rect2(r.position, Vector2(w * ratio, r.size.y)),
+		Color(0.9, 0.25, 0.2) if breath_left <= shake_last_s else Color(0.55, 0.8, 1.0))

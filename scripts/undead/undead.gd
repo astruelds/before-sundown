@@ -135,6 +135,15 @@ func _on_noise(at: Vector2, radius_px: float) -> void:
 	_go_search(at, search_radius_m)
 
 
+## 알아챘다 (숨이 다해 헉헉거리는 테오 등): 그 자리를 향해 바로 쫓는다 (붉은 눈)
+func alert_to(at: Vector2) -> void:
+	if state != State.STAND:
+		return
+	_last_seen = at
+	if ai not in [AI.WINDUP, AI.SWING, AI.RECOVER]:
+		_set_ai(AI.CHASE)
+
+
 ## at으로 곧장 걸어간 뒤 그 둘레를 수색한다
 func _go_search(at: Vector2, radius_m: float) -> void:
 	_last_seen = at
