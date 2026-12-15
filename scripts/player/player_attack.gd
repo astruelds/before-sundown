@@ -475,10 +475,8 @@ func _check_hits() -> void:
 			"knockdown": step == 4,
 			"hit_point": HitFeel.hit_point(hb.get_center(), hb.radius, dir),
 			"attacker": _player,
-			# 신성력 (1-12): 망자가 밤에는 신성 피해만, 낮에는 30% 더 받는다. holy_scale = 이번 타·치명타·자리 배율
-			"holy_power": float(weapon.get("holy_power", 0.0)),
-			"holy_scale": dmg / maxf(0.01, float(weapon.get("damage", 1)) * float(weapon_type.get("dmg", 1.0))),
 		}
+		info.merge(holy_state())  # 신성 (1-12): 성물인가·신성 옵션·넘어진 망자를 끝낼 수 있나
 		# ① 축소 효과를 먼저 보여 주고, implode_ms 뒤에 실제로 맞힌다
 		var g := HitFeel.grade(grade_name)
 		var implode_s := float(g.get("implode_ms", 40)) / 1000.0
@@ -565,6 +563,30 @@ func _update_slash() -> void:
 			_slash.visible = true
 			return
 	_slash.visible = false
+
+
+## 지금 손 무기의 신성 (weapons.json holy_rule, 2026-12-15):
+##   holy        성물인가 (신성 무기, 또는 성수·성유를 켬) → 밤에 HP 0으로 만들면 망자가 죽는다
+##   holy_pct    신성 옵션 (밤·낮 비율 곱하기 전). 성수·성유는 최소 15%
+##   holy_finish 넘어진 망자를 끝낼 수 있나 (성물, 또는 십자가 목걸이)
+func holy_state() -> Dictionary:
+	var power := float(weapon.get("holy_power", 0.0))
+	var pct := GameData.holy_pct(power)
+	var holy := power > 0.0
+	for slot: String in GameState.quick_items:
+		var q: Dictionary = GameState.quick_items[slot]
+		if not q.get("on", false):
+			continue
+		var eff: Dictionary = GameData.consumables.get(q.get("id", ""), {}).get("effect", {})
+		if eff.get("weapon_becomes_holy", false):
+			holy = true
+			pct = maxf(pct, float(eff.get("holy_pct", 0.15)))
+	var finish := holy
+	for slot: String in GameState.equipment:
+		var acc: Dictionary = GameData.accessories.get(GameState.equipment[slot].get("id", ""), {})
+		if acc.get("effect", {}).get("finish_downed_undead", false):
+			finish = true
+	return {"holy": holy, "holy_pct": pct, "holy_finish": finish}
 
 
 ## 피해 = 무기 공격력 × 종류 배율 × 이번 타 배율 × 파괴력(고유 %) × 자리(가운데 100%·끝 60%) × 흔들림(±10%)

@@ -85,6 +85,24 @@ func get_consumable(id: String) -> Dictionary:
 	return _find(consumables, id, "지속형 소모품")
 
 
+## 신성 옵션 (weapons.json holy_rule, 2026-12-15): 신성력 → 망자·망령 상대 공격·방어 +%.
+## 표(holy_pct_table)에 있으면 그 값, 없으면 신성력 × holy_pct_per_power(25%). 밤·낮 비율은 쓰는 쪽에서 곱한다
+func holy_pct(power: float) -> float:
+	if power <= 0.0:
+		return 0.0
+	var hr: Dictionary = weapons_all.get("holy_rule", {})
+	var table: Dictionary = hr.get("holy_pct_table", {})
+	if table.has(str(power)):
+		return float(table[str(power)])
+	return power * float(hr.get("holy_pct_per_power", 0.25))
+
+
+## 지금 신성 옵션에 곱할 비율: 밤 night_ratio(1.0), 낮 day_ratio(0.3)
+func holy_time_ratio() -> float:
+	var hr: Dictionary = weapons_all.get("holy_rule", {})
+	return float(hr.get("night_ratio", 1.0)) if GameState.is_night else float(hr.get("day_ratio", 0.3))
+
+
 func get_undead(kind: String) -> Dictionary:
 	return _find(undead, kind, "망자")
 

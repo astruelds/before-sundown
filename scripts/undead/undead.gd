@@ -9,10 +9,11 @@ extends HitBody
 ##   추격 ──놓침──▶ 수색 SEARCH (놓친 곳 둘레 6~10초) ──못 찾음──▶ 배회
 ##   어느 상태든 맞으면 → 하던 공격이 끊기고 추격 (때린 쪽을 안다)
 ## 넘어짐·쓰러짐(DOWN)은 HitBody의 몸 상태(FLY·LIE·DEAD)가 맡는다. 낮 규칙: HP 0이면 쓰러져 2초 뒤 흐려지며 사라짐.
-## 밤 규칙 (1-12, undead.json rules.night, weapons.json holy_rule):
-##   성물이 아닌 무기 → 피해는 들어가지만 HP 0이면 넘어질 뿐, 4초 뒤 HP 가득 다시 일어난다.
-##   성물 무기 → 무기 공격력 대신 신성 피해(신성력 × 15)만 들어가고, HP 0이면 완전히 쓰러진다.
-##   넘어져 있는 동안 성물로 치면 그 자리에서 마무리된다.
+## 밤 규칙 (1-12, undead.json rules.night, weapons.json holy_rule, 2026-12-15):
+##   공격력은 낮·밤 모두 그대로. 밤의 망자는 공격 ×1.3, 방어 +15%.
+##   보통 무기 → HP 0이면 넘어질 뿐, 4초 뒤 HP 가득 다시 일어난다.
+##   성물(신성 무기, 성수·성유 켠 무기) → 공격력 × (1 + 신성 옵션, 낮엔 30%), HP 0이면 완전히 쓰러진다.
+##   넘어져 있는 동안 성물이나 십자가 목걸이로 치면 그 자리에서 끝난다.
 
 enum AI { WANDER, CHASE, SEARCH, WINDUP, SWING, RECOVER }
 
@@ -69,7 +70,8 @@ var _fade: float = 0.0            # 사라지기 (0 → 1)
 var _lure: Node2D = null          # 지금 끌려가는 불빛 (켜진 모닥불)
 var _lure_check: float = 0.0      # 불빛 찾기 간격
 var _search_center_radius_m: float = 0.0  # 지금 수색 반경 (0이면 search_radius_m)
-var _last_holy: bool = false      # 마지막으로 맞은 공격이 신성 피해였는가 (밤 규칙)
+var _last_holy: bool = false      # 마지막으로 맞은 공격이 성물이었나 (밤 규칙)
+var _last_finish: bool = false    # 마지막 공격이 넘어진 망자를 끝낼 수 있나 (성물·십자가 목걸이)
 var _will_revive: bool = false    # 밤에 보통 무기로 넘어졌다: 다시 일어난다
 
 
@@ -102,6 +104,8 @@ func _apply_time_rules(_night: bool = false) -> void:
 	var rules: Dictionary = GameData.undead_all.get("rules", {}).get("perception", {})
 	damage = _base_damage
 	if GameState.is_night:
+		if _night_rule_applies():
+			damage *= float(_night_rules().get("undead_attack_mult", 1.3))  # 밤의 망자는 더 세게 친다
 		speed = float(_data.get("speed_night_mps", 2.6)) * NoiseBus.METER
 		sight_px = float(rules.get("sight_night_m", 4)) * NoiseBus.METER
 	else:
@@ -341,22 +345,31 @@ func _night_rule_applies() -> bool:
 	return GameState.is_night and str(_data.get("tier", "")) in _night_rules().get("applies_to_tiers", [])
 
 
-## 신성력 (weapons.json holy_rule): 밤에는 무기 공격력 대신 신성 피해만, 낮에는 무기 공격력 + 신성 피해 × 30%
-## 신성 피해 = 신성력 × night_mult(15) × 이번 타 배율(holy_scale). 테오의 공격이 아니면(holy_power 없음) 그대로
+## 지금 방어 (0~0.9): undead.json의 defense, 밤 규칙을 받으면 + undead_defense_add(15%)
+func get_defense() -> float:
+	var d := float(_data.get("defense", 0.0))
+	if _night_rule_applies():
+		d += float(_night_rules().get("undead_defense_add", 0.15))
+	return clampf(d, 0.0, 0.9)
+
+
+## 신성이 통하는 상대인가: 망자·망령·직속 부하 (짐승·사람에게는 안 통함, holy_rule.lore_ko)
+func _holy_works() -> bool:
+	return not (str(_data.get("tier", "")) in ["beast", "human"])
+
+
+## 맞은 피해 = 공격력 × (1 + 신성 옵션 × 밤 1.0 / 낮 0.3, 성물일 때만) × (1 − 방어)
+## 테오의 공격이 아니면(holy 칸 없음) 방어만 적용
 func _adjust_damage(info: Dictionary) -> float:
 	var dmg := float(info.get("damage", 0.0))
-	if not info.has("holy_power"):
-		return dmg
-	var hr: Dictionary = GameData.weapons_all.get("holy_rule", {})
-	var holy := float(info.get("holy_power", 0.0))
-	var holy_dmg := holy * float(hr.get("night_mult", 15)) * float(info.get("holy_scale", 1.0))
-	if _night_rule_applies():
-		_last_holy = holy > 0.0
-		if state == State.DEAD:
-			return 0.0  # 넘어진 몸: HP는 이미 0, 성물인지만 본다
-		return holy_dmg if _last_holy else dmg
-	_last_holy = false
-	return dmg + holy_dmg * float(hr.get("day_bonus_ratio", 0.3))
+	var holy := bool(info.get("holy", false)) and _holy_works()
+	_last_holy = holy
+	_last_finish = bool(info.get("holy_finish", false)) and _holy_works()
+	if state == State.DEAD:
+		return 0.0  # 넘어진 몸: HP는 이미 0, 끝낼 수 있는 공격인지만 본다
+	if holy:
+		dmg *= 1.0 + float(info.get("holy_pct", 0.0)) * GameData.holy_time_ratio()
+	return dmg * (1.0 - get_defense())
 
 
 ## 밤에 넘어져 다시 일어나려는 몸은 맞을 수 있다 (성물로 마무리)
@@ -368,7 +381,7 @@ func _can_hit_while_down() -> bool:
 func _on_hit(info: Dictionary) -> void:
 	if hp <= 0.0:
 		var was_down := state == State.DEAD
-		_will_revive = _night_rule_applies() and not _last_holy
+		_will_revive = _night_rule_applies() and not (_last_finish if was_down else _last_holy)
 		if was_down and not _will_revive:
 			_state_time = 0.0  # 성물로 마무리: 지금부터 2초 뒤 흐려진다
 			print("망자: 성물로 마무리 — 다시 일어나지 않는다")
