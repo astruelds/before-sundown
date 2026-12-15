@@ -206,7 +206,14 @@ func _make_map(ts: TileSet) -> Node2D:
 	_prop(world, root, "StonePillar", ColorProp.Shape.PILLAR, v(35.5, 23.5), Vector2(34, 84), Color(0.5, 0.5, 0.52), Color(0.62, 0.62, 0.64), Vector2(30, 16), "돌기둥 (큰 가림)")
 	for i in 5:
 		var gy := 30.0 if i % 2 == 0 else 33.0
-		_prop(world, root, "Grave%d" % (i + 1), ColorProp.Shape.GRAVE, v(43.5 + i * 2.2, gy), Vector2(36, 36), Color(0.35, 0.28, 0.22), Color(0.6, 0.6, 0.62), Vector2(36, 12), "무덤 %d" % (i + 1))
+		# 파는 무덤 (1-13): 1·3·5 = 오래된 망자, 2·4 = 최근 망자 (loot.json graves)
+		var g := Grave.new()
+		g.name = "Grave%d" % (i + 1)
+		g.grave_id = "test_grave_%d" % (i + 1)
+		g.grave_type = "old" if i % 2 == 0 else "recent"
+		g.position = v(43.5 + i * 2.2, gy) * T
+		world.add_child(g)
+		g.owner = root
 	# 나무: 마을 안 10그루 + 들판에 흩어진 나무
 	var tree_spots: Array[Vector2] = []
 	for p in [Vector2(5, 6), Vector2(16, 7), Vector2(35, 6), Vector2(50, 6), Vector2(56, 14), Vector2(4, 24), Vector2(22, 26), Vector2(26, 36), Vector2(33, 31), Vector2(57, 31)]:

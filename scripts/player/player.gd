@@ -211,6 +211,21 @@ func _draw() -> void:
 		draw_rect(Rect2(-w / 2, -h * 0.45, w, h * 0.45), body_color)
 		draw_circle(Vector2(0, -h * 0.52), w * 0.42, Color(0.93, 0.8, 0.66))
 		return
+	if not Engine.is_editor_hint() and pose == "dig":
+		# 무덤 파기 (임시 그림): 몸을 숙였다 폈다 + 삽 (0.75초에 한 번)
+		var t := fmod(Time.get_ticks_msec() / 750.0, 1.0)
+		var bend := absf(sin(t * PI))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 1.0 / 3.0))
+		draw_circle(Vector2.ZERO, w * 0.45, Color(0, 0, 0, 130.0 / 255.0))
+		draw_set_transform(Vector2.ZERO)
+		var dh := h * (1.0 - 0.2 * bend)
+		draw_rect(Rect2(-w / 2, -dh, w, dh), body_color)
+		draw_circle(Vector2(w * 0.1 * bend, -dh - w * 0.3), w * 0.42, Color(0.93, 0.8, 0.66))  # 숙인 머리
+		var tip := Vector2(w * 0.9, -4.0 - 10.0 * (1.0 - bend))
+		draw_line(Vector2(w * 0.3, -dh * 0.6), tip, Color(0.45, 0.32, 0.2), 3.0)
+		draw_rect(Rect2(tip - Vector2(4, 2), Vector2(8, 7)), Color(0.6, 0.6, 0.62))
+		queue_redraw()
+		return
 	if not Engine.is_editor_hint() and health and health.is_down():
 		# 쓰러짐 (임시 그림): 옆으로 누운 회색 네모
 		draw_rect(Rect2(-h * 0.5, -w * 0.6, h, w * 0.6), body_color.darkened(0.5))
