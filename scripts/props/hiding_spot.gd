@@ -1,32 +1,58 @@
 class_name HidingSpot
 extends Interactable
-## 숨을 곳 (1-12-1 2단계): 수풀·건초더미·통·수레 밑·옷장·낮은 담 (player.json hiding.crouch_spots).
-## 옆(1.2m)에 가면 머리 위에 "[Ctrl] 숨기" 안내가 뜨고, Ctrl(crouch)을 누르면 테오가 그 뒤에 앉아 숨는다.
+## 숨을 곳 (1-12-1, player.json hiding.spot_kinds·spots_catalog·detection). Ctrl 숨기는 숨을 곳 옆에서만 된다.
+##   behind (뒤에 숨기): 옆(1.2m)에서 Ctrl → 그 자리에 앉는다. 이 물건은 "낮은 가림"(물리 6번 층 props)이라
+##          앉은 테오와 망자 사이에 있으면 망자 눈의 선을 막는다. 망자가 돌아 들어와 반대편에서 보면 들킨다.
+##   inside (속에 숨기): Ctrl → 0.5초 동안 들어가며 작은 소리(2m) → 어느 쪽에서도 안 보인다.
+## 서서 가리기(큰 나무·벽·바위)는 숨을 곳 노드가 아니라 1번 층(world) 물건이 그대로 선을 막는다.
 ## 이 노드의 위치(원점) = 소품의 발밑 가운데. 그림이 생기기 전까지 색 모양으로 그린다.
-## 테오는 hide_offset 자리(소품 바로 뒤 = 조금 위)에 앉는다. Y Sort 때문에 소품이 테오 앞에 그려져 몸을 가린다.
 
-enum Look { BUSH, HAYSTACK, BARREL }
+enum Look { BUSH, HAYSTACK, BARREL, CRATE, LOW_WALL }
 
 ## 그림 모양 (임시)
 @export var look: Look = Look.BUSH:
 	set(v): look = v; queue_redraw()
+## 숨는 방식: behind = 뒤에 앉기, inside = 속에 들어가기 (player.json hiding.spot_kinds)
+@export_enum("behind", "inside") var hide_kind: String = "behind"
 ## 몸 크기 (픽셀). 앉은 테오(키 약 30)를 가릴 만큼
 @export var body_size: Vector2 = Vector2(56, 36):
 	set(v): body_size = v; queue_redraw()
-## 숨는 자리: 발밑에서 이만큼 (위쪽 = 뒤쪽)
-@export var hide_offset: Vector2 = Vector2(0, -6)
+## 바닥에 닿는 띠 (부딪힘 + 망자 눈의 선을 막는 곳). 가로 × 세로 (발밑에서 위로)
+@export var foot_size: Vector2 = Vector2(48, 16)
+
+var _body: StaticBody2D
 
 
 func _init() -> void:
 	kind = "hide_spot"
-	label_key = "PROMPT_HIDE"
 	action = "crouch"
 	prompt_offset = Vector2(0, -56)
 
 
-## 테오가 숨을 자리 (세상 좌표)
-func hide_point() -> Vector2:
-	return global_position + hide_offset
+func _ready() -> void:
+	super._ready()
+	label_key = "PROMPT_HIDE_IN" if hide_kind == "inside" else "PROMPT_HIDE"
+	# 바닥 띠: 6번 층(props) = 낮은 가림. 테오·망자가 부딪히고, 앉은 테오를 가린다
+	_body = StaticBody2D.new()
+	_body.name = "Cover"
+	_body.collision_layer = 32
+	_body.collision_mask = 0
+	var cs := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = foot_size
+	cs.shape = rect
+	cs.position = Vector2(0, -foot_size.y / 2.0)
+	_body.add_child(cs)
+	add_child(_body)
+
+
+func cover_body() -> StaticBody2D:
+	return _body
+
+
+## 속에 숨을 때 테오가 있을 자리 (세상 좌표)
+func inside_point() -> Vector2:
+	return global_position + Vector2(0, -foot_size.y / 2.0)
 
 
 ## Ctrl을 누르면 숨는다 (일어서기는 PlayerHide가 맡는다)
@@ -58,3 +84,15 @@ func _draw() -> void:
 			draw_rect(r, outline, false, 1.0)
 			for y in [-h * 0.25, -h * 0.75]:
 				draw_line(Vector2(-w / 2, y), Vector2(w / 2, y), Color(0.3, 0.3, 0.32), 2.0)
+		Look.CRATE:  # 상자 더미: 나무 상자 두 개
+			for i in 2:
+				var r := Rect2(-w / 2 + i * w / 2, -h, w / 2, h)
+				draw_rect(r, Color(0.6, 0.45, 0.25).darkened(0.1 * i))
+				draw_rect(r, outline, false, 1.0)
+				draw_line(r.position, r.end, outline, 1.0)
+		Look.LOW_WALL:  # 낮은 담: 회색 돌 띠
+			var r := Rect2(-w / 2, -h, w, h)
+			draw_rect(r, Color(0.55, 0.53, 0.5))
+			draw_rect(r, outline, false, 1.0)
+			for x in range(1, int(w / 16.0)):
+				draw_line(Vector2(-w / 2 + x * 16.0, -h), Vector2(-w / 2 + x * 16.0, 0), outline, 1.0)

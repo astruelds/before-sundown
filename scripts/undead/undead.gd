@@ -107,11 +107,16 @@ func _apply_time_rules(_night: bool = false) -> void:
 		if _night_rule_applies():
 			damage *= float(_night_rules().get("undead_attack_mult", 1.3))  # 밤의 망자는 더 세게 친다
 		speed = float(_data.get("speed_night_mps", 2.6)) * NoiseBus.METER
-		sight_px = float(rules.get("sight_night_m", 4)) * NoiseBus.METER
+		sight_px = _vision_m("night", float(rules.get("sight_night_m", 4))) * NoiseBus.METER
 	else:
 		damage *= float(_data.get("day_weakness", 1.0))
 		speed = float(_data.get("speed_day_mps", 1.0)) * NoiseBus.METER
-		sight_px = float(rules.get("sight_day_m", 6)) * NoiseBus.METER
+		sight_px = _vision_m("day", float(rules.get("sight_day_m", 6))) * NoiseBus.METER
+
+
+## 보는 거리 (미터): player.json hiding.detection.vision_m (낮 6·밤 4), 없으면 undead.json perception
+func _vision_m(time_key: String, fallback: float) -> float:
+	return float(GameData.player.get("hiding", {}).get("detection", {}).get("vision_m", {}).get(time_key, fallback))
 
 
 ## 클릭 상자 = 몸 네모보다 사방 4px 넉넉하게 (머리 위 HP 막대까지는 아님)
@@ -302,16 +307,31 @@ func _can_see_player() -> bool:
 		return false
 	if _player is Player and (_player as Player).health and (_player as Player).health.is_down():
 		return false  # 쓰러진 테오는 더 쫓지 않는다
-	# 숨을 곳 뒤에 숨은 테오는 보이지 않는다. 단 빛을 켜고 숨으면 빛 때문에 들킨다 (hiding.torch_lit_reveals)
-	if _player is Player and (_player as Player).is_hidden():
-		var lit := (_player as Player).light != null and (_player as Player).light.is_lit()
-		if not (lit and GameData.player.get("hiding", {}).get("torch_lit_reveals", true)):
-			return false
-	var from := _center()
-	var to := _player_hurtbox.get_center()
-	if from.distance_to(to) > sight_px:
+	# 실제 시야 (player.json hiding.detection): ① 앞쪽 부채꼴 120° ② 거리(낮 6m·밤 4m) ③ 눈→테오 선이 막히지 않음
+	var p := _player as Player
+	if p and p.hiding and p.hiding.is_inside():
+		return false  # 속에 숨었다: 어느 쪽에서도 안 보인다
+	var det: Dictionary = GameData.player.get("hiding", {}).get("detection", {})
+	# 선은 발밑끼리 잇는다 (탑다운이라 물건의 바닥 띠가 가린다)
+	var from := global_position + Vector2(0, -4)
+	var to := _player.global_position + Vector2(0, -4)
+	var dist := from.distance_to(to)
+	if dist > sight_px:
 		return false
-	var query := PhysicsRayQueryParameters2D.create(from, to, 1)  # 1 = 월드 층(벽·나무·집)
+	# 쫓는 중이고 아주 가까우면(1.5m) 돌아서 본다. 아니면 앞쪽 부채꼴 밖(뒤쪽)은 가까워도 안 보인다
+	var chasing := ai in [AI.CHASE, AI.WINDUP, AI.SWING, AI.RECOVER]
+	if not (chasing and dist <= 1.5 * NoiseBus.METER) and dist > 1.0:
+		var half := deg_to_rad(float(det.get("vision_cone_deg", 120))) / 2.0
+		if absf(_facing.angle_to(to - from)) > half:
+			return false
+	# 서 있으면 큰 물건(1번 층 world)만, 앉아 있으면 낮은 물건(6번 층 props)도 가린다.
+	# 빛을 켜고 앉아 있으면 빛 때문에 낮은 물건 너머로도 보인다 (hiding.torch_lit_reveals)
+	var mask := 1
+	if p and p.hiding and p.hiding.is_crouching():
+		var lit: bool = p.light != null and p.light.is_lit() and bool(GameData.player.get("hiding", {}).get("torch_lit_reveals", true))
+		if not lit:
+			mask |= 32
+	var query := PhysicsRayQueryParameters2D.create(from, to, mask)
 	query.exclude = [get_rid()]
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 

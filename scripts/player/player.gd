@@ -216,6 +216,8 @@ func _draw() -> void:
 		draw_rect(Rect2(-h * 0.5, -w * 0.6, h, w * 0.6), body_color.darkened(0.5))
 		draw_circle(Vector2(h * 0.5 + w * 0.2, -w * 0.3), w * 0.35, Color(0.6, 0.5, 0.42))
 		return
+	if not Engine.is_editor_hint() and hiding and hiding.is_inside():
+		return  # 속에 숨었다: 몸이 보이지 않는다
 	if not Engine.is_editor_hint() and is_hidden():
 		h *= hiding.crouch_height  # 숨기 (임시 그림): 웅크려 키가 반쯤
 	if not Engine.is_editor_hint() and dodge and dodge.is_rolling():

@@ -177,26 +177,34 @@ func _make_map(ts: TileSet) -> Node2D:
 	field_fire.position = v(40, 32) * 32.0
 	world.add_child(field_fire)
 	field_fire.owner = root
-	# 숨을 곳 (1-12-1): 시작 자리 옆 수풀 하나, 묘지 둘레에 수풀·건초더미·통
-	var hide_spots := [[v(27, 22), HidingSpot.Look.BUSH], [v(38, 29), HidingSpot.Look.HAYSTACK],
-		[v(46.5, 35), HidingSpot.Look.BUSH], [v(53, 34), HidingSpot.Look.BARREL], [v(42, 28), HidingSpot.Look.BUSH]]
+	# 숨을 곳 (1-12-1): [자리, 모양, 숨는 방식, 몸 크기, 바닥 띠]
+	#   낮은 가림(앉으면 가려짐): 수풀·통·상자 더미·낮은 담 / 속에 숨기: 건초더미
+	#   큰 가림(서 있어도 가려짐): 돌기둥 (1번 층 world 소품)
+	var hide_spots := [
+		[v(27, 22), HidingSpot.Look.BUSH, "behind", Vector2(56, 36), Vector2(48, 16)],
+		[v(38, 29), HidingSpot.Look.HAYSTACK, "inside", Vector2(60, 40), Vector2(56, 18)],
+		# 숨기 연습 마당 (시작 자리 오른쪽 아래, 연습 망자 하나가 돈다)
+		[v(32, 25), HidingSpot.Look.CRATE, "behind", Vector2(52, 34), Vector2(48, 16)],
+		[v(35.5, 27), HidingSpot.Look.LOW_WALL, "behind", Vector2(96, 22), Vector2(96, 12)],
+		[v(39, 25), HidingSpot.Look.BARREL, "behind", Vector2(32, 40), Vector2(28, 14)],
+	]
 	for i in hide_spots.size():
 		var hs := HidingSpot.new()
 		hs.name = "HidingSpot%d" % (i + 1)
 		hs.look = hide_spots[i][1]
-		if hs.look == HidingSpot.Look.BARREL:
-			hs.body_size = Vector2(32, 40)
-		elif hs.look == HidingSpot.Look.HAYSTACK:
-			hs.body_size = Vector2(60, 40)
+		hs.hide_kind = hide_spots[i][2]
+		hs.body_size = hide_spots[i][3]
+		hs.foot_size = hide_spots[i][4]
 		hs.position = hide_spots[i][0] * 32.0
 		world.add_child(hs)
 		hs.owner = root
+	_prop(world, root, "StonePillar", ColorProp.Shape.PILLAR, v(35.5, 23.5), Vector2(34, 84), Color(0.5, 0.5, 0.52), Color(0.62, 0.62, 0.64), Vector2(30, 16), "돌기둥 (큰 가림)")
 	for i in 5:
 		var gy := 30.0 if i % 2 == 0 else 33.0
 		_prop(world, root, "Grave%d" % (i + 1), ColorProp.Shape.GRAVE, v(43.5 + i * 2.2, gy), Vector2(36, 36), Color(0.35, 0.28, 0.22), Color(0.6, 0.6, 0.62), Vector2(36, 12), "무덤 %d" % (i + 1))
 	# 나무: 마을 안 10그루 + 들판에 흩어진 나무
 	var tree_spots: Array[Vector2] = []
-	for p in [Vector2(5, 6), Vector2(16, 7), Vector2(35, 6), Vector2(50, 6), Vector2(56, 14), Vector2(4, 24), Vector2(22, 26), Vector2(26, 36), Vector2(36, 28), Vector2(57, 31)]:
+	for p in [Vector2(5, 6), Vector2(16, 7), Vector2(35, 6), Vector2(50, 6), Vector2(56, 14), Vector2(4, 24), Vector2(22, 26), Vector2(26, 36), Vector2(33, 31), Vector2(57, 31)]:
 		tree_spots.append(v(p.x, p.y))
 	var tries := 0
 	while tree_spots.size() < 40 and tries < 500:
@@ -245,7 +253,7 @@ func _make_map(ts: TileSet) -> Node2D:
 
 	# 농부 망자 셋 (1-5): 묘지 땅(41~54, 27~36칸) 안
 	var undead_scene := load("res://scenes/undead/undead.tscn") as PackedScene
-	var undead_spots := [v(44, 30), v(49, 34), v(52, 29)]
+	var undead_spots := [v(44, 30), v(49, 34), v(52, 29), v(35.5, 25)]  # 넷째 = 숨기 연습 마당
 	for i in undead_spots.size():
 		var u: Node2D = undead_scene.instantiate()
 		u.name = "Undead%d" % (i + 1)

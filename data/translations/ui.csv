@@ -18,6 +18,7 @@ TEST_JOSA_CALL,"{name:아/야}, 해가 진다!","{name}, the sun is setting!"
 PROMPT_PRAY,기도,Pray
 PROMPT_CAMPFIRE,모닥불,Campfire
 PROMPT_HIDE,숨기,Hide
+PROMPT_HIDE_IN,속에 숨기,Hide inside
 PROMPT_STAND_UP,일어서기,Stand up
 CAMP_TITLE,모닥불,Campfire
 CAMP_TALK,이야기 나누기,Talk

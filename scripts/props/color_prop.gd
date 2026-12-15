@@ -6,7 +6,7 @@ extends StaticBody2D
 ## 그림은 원점에서 위로 그린다. 부딪히는 곳(CollisionShape2D)은 발밑 띠만 — 테오가 집 뒤로 걸어갈 수 있게.
 ## @tool이라 에디터에서도 색 네모가 보이고, 값을 바꾸면 바로 다시 그려진다.
 
-enum Shape { BOX, TREE, CROSS, GRAVE }
+enum Shape { BOX, TREE, CROSS, GRAVE, PILLAR }
 
 @export var shape: Shape = Shape.BOX:
 	set(v): shape = v; queue_redraw()
@@ -46,6 +46,9 @@ func _draw() -> void:
 		Shape.GRAVE:  # 무덤: 흙 둔덕 + 비석
 			_rect(Rect2(-w / 2, -12, w, 12), body_color)
 			_rect(Rect2(-8, -h, 16, h - 6), top_color)
+		Shape.PILLAR:  # 돌기둥 (서 있어도 가려지는 큰 물건): 기둥 + 머리돌
+			_rect(Rect2(-w / 2 + 3, -h + 10, w - 6, h - 10), body_color)
+			_rect(Rect2(-w / 2, -h, w, 12), top_color)
 	if label != "" and Engine.is_editor_hint():
 		draw_string(ThemeDB.fallback_font, Vector2(-w / 2, 14), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
 
