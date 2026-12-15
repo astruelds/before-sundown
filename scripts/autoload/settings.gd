@@ -18,6 +18,8 @@ var screen_shake: float = 1.0
 var parry_slow: bool = true
 ## 시험용: 패링 타이밍 표시 ("패링 성공 (0.12초 전) / 너무 늦음 / 너무 이름"). 시제품 점검 동안 켬
 var parry_timing_hint: bool = true
+## 숨어 있을 때 가까운 망자의 시야 부채꼴을 바닥에 보여 주기 (docs/settings.md "망자 시야 표시", hiding.detection.show_cone_ko)
+var show_vision_cone: bool = true
 
 
 func _ready() -> void:
@@ -45,6 +47,7 @@ func save_settings() -> void:
 	cfg.set_value("video", "screen_shake", screen_shake)
 	cfg.set_value("video", "parry_slow", parry_slow)
 	cfg.set_value("game", "parry_timing_hint", parry_timing_hint)
+	cfg.set_value("game", "show_vision_cone", show_vision_cone)
 	var err := cfg.save(FILE_PATH)
 	if err != OK:
 		push_error("Settings: 저장 실패 (%d)" % err)
@@ -65,3 +68,4 @@ func load_settings() -> void:
 	screen_shake = cfg.get_value("video", "screen_shake", screen_shake)
 	parry_slow = cfg.get_value("video", "parry_slow", parry_slow)
 	parry_timing_hint = cfg.get_value("game", "parry_timing_hint", parry_timing_hint)
+	show_vision_cone = cfg.get_value("game", "show_vision_cone", show_vision_cone)

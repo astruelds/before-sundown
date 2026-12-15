@@ -41,7 +41,18 @@ func _ready() -> void:
 	top_level = true  # 일어서기 안내를 세상 좌표로 그린다
 	z_index = 50
 	breath_left = breath_max()
+	_add_vision_cones.call_deferred()
 
+
+## 망자 시야 부채꼴(숨어 있을 때만 그림)을 맵에 붙인다 (화면 층 6)
+func _add_vision_cones() -> void:
+	var root := get_tree().current_scene
+	if root == null:
+		return
+	var cones := VisionCones.new()
+	cones.name = "VisionCones"
+	cones.player = _player
+	root.add_child(cones)
 
 func _rules() -> Dictionary:
 	return GameData.player.get("breath", {})
