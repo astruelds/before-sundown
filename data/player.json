@@ -837,7 +837,7 @@
     "key": "C",
     "toggle": true,
     "held_in_hand": false,
-    "worn_at": "belt",
+    "worn_at": null,
     "auto_refill_from_bag": true,
     "lit_reveals_when_hiding": true,
     "items": {
@@ -846,23 +846,32 @@
         "color": true,
         "attracts_undead_m": 10,
         "burn_minutes": 8,
-        "fuel": null
+        "fuel": null,
+        "light_color": "#ffa040",
+        "flicker": 0.12
       },
       "miner_lamp": {
         "radius_m": 6.0,
         "color": true,
         "attracts_undead_m": 8,
         "burn_minutes": 15,
-        "fuel": "lamp_oil"
+        "fuel": "lamp_oil",
+        "light_color": "#ffd870",
+        "flicker": 0.04
       },
       "lantern": {
         "radius_m": 7.0,
         "color": true,
         "attracts_undead_m": 9,
         "burn_minutes": 15,
-        "fuel": "lamp_oil"
+        "fuel": "lamp_oil",
+        "light_color": "#fff4dc",
+        "flicker": 0.02
       }
-    }
+    },
+    "visual": "light_only",
+    "visual_note_ko": "2026-12-15 결정: 테오 그림에 횃불·등잔을 그리지 않는다 (디아블로식 — 둘레에 빛만). 손에 들거나 허리에 다는 그림 없음. 빛 종류는 빛 모양으로 구별",
+    "light_look_ko": "횃불 = 주황빛, 눈에 띄게 일렁임 / 광부의 등잔 = 노란빛, 조금 일렁임 / 등불 = 하얀빛, 거의 안 일렁이고 넓게"
   },
   "item_bar": {
     "position": "bottom_center",
@@ -1966,7 +1975,8 @@
         "herb",
         "medicine",
         "holy_water",
-        "holy_oil"
+        "holy_oil",
+        "night_eye_potion"
       ],
       "place": "상태창 오른쪽 (x=상태창 끝+12, y=상태창 윗변 24)",
       "default_layout": {
