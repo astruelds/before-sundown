@@ -175,6 +175,10 @@ func _act(delta: float) -> void:
 				_go_search(lure.call("lure_point"), float(lure.call("lure_pace_m")))
 		elif lure and ai == AI.SEARCH:
 			_search_left = maxf(_search_left, 1.0)  # 불이 켜져 있는 동안은 떠나지 않는다
+			# 움직이는 불빛(테오의 횃불)이면 새 자리로 따라간다
+			var at: Vector2 = lure.call("lure_point")
+			if at.distance_to(_last_seen) > NoiseBus.METER:
+				_go_search(at, float(lure.call("lure_pace_m")))
 	match ai:
 		AI.WANDER:
 			if sees:

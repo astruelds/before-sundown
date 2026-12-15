@@ -64,6 +64,11 @@ func lure_radius_px() -> float:
 	return m * 32.0
 
 
+## 밤 시야에서 이 불 둘레가 컬러로 보이는 반경 (픽셀) = 빛 반경과 같게
+func vision_radius_px() -> float:
+	return lure_radius_px()
+
+
 ## 망자가 모여드는 곳 = 불 자리
 func lure_point() -> Vector2:
 	return global_position

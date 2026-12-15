@@ -37,6 +37,8 @@ var _pending_time: float = 0.0
 @onready var health: PlayerHealth = get_node_or_null("Health")
 @onready var stamina: PlayerStamina = get_node_or_null("Stamina")
 @onready var interact: PlayerInteract = get_node_or_null("Interact")
+## 빛 칸 (C로 켜고 끔, 1-12c). _ready에서 만든다
+var light: PlayerLight
 
 
 func _ready() -> void:
@@ -44,6 +46,9 @@ func _ready() -> void:
 		return
 	walk_speed = float(GameData.player.get("walk_speed_mps", 3.2)) * NoiseBus.METER
 	add_to_group("player")  # 망자가 테오를 찾을 때 쓰는 이름표
+	light = PlayerLight.new()
+	light.name = "Light"
+	add_child(light)
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)

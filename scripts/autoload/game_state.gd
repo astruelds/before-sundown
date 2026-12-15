@@ -26,6 +26,7 @@ var equipment: Dictionary = {
 	"shield": {},
 	"armor": {},
 	"accessory": {},
+	"light": {},       # 빛 칸 (허리): {"id": "torch", "burn_left_s": 남은 초}
 }
 var bag: Array = []                # 가방 칸 목록 (2-4 가방에서 채운다)
 
@@ -80,6 +81,8 @@ func new_game() -> void:
 	# 시제품 시작 장비: 브람이 쥐여 주는 각목 + 가죽옷 (CLAUDE.md 10절, armors.json armor_leather "프롤로그에서 브람이 준다")
 	equipment["hand_weapon"] = {"id": "club_wood", "quality": "normal", "appraised": true}
 	equipment["armor"] = {"id": "armor_leather", "quality": "normal", "appraised": true}
+	# 시험용 (1-12c): 빛 칸에 횃불 하나. 이야기에서 언제 얻는지는 1장을 만들 때 정한다
+	equipment["light"] = {"id": "torch"}
 
 	chapter = 1
 	day = 1
