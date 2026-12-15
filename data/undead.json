@@ -1702,8 +1702,8 @@
     "senses": "sound_and_light",
     "perception": {
       "sees": "moving_shapes_only",
-      "sight_day_m": 6,
-      "sight_night_m": 4,
+      "sight_day_m": 5,
+      "sight_night_m": 3.5,
       "hearing_mult": {
         "day": 0.5,
         "night": 1.0
@@ -1726,8 +1726,8 @@
       "part4": 1.9,
       "part5": 2.0
     },
-    "sight_day_m": 6,
-    "sight_night_m": 4,
+    "sight_day_m": 5,
+    "sight_night_m": 3.5,
     "region_mult_note_ko": "2026-12-06: 부 배율 대신 장 레벨 배율을 쓴다 (data/progression.json enemy_scaling). region_mult는 옛 값으로 남겨 둠",
     "scaling": "data/progression.json",
     "wild_animal": {
