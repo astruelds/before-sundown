@@ -609,11 +609,6 @@
         "label_ko": "줍기",
         "range_m": 1.2
       },
-      "grave": {
-        "key": "G",
-        "label_ko": "파기",
-        "range_m": 1.2
-      },
       "chest": {
         "key": "G",
         "label_ko": "열기",
@@ -639,6 +634,16 @@
         "key": "G",
         "label_ko": "모닥불",
         "range_m": 2.0
+      },
+      "cache": {
+        "key": "G",
+        "label_ko": "열기",
+        "range_m": 1.2
+      },
+      "buried_bundle": {
+        "key": "G",
+        "label_ko": "파내기",
+        "range_m": 1.2
       }
     },
     "look": "작은 키 모양 상자 [G] + 글자, 대상 머리 위에 살짝 위아래로 흔들림. 가장 가까운 하나만",
@@ -786,7 +791,9 @@
       },
       "dungeon": "dim_inside_stone_frame",
       "veil_stage2": "sun_tinted_purple",
-      "final_chapter_timer": true
+      "final_chapter_timer": true,
+      "moon_shape": "waning_crescent",
+      "moon_note_ko": "2026-12-15 사용자: 시간 표시의 달은 그믐달 모양 (밝은 쪽이 왼쪽, 알파벳 C처럼 휜 모양). 동그라미보다 한눈에 '달'로 보이고 으스스하다. 보라색, 64x28 도트 안에서 약 5x6 픽셀, 1픽셀 밝은 테두리로 하늘과 구별"
     },
     "dusk_warning_line_ko": "해가 진다. 쉼터로 가야 해.",
     "shelter_rest_options": [
@@ -830,7 +837,8 @@
       ],
       "dark_dungeon_outside": "black",
       "undead_in_dark_ko": "시야 밖 망자는 검은 그림자로만 보이고, 눈만 희미한 보라색 점 (2m 깜빡임 없음)",
-      "note_ko": "2026-12-15 사용자: 밤 바깥이 완전히 검으면 답답하다. 보라 달이 떠 있으니 시야 밖도 흐릿하게 보인다 — 밝기 18%, 흑백 + 보라빛. 길·나무·건물 윤곽은 보이고 자세한 것(아이템, 망자 얼굴)은 안 보인다. 달이 없는 어두운 던전·동굴 안은 지금처럼 완전 검정. 설정 '밝기'가 이 값에도 곱해진다"
+      "note_ko": "2026-12-15 사용자: 밤 바깥이 완전히 검으면 답답하다. 보라 달이 떠 있으니 시야 밖도 흐릿하게 보인다 — 밝기 18%, 흑백 + 보라빛. 길·나무·건물 윤곽은 보이고 자세한 것(아이템, 망자 얼굴)은 안 보인다. 달이 없는 어두운 던전·동굴 안은 지금처럼 완전 검정. 설정 '밝기'가 이 값에도 곱해진다",
+      "brightness_by_phase": "moon_cycle.phases[].moonlight (기본 18%는 반달 기준)"
     }
   },
   "light_slot": {
@@ -1686,7 +1694,7 @@
     "dig": {
       "day": 4.0,
       "night": 8.0,
-      "note_ko": "2026-12-14 사용자: 무덤·땅 파기 소리. 1-13에서 무덤을 만들 때 삽질마다 낸다"
+      "note_ko": "2026-12-15: 무덤 파기는 없앴다. 버려진 짐 열기(2초)와 묻힌 보따리 파내기(2초) 소리"
     },
     "armor_mult": {
       "armor_cloth": 1.0,
@@ -2483,5 +2491,64 @@
     "note_ko": "2026-12-15 사용자: 테오는 물려도 망자가 되지 않을 뿐, 독에는 내성이 없다. 중독 = 12초 동안 매초 최대 HP 1.5% (모두 18%). 다시 맞으면 시간이 처음부터(겹치지 않음). 중독만으로는 HP 1에서 멈춘다(죽지 않음). 망자에게 물리는 것은 중독이 아니다 (테오는 피해만, 사람 동료는 보라 상처). 동료도 같은 독에 걸린다",
     "color": "#9a5cc8",
     "auto_drain_ko": "걸리면 아무것도 안 해도 HP가 저절로 깎인다: 12초 동안 매초 최대 HP 1.5%"
+  },
+  "moon_cycle": {
+    "note_ko": "2026-12-15 사용자: 보라 달은 실제 달처럼 차고 기운다. 11일 주기. 달의 힘이 셀수록 망자가 강하고 밝다. 삭(달이 숨는 밤)은 완전히 어둡지만 망자의 힘이 가장 약하다",
+    "days": 11,
+    "start_day": 1,
+    "phases": [
+      {
+        "id": "crescent",
+        "ko": "초승달",
+        "days": 2,
+        "moonlight": 0.12,
+        "undead_attack_mult": 1.2,
+        "undead_defense_add": 0.1
+      },
+      {
+        "id": "first_quarter",
+        "ko": "반달 (상현)",
+        "days": 2,
+        "moonlight": 0.18,
+        "undead_attack_mult": 1.3,
+        "undead_defense_add": 0.15
+      },
+      {
+        "id": "full",
+        "ko": "보름달",
+        "days": 2,
+        "moonlight": 0.25,
+        "undead_attack_mult": 1.4,
+        "undead_defense_add": 0.2
+      },
+      {
+        "id": "last_quarter",
+        "ko": "반달 (하현)",
+        "days": 2,
+        "moonlight": 0.18,
+        "undead_attack_mult": 1.3,
+        "undead_defense_add": 0.15
+      },
+      {
+        "id": "waning_crescent",
+        "ko": "그믐달",
+        "days": 2,
+        "moonlight": 0.12,
+        "undead_attack_mult": 1.2,
+        "undead_defense_add": 0.1
+      },
+      {
+        "id": "new",
+        "ko": "삭 (달이 숨는 밤)",
+        "days": 1,
+        "moonlight": 0.0,
+        "undead_attack_mult": 1.0,
+        "undead_defense_add": 0.0,
+        "undead_speed": "day",
+        "note_ko": "시야 밖 달빛 0% — 빛이 없으면 둘레 3m 흑백 말고는 완전 검정. 대신 망자가 낮처럼 느리고 밤 강화가 없다 (공격 ×1.0, 방어 +0). 보통 무기로 쓰러뜨리면 다시 일어나는 것은 그대로 (장막은 남아 있음). 빛을 켜기 좋은 밤"
+      }
+    ],
+    "hud_ko": "시간 표시의 달이 모양대로 바뀐다 (5x6 픽셀, 보라). 삭에는 어두운 원에 아주 옅은 보라 테두리만",
+    "night_eye_on_new_moon_ko": "밤눈 포션은 삭에도 시야 6m는 그대로, 달빛 올리기(30%)는 달이 없어 효과 없음"
   }
 }

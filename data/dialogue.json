@@ -98,5 +98,39 @@
         }
       ]
     }
+  },
+  "moon_rumor": {
+    "note_ko": "2026-12-15: 삭의 비밀을 전해 듣는다. 처음 삭 전날 저녁 브람 이야기(소문 한 줄)로, 그 뒤로는 삭 전날마다 짧게",
+    "first": {
+      "who": "bram",
+      "lines": [
+        {
+          "ko": "마을 늙은이들이 그러더구나. 달이 다 숨는 밤엔 놈들 힘도 빠진다고.",
+          "en": "The old folks say that on the night the moon hides, those things lose their strength."
+        },
+        {
+          "ko": "대신 눈앞도 안 보일 만큼 깜깜할 게다. 등불을 잘 챙겨라.",
+          "en": "But it'll be so dark you can't see your own hand. Keep your lamp close."
+        }
+      ]
+    },
+    "again": {
+      "who": "bram",
+      "lines": [
+        {
+          "ko": "내일은 달이 숨는구나. 등불 잘 챙겨라.",
+          "en": "The moon hides tomorrow. Keep your lamp close."
+        }
+      ]
+    },
+    "full_moon_eve": {
+      "who": "bram",
+      "lines": [
+        {
+          "ko": "달이 꽉 찼구나… 오늘 밤 놈들이 사나울 게다.",
+          "en": "The moon is full… they'll be fierce tonight."
+        }
+      ]
+    }
   }
 }
