@@ -49,7 +49,8 @@ enum AI { WANDER, CHASE, SEARCH, WINDUP, SWING, RECOVER }
 
 @export_group("알아채기")
 ## 이만큼(초) 넘게 테오를 보면 붉은 눈(추격). 그 전에는 노란 눈으로 그쪽으로 다가온다 (hiding.detection.suspicious_ko)
-@export var alert_after_s: float = 1.0
+## 0이면 데이터 값(player.json hiding.detection.alert_after_s, 1.5초)을 쓴다. 이 망자만 다르게 하려면 숫자를 넣는다
+@export var alert_after_s: float = 0.0
 ## 안 보이는 동안 본 시간이 줄어드는 빠르기 (초당). 잠깐씩 여러 번 보이면 쌓인다
 @export var see_decay_per_s: float = 0.5
 ## 속에 들어가는 걸 본 숨을 곳을 뒤지는 시간 (초)
@@ -157,11 +158,18 @@ func _on_noise(at: Vector2, radius_px: float) -> void:
 
 ## 테오가 보인다 (배회·수색 중): 1초 넘게 보면 추격(붉은 눈), 그 전에는 본 곳으로 다가가며 두리번(노란 눈)
 func _notice(delta: float) -> void:
-	if _see_time >= alert_after_s:
+	if _see_time >= _alert_after():
 		_set_ai(AI.CHASE)
 		return
 	_go_search(_last_seen, search_radius_m)
 	_walk_to(_last_seen, speed * wander_speed_mult, delta)
+
+
+## 붉은 눈까지 걸리는 시간 (초)
+func _alert_after() -> float:
+	if alert_after_s > 0.0:
+		return alert_after_s
+	return float(GameData.player.get("hiding", {}).get("detection", {}).get("alert_after_s", 1.5))
 
 
 ## 속에 들어가는 걸 봤다: 그 숨을 곳으로 가서 둘레를 오래 뒤진다 (hiding.detection.inside_ko)
