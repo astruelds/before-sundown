@@ -6,7 +6,7 @@ extends StaticBody2D
 ## 그림은 원점에서 위로 그린다. 부딪히는 곳(CollisionShape2D)은 발밑 띠만 — 테오가 집 뒤로 걸어갈 수 있게.
 ## @tool이라 에디터에서도 색 네모가 보이고, 값을 바꾸면 바로 다시 그려진다.
 
-enum Shape { BOX, TREE, CROSS, GRAVE, PILLAR }
+enum Shape { BOX, TREE, CROSS, GRAVE, PILLAR, BUCKET, POT }
 
 @export var shape: Shape = Shape.BOX:
 	set(v): shape = v; queue_redraw()
@@ -21,6 +21,8 @@ enum Shape { BOX, TREE, CROSS, GRAVE, PILLAR }
 ## 이름표 (에디터·시험용, 그림이 생기면 지운다)
 @export var label: String = "":
 	set(v): label = v; queue_redraw()
+## 재질 (부딪힘 소리, player.json noise_m.bump): "" 보통 '쿵' / metal·pottery·bucket·bottle은 1.5배 '쨍그랑'
+@export var material_kind: String = ""
 
 const OUTLINE := Color(0.16, 0.12, 0.09)
 
@@ -46,6 +48,15 @@ func _draw() -> void:
 		Shape.GRAVE:  # 무덤: 흙 둔덕 + 비석
 			_rect(Rect2(-w / 2, -12, w, 12), body_color)
 			_rect(Rect2(-8, -h, 16, h - 6), top_color)
+		Shape.BUCKET:  # 쇠 양동이: 아래가 좁은 통 + 테 + 손잡이
+			draw_colored_polygon(PackedVector2Array([Vector2(-w / 2, -h), Vector2(w / 2, -h), Vector2(w / 2 - 3, 0), Vector2(-w / 2 + 3, 0)]), body_color)
+			_rect(Rect2(-w / 2, -h, w, 3), top_color)
+			_rect(Rect2(-w / 2 + 2, -h * 0.45, w - 4, 2), top_color)
+			draw_arc(Vector2(0, -h), w * 0.4, PI, TAU, 10, top_color, 1.5)
+		Shape.POT:  # 항아리: 둥근 몸 + 좁은 목
+			draw_circle(Vector2(0, -h * 0.42), w / 2, body_color)
+			_rect(Rect2(-w * 0.22, -h, w * 0.44, h * 0.3), body_color)
+			_rect(Rect2(-w * 0.28, -h, w * 0.56, 3), top_color)
 		Shape.PILLAR:  # 돌기둥 (서 있어도 가려지는 큰 물건): 기둥 + 머리돌
 			_rect(Rect2(-w / 2 + 3, -h + 10, w - 6, h - 10), body_color)
 			_rect(Rect2(-w / 2, -h, w, 12), top_color)

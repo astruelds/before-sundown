@@ -320,6 +320,13 @@ func _make_sneak_yard(root: Node2D, world: Node2D, undead_scene: PackedScene) ->
 		hs.owner = root
 	_prop(world, root, "SneakPillar1", ColorProp.Shape.PILLAR, Vector2(106.5, 42.5), Vector2(34, 84), Color(0.5, 0.5, 0.52), Color(0.62, 0.62, 0.64), Vector2(30, 16), "돌기둥 (큰 가림)")
 	_prop(world, root, "SneakPillar2", ColorProp.Shape.PILLAR, Vector2(106.5, 53), Vector2(34, 84), Color(0.5, 0.5, 0.52), Color(0.62, 0.62, 0.64), Vector2(30, 16), "돌기둥 (큰 가림)")
+	# 부딪히면 '쨍그랑'(1.5배) 하는 쇠 양동이·항아리 (noise_m.bump): 낮은 물건(6번 층), 앉으면 뒤에 가려짐
+	var bucket := _prop(world, root, "SneakBucket", ColorProp.Shape.BUCKET, Vector2(99.5, 50.5), Vector2(22, 22), Color(0.55, 0.58, 0.62), Color(0.78, 0.8, 0.84), Vector2(20, 10), "쇠 양동이")
+	bucket.material_kind = "bucket"
+	bucket.collision_layer = 32
+	var pot := _prop(world, root, "SneakPot", ColorProp.Shape.POT, Vector2(112.5, 44), Vector2(24, 28), Color(0.66, 0.4, 0.26), Color(0.5, 0.3, 0.2), Vector2(20, 10), "항아리")
+	pot.material_kind = "pottery"
+	pot.collision_layer = 32
 	# 순찰하는 망자 셋: 왼쪽 세로 길, 가운데 네모 길, 오른쪽 세로 길 (서로 엇갈리게)
 	var patrols := [
 		[Vector2(101.5, 41), Vector2(101.5, 53.5)],

@@ -8,6 +8,9 @@ extends Node
 ##   - Shift(sprint)를 누르고 있으면 걷기 × 1.6. 빵 기운을 초당 8 쓴다 (CLAUDE.md "Shift 달리기, 빵 기운을 씀")
 ##     기운이 바닥나면 걷기로 돌아오며 헉헉(gasp: 낮 2m · 밤 4m)
 ##   - 공격·막기·패링·구르기 중에는 달리지 않는다 (sprint.no_attack_block_hide)
+##   - 부딪힘 (2026-12-16, noise_m.bump): 걷거나 달리다 벽·물건에 정면(45° 안쪽)으로 부딪히면 '쿵'
+##     걷기 낮 2.5m·밤 7m, 달리기 낮 5m·밤 12m. 쇠·항아리·병은 1.5배('쨍그랑'). 벽을 따라 미끄러지면 안 남,
+##     같은 물건은 1초에 한 번, 숨을 곳(HidingSpot)은 붙어도 소리 안 남. Player가 움직인 뒤 check_bump()를 부른다
 ## 소리는 Player.make_noise(kind)로 낸다 → NoiseBus → 반경 안 망자가 그 자리로 와서 수색.
 
 ## 걸을 때 발소리 간격 (초)
@@ -21,6 +24,7 @@ var _sprint: Dictionary = {}
 var _step_left: float = 0.0
 var _breath_left: float = 0.0
 var _was_rolling: bool = false
+var _bumped: Dictionary = {}   # 부딪힌 물건 id → 남은 시간 (같은 물건 1초에 한 번)
 
 
 func _ready() -> void:
@@ -46,6 +50,50 @@ func _want_sprint(moving: bool) -> bool:
 			or (p.block and p.block.is_blocking()) or (p.parry and p.parry.is_parrying()):
 		return false
 	return p.stamina == null or p.stamina.can_act()
+
+
+## 부딪힘 소리: 움직이려던 방향(want)과 부딪힌 면이 정면으로 마주 보면 소리를 낸다 (move_and_slide 뒤에 부른다)
+func check_bump(want: Vector2, delta: float) -> void:
+	for id in _bumped.keys():
+		_bumped[id] -= delta
+		if _bumped[id] <= 0.0:
+			_bumped.erase(id)
+	if want.length() < 1.0 or (_player.dodge and _player.dodge.is_rolling()):
+		return
+	var rule: Dictionary = GameData.player.get("noise_m", {}).get("bump", {})
+	var dir := want.normalized()
+	for i in _player.get_slide_collision_count():
+		var hit := _player.get_slide_collision(i)
+		var body := hit.get_collider() as Node
+		if body == null:
+			continue
+		# 정면: 이동 방향과 면의 바깥쪽(법선)이 45° 안쪽으로 마주 봄. 비스듬히 미끄러지면 안 남
+		if dir.dot(-hit.get_normal()) < cos(deg_to_rad(45.0)):
+			continue
+		var owner_node: Node = body if body.get_parent() == null else body.get_parent()
+		if bool(rule.get("hide_spot_exempt", true)) and (body is HidingSpot or owner_node is HidingSpot):
+			continue  # 숨을 곳: 몸을 낮추고 조심히 붙는 것으로 친다
+		var id := body.get_instance_id()
+		if _bumped.has(id):
+			continue
+		_bumped[id] = 1.0
+		var entry: Dictionary = rule.get("sprint" if is_sprinting else "walk", {})
+		var meters := float(entry.get("night" if GameState.is_night else "day", 0.0))
+		var mat := _material_of(body)
+		var loud: bool = mat in rule.get("loud_materials", [])
+		if loud:
+			meters *= float(rule.get("loud_material_mult", 1.5))
+		print("부딪힘: %s (%s) — %.1fm%s" % [body.name if body.get_parent() == null else owner_node.name + "/" + body.name, mat if mat != "" else "보통", meters, " 쨍그랑" if loud else " 쿵"])
+		if meters > 0.0:
+			NoiseBus.make_noise(hit.get_position(), meters)
+
+
+## 부딪힌 물건의 재질: 몸이나 그 부모의 material_kind (ColorProp 등). 없으면 ""
+func _material_of(body: Node) -> String:
+	for n in [body, body.get_parent()]:
+		if n != null and "material_kind" in n:
+			return str(n.get("material_kind"))
+	return ""
 
 
 func _physics_process(delta: float) -> void:
