@@ -327,6 +327,13 @@ func _make_sneak_yard(root: Node2D, world: Node2D, undead_scene: PackedScene) ->
 	var pot := _prop(world, root, "SneakPot", ColorProp.Shape.POT, Vector2(112.5, 44), Vector2(24, 28), Color(0.66, 0.4, 0.26), Color(0.5, 0.3, 0.2), Vector2(20, 10), "항아리")
 	pot.material_kind = "pottery"
 	pot.collision_layer = 32
+	# 던질 돌 (G로 줍기 → 퀵슬롯 5번, T로 던져 망자를 꾀어냄): 출발 자리 근처
+	for i in 3:
+		var stone := StonePickup.new()
+		stone.name = "SneakStone%d" % (i + 1)
+		stone.position = Vector2(96.0 + i * 0.8, 52.5 + (i % 2) * 0.6) * T
+		world.add_child(stone)
+		stone.owner = root
 	# 순찰하는 망자 셋: 왼쪽 세로 길, 가운데 네모 길, 오른쪽 세로 길 (서로 엇갈리게)
 	var patrols := [
 		[Vector2(101.5, 41), Vector2(101.5, 53.5)],

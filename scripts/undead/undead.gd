@@ -163,7 +163,7 @@ func _on_noise(at: Vector2, radius_px: float) -> void:
 	var mult := float(walls.get("mult", 0.7)) if bool(walls.get("pass", true)) else 0.0
 	if d > radius_px * mult and _blocked(at):
 		return  # 벽 너머라 덜 들린다 (70% 거리 밖)
-	hear(at, heard_look_s)
+	hear(at, NoiseBus.lure_look_s if NoiseBus.lure_look_s > 0.0 else heard_look_s)  # 던진 돌은 5초
 
 
 ## 소리를 들었다: 테오가 아니라 소리 난 자리로 걸어가서, 닿으면 look_s초 두리번 (노란 귀). 돌 꾀어내기도 이것을 쓴다
@@ -176,6 +176,30 @@ func hear(at: Vector2, look_s: float) -> void:
 	_search_left = look_s
 	_heard_only = true
 	_go_first = true
+
+
+## 지금 테오가 보이는가 (돌 던지는 걸 봤나 같은 바깥 물음용)
+func sees_player_now() -> bool:
+	return state == State.STAND and _can_see_player()
+
+
+## 그쪽으로 고개를 돌린다 (던지는 걸 봤을 때). 쫓는 중이면 그대로
+func look_toward(at: Vector2) -> void:
+	if state != State.STAND or ai not in [AI.WANDER, AI.SEARCH]:
+		return
+	var d := at - global_position
+	if d.length() > 1.0:
+		_facing = d.normalized()
+
+
+## 던진 돌에 맞았다 (throw_stone.damage): 작은 피해와 잠깐 비틀거림. 돌로는 쓰러뜨리지 않는다(HP 1 남김).
+## 테오를 쫓지 않고 돌이 떨어진 자리를 찾는다 (소리는 ThrownStone이 따로 낸다)
+func take_stone_hit(dmg: float, at: Vector2) -> void:
+	if state != State.STAND:
+		return
+	hp = maxf(1.0, hp - dmg)
+	HitFeel.spawn_impact(get_parent(), at + Vector2(0, -20), "normal", 0)
+	stagger(0.4)
 
 
 ## at까지 선이 벽·큰 물건(1번 층)에 막혀 있나

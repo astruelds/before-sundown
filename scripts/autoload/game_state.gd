@@ -85,7 +85,8 @@ func new_game() -> void:
 	# 시험용 (1-12c): 빛 칸에 횃불 하나. 이야기에서 언제 얻는지는 1장을 만들 때 정한다
 	equipment["light"] = {"id": "torch"}
 	# 시험용 (1-12c): 퀵슬롯 4번에 밤눈 포션 2병. 4 키로 켜고 끔
-	quick_items = {"4": {"id": "night_eye_potion", "count": 2, "left_s": 0.0, "on": false}}
+	quick_items = {"4": {"id": "night_eye_potion", "count": 2, "left_s": 0.0, "on": false},
+		"5": {"id": "throw_stone", "count": 3}}  # 5번 = 던질 것 (시험용 돌 3개)
 
 	chapter = 1
 	day = 1

@@ -45,6 +45,7 @@ var night_eye: PlayerNightEye
 var steps: PlayerSteps
 ## 숨기 (1-12-1, 숨을 곳 옆에서 Ctrl). _ready에서 만든다
 var hiding: PlayerHide
+var throwing: PlayerThrow  # T 던지기 (돌 꾀어내기)
 
 
 func _ready() -> void:
@@ -64,6 +65,9 @@ func _ready() -> void:
 	hiding = PlayerHide.new()
 	hiding.name = "Hide"
 	add_child(hiding)
+	throwing = PlayerThrow.new()
+	throwing.name = "Throw"
+	add_child(throwing)
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)
