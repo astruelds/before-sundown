@@ -71,7 +71,7 @@
 | 밤 망자 세기 | `data/undead.json` rules.night (×1.3, +15%), `player.json` moon_cycle |
 | 밤 시야·달빛 | `data/player.json` night_vision |
 | 소리 거리 | `data/player.json` noise_m |
-| 숨기·시야 | `data/player.json` hiding (90°, 낮 5m·밤 3.5m, 1.5초), 망자 인스펙터 `alert_after_s` |
+| 숨기·시야 | `data/player.json` hiding (90°, 낮·밤 5m, 1.5초), 망자 인스펙터 `alert_after_s` |
 | 숨 | `data/player.json` breath |
 | 짐 열기 시간 | 짐 인스펙터 `open_s` (2초) |
 | 그 밖의 목록 | `docs/settings.md` "시제품 점검 때 다시 볼 숫자" |

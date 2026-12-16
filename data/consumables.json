@@ -39,9 +39,10 @@
         "color": false,
         "attracts_undead": false,
         "moonlight_brightness": 0.3,
-        "stacks_with_ink": true
+        "stacks_with_ink": true,
+        "with_ink_radius_m": 8.0
       },
-      "effect_ko": "켜 있는 동안 빛 없는 시야 3m → 6m (흑백 그대로), 시야 밖 달빛 밝기 18% → 30%. 망자를 부르지 않는다 — 몰래 다니기용. 잉크와 함께면 ×1.5 (9m). 빛을 켜면 빛과 약 중 넓은 쪽 (빛이라 망자를 부름). 어두운 던전에서는 시야만 넓어지고 바깥은 검정 그대로",
+      "effect_ko": "켜 있는 동안 빛 없는 시야 3m → 6m (흑백 그대로), 시야 밖 달빛 밝기 18% → 30%. 망자를 부르지 않는다 — 몰래 다니기용. 잉크와 함께면 8m. 빛을 켜면 빛과 약 중 넓은 쪽 (빛이라 망자를 부름). 어두운 던전에서는 시야만 넓어지고 바깥은 검정 그대로",
       "price": 10,
       "sources": [
         "shop_herbalist_from_ch3",

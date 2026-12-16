@@ -1703,7 +1703,7 @@
     "perception": {
       "sees": "moving_shapes_only",
       "sight_day_m": 5,
-      "sight_night_m": 3.5,
+      "sight_night_m": 5.0,
       "hearing_mult": {
         "day": 0.5,
         "night": 1.0
@@ -1727,7 +1727,7 @@
       "part5": 2.0
     },
     "sight_day_m": 5,
-    "sight_night_m": 3.5,
+    "sight_night_m": 5.0,
     "region_mult_note_ko": "2026-12-06: 부 배율 대신 장 레벨 배율을 쓴다 (data/progression.json enemy_scaling). region_mult는 옛 값으로 남겨 둠",
     "scaling": "data/progression.json",
     "wild_animal": {
@@ -1739,7 +1739,15 @@
         "return_calm",
         "flee"
       ],
-      "applies_to_mutated_false": true
+      "applies_to_mutated_false": true,
+      "fear_fire": {
+        "night": true,
+        "keep_out_m": 6,
+        "ko": "보통 짐승(늑대·독 두꺼비·곰 등)은 밤에 불빛(횃불·모닥불·등불)에 선뜻 다가오지 못한다 — 빛 반경 + 1m 밖에서 서성이다 물러난다. 불을 든 테오에게 덤비려면 HP가 많이 남은 무리일 때뿐"
+      }
+    },
+    "mutated_beast_fire": {
+      "ko": "변이 짐승(변이 늑대 등)은 장막에 미쳐 불을 무서워하지 않고 오히려 불빛에 달려든다 (기존 규칙)"
     }
   },
   "stat_system": {

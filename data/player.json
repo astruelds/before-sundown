@@ -821,11 +821,13 @@
       "dark_dungeon"
     ],
     "companion_ink": {
-      "multiplier": 1.5,
+      "multiplier": null,
       "applies_to_all_lights": true,
       "changes_color": false,
       "undead_call_radius_unchanged": true,
-      "note_ko": "잉크의 밤눈: 검은 고양이는 밤눈이 밝고 유대가 깊은 주인에게도 영향이 미친다. 잉크가 함께 있으면 시야 반경 1.5배, 흑백/컬러는 그대로"
+      "note_ko": "2026-12-16 사용자: 잉크의 밤눈 — 빛이 없을 때 시야 6m(흑백), 빛이 있으면 +2m. 확실한 차이를 둔다",
+      "no_light_radius_m": 6.0,
+      "light_add_m": 2.0
     },
     "moonlight": {
       "brightness": 0.18,
@@ -850,36 +852,114 @@
     "lit_reveals_when_hiding": true,
     "items": {
       "torch": {
-        "radius_m": 5.0,
+        "radius_m": 8.0,
         "color": true,
-        "attracts_undead_m": 10,
-        "burn_minutes": 8,
-        "fuel": null,
+        "attracts_undead_m": 16,
+        "fuel": "lamp_oil",
         "light_color": "#ffa040",
         "flicker": 0.12
       },
       "miner_lamp": {
-        "radius_m": 6.0,
+        "radius_m": 9.0,
         "color": true,
-        "attracts_undead_m": 8,
-        "burn_minutes": 15,
+        "attracts_undead_m": 7,
         "fuel": "lamp_oil",
         "light_color": "#ffd870",
         "flicker": 0.04
       },
       "lantern": {
-        "radius_m": 7.0,
+        "radius_m": 10.0,
         "color": true,
-        "attracts_undead_m": 9,
-        "burn_minutes": 15,
+        "attracts_undead_m": 10,
         "fuel": "lamp_oil",
         "light_color": "#fff4dc",
         "flicker": 0.02
+      },
+      "reflector_lamp": {
+        "shape": "cone",
+        "cone_deg": 60,
+        "radius_m": 12.0,
+        "around_m": 2.0,
+        "color": true,
+        "aim": "cursor",
+        "attracts_undead": "in_cone_only",
+        "attracts_undead_m": 12,
+        "attracts_around_m": 3,
+        "fuel": "lamp_oil",
+        "light_color": "#ffe6a8",
+        "flicker": 0.03,
+        "note_ko": "2026-12-16 사용자: 거울로 빛을 앞(커서 쪽)으로만 모으는 반사 등잔. 앞쪽 60° 부채꼴로 12m를 밝히고 둘레는 2m만 희미하게. 빛이 넓게 퍼지지 않아 부채꼴 안(그리고 둘레 3m)의 망자만 불빛을 본다 — 들킬 염려가 줄어든다. 대신 옆·뒤는 어둡다. 빛 줄기를 망자에게 비추면 그 망자가 알아챈다"
       }
     },
     "visual": "light_only",
     "visual_note_ko": "2026-12-15 결정: 테오 그림에 횃불·등잔을 그리지 않는다 (디아블로식 — 둘레에 빛만). 손에 들거나 허리에 다는 그림 없음. 빛 종류는 빛 모양으로 구별",
-    "light_look_ko": "횃불 = 주황빛, 눈에 띄게 일렁임 / 광부의 등잔 = 노란빛, 조금 일렁임 / 등불 = 하얀빛, 거의 안 일렁이고 넓게"
+    "light_look_ko": "횃불 = 주황빛, 눈에 띄게 일렁임 / 광부의 등잔 = 노란빛, 조금 일렁임 / 등불 = 하얀빛, 거의 안 일렁이고 넓게",
+    "radius_note_ko": "2026-12-16: 시야 — 빛 없는 테오 3m < 밤 망자 5m < 잉크 6m < 횃불 8m < 광부의 등잔 9m < 등불 10m, 반사 등잔 앞쪽 12m. 망자를 부르는 거리 — 횃불 16m(드러난 불꽃이 일렁여 가장 멀리 보임) > 등불 10m(유리로 감쌈) > 광부의 등잔 7m(덮개로 가림) > 반사 등잔(앞쪽 부채꼴 안만). 좋은 빛일수록 덜 부른다",
+    "fuel": {
+      "note_ko": "2026-12-16 사용자: 모든 빛(횃불·등잔·등불·반사 등잔)은 기름으로 탄다. 자동차 연료통처럼 빛 칸 옆에 기름 게이지가 있고, 켜 있는 동안 줄어든다. 게이지가 0이면 빛이 꺼지고 쓸 수 없다. 부싯돌은 늘 갖고 다녀 불붙이기는 공짜 / 2026-12-16 다시: 등잔류는 기름 효율이 좋다 (등불 50분, 반사 등잔 45분, 광부의 등잔 70분). 횃불은 나뭇가지+천+기름으로 바로 만들어 20분 쓰는 소모품 — 처음엔 횃불로 편하게, 그 뒤는 등잔을 사거나 파밍",
+      "oil_item": "lamp_oil",
+      "bottle_units": 100,
+      "bottle_returns": "empty_bottle",
+      "auto_pour": true,
+      "auto_pour_ko": "게이지가 0이 되면 가방의 등잔 기름을 저절로 부어 넣는다 (1초, 그동안 빛이 잠깐 꺼짐, 빈 병 1개가 남음). 가방에 기름이 없으면 꺼진 채로",
+      "manual_pour_ko": "가방 화면이나 빛 칸 우클릭으로 언제든 부어 채울 수 있다 (가득 넘치는 기름은 병에 남지 않고 버려진다 → 게이지가 반쯤일 때는 기다렸다가)",
+      "low_warn": 0.2,
+      "low_warn_ko": "20% 밑이면 게이지가 깜빡이고 빛이 조금씩 일렁이며 약해진다. 0이 되기 직전 테오: \"기름이 다 돼 간다.\"",
+      "empty_ko": "0이면 빛이 꺼지고 'C'를 눌러도 켜지지 않는다. 알림 '기름이 떨어졌다'",
+      "flint": {
+        "always": true,
+        "light_s": 1.0,
+        "noise_m": 1.0,
+        "ko": "부싯돌은 늘 갖고 다닌다 (아이템 칸 없음). 불붙이는 데 1초, 작은 소리"
+      },
+      "hud_ko": "빛 칸 옆 세로 게이지(기름방울 아이콘 + 막대). 가방 속 기름 병 수를 작게 표시",
+      "per_item": {
+        "torch": {
+          "consumable": true,
+          "burn_min": 20,
+          "ko": "횃불은 한 자루가 20분 타고 다 타면 없어진다 (기름을 먹인 천을 감아 만든 것). 게이지는 남은 시간. 다 타면 가방의 다음 횃불로 저절로 바꿈"
+        },
+        "lantern": {
+          "tank": 100,
+          "per_min": 2.0,
+          "ko": "기름 한 병 가득 50분"
+        },
+        "reflector_lamp": {
+          "tank": 100,
+          "per_min": 2.2,
+          "ko": "기름 한 병 약 45분"
+        },
+        "miner_lamp": {
+          "tank": 100,
+          "per_min": 1.4,
+          "ko": "기름 한 병 약 70분 (아껴 탄다)"
+        }
+      },
+      "night_need_ko": "밤 30분: 횃불 1.5자루, 등불·반사 등잔은 기름 한 병으로 충분, 광부의 등잔은 한 병으로 두 밤 (실제 시간)"
+    },
+    "light_seen_by_los": {
+      "note_ko": "2026-12-16 사용자: 빛은 벽에 막히지 않으면 멀리서도 보인다. 빛을 켜는 순간, 그 빛까지 선이 이어지는(벽에 안 막힌) 망자는 모두 그쪽으로 모인다. 집 안·지하실·동굴 안처럼 막힌 곳에서 켜면 밖의 망자는 못 본다 — 안전하게 빛을 쓰는 곳. 열린 문·창문으로는 새어 나간다",
+      "max_m": {
+        "torch": 40,
+        "lantern": 28,
+        "reflector_lamp": "cone_only_40",
+        "miner_lamp": 18,
+        "campfire": 40,
+        "thrown_torch": 40
+      },
+      "max_note_ko": "'맵 전체'에 가깝게 멀리 — 화면 밖까지. 숫자는 성능을 위한 한계일 뿐. 앞의 attracts_undead_m(횃불 16 등)은 벽이 없어도 '바로 알아채고 달려오는' 거리로 남기고, 그 밖(max_m까지)의 망자는 천천히 걸어 모인다",
+      "blocked_by": [
+        "wall",
+        "closed_door",
+        "rock",
+        "building"
+      ],
+      "leaks_through": [
+        "open_door",
+        "window"
+      ],
+      "check_ko": "빛 둘레(빛 반경)의 아무 점이나 망자 눈에서 선이 이어지면 본 것으로"
+    }
   },
   "item_bar": {
     "position": "bottom_center",
@@ -1727,10 +1807,81 @@
       "sound_ko": "나무 '쿵', 쇠·항아리·병 '쨍그랑'(1.5배)",
       "note_ko": "2026-12-16 사용자: 밤에는 보는 것보다 듣는 것. 걷다가 부딪히는 소리도 망자가 듣고 다가온다"
     },
-    "rule_2026_12_16_ko": "사용자: 보는 거리보다 듣는 거리가 훨씬 멀다. 소리는 공기를 타고 퍼지고, 밤에는 작은 소리도 잘 들린다. 망자 눈은 낮 5m·밤 3.5m뿐이지만, 밤 소리는 걷기 6m·달리기 14m·싸움 15m. 소리는 벽·물건에 가려도 넘어간다(벽 너머는 70%). 망자는 테오가 아니라 소리 난 자리로 온다",
+    "rule_2026_12_16_ko": "사용자: 보는 거리보다 듣는 거리가 훨씬 멀다. 소리는 공기를 타고 퍼지고, 밤에는 작은 소리도 잘 들린다. 망자 눈은 낮 5m·밤 5m뿐이지만, 밤 소리는 걷기 6m·달리기 14m·싸움 15m. 소리는 벽·물건에 가려도 넘어간다(벽 너머는 70%). 망자는 테오가 아니라 소리 난 자리로 온다",
     "through_walls": {
       "pass": true,
       "mult": 0.7
+    },
+    "floor": {
+      "note_ko": "2026-12-16 사용자: 밤이 이 게임의 가장 재미있는 부분. 바닥에 소리 나는 장애물을 많이 깐다. 밟으면 소리, 달리면 두 배. 눈에 보이니 빈 자리를 골라 밟으며 지나간다",
+      "types": {
+        "twigs": {
+          "ko": "마른 나뭇가지·낙엽",
+          "sound_ko": "바스락",
+          "day": 2.0,
+          "night": 6.0,
+          "where": [
+            "forest",
+            "field"
+          ]
+        },
+        "crockery": {
+          "ko": "깨진 그릇·질그릇",
+          "sound_ko": "와작",
+          "day": 3.0,
+          "night": 8.0,
+          "where": [
+            "abandoned_home",
+            "kitchen"
+          ]
+        },
+        "bottles": {
+          "ko": "빈 병 더미",
+          "sound_ko": "쨍그랑",
+          "day": 4.0,
+          "night": 10.0,
+          "where": [
+            "tavern_back",
+            "alley"
+          ]
+        },
+        "glass": {
+          "ko": "깨진 유리",
+          "sound_ko": "쨍",
+          "day": 4.0,
+          "night": 10.0,
+          "where": [
+            "monastery",
+            "church"
+          ]
+        },
+        "gravel": {
+          "ko": "자갈·광석 부스러기",
+          "sound_ko": "자글",
+          "day": 2.5,
+          "night": 7.0,
+          "where": [
+            "mine",
+            "mountain_path"
+          ]
+        },
+        "puddle": {
+          "ko": "물웅덩이",
+          "sound_ko": "철벅",
+          "day": 2.0,
+          "night": 5.0,
+          "where": [
+            "swamp",
+            "sewer",
+            "street_after_rain"
+          ]
+        }
+      },
+      "sprint_mult": 2.0,
+      "per_step": true,
+      "same_tile_cooldown_s": 0.5,
+      "map_rule_ko": "밤에 지나는 길·마을·던전에는 소리 나는 바닥을 많이 깐다 — 빈 자리(소리 안 나는 칸)를 남겨 골라 밟을 수 있게. 숨을 곳과 함께 놓아 '숨기 → 골라 걷기 → 숨기' 흐름을 만든다",
+      "show_ko": "그림으로 분명히 보이게 (밤 흑백 시야에서도 윤곽이 보이도록 밝은 점 몇 개). 밟으면 소리 고리"
     }
   },
   "breath": {
@@ -2061,9 +2212,9 @@
       "vision_cone_deg": 90,
       "vision_m": {
         "day": 5,
-        "night": 3.5
+        "night": 5.0
       },
-      "seen_if_ko": "① 테오가 망자의 앞쪽 부채꼴(90°) 안, ② 보는 거리 안(낮 5m, 밤 3.5m), ③ 망자 눈에서 테오까지 선이 물건에 막히지 않음 — 셋 다면 보인다. 하나라도 아니면 안 보인다",
+      "seen_if_ko": "① 테오가 망자의 앞쪽 부채꼴(90°) 안, ② 보는 거리 안(낮 5m, 밤 5m), ③ 망자 눈에서 테오까지 선이 물건에 막히지 않음 — 셋 다면 보인다. 하나라도 아니면 안 보인다",
       "occluder_height": {
         "low": "앉으면 가려짐 (통, 상자, 낮은 담, 수레, 수풀, 비석)",
         "tall": "서 있어도 가려짐 (벽, 큰 나무, 큰 바위, 기둥)"
@@ -2076,13 +2227,14 @@
       "show_cone_ko": "숨어 있는 동안(Ctrl) 가까운 망자의 시야 부채꼴을 바닥에 옅게 보여 준다 (테오가 들어가면 붉게). 설정 '시야 표시'로 끌 수 있음",
       "suspicious_ko": "부채꼴 가장자리에서 잠깐 보이면 반쯤 뜬 노란 눈(두리번, 그쪽으로 걸어옴), 1.5초 넘게 보이면 붉은 눈(추격)",
       "alert_after_s": 1.5,
-      "changed_ko": "2026-12-15 사용자: 망자 주제에 눈이 너무 좋다 → 120°·6m/4m·1초에서 90°·5m/3.5m·1.5초로. 망자는 눈보다 소리·불빛에 민감"
+      "changed_ko": "2026-12-15 사용자: 망자 주제에 눈이 너무 좋다 → 120°·6m/4m·1초에서 90°·5m/3.5m·1.5초로. 망자는 눈보다 소리·불빛에 민감",
+      "night_sight_note_ko": "2026-12-16 사용자: 확실한 차이 — 빛 없는 테오 3m < 밤 망자 5m < 잉크 6m < 횃불 8m. 듣는 거리(걷기 6m~싸움 15m)보다는 짧다"
     },
     "night_senses": {
       "note_ko": "2026-12-16 사용자: 밤의 망자는 눈이 더 나쁘고 귀가 더 밝다 — 가까이 가야 보고, 소리는 멀리서도 듣는다",
-      "sight_m": 3.5,
+      "sight_m": 5.0,
       "hearing_mult": null,
-      "hearing_ko": "밤에는 모든 소리가 낮보다 2.5~3배 멀리 들린다 (noise_m의 night 값). 보는 거리(3.5m)보다 훨씬 멀다"
+      "hearing_ko": "밤에는 모든 소리가 낮보다 2.5~3배 멀리 들린다 (noise_m의 night 값). 보는 거리(5m)보다 훨씬 멀다"
     },
     "noise_ring": {
       "show": true,
@@ -2236,7 +2388,8 @@
     "xp": "per_kill_plus_dawn_bonus",
     "dawn_bonus_xp": 50,
     "tip_ko": "밤에 쓰러뜨린 망자는 성물이 아니면 다시 일어나니, 5장에서 얻은 빛바랜 성수 강철검으로 마무리한다",
-    "ends_at": "dawn"
+    "ends_at": "dawn",
+    "campfire_vs_beasts_ko": "2026-12-16: 망자가 없는 곳의 모닥불은 짐승을 쫓는 데 쓴다 — 보통 짐승은 밤에 불 6m 안으로 들어오지 못한다. 망자가 있는 곳에서는 불이 망자를 부르니 조심 (벽에 가려진 곳이면 괜찮다)"
   },
   "shelter_menu": {
     "key": "G (모닥불 앞)",

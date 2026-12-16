@@ -112,15 +112,25 @@
       "name_ko": "횃불",
       "weight": 0.5,
       "slot": "light",
-      "note_ko": "빛 칸에 단다. 시야 5m 컬러. 약 8분 탄다. 장작 1 + 천 1로 만들거나 상점에서",
-      "price": 3
+      "note_ko": "빛 칸에 단다. 시야 8m 컬러. 한 자루 20분 타고 다 타면 없어진다. 나뭇가지 1 + 천 1 + 등잔 기름 1로 가방에서 바로 만든다 (2초, 기름병은 빈 병으로 남음). 상점 3동화. 초반에 편하게 쓰는 빛. 드러난 불꽃이라 망자를 가장 멀리서(16m) 부른다",
+      "price": 3,
+      "craft": {
+        "where": "bag_anytime",
+        "needs": {
+          "branch": 1,
+          "cloth": 1,
+          "lamp_oil": 1
+        },
+        "makes": 1,
+        "seconds": 2
+      }
     },
     {
       "id": "lantern",
       "name_ko": "등불",
       "weight": 1.0,
       "slot": "light",
-      "note_ko": "3부부터 상점. 기름 한 병에 약 15분. 시야 7m 컬러",
+      "note_ko": "3부부터 상점·파밍. 기름 한 병 가득 약 50분. 시야 10m 컬러",
       "price": 40
     },
     {
@@ -128,15 +138,16 @@
       "name_ko": "광부의 등잔",
       "weight": 0.6,
       "slot": "light",
-      "note_ko": "12장 서브 퀘스트(S17) 보상. 불빛을 가려 망자를 덜 부른다. 시야 6m 컬러",
+      "note_ko": "12장 서브 퀘스트(S17) 보상. 불빛을 가려 망자를 덜 부른다. 시야 9m 컬러. 기름 한 병 약 70분 (아껴 탄다)",
       "value": 0
     },
     {
       "id": "lamp_oil",
       "name_ko": "등잔 기름",
       "weight": 0.3,
-      "note_ko": "등불·등잔 약 15분",
-      "price": 5
+      "note_ko": "등잔류(등불·광부의 등잔·반사 등잔)의 기름이자 횃불 재료. 한 병 = 게이지 100. 다 붓면 빈 병이 남는다. 잡화점·행상 5동화, 광부 망자, 버려진 집",
+      "price": 5,
+      "returns": "empty_bottle"
     },
     {
       "id": "cloth",
@@ -186,6 +197,41 @@
         "peddler"
       ],
       "sell_price": 1
+    },
+    {
+      "id": "reflector_lamp",
+      "name_ko": "반사 등잔",
+      "weight": 0.6,
+      "price": 60,
+      "value": 60,
+      "sources": [
+        "bram_craft_from_ch10",
+        "shop_from_ch11"
+      ],
+      "craft_ko": "브람에게 등불 1 + 쇳조각 2 + 깨진 거울 조각 1을 맡기면 하룻밤 (10장부터). 11장 성채 아래 마을에서 6은화",
+      "note_ko": "빛 칸에 단다. 거울로 빛을 앞으로만 모아 앞쪽 60°·12m를 밝히고 둘레는 2m만. 부채꼴 안의 망자만 불빛을 본다. 기름 한 병 약 45분",
+      "bram_line_ko": "\"등불 뒤에 거울을 대면 빛이 앞으로만 모인단다. 놈들 눈에도 덜 띄지. …거울이라니, 마음에 들진 않지만.\""
+    },
+    {
+      "id": "mirror_shard",
+      "name_ko": "깨진 거울 조각",
+      "weight": 0.05,
+      "price": 3,
+      "value": 3,
+      "sources": [
+        "cache_abandoned_home",
+        "junk_like"
+      ],
+      "note_ko": "반사 등잔 재료. 버려진 집에서 가끔"
+    },
+    {
+      "id": "branch",
+      "name_ko": "나뭇가지",
+      "weight": 0.2,
+      "price": 0,
+      "value": 0,
+      "forage_ko": "들판·숲 어디서나 G로 줍는다 (한 곳 1~3개)",
+      "note_ko": "횃불 재료. 모닥불 장작 대신으로도 (장작 1 = 나뭇가지 3)"
     }
   ],
   "rare_holy": [
