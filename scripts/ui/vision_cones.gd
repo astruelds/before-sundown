@@ -37,12 +37,17 @@ func _on_draw() -> void:
 	if not player.is_hidden():
 		return
 	var det: Dictionary = GameData.player.get("hiding", {}).get("detection", {})
-	var half := deg_to_rad(float(det.get("vision_cone_deg", 120))) / 2.0
+	var half_normal := deg_to_rad(float(det.get("vision_cone_deg", 120))) / 2.0
 	for body in get_tree().get_nodes_in_group("targetable"):
 		var u := body as Undead
 		if u == null or u.state != HitBody.State.STAND:
 			continue
 		var r := u.sight_px
+		var half := half_normal
+		if u.is_cautious():  # 경계 중: 120°·+1m (hiding.caution)
+			var cau: Dictionary = GameData.player.get("hiding", {}).get("caution", {})
+			half = deg_to_rad(float(cau.get("vision_cone_deg", 120))) / 2.0
+			r += float(cau.get("vision_add_m", 1.0)) * NoiseBus.METER
 		if u.global_position.distance_to(player.global_position) > r + near_extra_m * NoiseBus.METER:
 			continue
 		var c := u.global_position + Vector2(0, -4)

@@ -18,12 +18,16 @@ func make_noise(position: Vector2, radius_m: float) -> void:
 ## 꾀어내는 소리 (던진 돌 등): 들은 망자가 그 자리로 와서 look_s초 두리번 (보통 소리는 Undead.heard_look_s)
 ## 방송하는 동안만 lure_look_s에 값이 들어 있다
 var lure_look_s: float = 0.0
+## 미끼를 던진 자리 (경계 중인 망자가 돌아보는 쪽). 방송하는 동안만
+var lure_from: Vector2 = Vector2.INF
 
 
-func make_lure(position: Vector2, radius_m: float, look_s: float) -> void:
+func make_lure(position: Vector2, radius_m: float, look_s: float, from: Vector2 = Vector2.INF) -> void:
 	lure_look_s = look_s
+	lure_from = from
 	noise_made.emit(position, meters_to_px(radius_m))
 	lure_look_s = 0.0
+	lure_from = Vector2.INF
 
 
 func meters_to_px(meters: float) -> float:

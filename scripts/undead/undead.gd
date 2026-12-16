@@ -85,6 +85,8 @@ var _fade: float = 0.0            # 사라지기 (0 → 1)
 var _lure: Node2D = null          # 지금 끌려가는 불빛 (켜진 모닥불)
 var _lure_check: float = 0.0      # 불빛 찾기 간격
 var _lure_fast: bool = false      # 불빛이 가까워(attracts_undead_m 안) 달려가는 중
+var _caution_left: float = 0.0    # 경계 남은 시간 (돌·횃불에 꾀인 뒤 30초, hiding.caution)
+var _caution_spot: Vector2 = Vector2.INF  # 꾀였던 미끼 자리
 var _search_center_radius_m: float = 0.0  # 지금 수색 반경 (0이면 search_radius_m)
 var _last_holy: bool = false      # 마지막으로 맞은 공격이 성물이었나 (밤 규칙)
 var _last_finish: bool = false
@@ -156,6 +158,8 @@ func _find_player() -> void:
 func _on_noise(at: Vector2, radius_px: float) -> void:
 	if state != State.STAND or ai not in [AI.WANDER, AI.SEARCH]:
 		return
+	if is_cautious():
+		radius_px *= float(_caution().get("hearing_mult", 1.5))  # 경계 중엔 더 잘 듣는다 (살금 밤 2m → 3m)
 	var d := global_position.distance_to(at)
 	if d > radius_px:
 		return
@@ -164,7 +168,20 @@ func _on_noise(at: Vector2, radius_px: float) -> void:
 	var mult := float(walls.get("mult", 0.7)) if bool(walls.get("pass", true)) else 0.0
 	if d > radius_px * mult and _blocked(at):
 		return  # 벽 너머라 덜 들린다 (70% 거리 밖)
-	hear(at, NoiseBus.lure_look_s if NoiseBus.lure_look_s > 0.0 else heard_look_s)  # 던진 돌은 5초
+	if NoiseBus.lure_look_s <= 0.0:
+		hear(at, heard_look_s)
+		return
+	# 미끼(던진 돌): 경계 중 같은 자리(8m 안)면 가지 않고 던진 쪽을 돌아본다
+	var c := _caution()
+	if is_cautious() and _caution_spot.distance_to(at) <= float(c.get("ignore_same_lure_m", 8)) * NoiseBus.METER:
+		if bool(c.get("looks_toward_thrower", true)) and NoiseBus.lure_from != Vector2.INF:
+			look_toward(NoiseBus.lure_from)
+		print("%s: 같은 자리 미끼 — 안 감, 던진 쪽을 봄" % name)
+		return
+	hear(at, NoiseBus.lure_look_s)  # 던진 돌은 5초
+	if ai == AI.SEARCH and _last_seen == at:
+		_search_center_radius_m = float(c.get("spread_m", 8))  # 미끼를 확인한 뒤 둘레 8m를 흩어져 수색 (spread_after_lure_ko)
+		start_caution(at)
 
 
 ## 소리를 들었다: 테오가 아니라 소리 난 자리로 걸어가서, 닿으면 look_s초 두리번 (노란 귀). 돌 꾀어내기도 이것을 쓴다
@@ -177,6 +194,25 @@ func hear(at: Vector2, look_s: float) -> void:
 	_search_left = look_s
 	_heard_only = true
 	_go_first = true
+
+
+# ---------------------------------------------------------------- 경계 (2026-12-16, player.json hiding.caution)
+# 돌·횃불에 꾀인 망자는 30초 동안 경계: 흰 '?'가 계속 뜨고, 시야 120°·+1m, 듣는 거리 ×1.5.
+# 같은 자리(8m) 미끼에는 다시 가지 않고 던진 쪽을 돌아본다. 꾀기 + 살금 걷기로 밤에 무적이 되지 않게.
+
+func _caution() -> Dictionary:
+	return GameData.player.get("hiding", {}).get("caution", {})
+
+
+func is_cautious() -> bool:
+	return _caution_left > 0.0
+
+
+## 미끼(at)에 꾀였다: 경계 시작
+func start_caution(at: Vector2) -> void:
+	_caution_left = float(_caution().get("duration_s", 30))
+	_caution_spot = at
+	print("%s: 경계 %.0f초" % [name, _caution_left])
 
 
 ## 지금 테오가 보이는가 (돌 던지는 걸 봤나 같은 바깥 물음용)
@@ -331,6 +367,7 @@ func _set_ai(a: AI) -> void:
 func _act(delta: float) -> void:
 	_find_player()
 	_ai_time += delta
+	_caution_left = maxf(0.0, _caution_left - delta)
 	var sees := _can_see_player()
 	if sees:
 		_last_seen = _player.global_position
@@ -490,12 +527,14 @@ func _can_see_player() -> bool:
 	var from := global_position + Vector2(0, -4)
 	var to := _player.global_position + Vector2(0, -4)
 	var dist := from.distance_to(to)
-	if dist > sight_px:
-		return false
+	var cautious := is_cautious()
+	if dist > sight_px + (float(_caution().get("vision_add_m", 1.0)) * NoiseBus.METER if cautious else 0.0):
+		return false  # 경계 중엔 +1m
 	# 쫓는 중이고 아주 가까우면(1.5m) 돌아서 본다. 아니면 앞쪽 부채꼴 밖(뒤쪽)은 가까워도 안 보인다
 	var chasing := ai in [AI.CHASE, AI.WINDUP, AI.SWING, AI.RECOVER]
 	if not (chasing and dist <= 1.5 * NoiseBus.METER) and dist > 1.0:
-		var half := deg_to_rad(float(det.get("vision_cone_deg", 120))) / 2.0
+		var cone := float(_caution().get("vision_cone_deg", 120)) if cautious else float(det.get("vision_cone_deg", 120))
+		var half := deg_to_rad(cone) / 2.0  # 경계 중엔 120°
 		if absf(_facing.angle_to(to - from)) > half:
 			return false
 	# 서 있으면 큰 물건(1번 층 world)만, 앉아 있으면 낮은 물건(6번 층 props)도 가린다.
@@ -711,6 +750,8 @@ func awareness() -> String:
 		return "alerted"
 	if ai == AI.SEARCH:
 		return "heard" if _heard_only else "suspicious"
+	if is_cautious():
+		return "heard"  # 경계: 흰 '?'가 계속 떠 있다
 	return ""
 
 

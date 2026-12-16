@@ -62,7 +62,7 @@ func _land() -> void:
 			u.take_stone_hit(float(item.get("damage", 4)), to)
 			break
 	print("돌 떨어짐: %s %.1fm%s" % [to.round(), meters, " (%s, 쨍그랑)" % mat if mat in loud_list else ""])
-	NoiseBus.make_lure(to, meters, float(lure.get("undead_go_and_search_s", 5)))
+	NoiseBus.make_lure(to, meters, float(lure.get("undead_go_and_search_s", 5)), from)
 
 
 func _material_near(at: Vector2) -> String:
