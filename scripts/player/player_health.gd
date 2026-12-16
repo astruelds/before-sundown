@@ -198,7 +198,7 @@ func _go_down() -> void:
 
 
 ## 쉼터에서 자기 (모닥불 메뉴): 어두워졌다 밝아지는 사이 HP 가득, 이 자리가 다시 시작하는 곳이 된다.
-## 잠을 자면 배가 꺼진다 (player.json hunger.drain_per_rest), 기운은 남은 배부름까지 참.
+## 잠을 자면 배가 꺼진다 (player.json hunger.drain_per_rest), 기운은 가득 (배고프면 줄어든 최대치까지).
 ## 화면이 깜깜한 사이 시간이 넘어간다: 밤이면 다음 날 아침, 낮이면 밤 (TimeManager.rest_at_shelter, 1-12).
 func sleep_at(wake_point: Vector2) -> void:
 	respawn_point = wake_point
@@ -212,7 +212,8 @@ func sleep_at(wake_point: Vector2) -> void:
 		_player.velocity = Vector2.ZERO
 		GameState.hunger = maxf(0.0, GameState.hunger - float(GameData.player.get("hunger", {}).get("drain_per_rest", 20)))
 		GameState.energy = GameState.energy_max
-		GameState.vigor = GameState.hunger
+		if _player.stamina:
+			_player.stamina.refill()  # 기운 가득 (배고프면 줄어든 최대치까지)
 		hp_changed.emit(GameState.energy, GameState.energy_max)
 		TimeManager.rest_at_shelter()
 		print("쉼터에서 잤다: HP %.0f, 공복률 %.0f, 다시 시작 자리 %s" % [GameState.energy, GameState.hunger, wake_point]))
@@ -227,7 +228,8 @@ func _respawn() -> void:
 	_player.global_position = respawn_point
 	_player.velocity = Vector2.ZERO
 	GameState.energy = GameState.energy_max
-	GameState.vigor = GameState.hunger  # 기운도 배부름까지 다시 참 (배부름은 그대로)
+	if _player.stamina:
+		_player.stamina.refill()  # 기운 가득 (공복률은 그대로)
 	hp_changed.emit(GameState.energy, GameState.energy_max)
 	_down = false
 	_invuln_left = 0.0

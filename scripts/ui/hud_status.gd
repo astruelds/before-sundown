@@ -1,7 +1,7 @@
 class_name HudStatus
 extends Control
 ## 화면 왼쪽 위 "테오의 상태" (2026-12-06 왼쪽 위로 옮김, docs/game_data.md "화면 배치 한눈에").
-## 팔각형 얼굴 · HP 빨간 막대(숫자) · 빵(공복률) 막대 · 레벨 칸 + 경험치 막대(끝에 SP 선물상자 칸).
+## 팔각형 얼굴 · HP 빨간 막대(숫자) · 그 바로 아래 얇은 노란 기운 막대 · 빵(공복률) 막대 · 레벨 칸 + 경험치 막대(끝에 SP 선물상자 칸).
 ## 그림 조각과 자리표: assets/ui/hud_status/ (layout.json, 원본 344x108 좌표). 화면에는 1.5배.
 ## 남색 바탕만 70% 진하기(player.json hud.background_alpha.status_panel), 막대·테두리·아이콘은 불투명.
 
@@ -15,8 +15,11 @@ const NAVY := Color8(20, 24, 44)
 @export var margin: Vector2 = Vector2(24, 24)
 ## 빵 막대가 이 아래면 주황, warn 아래면 빨갛게 깜빡 (player.json hunger.hud)
 @export var blink_hz: float = 2.0
-## 빵 막대 진한 부분(배부름)을 밝은 부분(기운)보다 얼마나 어둡게 (0~1)
-@export_range(0.0, 1.0, 0.05) var vigor_dark: float = 0.55
+## 기운 막대 자리 (원본 좌표: HP 막대 바로 아래 남색 줄, 2026-12-16 vitals stamina.separate_bar)
+@export var vigor_rect: Rect2 = Rect2(145, 33, 182, 3)
+## 기운 막대 빈 칸 색 / 배고파서 못 쓰는 칸 색
+@export var vigor_track: Color = Color(0.05, 0.05, 0.09)
+@export var vigor_locked: Color = Color(0.32, 0.12, 0.1)
 
 var _layout: Dictionary = {}
 var _frame: Texture2D
@@ -112,9 +115,18 @@ func _draw() -> void:
 		col = Color(0.85, 0.12, 0.1) if int(_time * blink_hz * 2.0) % 2 == 0 else col.darkened(0.4)
 	elif h <= float(hud.get("low_at", 30)):
 		col = Color(0.95, 0.5, 0.1)
-	# 두 겹: 진한 부분 = 배부름, 밝은 부분 = 지금 쓸 수 있는 기운 (배부름을 넘지 않음)
-	_draw_bar(bars.get("hunger", {}), h / hunger_max, col.darkened(vigor_dark))
-	_draw_bar(bars.get("hunger", {}), GameState.vigor / hunger_max, col)
+	_draw_bar(bars.get("hunger", {}), h / hunger_max, col)
+	# 기운 (HP 아래 얇은 노란 막대): 빈 칸 → 배고파 줄어든 칸(붉은 갈색) → 지금 기운(노랑)
+	var st: Dictionary = GameData.player.get("vitals_2026_12_08", {}).get("stamina", {})
+	var bar_max := float(st.get("separate_bar", {}).get("max", 100))
+	var player := get_tree().get_first_node_in_group("player") as Player
+	var top := player.stamina.vigor_max() if player and player.stamina else bar_max
+	draw_rect(vigor_rect, vigor_track)
+	if top < bar_max:
+		var lock_x := vigor_rect.position.x + floorf(vigor_rect.size.x * top / bar_max)
+		draw_rect(Rect2(lock_x, vigor_rect.position.y, vigor_rect.end.x - lock_x, vigor_rect.size.y), vigor_locked)
+	var vr := {"x": vigor_rect.position.x, "y": vigor_rect.position.y, "w": vigor_rect.size.x, "h": vigor_rect.size.y}
+	_draw_bar(vr, GameState.vigor / bar_max, Color(st.get("separate_bar", {}).get("color", "#e8c84a")))
 	# 경험치
 	_draw_bar(bars.get("xp", {}), float(GameState.xp) / maxf(1.0, float(GameState.xp_to_next())), Color(bars.get("xp", {}).get("fill", "#ecd678")))
 	# SP 선물상자 (경험치 줄 끝 칸). 상자가 날아가는 연출은 경험치를 만들 때(2-x) 붙인다

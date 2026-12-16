@@ -12,7 +12,7 @@ var player_name: String = "테오"   # 플레이어가 정한다. 대사에는 {
 var energy: float = 100.0
 var energy_max: float = 100.0
 var hunger: float = 100.0          # 공복률(배부름) 0~100 = 빵 막대의 진한 부분
-var vigor: float = 100.0           # 지금 쓸 수 있는 빵 기운 (밝은 부분, 배부름을 넘지 않음)
+var vigor: float = 100.0           # 지금 쓸 수 있는 기운 (HP 아래 노란 막대, 최대 100, 공복률과 따로)
 
 # 돈은 동화 하나로만 센다 (은화 1 = 동화 10). 화면에 보일 때만 "2은화 5동화"로 나눈다.
 var money_copper: int = 0
@@ -68,7 +68,7 @@ func new_game() -> void:
 	energy_max = float(p.get("energy_start", 100))
 	energy = energy_max
 	hunger = float(p.get("hunger", {}).get("start", 100))
-	vigor = hunger
+	vigor = float(p.get("vitals_2026_12_08", {}).get("stamina", {}).get("separate_bar", {}).get("max", 100))
 	money_copper = 0
 	level = int(p.get("experience", {}).get("level", {}).get("start", 1))
 	xp = 0
