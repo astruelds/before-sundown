@@ -298,6 +298,29 @@ func _make_sneak_yard(root: Node2D, world: Node2D, undead_scene: PackedScene) ->
 	root.add_child(course)
 	root.move_child(course, world.get_index())  # 바닥 위, World(캐릭터·소품) 아래
 	course.owner = root
+	# 소리 나는 바닥 (noise_m.floor): [종류, 왼쪽 위 칸, 크기(칸)]. 칸 4개 중 1개쯤은 비워 골라 밟게 한다
+	var floors := [
+		["twigs", Vector2i(101, 48), Vector2i(2, 6)],      # 낮은 담 뒤 → 수풀 사이 (왼쪽 순찰 길)
+		["puddle", Vector2i(99, 42), Vector2i(2, 3)],      # 출발 위쪽
+		["crockery", Vector2i(104, 41), Vector2i(2, 3)],   # 통 → 돌기둥 사이
+		["gravel", Vector2i(108, 46), Vector2i(2, 3)],     # 짚더미 오른쪽
+		["glass", Vector2i(104, 53), Vector2i(2, 2)],      # 수풀 아래 → 돌기둥
+		["bottles", Vector2i(112, 50), Vector2i(2, 3)],    # 깃발 앞 낮은 담 아래
+	]
+	for i in floors.size():
+		var nf := NoisyFloor.new()
+		nf.name = "SneakFloor%d" % (i + 1)
+		nf.floor_type = floors[i][0]
+		nf.position = Vector2(floors[i][1]) * T
+		var list: Array[Vector2i] = []
+		for x in floors[i][2].x:
+			for y in floors[i][2].y:
+				if (x + y * 3 + i) % 4 != 0:   # 빈 자리 남기기
+					list.append(Vector2i(x, y))
+		nf.cells = list
+		root.add_child(nf)
+		root.move_child(nf, world.get_index())  # 바닥 위, 캐릭터·소품 아래
+		nf.owner = root
 	# 숨을 곳: [칸 자리, 모양, 숨는 방식, 몸 크기, 바닥 띠]
 	var spots := [
 		[Vector2(100.5, 47), HidingSpot.Look.LOW_WALL, "behind", Vector2(96, 22), Vector2(96, 12)],
