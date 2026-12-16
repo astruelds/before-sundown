@@ -4,7 +4,7 @@ extends Interactable
 ## 버려진 짐 (1-13, 2026-12-15 무덤 파기를 없애고 바꿈). 사람들이 망자를 피해 급히 떠나며 남긴 궤짝·보따리·보급 마차.
 ## docs/game_data.md 8절, data/loot.json caches.
 ##   - 옆에서 G → 2초 동안 연다. 뒤적이는 동안 소리가 난다 (player.json noise_m.dig: 낮 4m · 밤 8m)
-##   - 움직이거나 공격·막기·구르기를 누르면, 또는 맞으면 멈춘다. 연 만큼은 남아서 다시 G로 이어 연다
+##   - 움직이거나 공격·막기·구르기를 누르면, 또는 맞으면 멈추고 진행이 처음으로 (loot.json caches.open_rule)
 ##   - 다 열면 열린 모양이 되고 다시 못 연다 (GameState.opened_caches에 cache_id)
 ##   - 나오는 것: loot.json caches[cache_type] (지금은 동전만, 땅에 떨어져 지나가면 주움. 물건은 가방을 만들 때)
 ## 땅에 묻힌 보따리(buried_bundle, 발리가 찾음, 파내기)는 따로 만든다 (그때 테오 dig 동작을 쓴다).
@@ -119,7 +119,11 @@ func _stop(finished: bool) -> void:
 		_loot()
 	else:
 		enabled = true
-		print("짐 열기 멈춤: %.1f / %.1f초" % [opened, open_s])
+		# 멈추면 진행이 처음(0)으로 (loot.json caches.open_rule.keep_progress = false, 2026-12-16)
+		var rule: Dictionary = _auto("GameData").loot.get("caches", {}).get("open_rule", {})
+		if not bool(rule.get("keep_progress", false)):
+			opened = 0.0
+		print("짐 열기 멈춤: 진행 %.1f / %.1f초" % [opened, open_s])
 	queue_redraw()
 
 
