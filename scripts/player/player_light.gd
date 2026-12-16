@@ -6,8 +6,13 @@ extends Node2D
 ## C(toggle_light)로 켜고 끈다.
 ## - 켜면 밤 시야가 컬러로 넓어진다 (횃불 5m, 광부의 등잔 6m, 등불 7m). 밤 시야 셰이더(NightVision)가 이 값을 읽는다.
 ## - 켠 빛은 망자를 부른다 (attracts_undead_m, 횃불 10m): 망자가 불빛 쪽(테오)으로 온다. 그룹 "light_lure".
-## - 켜 둔 동안 탄다 (burn_minutes). 다 타면 꺼지고 빛 칸이 빈다. 가방의 같은 빛으로 저절로 바꾸기는 가방(2-4)에서.
-## 빛 칸 내용: GameState.equipment["light"] = {"id": "torch", "burn_left_s": 남은 초 (없으면 새것)}
+## - 빛과 기름 (2026-12-16, light_slot.fuel):
+##   횃불 = 소모품. 한 자루 20분(실제 시간) 타고 없어진다. 다 타면 가방의 다음 횃불로 저절로 (없으면 빛 칸이 빈다)
+##   등잔류(등불 50분·반사 등잔 45분·광부의 등잔 70분) = 기름 게이지(0~100). 0이면 가방의 등잔 기름을 저절로 붓는다
+##     (1초, 그동안 빛이 꺼짐, 빈 병 1개가 남음). 기름이 없으면 꺼지고 C를 눌러도 안 켜진다
+##   20% 밑이면 빛이 일렁이며 약해진다. 부싯돌은 늘 있다: 켜는 데 1초, 소리 1m
+##   시험용: F4로 빛 칸을 횃불 → 등불 → 광부의 등잔으로 바꿔 단다
+## 빛 칸 내용: GameState.equipment["light"] = {"id": "torch", "burn_left_s": 남은 초} 또는 {"id": "lantern", "fuel": 0~100}
 
 const LURE_GROUP := "light_lure"
 
@@ -20,6 +25,9 @@ var lit: bool = false
 var _glow: PointLight2D
 var _time: float = 0.0
 var _wobble: float = 0.0   # 지금 일렁임 (-1 ~ 1)
+var _lighting_left: float = 0.0  # 부싯돌로 불붙이는 중 (초)
+var _pour_left: float = 0.0      # 기름 붓는 중 (초)
+var _warned_low: bool = false
 
 
 func _ready() -> void:
@@ -66,7 +74,78 @@ func toggle() -> void:
 	if not has_light():
 		print("빛 칸이 비었다")
 		return
-	set_lit(not lit)
+	if lit or _lighting_left > 0.0:
+		_lighting_left = 0.0
+		set_lit(false)
+		return
+	if fuel_ratio() <= 0.0 and not _try_pour():
+		print("기름이 떨어졌다")
+		return
+	# 부싯돌로 불붙이기: 1초, 작은 소리 (fuel.flint)
+	var flint: Dictionary = _fuel_rules().get("flint", {})
+	_lighting_left = float(flint.get("light_s", 1.0))
+	NoiseBus.make_noise(global_position, float(flint.get("noise_m", 1.0)))
+	print("부싯돌: 불붙이는 중")
+
+
+func _fuel_rules() -> Dictionary:
+	return GameData.player.get("light_slot", {}).get("fuel", {})
+
+
+## 지금 빛의 기름 규칙 (fuel.per_item.{id})
+func _fuel_item() -> Dictionary:
+	return _fuel_rules().get("per_item", {}).get(str(GameState.equipment.get("light", {}).get("id", "")), {})
+
+
+func _is_torch() -> bool:
+	return bool(_fuel_item().get("consumable", false))
+
+
+## 남은 기름(횃불은 남은 시간) 비율 0~1
+func fuel_ratio() -> float:
+	var slot: Dictionary = GameState.equipment.get("light", {})
+	if slot.is_empty():
+		return 0.0
+	var fi := _fuel_item()
+	if _is_torch():
+		var full := float(fi.get("burn_min", 20)) * 60.0
+		return clampf(float(slot.get("burn_left_s", full)) / full, 0.0, 1.0)
+	var tank := float(fi.get("tank", 100))
+	return clampf(float(slot.get("fuel", tank)) / tank, 0.0, 1.0)
+
+
+## 기름 붓기 중인가 (그동안 빛이 꺼져 있다)
+func is_pouring() -> bool:
+	return _pour_left > 0.0
+
+
+## 등잔에 가방의 기름 한 병을 붓기 시작 (1초). 기름이 없거나 횃불이면 false
+func _try_pour() -> bool:
+	if _is_torch() or not bool(_fuel_rules().get("auto_pour", true)):
+		return false
+	var oil := str(_fuel_rules().get("oil_item", "lamp_oil"))
+	if not GameState.bag_take(oil):
+		return false
+	var bottle := str(_fuel_rules().get("bottle_returns", "empty_bottle"))
+	if bottle != "":
+		GameState.bag_add(bottle)
+	_pour_left = 1.0
+	print("기름을 붓는다 (남은 기름 %d병)" % GameState.bag_count(oil))
+	return true
+
+
+## 시험용 F4: 빛 칸을 횃불 → 등불 → 광부의 등잔으로 바꿔 단다 (새것, 기름 가득)
+func _debug_cycle() -> void:
+	var order := ["torch", "lantern", "miner_lamp"]
+	var id := str(GameState.equipment.get("light", {}).get("id", ""))
+	var next: String = order[(order.find(id) + 1) % order.size()]
+	var was_lit := lit
+	set_lit(false)
+	GameState.equipment["light"] = {"id": next}
+	_warned_low = false
+	if was_lit:
+		set_lit(true)
+	print("시험: 빛 칸 = %s" % next)
 
 
 func set_lit(on: bool) -> void:
@@ -88,29 +167,75 @@ func radius_wobble() -> float:
 	return 1.0 + flicker() * 0.25 * _wobble if lit else 1.0
 
 
+## 기름이 20% 밑이면 빛이 약해진다 (1 → 0.6)
+func _low_mult() -> float:
+	var warn := float(_fuel_rules().get("low_warn", 0.2))
+	var r := fuel_ratio()
+	return 1.0 if r >= warn else lerpf(0.6, 1.0, r / warn)
+
+
 func _apply_wobble() -> void:
 	var f := flicker()
-	_glow.energy = glow_energy * (1.0 + f * _wobble)
+	if fuel_ratio() < float(_fuel_rules().get("low_warn", 0.2)):
+		f += 0.15  # 꺼져 가며 더 일렁인다
+	_glow.energy = glow_energy * (1.0 + f * _wobble) * _low_mult()
 	_glow.texture_scale = vision_radius_m() * NoiseBus.METER * 2.0 / 256.0 * (1.0 + f * 0.3 * _wobble)
 
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_light"):
 		toggle()
+	if Input.is_action_just_pressed("debug_light_cycle"):
+		_debug_cycle()
+	if _lighting_left > 0.0:
+		_lighting_left -= delta
+		if _lighting_left <= 0.0:
+			set_lit(true)
+	if _pour_left > 0.0:
+		_pour_left -= delta
+		if _pour_left <= 0.0:
+			GameState.equipment.get("light", {})["fuel"] = float(_fuel_item().get("tank", 100))
+			_warned_low = false
+			set_lit(true)  # 다 부었으면 다시 켬
 	if not lit:
 		return
 	_time += delta
 	_wobble = (sin(_time * 11.0) * 0.5 + sin(_time * 17.3 + 1.3) * 0.3 + sin(_time * 5.1 + 2.1) * 0.2)
 	_apply_wobble()
-	# 켜 둔 동안 탄다 (게임이 멈추면 이 노드도 멈춰서 안 탄다)
+	_burn(delta)
+
+
+## 켜 둔 동안 탄다 (실제 시간. 게임이 멈추면 이 노드도 멈춰서 안 탄다)
+func _burn(delta: float) -> void:
 	var slot: Dictionary = GameState.equipment.get("light", {})
-	var left := float(slot.get("burn_left_s", float(item().get("burn_minutes", 8)) * 60.0))
-	left -= delta
-	slot["burn_left_s"] = left
-	if left <= 0.0:
-		print("빛이 다 탔다: ", slot.get("id", ""))
-		set_lit(false)
-		GameState.equipment["light"] = {}
+	var fi := _fuel_item()
+	if _is_torch():
+		var full := float(fi.get("burn_min", 20)) * 60.0
+		slot["burn_left_s"] = float(slot.get("burn_left_s", full)) - delta
+	else:
+		var tank := float(fi.get("tank", 100))
+		slot["fuel"] = float(slot.get("fuel", tank)) - float(fi.get("per_min", 2.0)) / 60.0 * delta
+	var r := fuel_ratio()
+	if r < float(_fuel_rules().get("low_warn", 0.2)) and not _warned_low:
+		_warned_low = true
+		print("기름이 다 돼 간다.")
+	if r > 0.0:
+		return
+	var id := str(slot.get("id", ""))
+	if _is_torch():
+		# 다 탄 횃불은 없어지고, 가방의 다음 횃불로 저절로
+		if GameState.bag_take(id):
+			GameState.equipment["light"] = {"id": id}
+			_warned_low = false
+			print("횃불이 다 탔다 → 다음 횃불 (남은 %d자루)" % GameState.bag_count(id))
+		else:
+			set_lit(false)
+			GameState.equipment["light"] = {}
+			print("횃불이 다 탔다. 남은 횃불이 없다")
+		return
+	set_lit(false)
+	if not _try_pour():
+		print("기름이 떨어졌다")
 
 
 # ---------------------------------------------------------------- 망자를 부르는 불빛 (light_lure)

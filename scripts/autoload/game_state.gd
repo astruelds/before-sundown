@@ -29,7 +29,7 @@ var equipment: Dictionary = {
 	"light": {},       # 빛 칸 (허리): {"id": "torch", "burn_left_s": 남은 초}
 }
 var quick_items: Dictionary = {}   # 소모품 퀵슬롯 1~4: 칸 → {"id", "count", "left_s", "on"} (가방·아이템 바 단계에서 채운다)
-var bag: Array = []                # 가방 칸 목록 (2-4 가방에서 채운다)
+var bag: Array = []                # 가방 칸 목록 [{"id", "count"}] (칸 수·겹치기 한도는 2-4 가방에서)
 
 # ---------------------------------------------------------------- 성장
 var level: int = 1
@@ -87,6 +87,8 @@ func new_game() -> void:
 	# 시험용 (1-12c): 퀵슬롯 4번에 밤눈 포션 2병. 4 키로 켜고 끔
 	quick_items = {"4": {"id": "night_eye_potion", "count": 2, "left_s": 0.0, "on": false},
 		"5": {"id": "throw_stone", "count": 3}}  # 5번 = 던질 것 (시험용 돌 3개)
+	# 시험용 (2026-12-16 빛과 기름): 가방에 횃불 2자루, 등잔 기름 2병
+	bag = [{"id": "torch", "count": 2}, {"id": "lamp_oil", "count": 2}]
 
 	chapter = 1
 	day = 1
@@ -124,3 +126,34 @@ func xp_to_next() -> int:
 	if e.parse(formula, ["level"]) != OK:
 		return 50
 	return int(e.execute([level]))
+
+
+# ---------------------------------------------------------------- 가방 (임시: 개수만. 칸·겹치기 한도·무거움은 2-4 가방에서)
+
+func bag_count(id: String) -> int:
+	var n := 0
+	for e: Dictionary in bag:
+		if e.get("id", "") == id:
+			n += int(e.get("count", 0))
+	return n
+
+
+func bag_add(id: String, n: int = 1) -> void:
+	for e: Dictionary in bag:
+		if e.get("id", "") == id:
+			e["count"] = int(e.get("count", 0)) + n
+			return
+	bag.append({"id": id, "count": n})
+
+
+## n개를 꺼낸다. 모자라면 꺼내지 않고 false
+func bag_take(id: String, n: int = 1) -> bool:
+	if bag_count(id) < n:
+		return false
+	for e: Dictionary in bag:
+		if e.get("id", "") == id:
+			var take := mini(n, int(e.get("count", 0)))
+			e["count"] = int(e["count"]) - take
+			n -= take
+	bag = bag.filter(func(e: Dictionary) -> bool: return int(e.get("count", 0)) > 0)
+	return true
