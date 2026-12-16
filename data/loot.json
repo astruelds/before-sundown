@@ -540,6 +540,19 @@
       },
       "letter_chance": 0.4,
       "needs_bari": true
+    },
+    "open_rule": {
+      "seconds": 2.0,
+      "reset_on": [
+        "move",
+        "leave_range",
+        "attack",
+        "block",
+        "dodge",
+        "hurt"
+      ],
+      "keep_progress": false,
+      "ko": "2026-12-16 사용자: 여는 중에 움직이거나 자리를 뜨거나 공격·막기·구르기·맞으면 진행이 처음(0)으로 돌아간다. 다른 곳에 갔다 와서 이어 열 수 없다 (많은 게임의 공통 규칙). 묻힌 보따리 파내기도 같음"
     }
   }
 }

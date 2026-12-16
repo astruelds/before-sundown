@@ -1772,11 +1772,14 @@
     ],
     "torch_lit_reveals": true,
     "awareness_icons": {
-      "heard": "ear_yellow",
-      "suspicious": "half_open_yellow_eye",
-      "alerted": "red_eye",
-      "heard_ko": "소리를 들은 망자: 머리 위 노란 귀 → 소리 난 자리로 걸어와 두리번 (3초). 그곳에서 테오가 보이면 눈으로 바뀜",
-      "order_ko": "귀(들음) → 노란 눈(언뜻 봄) → 붉은 눈(확실히 봄, 추격)"
+      "unaware": "closed_eye_faint",
+      "suspicious": "question_bubble_white",
+      "alerted": "open_eye_red",
+      "ko": "2026-12-16 사용자: 평소 = 감은 눈(아무것도 모름), 소리를 듣거나 언뜻 보면 = 흰 '?' 말풍선(그쪽으로 다가와 두리번), 알아차림 = 붉게 뜬 눈(추격). 보든 듣든 같은 순서",
+      "unaware_show_ko": "감은 눈은 늘 띄우면 화면이 어지러우니, 테오가 숨어 있거나(Ctrl) 8m 안에 있을 때만 옅게(투명도 50%) 보인다",
+      "pop_ko": "'?'는 0.15초에 톡 튀어나오며 작은 소리, 눈이 번쩍 뜨일 때는 크게 튀어나오며 짧은 경고음 + 망자 몸의 붉은 눈빛·보라 연기(alerted_look)",
+      "calm_ko": "추격하다 놓치면 붉은 눈 → '?'(수색) → 감은 눈으로 돌아간다",
+      "vs_other_marks_ko": "퀘스트 표시(금색·하늘색·회색 !·?, 사람 머리 위)와 싸움 중 빨간 '!'(맞은 자리 0.3초)와 겹치지 않는다"
     },
     "alerted_look": {
       "note_ko": "알아챈 망자·짐승은 몸에서 눈이 붉게 빛나고 보라 기운이 피어오른다. 그림은 평소 모습만 그리고 나머지는 코드로",
