@@ -13,6 +13,7 @@ const W := 120  # 맵 가로 칸 (화면 약 2배)
 const H := 70   # 맵 세로 칸 (화면 약 2배)
 const VILLAGE := Vector2i(30, 15)  # 마을 왼쪽 위 칸 (예전 맵의 0,0 자리)
 const SNEAK_YARD := Rect2i(94, 39, 24, 17)  # 잠입 연습 마당 (1-12-1 5단계): 마을 오른쪽 아래 들판, 숲·나무 없이 비움
+const SMALL_HOUSE := Rect2i(98, 59, 7, 5)  # 문 닫히는 작은 집 (2026-12-16 실내 빛 시험): 잠입 마당 아래
 
 # test_color_tiles.png 안의 칸 번호 (가로로 한 줄)
 const GRASS := Vector2i(0, 0)
@@ -233,7 +234,7 @@ func _make_map(ts: TileSet) -> Node2D:
 	while tree_spots.size() < 40 and tries < 500:
 		tries += 1
 		var c := Vector2i(rng.randi_range(5, W - 4), rng.randi_range(6, H - 3))
-		if village_rect.has_point(c) or SNEAK_YARD.grow(1).has_point(c) or ground.get_cell_atlas_coords(c) == DIRT or walls.get_cell_source_id(c) != -1:
+		if village_rect.has_point(c) or SNEAK_YARD.grow(1).has_point(c) or SMALL_HOUSE.grow(2).has_point(c) or ground.get_cell_atlas_coords(c) == DIRT or walls.get_cell_source_id(c) != -1:
 			continue
 		tree_spots.append(Vector2(c) + Vector2(0.5, 1.0))
 	for i in tree_spots.size():
@@ -284,6 +285,7 @@ func _make_map(ts: TileSet) -> Node2D:
 		world.add_child(u)
 		u.owner = root
 	_make_sneak_yard(root, world, undead_scene)
+	_make_small_house(root, world, ground, walls)
 	return root
 
 
@@ -433,3 +435,30 @@ func _prop(parent: Node, owner_node: Node, n: String, shape: ColorProp.Shape, ce
 		p.add_child(cs)
 		cs.owner = owner_node
 	return p
+
+
+## 문 닫히는 작은 집 (2026-12-16, light_slot.light_seen_by_los): 벽은 집 벽 칸(1번 층, 빛·시야를 막음).
+## 앞(아래) 벽 가운데 = 여닫는 문(HouseDoor), 왼쪽 벽 가운데 = 창문(6번 층: 몸은 막고 빛은 새어 나감).
+## 안에서 빛을 켜고 문을 닫으면 밖 망자는 못 본다. 문을 열거나 창문 쪽에서는 새어 나간다.
+func _make_small_house(root: Node2D, world: Node2D, ground: TileMapLayer, walls: TileMapLayer) -> void:
+	var r := SMALL_HOUSE
+	_fill_clear(walls, r.grow(3))   # 둘레 숲 비움 (창문·문 밖에서 볼 수 있게)
+	_fill_clear(walls, Rect2i(r.position.x - 8, r.position.y - 1, 8, r.size.y + 2))  # 창문 밖 마당
+	_fill(ground, r, DIRT)   # 안 바닥 (임시: 흙)
+	var door_x := r.position.x + r.size.x / 2
+	var window_y := r.position.y + r.size.y / 2
+	for x in range(r.position.x, r.end.x):
+		walls.set_cell(Vector2i(x, r.position.y), 0, HOUSE_WALL)           # 뒷벽
+		if x != door_x:
+			walls.set_cell(Vector2i(x, r.end.y - 1), 0, HOUSE_WALL)      # 앞벽 (문 자리 비움)
+	for y in range(r.position.y, r.end.y):
+		if y != window_y:
+			walls.set_cell(Vector2i(r.position.x, y), 0, HOUSE_WALL)     # 왼벽 (창문 자리 비움)
+		walls.set_cell(Vector2i(r.end.x - 1, y), 0, HOUSE_WALL)          # 오른벽
+	var door := HouseDoor.new()
+	door.name = "HouseDoor"
+	door.position = Vector2(door_x + 0.5, r.end.y) * T
+	world.add_child(door)
+	door.owner = root
+	var win := _prop(world, root, "HouseWindow", ColorProp.Shape.BOX, Vector2(r.position.x + 0.5, window_y + 1), Vector2(30, 30), Color(0.35, 0.5, 0.65), Color(0.45, 0.32, 0.2), Vector2(32, 32), "창문")
+	win.collision_layer = 32   # 몸은 막고 빛·시야(1번 층 검사)는 통과

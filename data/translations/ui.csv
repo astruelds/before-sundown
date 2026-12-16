@@ -20,6 +20,7 @@ PROMPT_CAMPFIRE,모닥불,Campfire
 PROMPT_HIDE,숨기,Hide
 PROMPT_HIDE_IN,속에 숨기,Hide inside
 PROMPT_OPEN,열기,Open
+PROMPT_CLOSE,닫기,Close
 PROMPT_PICK_UP,줍기,Pick up
 TOAST_SILVER,은화 +{n},Silver +{n}
 TOAST_COPPER,동화 +{n},Copper +{n}

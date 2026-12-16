@@ -123,6 +123,18 @@ func lure_radius_px() -> float:
 	return float(item().get("attracts_undead_m", 0.0)) * NoiseBus.METER
 
 
+## 걸어서 모이는 거리 (light_seen_by_los.max_m: 횃불 40m·등불 28m·광부의 등잔 18m). 시야선이 이어질 때만
+func lure_max_px() -> float:
+	var id: String = GameState.equipment.get("light", {}).get("id", "")
+	var m: Variant = GameData.player.get("light_slot", {}).get("light_seen_by_los", {}).get("max_m", {}).get(id, 0)
+	return (float(m) if m is float or m is int else 0.0) * NoiseBus.METER
+
+
+## 빛 둘레 (시야선 검사용)
+func vision_radius_px() -> float:
+	return vision_radius_m() * NoiseBus.METER
+
+
 ## 망자가 오는 곳 = 테오 (빛이 따라 움직인다)
 func lure_point() -> Vector2:
 	return global_position

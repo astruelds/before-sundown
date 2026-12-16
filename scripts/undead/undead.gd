@@ -84,6 +84,7 @@ var _swing_done: bool = false
 var _fade: float = 0.0            # 사라지기 (0 → 1)
 var _lure: Node2D = null          # 지금 끌려가는 불빛 (켜진 모닥불)
 var _lure_check: float = 0.0      # 불빛 찾기 간격
+var _lure_fast: bool = false      # 불빛이 가까워(attracts_undead_m 안) 달려가는 중
 var _search_center_radius_m: float = 0.0  # 지금 수색 반경 (0이면 search_radius_m)
 var _last_holy: bool = false      # 마지막으로 맞은 공격이 성물이었나 (밤 규칙)
 var _last_finish: bool = false
@@ -255,19 +256,53 @@ func _go_search(at: Vector2, radius_m: float) -> void:
 	_set_ai(AI.SEARCH)
 
 
-## 켜진 불빛(그룹 "light_lure", lure_radius_px()·lure_point() 가진 것) 가운데 반경 안 가장 가까운 것
+## 켜진 불빛(그룹 "light_lure") 가운데 이 망자가 볼 수 있는 가장 가까운 것 (2026-12-16 light_seen_by_los)
+##   - lure_radius_px(attracts_undead_m, 횃불 16m) 안: 바로 알아채고 달려온다
+##   - 그 밖 lure_max_px(max_m, 횃불·모닥불 40m)까지: 빛까지 선이 이어지면 걸어서 모인다
+##   - 선: 빛 자리 또는 빛 둘레의 한 점이 망자 눈에서 보이고, 그 점에 빛이 닿을 때 (둘 다 벽·닫힌 문·건물(1번 층)에 안 막힘)
+##     그래서 집 안에서 켜면 밖 망자는 못 본다. 열린 문·창문(1번 층이 아님)으로는 새어 나간다
 func _find_lure() -> Node2D:
 	var best: Node2D = null
 	var best_d := INF
+	_lure_fast = false
 	for n in get_tree().get_nodes_in_group("light_lure"):
 		var lure := n as Node2D
 		if lure == null or not lure.call("is_lit"):
 			continue
-		var d := global_position.distance_to(lure.global_position)
-		if d <= float(lure.call("lure_radius_px")) and d < best_d:
-			best = lure
-			best_d = d
+		var at: Vector2 = lure.call("lure_point")
+		var d := global_position.distance_to(at)
+		var near := float(lure.call("lure_radius_px"))
+		var far := float(lure.call("lure_max_px")) if lure.has_method("lure_max_px") else near
+		if d > maxf(near, far) or d >= best_d:
+			continue
+		var glow := float(lure.call("vision_radius_px")) if lure.has_method("vision_radius_px") else near
+		if not _sees_light(at, glow):
+			continue
+		best = lure
+		best_d = d
+		_lure_fast = d <= near
 	return best
+
+
+## 빛(가운데 at, 빛 반경 glow)이 보이나: 가운데와 둘레 8점(반경 70%) 중 하나라도
+## 빛이 닿고(가운데→점) 눈에서 보이면(눈→점) 본 것으로
+func _sees_light(at: Vector2, glow: float) -> bool:
+	var space := get_world_2d().direct_space_state
+	var eye := global_position + Vector2(0, -4)
+	var pts: Array[Vector2] = [at]
+	for i in 8:
+		pts.append(at + Vector2.RIGHT.rotated(TAU * i / 8.0) * glow * 0.7)
+	for pt in pts:
+		if pt != at:
+			var q1 := PhysicsRayQueryParameters2D.create(at + Vector2(0, -4), pt + Vector2(0, -4), 1)
+			q1.exclude = [get_rid()]
+			if not space.intersect_ray(q1).is_empty():
+				continue  # 빛이 거기까지 못 감 (벽 안쪽)
+		var q2 := PhysicsRayQueryParameters2D.create(eye, pt + Vector2(0, -4), 1)
+		q2.exclude = [get_rid()]
+		if space.intersect_ray(q2).is_empty():
+			return true
+	return false
 
 
 func _set_ai(a: AI) -> void:
@@ -296,6 +331,8 @@ func _act(delta: float) -> void:
 			_lure = lure
 			if lure:
 				_go_search(lure.call("lure_point"), float(lure.call("lure_pace_m")))
+				_go_first = true  # 빛 자리까지 먼저 간다 (가까우면 달려서)
+				print("%s: 불빛을 봄 → %s" % [name, "달려옴" if _lure_fast else "걸어서 모임"])
 		elif lure and ai == AI.SEARCH:
 			_search_left = maxf(_search_left, 1.0)  # 불이 켜져 있는 동안은 떠나지 않는다
 			# 움직이는 불빛(테오의 횃불)이면 새 자리로 따라간다
@@ -315,7 +352,8 @@ func _act(delta: float) -> void:
 				_notice(delta)
 			elif _go_first:
 				# 소리 난 자리로 먼저 걸어간다 (가는 동안은 두리번 시간이 줄지 않는다)
-				if global_position.distance_to(_last_seen) <= NoiseBus.METER * 0.5 or _walk_to(_last_seen, speed * wander_speed_mult, delta):
+				var go_spd := speed if (_lure and _lure_fast) else speed * wander_speed_mult  # 가까운 불빛엔 달려감
+				if global_position.distance_to(_last_seen) <= NoiseBus.METER * 0.5 or _walk_to(_last_seen, go_spd, delta):
 					_go_first = false
 					_wait_left = 0.6  # 닿으면 잠깐 서서 둘러본다
 			else:
