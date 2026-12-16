@@ -1903,7 +1903,7 @@
     "stand_on_move": true,
     "no_attack_or_block": true,
     "shape_size_mult": 0.5,
-    "note_ko": "숨을 곳 옆에서 Ctrl → 앉아 숨고 저절로 숨을 참는다. 다시 Ctrl이나 움직이면 조용히 일어선다"
+    "note_ko": "숨을 곳 옆에서 Ctrl → 앉아 숨고 저절로 숨을 참는다. 다시 Ctrl이나 움직이면 조용히 일어선다 / 2026-12-16: Ctrl을 누른 채 움직이면 살금 걷기 (player.json sneak)"
   },
   "hiding": {
     "rule_ko": "망자는 움직이는 흐릿한 형체와 소리로만 알아챈다. 사물 뒤에서 가만히 있고 소리를 내지 않으면 들키지 않는다 (밤에는 숨까지 참아야)",
@@ -2766,5 +2766,24 @@
     ],
     "hud_ko": "시간 표시의 달이 모양대로 바뀐다 (5x6 픽셀, 보라). 삭에는 어두운 원에 아주 옅은 보라 테두리와 별 몇 개",
     "night_eye_on_new_moon_ko": "밤눈 포션은 삭에도 시야 6m는 그대로, 달빛 올리기(30%)는 달이 없어 효과 없음"
+  },
+  "sneak": {
+    "key": "Ctrl",
+    "hold": true,
+    "speed_mult": 0.5,
+    "noise_mult": 0.35,
+    "floor_noise_mult": 0.4,
+    "bump_noise_mult": 0.4,
+    "body_low": true,
+    "no_attack_or_block": true,
+    "attack_stands_up_s": 0.2,
+    "stamina_cost": 0,
+    "noise_m": {
+      "day": 0.5,
+      "night": 2.0
+    },
+    "anim": "sneak_walk (없으면 walk를 0.6배 속도로 + 몸 낮춤)",
+    "with_hide_ko": "숨을 곳 옆에서 멈춘 채 Ctrl = 숨기(지금처럼). Ctrl을 누른 채 움직이면 어디서든 살금 걷기. 숨어 있다가 Ctrl을 누른 채 움직이면 일어서지 않고 살금 걷기로 빠져나간다",
+    "note_ko": "2026-12-16 사용자: 살살 걷는 기능 — 소리가 작게 퍼진다. 몸을 낮춰 걸으니 낮은 물건(낮은 담·수풀·통)에도 가려진다. 대신 걷기의 절반 속도라 해 지기 전에 못 닿을 수 있다. (예전 '살금살금 걷기는 없다'는 버림)"
   }
 }
