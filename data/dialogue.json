@@ -24,6 +24,16 @@
       }
     ]
   },
+  "bark_light_low": {
+    "note_ko": "빛의 기름(횃불은 남은 시간)이 0이 되기 직전 테오 머리 위 말풍선 (player.json light_slot.fuel.low_warn_ko)",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "기름이 다 돼 간다.",
+        "en": "The oil's nearly gone."
+      }
+    ]
+  },
   "bark_dusk": {
     "note_ko": "낮이 끝나기 2분 전 종소리와 함께 테오 머리 위 말풍선 (game_data.md 1-1, player.json time.dusk_warning_line_ko)",
     "who": "teo",

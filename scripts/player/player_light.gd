@@ -18,6 +18,8 @@ const LURE_GROUP := "light_lure"
 
 ## 주황 빛 웅덩이 세기 (PointLight2D energy)
 @export var glow_energy: float = 0.8
+## 테오가 "기름이 다 돼 간다." 말풍선을 띄우는 남은 비율 (0이 되기 직전)
+@export var bark_at: float = 0.05
 ## 빛이 달린 높이 (발밑에서 허리까지)
 @export var glow_offset: Vector2 = Vector2(0, -24)
 
@@ -28,6 +30,7 @@ var _wobble: float = 0.0   # 지금 일렁임 (-1 ~ 1)
 var _lighting_left: float = 0.0  # 부싯돌로 불붙이는 중 (초)
 var _pour_left: float = 0.0      # 기름 붓는 중 (초)
 var _warned_low: bool = false
+var _barked: bool = false
 
 
 func _ready() -> void:
@@ -79,7 +82,7 @@ func toggle() -> void:
 		set_lit(false)
 		return
 	if fuel_ratio() <= 0.0 and not _try_pour():
-		print("기름이 떨어졌다")
+		_out_of_oil()
 		return
 	# 부싯돌로 불붙이기: 1초, 작은 소리 (fuel.flint)
 	var flint: Dictionary = _fuel_rules().get("flint", {})
@@ -143,6 +146,7 @@ func _debug_cycle() -> void:
 	set_lit(false)
 	GameState.equipment["light"] = {"id": next}
 	_warned_low = false
+	_barked = false
 	if was_lit:
 		set_lit(true)
 	print("시험: 빛 칸 = %s" % next)
@@ -196,6 +200,7 @@ func _process(delta: float) -> void:
 		if _pour_left <= 0.0:
 			GameState.equipment.get("light", {})["fuel"] = float(_fuel_item().get("tank", 100))
 			_warned_low = false
+			_barked = false
 			set_lit(true)  # 다 부었으면 다시 켬
 	if not lit:
 		return
@@ -217,8 +222,12 @@ func _burn(delta: float) -> void:
 		slot["fuel"] = float(slot.get("fuel", tank)) - float(fi.get("per_min", 2.0)) / 60.0 * delta
 	var r := fuel_ratio()
 	if r < float(_fuel_rules().get("low_warn", 0.2)) and not _warned_low:
-		_warned_low = true
-		print("기름이 다 돼 간다.")
+		_warned_low = true  # 게이지 깜빡임·빛 약해짐은 HudLight·_apply_wobble이 비율을 보고 한다
+	if r < bark_at and not _barked:
+		_barked = true
+		var p := get_parent() as Node2D
+		if p:
+			SpeechBubble.say(p, "bark_light_low")  # "기름이 다 돼 간다."
 	if r > 0.0:
 		return
 	var id := str(slot.get("id", ""))
@@ -227,15 +236,22 @@ func _burn(delta: float) -> void:
 		if GameState.bag_take(id):
 			GameState.equipment["light"] = {"id": id}
 			_warned_low = false
+			_barked = false
 			print("횃불이 다 탔다 → 다음 횃불 (남은 %d자루)" % GameState.bag_count(id))
 		else:
 			set_lit(false)
 			GameState.equipment["light"] = {}
+			Toast.say(get_tree(), tr("TOAST_TORCH_BURNT_OUT"))
 			print("횃불이 다 탔다. 남은 횃불이 없다")
 		return
 	set_lit(false)
 	if not _try_pour():
-		print("기름이 떨어졌다")
+		_out_of_oil()
+
+
+func _out_of_oil() -> void:
+	Toast.say(get_tree(), tr("TOAST_OUT_OF_OIL"))
+	print("기름이 떨어졌다")
 
 
 # ---------------------------------------------------------------- 망자를 부르는 불빛 (light_lure)

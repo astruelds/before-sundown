@@ -21,6 +21,9 @@ PROMPT_HIDE,숨기,Hide
 PROMPT_HIDE_IN,속에 숨기,Hide inside
 PROMPT_OPEN,열기,Open
 PROMPT_CLOSE,닫기,Close
+HUD_POURING,붓는 중,Pouring
+TOAST_OUT_OF_OIL,기름이 떨어졌다,Out of oil
+TOAST_TORCH_BURNT_OUT,횃불이 다 탔다,The torch burned out
 PROMPT_PICK_UP,줍기,Pick up
 TOAST_SILVER,은화 +{n},Silver +{n}
 TOAST_COPPER,동화 +{n},Copper +{n}
