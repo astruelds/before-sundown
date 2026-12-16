@@ -67,6 +67,7 @@ func _physics_process(delta: float) -> void:
 	# 구르는 동안은 막지 못한다 (F를 누르고 있으면 구르기가 끝나자마자 다시 막음)
 	_blocking = Input.is_action_pressed("block") and not (_player.dodge and _player.dodge.is_rolling()) \
 		and not (_player.health and _player.health.is_down()) and not _player.is_hidden() \
+		and not _player.combat_locked_by_sneak() \
 		and not (_player.stamina and _player.stamina.is_out_of_breath()) \
 		and not (_player.attack and not _player.attack.can_cancel())  # 숨 고르는 중·타격 프레임 전엔 막지 못함
 	if _blocking:

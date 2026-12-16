@@ -10,6 +10,8 @@ const DIRS: Array[String] = ["right", "down_right", "down", "down_left", "left",
 
 ## 바라보는 방향이 바뀔 때 기다리는 시간(초). 커서가 경계에서 흔들려도 그림이 떨리지 않게 (CLAUDE.md 10절).
 @export var turn_delay: float = 0.1
+## 살금 걸을 때 몸 높이 (임시 그림, 1 = 서 있을 때)
+@export var sneak_height: float = 0.75
 ## 몸 크기 (픽셀). teo8: 몸 키 약 60.
 @export var body_size: Vector2 = Vector2(32, 60):
 	set(v): body_size = v; queue_redraw()
@@ -80,6 +82,8 @@ func _ready() -> void:
 func make_noise(kind: String) -> void:
 	var table: Dictionary = GameData.player.get("noise_m", {})
 	var entry: Dictionary = table.get(kind, {})
+	if kind == "sneak":
+		entry = GameData.player.get("sneak", {}).get("noise_m", {})  # 살금 걸음: 낮 0.5m·밤 2m
 	var meters := float(entry.get("night" if GameState.is_night else "day", 0.0))
 	var armor_id: String = GameState.equipment.get("armor", {}).get("id", "")
 	meters *= float(table.get("armor_mult", {}).get(armor_id, 1.0))
@@ -182,6 +186,17 @@ func is_hidden() -> bool:
 	return hiding != null and hiding.is_hidden()
 
 
+## 몸이 낮은가 (숨을 곳 뒤에 앉음, 살금 걷기): 낮은 물건(6번 층)에도 가려진다
+func is_low() -> bool:
+	return (hiding != null and hiding.is_crouching()) \
+		or (steps != null and steps.is_sneaking and bool(GameData.player.get("sneak", {}).get("body_low", true)))
+
+
+## 살금 걷는 중이거나 일어서는 중: 공격·막기·패링 못 함
+func combat_locked_by_sneak() -> bool:
+	return steps != null and steps.blocks_combat()
+
+
 ## 바라보는 방향(길이 1). **방향은 여기 한 곳에서만 정한다** (CLAUDE.md 5절 "플랫폼").
 ## PC = 마우스 커서 쪽. 나중에 폰에서는 이 함수만 "이동 방향 + 가까운 적"으로 바꾼다.
 func get_aim_direction() -> Vector2:
@@ -255,6 +270,8 @@ func _draw() -> void:
 		return  # 속에 숨었다: 몸이 보이지 않는다
 	if not Engine.is_editor_hint() and is_hidden():
 		h *= hiding.crouch_height  # 숨기 (임시 그림): 웅크려 키가 반쯤
+	elif not Engine.is_editor_hint() and steps and steps.is_sneaking:
+		h *= sneak_height  # 살금 걷기 (임시 그림): 몸을 낮춤
 	if not Engine.is_editor_hint() and dodge and dodge.is_rolling():
 		# 구르는 동안 납작하게 (임시 표시). 무적 동안은 반투명
 		w *= dodge.squash.x

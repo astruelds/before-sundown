@@ -25,7 +25,10 @@ func _physics_process(delta: float) -> void:
 	_time += delta
 	current = _find() if _can_use() else null
 	if current and Input.is_action_just_pressed(current.action):
-		current.interact(_player)
+		# Ctrl을 누르며 움직이면 숨기 대신 살금 걷기 (멈춘 채 Ctrl만 숨기, player.json sneak.with_hide_ko)
+		var moving := Input.get_vector("move_left", "move_right", "move_up", "move_down") != Vector2.ZERO
+		if not (current.action == "crouch" and moving):
+			current.interact(_player)
 	queue_redraw()
 
 

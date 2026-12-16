@@ -11,6 +11,9 @@ extends Node
 ##   - 부딪힘 (2026-12-16, noise_m.bump): 걷거나 달리다 벽·물건에 정면(45° 안쪽)으로 부딪히면 '쿵'
 ##     걷기 낮 2.5m·밤 7m, 달리기 낮 5m·밤 12m. 쇠·항아리·병은 1.5배('쨍그랑'). 벽을 따라 미끄러지면 안 남,
 ##     같은 물건은 1초에 한 번, 숨을 곳(HidingSpot)은 붙어도 소리 안 남. Player가 움직인 뒤 check_bump()를 부른다
+##   - 살금 걷기 (2026-12-16, player.json sneak): Ctrl을 누른 채 움직이면 어디서든 0.5배 속도로 몸을 낮춰 걷는다.
+##     발소리 낮 0.5m·밤 2m, 부딪힘·소리 나는 바닥 40%, 낮은 물건에도 가려짐(Player.is_low), 기운 안 씀.
+##     공격·막기·패링을 누르면 0.2초에 일어선다 (그동안 못 치고, Ctrl을 뗐다 다시 누를 때까지 살금 걷기 끔)
 ## 소리는 Player.make_noise(kind)로 낸다 → NoiseBus → 반경 안 망자가 그 자리로 와서 수색.
 
 ## 걸을 때 발소리 간격 (초)
@@ -19,6 +22,9 @@ extends Node
 @export var breath_interval_s: float = 1.0
 
 var is_sprinting: bool = false
+var is_sneaking: bool = false
+var _stand_left: float = 0.0     # 살금 걷다 공격·막기를 눌러 일어서는 중 (초)
+var _sneak_off: bool = false     # 일어섰다: Ctrl을 뗄 때까지 살금 걷기 끔
 var _player: Player
 var _sprint: Dictionary = {}
 var _step_left: float = 0.0
@@ -34,9 +40,32 @@ func _ready() -> void:
 		_player.stamina.breath_started.connect(_on_out_of_breath)
 
 
-## 이동 속도에 곱할 값: 달리면 1.6, 아니면 1
+## 이동 속도에 곱할 값: 달리면 1.6, 살금 걸으면 0.5, 아니면 1
 func speed_mult() -> float:
+	if is_sneaking:
+		return float(_sneak().get("speed_mult", 0.5))
 	return float(_sprint.get("speed_mult", 1.6)) if is_sprinting else 1.0
+
+
+func _sneak() -> Dictionary:
+	return GameData.player.get("sneak", {})
+
+
+## 살금 걷는 중이거나 일어서는 중이면 공격·막기·패링을 못 한다
+func blocks_combat() -> bool:
+	return is_sneaking or _stand_left > 0.0
+
+
+## 살금 걷기: Ctrl을 누른 채 움직임. 숨어 있으면 PlayerHide가 먼저 일어서게 한 뒤 다음 프레임부터
+func _want_sneak() -> bool:
+	if not Input.is_action_pressed("crouch") or _sneak_off:
+		return false
+	if Input.get_vector("move_left", "move_right", "move_up", "move_down") == Vector2.ZERO:
+		return false
+	var p := _player
+	if p.is_hidden() or p.pose != "" or (p.health and (p.health.is_down() or p.health.is_pushed())):
+		return false
+	return not (p.dodge and p.dodge.is_rolling())
 
 
 ## 지금 달릴 수 있는가: Shift를 누르고, 움직이고, 다른 행동 중이 아니고, 기운이 있을 때
@@ -79,6 +108,8 @@ func check_bump(want: Vector2, delta: float) -> void:
 		_bumped[id] = 1.0
 		var entry: Dictionary = rule.get("sprint" if is_sprinting else "walk", {})
 		var meters := float(entry.get("night" if GameState.is_night else "day", 0.0))
+		if is_sneaking:
+			meters *= float(_sneak().get("bump_noise_mult", 0.4))  # 살금 걸으면 40%
 		var mat := _material_of(body)
 		var loud: bool = mat in rule.get("loud_materials", [])
 		if loud:
@@ -100,7 +131,21 @@ func _physics_process(delta: float) -> void:
 	var p := _player
 	var moving := Input.get_vector("move_left", "move_right", "move_up", "move_down") != Vector2.ZERO \
 		and p.velocity.length() > 1.0
-	is_sprinting = _want_sprint(moving)
+	# 살금 걷기: Ctrl을 떼면 다시 켤 수 있다. 공격·막기·패링을 누르면 0.2초에 일어선다
+	if not Input.is_action_pressed("crouch"):
+		_sneak_off = false
+	_stand_left = maxf(0.0, _stand_left - delta)
+	var was_sneaking := is_sneaking
+	is_sneaking = _want_sneak()
+	if is_sneaking and (Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("block") \
+			or Input.is_action_just_pressed("parry")):
+		_stand_left = float(_sneak().get("attack_stands_up_s", 0.2))
+		_sneak_off = true
+		is_sneaking = false
+		print("살금 걷다 일어섬 (%.1f초)" % _stand_left)
+	is_sprinting = not is_sneaking and _want_sprint(moving)
+	if is_sneaking != was_sneaking:
+		p.queue_redraw()  # 몸 낮춤·펴기
 	if is_sprinting and p.stamina:
 		p.stamina.spend(float(GameData.player.get("vitals_2026_12_08", {}).get("stamina", {}) \
 			.get("cost", {}).get("sprint_per_s", 8)) * delta)
@@ -117,8 +162,9 @@ func _physics_process(delta: float) -> void:
 		_breath_left = 0.0
 		_step_left -= delta
 		if _step_left <= 0.0:
-			_step_left = step_interval_s
-			p.make_noise("sprint" if is_sprinting else "walk")
+			# 살금 걸음은 걸음이 느려(그림 0.6배) 간격이 길다
+			_step_left = step_interval_s / (0.6 if is_sneaking else 1.0)
+			p.make_noise("sneak" if is_sneaking else ("sprint" if is_sprinting else "walk"))
 	else:
 		_step_left = 0.0  # 다시 걷기 시작하면 첫 걸음에 바로 소리
 		_breath_left -= delta

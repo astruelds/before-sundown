@@ -445,7 +445,7 @@ func _can_see_player() -> bool:
 	# 서 있으면 큰 물건(1번 층 world)만, 앉아 있으면 낮은 물건(6번 층 props)도 가린다.
 	# 빛을 켜고 앉아 있으면 빛 때문에 낮은 물건 너머로도 보인다 (hiding.torch_lit_reveals)
 	var mask := 1
-	if p and p.hiding and p.hiding.is_crouching():
+	if p and p.is_low():  # 숨을 곳 뒤에 앉음 또는 살금 걷기
 		var lit: bool = p.light != null and p.light.is_lit() and bool(GameData.player.get("hiding", {}).get("torch_lit_reveals", true))
 		if not lit:
 			mask |= 32
