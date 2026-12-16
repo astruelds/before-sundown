@@ -1659,12 +1659,12 @@
   },
   "noise_m": {
     "walk": {
-      "day": 1.0,
-      "night": 5.0
+      "day": 1.5,
+      "night": 6.0
     },
     "sprint": {
-      "day": 3.0,
-      "night": 8.0
+      "day": 5.0,
+      "night": 14.0
     },
     "hidden": {
       "day": 0.0,
@@ -1672,28 +1672,28 @@
       "note": "숨을 곳 뒤에 앉으면 저절로 숨을 참는다"
     },
     "dodge": {
-      "day": 3.0,
-      "night": 6.0
+      "day": 4.0,
+      "night": 10.0
     },
     "attack_block": {
-      "day": 4.0,
-      "night": 8.0
+      "day": 6.0,
+      "night": 15.0
     },
     "breathing_still": {
       "day": 0.0,
-      "night": 1.5
+      "night": 2.0
     },
     "holding_breath": {
       "day": 0.0,
       "night": 0.0
     },
     "gasp": {
-      "day": 2.0,
-      "night": 4.0
+      "day": 4.0,
+      "night": 10.0
     },
     "dig": {
-      "day": 4.0,
-      "night": 8.0,
+      "day": 5.0,
+      "night": 12.0,
       "note_ko": "2026-12-15: 무덤 파기는 없앴다. 버려진 짐 열기(2초)와 묻힌 보따리 파내기(2초) 소리"
     },
     "armor_mult": {
@@ -1704,6 +1704,33 @@
       "armor_wolf": 1.0,
       "armor_mutant": 1.0,
       "armor_holy": 0.9
+    },
+    "bump": {
+      "walk": {
+        "day": 2.5,
+        "night": 7.0
+      },
+      "sprint": {
+        "day": 5.0,
+        "night": 12.0
+      },
+      "loud_material_mult": 1.5,
+      "loud_materials": [
+        "metal",
+        "pottery",
+        "bucket",
+        "bottle"
+      ],
+      "trigger_ko": "이동 중 벽·물건에 정면으로 부딪힐 때(이동 방향과 면 사이 45° 안쪽). 같은 물건은 1초에 한 번. 벽을 따라 미끄러지듯 걸을 때는 안 남",
+      "hide_spot_exempt": true,
+      "hide_spot_exempt_ko": "숨을 곳(숨기 기능이 있는 물체)은 다가가 붙어도 소리가 나지 않는다 — 몸을 낮추고 조심히 붙는 것으로 친다",
+      "sound_ko": "나무 '쿵', 쇠·항아리·병 '쨍그랑'(1.5배)",
+      "note_ko": "2026-12-16 사용자: 밤에는 보는 것보다 듣는 것. 걷다가 부딪히는 소리도 망자가 듣고 다가온다"
+    },
+    "rule_2026_12_16_ko": "사용자: 보는 거리보다 듣는 거리가 훨씬 멀다. 소리는 공기를 타고 퍼지고, 밤에는 작은 소리도 잘 들린다. 망자 눈은 낮 5m·밤 3.5m뿐이지만, 밤 소리는 걷기 6m·달리기 14m·싸움 15m. 소리는 벽·물건에 가려도 넘어간다(벽 너머는 70%). 망자는 테오가 아니라 소리 난 자리로 온다",
+    "through_walls": {
+      "pass": true,
+      "mult": 0.7
     }
   },
   "breath": {
@@ -1745,8 +1772,11 @@
     ],
     "torch_lit_reveals": true,
     "awareness_icons": {
+      "heard": "ear_yellow",
       "suspicious": "half_open_yellow_eye",
-      "alerted": "red_eye"
+      "alerted": "red_eye",
+      "heard_ko": "소리를 들은 망자: 머리 위 노란 귀 → 소리 난 자리로 걸어와 두리번 (3초). 그곳에서 테오가 보이면 눈으로 바뀜",
+      "order_ko": "귀(들음) → 노란 눈(언뜻 봄) → 붉은 눈(확실히 봄, 추격)"
     },
     "alerted_look": {
       "note_ko": "알아챈 망자·짐승은 몸에서 눈이 붉게 빛나고 보라 기운이 피어오른다. 그림은 평소 모습만 그리고 나머지는 코드로",
@@ -2044,6 +2074,17 @@
       "suspicious_ko": "부채꼴 가장자리에서 잠깐 보이면 반쯤 뜬 노란 눈(두리번, 그쪽으로 걸어옴), 1.5초 넘게 보이면 붉은 눈(추격)",
       "alert_after_s": 1.5,
       "changed_ko": "2026-12-15 사용자: 망자 주제에 눈이 너무 좋다 → 120°·6m/4m·1초에서 90°·5m/3.5m·1.5초로. 망자는 눈보다 소리·불빛에 민감"
+    },
+    "night_senses": {
+      "note_ko": "2026-12-16 사용자: 밤의 망자는 눈이 더 나쁘고 귀가 더 밝다 — 가까이 가야 보고, 소리는 멀리서도 듣는다",
+      "sight_m": 3.5,
+      "hearing_mult": null,
+      "hearing_ko": "밤에는 모든 소리가 낮보다 2.5~3배 멀리 들린다 (noise_m의 night 값). 보는 거리(3.5m)보다 훨씬 멀다"
+    },
+    "noise_ring": {
+      "show": true,
+      "ko": "테오가 소리를 내면 그 자리에서 옅은 고리가 소리 거리만큼 퍼진다 (0.4초, 흰색 반투명, 밤엔 조금 더 진하게). 고리 안의 망자가 듣는다",
+      "setting": "show_noise_ring"
     }
   },
   "save": {

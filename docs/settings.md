@@ -26,6 +26,7 @@
 | 패링 슬로우 | 켬 | 켬 / 끔 | `weapons.json` combo.parry_anim.success_fx.slow (멀미 나면 끔). 코드: `Settings.parry_slow` (user://settings.cfg [video]) |
 | 패링 타이밍 표시 (시험용) | 켬 | 켬 / 끔 | 화면 왼쪽에 "패링 성공 (0.12초 전) / 너무 늦음 / 너무 이름". 코드: `Settings.parry_timing_hint` (settings.cfg [game]), `weapons.json` success_fx.timing_hint |
 | 망자 시야 표시 | 켬 | 켬 / 끔 | `player.json` hiding.detection.show_cone (숨어 있을 때만) |
+| 소리 고리 표시 | 켬 | 켬 / 끔 | `player.json` hiding.noise_ring |
 | 기본 줌 | 보통 | 보통 / 가깝게 (정수 배율만) | 제안 (2026-12-13, 아직 규칙 없음) |
 
 ## 3. 소리
@@ -67,3 +68,4 @@
 - 쓰러짐 동화 손실 20% `player.json` save.death_penalty
 - 레벨 차가 잘 안 느껴지면: +5 이상에서만 MISS(명중 90%·75%) 검토 (2026-12-13 보류)
 - 달의 주기 11일·위상별 달빛(10~25%, 삭 10%)·망자 강화(×1.0~1.4) `player.json` moon_cycle
+- 소리 거리 표 `player.json` noise_m (밤 걷기 6m·달리기 14m·싸움 15m, 부딪힘 2.5/7m·5/12m, 쇠 1.5배, 벽 너머 70%)
