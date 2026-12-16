@@ -284,6 +284,21 @@ func _find_lure() -> Node2D:
 	return best
 
 
+## 보던 불빛이 꺼졌다(또는 안 보이게 됐다) (light_seen_by_los.on_light_lost):
+## 그 자리에서 멈춤 → '?' 3초 두리번 → 둘레 6m를 10초 배회 → 천천히 원래 자리로. 꺼진 불 자리까지 계속 오지 않는다
+func _on_light_lost() -> void:
+	if ai != AI.SEARCH:
+		return
+	var rule: Dictionary = GameData.player.get("light_slot", {}).get("light_seen_by_los", {}).get("on_light_lost", {})
+	var look := float(rule.get("look_s", 3))
+	_go_search(global_position, float(rule.get("wander_m", 6)))
+	_heard_only = true   # 흰 '?'
+	_search_left = look + float(rule.get("wander_s", 10))
+	_wait_left = look    # 먼저 그 자리에 서서 두리번
+	_lure_fast = false
+	print("%s: 불빛이 사라짐 — 멈춰서 두리번" % name)
+
+
 ## 빛(가운데 at, 빛 반경 glow)이 보이나: 가운데와 둘레 8점(반경 70%) 중 하나라도
 ## 빛이 닿고(가운데→점) 눈에서 보이면(눈→점) 본 것으로
 func _sees_light(at: Vector2, glow: float) -> bool:
@@ -328,8 +343,11 @@ func _act(delta: float) -> void:
 		_lure_check = 0.5
 		var lure := _find_lure()
 		if lure != _lure:
+			var lost := _lure != null and lure == null
 			_lure = lure
-			if lure:
+			if lost:
+				_on_light_lost()
+			elif lure:
 				_go_search(lure.call("lure_point"), float(lure.call("lure_pace_m")))
 				_go_first = true  # 빛 자리까지 먼저 간다 (가까우면 달려서)
 				print("%s: 불빛을 봄 → %s" % [name, "달려옴" if _lure_fast else "걸어서 모임"])
