@@ -112,19 +112,11 @@ func _process(_delta: float) -> void:
 		return
 	var nv: Dictionary = GameData.player.get("night_vision", {})
 	var light: PlayerLight = player.light
-	var radius_m := float(nv.get("no_light", {}).get("radius_m", 3.0))
+	var radius_m := vision_radius_m(player)
 	var color := 1.0 if bool(nv.get("no_light", {}).get("color", false)) else 0.0
-	# 밤눈 포션: 빛 없는 시야가 넓어진다 (흑백 그대로)
+	if light and light.vision_radius_m() > 0.0 and light.shows_color():
+		color = 1.0  # 빛을 켜면 컬러
 	var eye: Dictionary = player.night_eye.effect() if player.night_eye else {}
-	radius_m = maxf(radius_m, float(eye.get("no_light_radius_m", 0.0)))
-	# 빛을 켜면 빛과 포션 중 넓은 쪽. 빛이 켜져 있으면 컬러
-	if light and light.vision_radius_m() > 0.0:
-		radius_m = maxf(radius_m, light.vision_radius_m())
-		color = 1.0 if light.shows_color() else 0.0
-	# 잉크의 밤눈: 반경만 1.5배
-	var ink: Dictionary = nv.get("companion_ink", {})
-	if GameState.current_companion == "ink":
-		radius_m *= float(ink.get("multiplier", 1.5))
 	_change_to(radius_m * NoiseBus.METER, color)
 
 	var to_screen := player.get_global_transform_with_canvas()
@@ -168,6 +160,29 @@ func _process(_delta: float) -> void:
 
 
 ## 반경·색을 radius_change_s(0.3초) 동안 부드럽게 바꾼다. 처음엔 바로
+## 밤 시야 반경 (미터, 2026-12-16 night_vision): 빛 없는 테오 3m < 밤 망자 5m < 잉크 6m < 횃불 8m < 광부의 등잔 9m < 등불 10m
+##   - 밤눈 포션: 빛 없는 시야 6m, 잉크와 함께면 8m (흑백 그대로)
+##   - 잉크(동료): 빛 없을 때 6m, 빛이 있으면 빛 + 2m
+##   - 빛을 켜면 빛(+잉크)과 포션 중 넓은 쪽
+static func vision_radius_m(player: Player) -> float:
+	var nv: Dictionary = GameData.player.get("night_vision", {})
+	var ink: Dictionary = nv.get("companion_ink", {})
+	var with_ink := GameState.current_companion == "ink"
+	var r := float(nv.get("no_light", {}).get("radius_m", 3.0))
+	if with_ink:
+		r = maxf(r, float(ink.get("no_light_radius_m", 6.0)))
+	var eye: Dictionary = player.night_eye.effect() if player and player.night_eye else {}
+	if not eye.is_empty():
+		r = maxf(r, float(eye.get("no_light_radius_m", 6.0)))
+		if with_ink and bool(eye.get("stacks_with_ink", true)):
+			r = maxf(r, float(eye.get("with_ink_radius_m", 8.0)))
+	var light: PlayerLight = player.light if player else null
+	if light and light.vision_radius_m() > 0.0:
+		var lr := light.vision_radius_m() + (float(ink.get("light_add_m", 2.0)) if with_ink else 0.0)
+		r = maxf(r, lr)
+	return r
+
+
 func _change_to(radius_px: float, color: float) -> void:
 	if is_equal_approx(radius_px, _target_radius) and is_equal_approx(color, _target_color):
 		return
