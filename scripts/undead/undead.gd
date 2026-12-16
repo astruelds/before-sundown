@@ -53,6 +53,8 @@ enum AI { WANDER, CHASE, SEARCH, WINDUP, SWING, RECOVER }
 @export var alert_after_s: float = 0.0
 ## 안 보이는 동안 본 시간이 줄어드는 빠르기 (초당). 잠깐씩 여러 번 보이면 쌓인다
 @export var see_decay_per_s: float = 0.5
+## 소리를 듣고 그 자리에 닿은 뒤 두리번거리는 시간 (초, hiding.awareness_icons.heard_ko)
+@export var heard_look_s: float = 3.0
 ## 속에 들어가는 걸 본 숨을 곳을 뒤지는 시간 (초)
 @export var spot_search_s: float = 8.0
 
@@ -86,7 +88,9 @@ var _search_center_radius_m: float = 0.0  # 지금 수색 반경 (0이면 search
 var _last_holy: bool = false      # 마지막으로 맞은 공격이 성물이었나 (밤 규칙)
 var _last_finish: bool = false
 var _see_time: float = 0.0        # 테오를 본 시간 (1초 넘으면 추격)
-var _patrol_i: int = 0            # 지금 가는 순찰 점 번호    # 마지막 공격이 넘어진 망자를 끝낼 수 있나 (성물·십자가 목걸이)
+var _patrol_i: int = 0            # 지금 가는 순찰 점 번호
+var _heard_only: bool = false     # 소리만 듣고 찾으러 가는 중 (노란 귀). 테오를 보면 false
+var _go_first: bool = false       # 수색 자리까지 먼저 걸어간다 (닿은 뒤부터 두리번 시간이 준다)    # 마지막 공격이 넘어진 망자를 끝낼 수 있나 (성물·십자가 목걸이)
 var _will_revive: bool = false    # 밤에 보통 무기로 넘어졌다: 다시 일어난다
 var _coins_dropped: bool = false  # 진짜 쓰러져 동전을 떨어뜨렸다 (한 번만)
 
@@ -151,9 +155,34 @@ func _find_player() -> void:
 func _on_noise(at: Vector2, radius_px: float) -> void:
 	if state != State.STAND or ai not in [AI.WANDER, AI.SEARCH]:
 		return
-	if global_position.distance_to(at) > radius_px:
+	var d := global_position.distance_to(at)
+	if d > radius_px:
 		return
+	# 소리는 벽·물건 너머로도 넘어간다. 막혀 있으면 들리는 거리가 70% (player.json noise_m.through_walls)
+	var walls: Dictionary = GameData.player.get("noise_m", {}).get("through_walls", {})
+	var mult := float(walls.get("mult", 0.7)) if bool(walls.get("pass", true)) else 0.0
+	if d > radius_px * mult and _blocked(at):
+		return  # 벽 너머라 덜 들린다 (70% 거리 밖)
+	hear(at, heard_look_s)
+
+
+## 소리를 들었다: 테오가 아니라 소리 난 자리로 걸어가서, 닿으면 look_s초 두리번 (노란 귀). 돌 꾀어내기도 이것을 쓴다
+func hear(at: Vector2, look_s: float) -> void:
+	if state != State.STAND or ai not in [AI.WANDER, AI.SEARCH]:
+		return
+	if ai == AI.SEARCH and not _heard_only:
+		return  # 이미 테오를 언뜻 본 곳을 찾는 중이면 그쪽이 먼저
 	_go_search(at, search_radius_m)
+	_search_left = look_s
+	_heard_only = true
+	_go_first = true
+
+
+## at까지 선이 벽·큰 물건(1번 층)에 막혀 있나
+func _blocked(at: Vector2) -> bool:
+	var q := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -4), at + Vector2(0, -4), 1)
+	q.exclude = [get_rid()]
+	return not get_world_2d().direct_space_state.intersect_ray(q).is_empty()
 
 
 ## 테오가 보인다 (배회·수색 중): 1초 넘게 보면 추격(붉은 눈), 그 전에는 본 곳으로 다가가며 두리번(노란 눈)
@@ -192,6 +221,8 @@ func alert_to(at: Vector2) -> void:
 
 ## at으로 곧장 걸어간 뒤 그 둘레를 수색한다
 func _go_search(at: Vector2, radius_m: float) -> void:
+	_heard_only = false
+	_go_first = false
 	_last_seen = at
 	_search_center_radius_m = radius_m
 	_search_left = randf_range(search_time_min, search_time_max)
@@ -258,6 +289,11 @@ func _act(delta: float) -> void:
 		AI.SEARCH:
 			if sees:
 				_notice(delta)
+			elif _go_first:
+				# 소리 난 자리로 먼저 걸어간다 (가는 동안은 두리번 시간이 줄지 않는다)
+				if global_position.distance_to(_last_seen) <= NoiseBus.METER * 0.5 or _walk_to(_last_seen, speed * wander_speed_mult, delta):
+					_go_first = false
+					_wait_left = 0.6  # 닿으면 잠깐 서서 둘러본다
 			else:
 				_search_left -= delta
 				var r := _search_center_radius_m if _search_center_radius_m > 0.0 else search_radius_m
@@ -594,7 +630,7 @@ func awareness() -> String:
 	if ai in [AI.CHASE, AI.WINDUP, AI.SWING, AI.RECOVER]:
 		return "alerted"
 	if ai == AI.SEARCH:
-		return "suspicious"
+		return "heard" if _heard_only else "suspicious"
 	return ""
 
 
