@@ -53,6 +53,9 @@ func _add_vision_cones() -> void:
 	cones.name = "VisionCones"
 	cones.player = _player
 	root.add_child(cones)
+	var rings := NoiseRings.new()  # 소리 고리 (hiding.noise_ring)
+	rings.name = "NoiseRings"
+	root.add_child(rings)
 
 func _rules() -> Dictionary:
 	return GameData.player.get("breath", {})

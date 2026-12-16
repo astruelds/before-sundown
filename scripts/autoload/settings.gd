@@ -20,6 +20,8 @@ var parry_slow: bool = true
 var parry_timing_hint: bool = true
 ## 숨어 있을 때 가까운 망자의 시야 부채꼴을 바닥에 보여 주기 (docs/settings.md "망자 시야 표시", hiding.detection.show_cone_ko)
 var show_vision_cone: bool = true
+## 소리 고리 보이기: 소리가 나면 그 자리에서 소리 거리만큼 옅은 고리가 퍼짐 (hiding.noise_ring.setting)
+var show_noise_ring: bool = true
 
 
 func _ready() -> void:
@@ -48,6 +50,7 @@ func save_settings() -> void:
 	cfg.set_value("video", "parry_slow", parry_slow)
 	cfg.set_value("game", "parry_timing_hint", parry_timing_hint)
 	cfg.set_value("game", "show_vision_cone", show_vision_cone)
+	cfg.set_value("game", "show_noise_ring", show_noise_ring)
 	var err := cfg.save(FILE_PATH)
 	if err != OK:
 		push_error("Settings: 저장 실패 (%d)" % err)
@@ -69,3 +72,4 @@ func load_settings() -> void:
 	parry_slow = cfg.get_value("video", "parry_slow", parry_slow)
 	parry_timing_hint = cfg.get_value("game", "parry_timing_hint", parry_timing_hint)
 	show_vision_cone = cfg.get_value("game", "show_vision_cone", show_vision_cone)
+	show_noise_ring = cfg.get_value("game", "show_noise_ring", show_noise_ring)
