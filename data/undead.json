@@ -643,7 +643,7 @@
     "first_level": 7
   },
   "beast_wolf_plain": {
-    "tier": "beast",
+    "tier": "animal",
     "name_ko": "늑대",
     "hp": 21,
     "damage": 9,

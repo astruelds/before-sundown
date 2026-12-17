@@ -681,7 +681,7 @@ func get_defense() -> float:
 
 ## 신성이 통하는 상대인가: 망자·망령·직속 부하 (짐승·사람에게는 안 통함, holy_rule.lore_ko)
 func _holy_works() -> bool:
-	return not (str(_data.get("tier", "")) in ["beast", "human"])
+	return not (str(_data.get("tier", "")) in ["beast", "animal", "human"])
 
 
 ## 맞은 피해 = 공격력 × (1 + 신성 옵션 × 밤 1.0 / 낮 0.3, 성물일 때만) × (1 − 방어)
