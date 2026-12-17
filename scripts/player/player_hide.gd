@@ -2,13 +2,13 @@ class_name PlayerHide
 extends Node2D
 ## 숨기 (1-12-1 2단계). 테오(Player)의 자식 노드 "Hide" (Player._ready에서 만든다).
 ## 규칙 (docs/game_data.md "숨기", data/player.json hiding):
-##   - 숨을 곳(HidingSpot) 옆에서만 Ctrl(crouch)이 된다 (맨땅에서는 아무것도 안 함, hiding.map_rule_ko)
-##     뒤에 숨기(behind): 그 자리에 앉는다. 망자와 테오 사이에 물건이 있어야 가려진다 (Undead._can_see_player)
+##   - (2026-12-17) Ctrl 앉기·일어서기는 PlayerSteps가 맡는다. 여기는 숨은 상태만:
+##     뒤에 숨기(behind): 숨을 곳 뒤에서 앉아 멈추면 저절로. 망자와 테오 사이에 물건이 있어야 가려진다 (Undead._can_see_player)
 ##     속에 숨기(inside): 0.5초 동안 들어가며 작은 소리(2m) → 어느 쪽에서도 안 보인다. 나오면 들어간 자리로.
 ##       들어가는 0.5초를 본 망자는 그 숨을 곳으로 와서 둘레를 뒤진다 (Undead.search_spot)
 ##   - 숨어 있는 동안: 움직이지 못하고, 공격·막기·패링·구르기·G를 못 한다. 몸이 어두워진다 (modulate 0.8, CLAUDE.md)
 ##   - 앉으면 키가 낮아져 낮은 물건(6번 층 props)에도 가려진다. 서 있으면 큰 물건(1번 층 world)만 가린다
-##   - 다시 Ctrl, 또는 이동 키를 누르면 조용히 일어선다 (소리 없음)
+##   - 다시 Ctrl = 일어서기. 이동 키 = 숨기만 풀고 앉은 채 살금 걷기 (소리 없음)
 ##   - 숨으면 저절로 숨을 참는다 (player.json breath): 숨 게이지 8초 × (1 + 숨 포인트%), 한도 16초.
 ##     게이지가 다 닳으면 **무조건 일어서며 헉헉**(gasp 소리) → 6m 안 망자가 바로 알아채고 쫓아온다.
 ##     닳기 전에 Ctrl·이동으로 일어서면 조용하다. 서 있으면 4초 만에 다시 가득 찬다.
@@ -28,7 +28,6 @@ var breath_left: float = 0.0  # 숨 게이지 남은 초 (_ready에서 가득)
 
 var spot: HidingSpot = null   # 지금 숨어 있는 곳 (없으면 null)
 var _player: Player
-var _just_hid: bool = false   # 숨은 그 프레임에는 같은 Ctrl로 바로 일어서지 않게
 var _inside: bool = false     # 속에 들어가 있다 (다 들어간 뒤)
 var _enter_left: float = 0.0  # 속에 들어가는 중 남은 시간 (0.5초)
 var _entry_pos: Vector2       # 들어가기 전 자리 (나올 때 돌아옴)
@@ -91,12 +90,16 @@ func _kind_rules(k: String) -> Dictionary:
 	return GameData.player.get("hiding", {}).get("spot_kinds", {}).get(k, {})
 
 
+## 숨기를 풀 수 있나 (속에 들어가는 0.5초 동안은 못 나온다)
+func can_leave() -> bool:
+	return _enter_left <= 0.0
+
+
 ## 숨는다: behind = 그 자리에 앉기, inside = 0.5초 동안 들어가기
 func hide_in(s: HidingSpot) -> void:
 	if is_hidden() or not _can_hide():
 		return
 	spot = s
-	_just_hid = true
 	_player.velocity = Vector2.ZERO
 	_crouch_x = _player.global_position.x
 	_player.modulate = Color(hidden_brightness, hidden_brightness, hidden_brightness, _player.modulate.a)
@@ -128,7 +131,7 @@ func _finish_enter() -> void:
 	print("숨음: %s 속" % spot.name)
 
 
-## 조용히 일어선다 (속에서 나오면 들어간 자리로)
+## 숨기를 푼다 (속에서 나오면 들어간 자리로). 앉아 있을지는 PlayerSteps.is_crouched가 정한다
 func stand_up() -> void:
 	if not is_hidden():
 		return
@@ -141,8 +144,8 @@ func stand_up() -> void:
 	spot = null
 	_player.modulate = Color(1, 1, 1, _player.modulate.a)
 	_player.queue_redraw()
-	queue_redraw()  # 일어서기 안내·숨 게이지 지우기
-	print("일어섬")
+	queue_redraw()  # 숨 게이지 지우기
+	print("숨기 풂")
 
 
 ## 숨을 수 있는 때: 쓰러지거나 구르거나 공격 중이 아닐 때 (달리던 중이면 멈추고 숨는다)
@@ -159,6 +162,7 @@ func _can_hide() -> bool:
 
 func _physics_process(delta: float) -> void:
 	if not is_hidden():
+		queue_redraw()  # 앉아 있으면 머리 위 [Ctrl] 일어서기
 		# 서 있으면 recover_seconds(4초) 만에 다시 가득
 		breath_left = minf(breath_max(), breath_left + breath_max() / float(_rules().get("recover_seconds", 4.0)) * delta)
 		return
@@ -177,12 +181,6 @@ func _physics_process(delta: float) -> void:
 		if breath_left <= 0.0:
 			_gasp()
 			return
-	if _just_hid:
-		_just_hid = false
-	elif Input.is_action_just_pressed("crouch") \
-			or Input.get_vector("move_left", "move_right", "move_up", "move_down") != Vector2.ZERO:
-		stand_up()
-		return
 	if not is_instance_valid(spot) or (_player.health and _player.health.is_down()):
 		stand_up()  # 숨을 곳이 없어졌거나 쓰러졌다
 		return
@@ -191,6 +189,8 @@ func _physics_process(delta: float) -> void:
 
 ## 숨이 다했다: 무조건 일어서며 헉헉 → 6m 안 망자가 알아채고 쫓아온다 (breath.on_empty)
 func _gasp() -> void:
+	if _player.steps:
+		_player.steps.set_crouched(false)  # 무조건 일어선다
 	stand_up()
 	_player.make_noise("gasp")
 	var on_empty: Dictionary = _rules().get("on_empty", {})
@@ -208,6 +208,7 @@ func _gasp() -> void:
 ## (나중에 아이템 바가 생기면 게이지는 바 위로 옮긴다: player.json item_bar.breath_gauge)
 func _draw() -> void:
 	if not is_hidden():
+		_draw_crouch_prompt()
 		return
 	var head := _player.global_position + Vector2(0, -_player.body_size.y * crouch_height - 30)
 	if is_instance_valid(spot) and (_inside or _enter_left > 0.0):
@@ -220,3 +221,13 @@ func _draw() -> void:
 	draw_rect(r.grow(1), Color(0.05, 0.06, 0.12, 0.85))
 	draw_rect(Rect2(r.position, Vector2(w * ratio, r.size.y)),
 		Color(0.9, 0.25, 0.2) if breath_left <= shake_last_s else Color(0.55, 0.8, 1.0))
+
+
+## 앉아 있을 때(숨지 않음·살금 걷기) 머리 위 "[Ctrl] 일어서기". 속에 숨는 곳 옆이면 그 안내([Ctrl] 속에 숨기)가 대신 뜬다
+func _draw_crouch_prompt() -> void:
+	if _player.steps == null or not _player.steps.is_crouched:
+		return
+	if _player.interact and _player.interact.current is HidingSpot:
+		return
+	var head := _player.global_position + Vector2(0, -_player.body_size.y * crouch_height - 30)
+	PlayerInteract.draw_prompt(self, "crouch", tr("PROMPT_STAND_UP"), head, 18)

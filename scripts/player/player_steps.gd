@@ -11,9 +11,12 @@ extends Node
 ##   - 부딪힘 (2026-12-16, noise_m.bump): 걷거나 달리다 벽·물건에 정면(45° 안쪽)으로 부딪히면 '쿵'
 ##     걷기 낮 2.5m·밤 7m, 달리기 낮 5m·밤 12m. 쇠·항아리·병은 1.5배('쨍그랑'). 벽을 따라 미끄러지면 안 남,
 ##     같은 물건은 1초에 한 번, 숨을 곳(HidingSpot)은 붙어도 소리 안 남. Player가 움직인 뒤 check_bump()를 부른다
-##   - 살금 걷기 (2026-12-16, player.json sneak): Ctrl을 누른 채 움직이면 어디서든 0.5배 속도로 몸을 낮춰 걷는다.
-##     발소리 낮 0.5m·밤 2m, 부딪힘·소리 나는 바닥 40%, 낮은 물건에도 가려짐(Player.is_low), 기운 안 씀.
-##     공격·막기·패링을 누르면 0.2초에 일어선다 (그동안 못 치고, Ctrl을 뗐다 다시 누를 때까지 살금 걷기 끔)
+##   - 앉기와 살금 걷기 (2026-12-17, player.json crouch·sneak):
+##     Ctrl 한 번 = 앉기(어디서든), 한 번 더 = 일어서기. 앉은 채 WASD = 살금 걷기 (0.5배 속도,
+##     발소리 낮 0.5m·밤 2m, 부딪힘·소리 나는 바닥 40%, 낮은 물건에도 가려짐(Player.is_low), 기운 안 씀).
+##     숨을 곳 뒤에서 앉아 멈추면 저절로 숨는다(숨 참기). 속에 숨는 곳 옆에서 Ctrl = 들어가기(0.5초).
+##     앉아 있다가 달리기·공격·구르기·막기·패링을 누르면 0.2초 만에 일어서며 그 동작
+##     (공격·구르기·패링은 일어선 뒤 한 번 대신 눌러 준다. 달리기·막기는 누르고 있으면 그대로 이어진다)
 ## 소리는 Player.make_noise(kind)로 낸다 → NoiseBus → 반경 안 망자가 그 자리로 와서 수색.
 
 ## 걸을 때 발소리 간격 (초)
@@ -22,9 +25,11 @@ extends Node
 @export var breath_interval_s: float = 1.0
 
 var is_sprinting: bool = false
-var is_sneaking: bool = false
-var _stand_left: float = 0.0     # 살금 걷다 공격·막기를 눌러 일어서는 중 (초)
-var _sneak_off: bool = false     # 일어섰다: Ctrl을 뗄 때까지 살금 걷기 끔
+var is_sneaking: bool = false   # 앉은 채 움직이는 중
+var is_crouched: bool = false   # 앉아 있다 (Ctrl 한 번). 숨어 있는 동안도 true
+var _stand_left: float = 0.0     # 달리기·공격 등을 눌러 일어서는 중 (초)
+var _replay: String = ""         # 일어선 뒤 대신 눌러 줄 동작 (attack / dodge / parry)
+var _replay_release: String = "" # 다음 프레임에 뗄 동작
 var _player: Player
 var _sprint: Dictionary = {}
 var _step_left: float = 0.0
@@ -51,21 +56,66 @@ func _sneak() -> Dictionary:
 	return GameData.player.get("sneak", {})
 
 
-## 살금 걷는 중이거나 일어서는 중이면 공격·막기·패링을 못 한다
+func _crouch() -> Dictionary:
+	return GameData.player.get("crouch", {})
+
+
+## 앉아 있거나 일어서는 중이면 공격·막기·패링·구르기를 못 한다 (누르면 일어선 뒤 한다)
 func blocks_combat() -> bool:
-	return is_sneaking or _stand_left > 0.0
+	return is_crouched or _stand_left > 0.0
 
 
-## 살금 걷기: Ctrl을 누른 채 움직임. 숨어 있으면 PlayerHide가 먼저 일어서게 한 뒤 다음 프레임부터
-func _want_sneak() -> bool:
-	if not Input.is_action_pressed("crouch") or _sneak_off:
-		return false
-	if Input.get_vector("move_left", "move_right", "move_up", "move_down") == Vector2.ZERO:
-		return false
+## Ctrl·앉기를 쓸 수 있는 때: 쓰러지거나 구르거나 다른 자세(기도 등) 중이 아닐 때
+func _can_crouch() -> bool:
 	var p := _player
-	if p.is_hidden() or p.pose != "" or (p.health and (p.health.is_down() or p.health.is_pushed())):
+	if p.pose != "" or (p.health and (p.health.is_down() or p.health.is_pushed())):
 		return false
 	return not (p.dodge and p.dodge.is_rolling())
+
+
+## 앉는다 / 일어선다 (숨어 있으면 숨기도 끝낸다. 일어설 때 소리 없음)
+func set_crouched(on: bool) -> void:
+	if not on and _player.is_hidden():
+		_player.hiding.stand_up()
+	if is_crouched == on:
+		return
+	is_crouched = on
+	is_sneaking = is_sneaking and on
+	_player.queue_redraw()
+	print("앉음" if on else "일어섬")
+
+
+## Ctrl 한 번: 숨어 있으면 일어서기, 속에 숨는 곳 옆이면 들어가기, 아니면 앉기·일어서기
+func _on_ctrl() -> void:
+	var p := _player
+	if p.is_hidden():
+		set_crouched(false)
+		return
+	var near := p.interact.current as HidingSpot if p.interact else null
+	if near and near.hide_kind == "inside" and p.hiding:
+		is_crouched = true
+		p.hiding.hide_in(near)
+		return
+	set_crouched(not is_crouched)
+
+
+## 앉아 있다가 달리기·공격·구르기·막기·패링을 눌렀다: 0.2초 만에 일어서며 그 동작
+func _stand_for(action: String) -> void:
+	set_crouched(false)
+	_stand_left = float(_crouch().get("stand_s", 0.2))
+	if action in ["attack", "dodge", "parry"]:
+		_replay = action
+	print("일어서며 %s (%.1f초)" % [action, _stand_left])
+
+
+## 앉아 멈췄을 때 붙어 있는 '뒤에 숨기' 숨을 곳 (없으면 null)
+func _cover_here() -> HidingSpot:
+	for node in get_tree().get_nodes_in_group(Interactable.GROUP):
+		var s := node as HidingSpot
+		if s and s.enabled and s.hide_kind == "behind" \
+				and s.global_position.distance_to(_player.global_position) <= s.get_range_px():
+			return s
+	return null
 
 
 ## 지금 달릴 수 있는가: Shift를 누르고, 움직이고, 다른 행동 중이 아니고, 기운이 있을 때
@@ -131,19 +181,37 @@ func _physics_process(delta: float) -> void:
 	var p := _player
 	var moving := Input.get_vector("move_left", "move_right", "move_up", "move_down") != Vector2.ZERO \
 		and p.velocity.length() > 1.0
-	# 살금 걷기: Ctrl을 떼면 다시 켤 수 있다. 공격·막기·패링을 누르면 0.2초에 일어선다
-	if not Input.is_action_pressed("crouch"):
-		_sneak_off = false
-	_stand_left = maxf(0.0, _stand_left - delta)
+	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	# 일어선 뒤 대신 눌러 준 동작은 다음 프레임에 뗀다
+	if _replay_release != "":
+		Input.action_release(_replay_release)
+		_replay_release = ""
+	if _stand_left > 0.0:
+		_stand_left = maxf(0.0, _stand_left - delta)
+		if _stand_left <= 0.0 and _replay != "":
+			Input.action_press(_replay)  # 일어서며 하려던 동작
+			_replay_release = _replay
+			_replay = ""
+	# Ctrl 한 번 = 앉기·일어서기 (crouch.toggle)
+	if _can_crouch():
+		if Input.is_action_just_pressed("crouch"):
+			_on_ctrl()
+		elif is_crouched:
+			for a: String in ["sprint", "attack", "dodge", "block", "parry"]:
+				if a in _crouch().get("stand_on", []) and Input.is_action_just_pressed(a):
+					_stand_for(a)
+					break
+	# 숨어 있다가 움직이면: 숨기만 풀고 앉은 채 살금 걷기로 (속에서는 들어간 자리로 나온다)
+	if p.is_hidden() and input != Vector2.ZERO and p.hiding.can_leave():
+		p.hiding.stand_up()
 	var was_sneaking := is_sneaking
-	is_sneaking = _want_sneak()
-	if is_sneaking and (Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("block") \
-			or Input.is_action_just_pressed("parry")):
-		_stand_left = float(_sneak().get("attack_stands_up_s", 0.2))
-		_sneak_off = true
-		is_sneaking = false
-		print("살금 걷다 일어섬 (%.1f초)" % _stand_left)
-	is_sprinting = not is_sneaking and _want_sprint(moving)
+	is_sneaking = is_crouched and not p.is_hidden() and input != Vector2.ZERO and _can_crouch()
+	# 숨을 곳 뒤에서 앉아 멈추면 저절로 숨는다 (crouch.hide_behind)
+	if is_crouched and not p.is_hidden() and input == Vector2.ZERO and p.hiding and _can_crouch():
+		var cover := _cover_here()
+		if cover:
+			p.hiding.hide_in(cover)
+	is_sprinting = not is_crouched and _stand_left <= 0.0 and _want_sprint(moving)
 	if is_sneaking != was_sneaking:
 		p.queue_redraw()  # 몸 낮춤·펴기
 	if is_sprinting and p.stamina:

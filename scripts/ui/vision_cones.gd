@@ -42,12 +42,13 @@ func _process(delta: float) -> void:
 			_cones.erase(id)
 
 
-## 부채꼴을 보여 줄 때인가: 숨어 있거나 살금 걷는 중 (show_cone_when)
+## 부채꼴을 보여 줄 때인가: 숨어 있거나 앉아 있는 중(살금 걷기 포함) (show_cone_when)
 func _player_low() -> bool:
 	var when: Array = GameData.player.get("hiding", {}).get("detection", {}).get("show_cone_when", ["hiding"])
 	if when.has("hiding") and player.is_hidden():
 		return true
-	return when.has("sneaking") and player.steps != null and player.steps.is_sneaking
+	# 앉아 있는 동안 (멈춰 앉음·살금 걷기 모두, 2026-12-17 Ctrl 앉기)
+	return when.has("sneaking") and player.steps != null and player.steps.is_crouched
 
 
 ## 망자 하나의 부채꼴을 갱신. 그리지 않으면 false

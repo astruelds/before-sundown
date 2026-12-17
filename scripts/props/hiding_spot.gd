@@ -1,7 +1,7 @@
 class_name HidingSpot
 extends Interactable
-## 숨을 곳 (1-12-1, player.json hiding.spot_kinds·spots_catalog·detection). Ctrl 숨기는 숨을 곳 옆에서만 된다.
-##   behind (뒤에 숨기): 옆(1.2m)에서 Ctrl → 그 자리에 앉는다. 이 물건은 "낮은 가림"(물리 6번 층 props)이라
+## 숨을 곳 (1-12-1, player.json hiding.spot_kinds·spots_catalog·detection).
+##   behind (뒤에 숨기): 옆(1.2m)에서 앉아(Ctrl) 멈추면 저절로 숨는다 (PlayerSteps, 2026-12-17). 이 물건은 "낮은 가림"(물리 6번 층 props)이라
 ##          앉은 테오와 망자 사이에 있으면 망자 눈의 선을 막는다. 망자가 돌아 들어와 반대편에서 보면 들킨다.
 ##   inside (속에 숨기): Ctrl → 0.5초 동안 들어가며 작은 소리(2m) → 어느 쪽에서도 안 보인다.
 ## 서서 가리기(큰 나무·벽·바위)는 숨을 곳 노드가 아니라 1번 층(world) 물건이 그대로 선을 막는다.
@@ -31,7 +31,8 @@ func _init() -> void:
 
 func _ready() -> void:
 	super._ready()
-	label_key = "PROMPT_HIDE_IN" if hide_kind == "inside" else "PROMPT_HIDE"
+	# 서 있을 때 안내: 뒤에 숨기 = [Ctrl] 앉기 (앉아 멈추면 저절로 숨음), 속에 숨기 = [Ctrl] 속에 숨기
+	label_key = "PROMPT_HIDE_IN" if hide_kind == "inside" else "PROMPT_CROUCH"
 	# 바닥 띠: 6번 층(props) = 낮은 가림. 테오·망자가 부딪히고, 앉은 테오를 가린다
 	_body = StaticBody2D.new()
 	_body.name = "Cover"
@@ -55,7 +56,7 @@ func inside_point() -> Vector2:
 	return global_position + Vector2(0, -foot_size.y / 2.0)
 
 
-## Ctrl을 누르면 숨는다 (일어서기는 PlayerHide가 맡는다)
+## 숨기 (Ctrl은 PlayerSteps가 받아 PlayerHide.hide_in을 부른다. 이 함수는 예전 길, G 등으로 부를 때)
 func _on_interact(player: Player) -> void:
 	if player.hiding:
 		player.hiding.hide_in(self)

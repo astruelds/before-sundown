@@ -186,13 +186,13 @@ func is_hidden() -> bool:
 	return hiding != null and hiding.is_hidden()
 
 
-## 몸이 낮은가 (숨을 곳 뒤에 앉음, 살금 걷기): 낮은 물건(6번 층)에도 가려진다
+## 몸이 낮은가 (앉음·숨을 곳 뒤에 앉음·살금 걷기): 낮은 물건(6번 층)에도 가려진다
 func is_low() -> bool:
 	return (hiding != null and hiding.is_crouching()) \
-		or (steps != null and steps.is_sneaking and bool(GameData.player.get("sneak", {}).get("body_low", true)))
+		or (steps != null and steps.is_crouched and bool(GameData.player.get("sneak", {}).get("body_low", true)))
 
 
-## 살금 걷는 중이거나 일어서는 중: 공격·막기·패링 못 함
+## 앉아 있거나(살금 걷기 포함) 일어서는 중: 공격·막기·패링·구르기 못 함 (누르면 일어선 뒤 한다)
 func combat_locked_by_sneak() -> bool:
 	return steps != null and steps.blocks_combat()
 
@@ -268,10 +268,10 @@ func _draw() -> void:
 		return
 	if not Engine.is_editor_hint() and hiding and hiding.is_inside():
 		return  # 속에 숨었다: 몸이 보이지 않는다
-	if not Engine.is_editor_hint() and is_hidden():
-		h *= hiding.crouch_height  # 숨기 (임시 그림): 웅크려 키가 반쯤
-	elif not Engine.is_editor_hint() and steps and steps.is_sneaking:
+	if not Engine.is_editor_hint() and steps and steps.is_sneaking:
 		h *= sneak_height  # 살금 걷기 (임시 그림): 몸을 낮춤
+	elif not Engine.is_editor_hint() and (is_hidden() or (steps and steps.is_crouched)):
+		h *= hiding.crouch_height  # 앉기·숨기 (임시 그림): 웅크려 키가 반쯤
 	if not Engine.is_editor_hint() and dodge and dodge.is_rolling():
 		# 구르는 동안 납작하게 (임시 표시). 무적 동안은 반투명
 		w *= dodge.squash.x

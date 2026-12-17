@@ -24,11 +24,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_time += delta
 	current = _find() if _can_use() else null
-	if current and Input.is_action_just_pressed(current.action):
-		# Ctrl을 누르며 움직이면 숨기 대신 살금 걷기 (멈춘 채 Ctrl만 숨기, player.json sneak.with_hide_ko)
-		var moving := Input.get_vector("move_left", "move_right", "move_up", "move_down") != Vector2.ZERO
-		if not (current.action == "crouch" and moving):
-			current.interact(_player)
+	# Ctrl(crouch)은 PlayerSteps가 맡는다 (앉기·일어서기·속에 들어가기, 2026-12-17)
+	if current and current.action != "crouch" and Input.is_action_just_pressed(current.action):
+		current.interact(_player)
 	queue_redraw()
 
 
@@ -53,6 +51,9 @@ func _find() -> Interactable:
 	for node in get_tree().get_nodes_in_group(Interactable.GROUP):
 		var it := node as Interactable
 		if it == null or not it.enabled or not it.is_visible_in_tree():
+			continue
+		# 앉아 있으면 '뒤에 숨기' 곳은 안내하지 않는다 (멈추면 저절로 숨고, 머리 위엔 [Ctrl] 일어서기)
+		if it is HidingSpot and (it as HidingSpot).hide_kind == "behind" and _player.steps and _player.steps.is_crouched:
 			continue
 		var d := it.global_position.distance_to(_player.global_position)
 		if d <= it.get_range_px() and d < best_d:

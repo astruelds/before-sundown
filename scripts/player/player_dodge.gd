@@ -76,8 +76,8 @@ func _can_start() -> bool:
 		return false
 	if _player.health and _player.health.is_down():
 		return false
-	if _player.is_hidden():
-		return false  # 숨어 있는 동안은 구르지 않는다 (이동 키를 누르면 먼저 일어선다)
+	if _player.is_hidden() or _player.combat_locked_by_sneak():
+		return false  # 앉아 있거나 숨어 있으면 구르지 않는다 (Space를 누르면 0.2초 만에 일어선 뒤 구른다, PlayerSteps)
 	if _player.stamina and not _player.stamina.can_act():
 		return false  # 숨 고르는 중
 	if _player.attack and not _player.attack.can_cancel():
