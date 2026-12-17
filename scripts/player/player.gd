@@ -43,6 +43,8 @@ var _pending_time: float = 0.0
 var light: PlayerLight
 ## 밤눈 포션 (퀵슬롯에서 켜고 끔). _ready에서 만든다
 var night_eye: PlayerNightEye
+## 소모품 퀵슬롯 1~4 (성수·성유·밤눈 포션 켜기, 빵·약). _ready에서 만든다
+var quick: PlayerQuickItems
 ## 발소리·숨소리·달리기 (1-12-1). _ready에서 만든다
 var steps: PlayerSteps
 ## 숨기 (1-12-1, 숨을 곳 옆에서 Ctrl). _ready에서 만든다
@@ -58,6 +60,9 @@ func _ready() -> void:
 	light = PlayerLight.new()
 	light.name = "Light"
 	add_child(light)
+	quick = PlayerQuickItems.new()
+	quick.name = "QuickItems"
+	add_child(quick)
 	night_eye = PlayerNightEye.new()
 	night_eye.name = "NightEye"
 	add_child(night_eye)
@@ -182,6 +187,11 @@ func _physics_process(delta: float) -> void:
 
 
 ## 숨을 곳 뒤에 숨어 있는가 (1-12-1)
+## 마우스가 화면 버튼(퀵슬롯 칸 등) 위에 있나: 그 클릭은 공격이 아니다
+func mouse_on_ui() -> bool:
+	return get_viewport().gui_get_hovered_control() != null
+
+
 func is_hidden() -> bool:
 	return hiding != null and hiding.is_hidden()
 

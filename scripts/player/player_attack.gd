@@ -167,6 +167,8 @@ func _physics_process(delta: float) -> void:
 	var parrying := _player.parry != null and _player.parry.is_parrying() and not can_counter()
 	if blocking or parrying:
 		pass  # 막는 동안·쳐내는 동안은 치지 않는다 (자동 공격도 쉼). 단 반격은 쳐내는 중에도 된다
+	elif Input.is_action_just_pressed("attack") and _player.mouse_on_ui():
+		pass  # 퀵슬롯 칸 같은 화면 버튼을 눌렀다: 공격하지 않는다
 	elif Input.is_action_just_pressed("attack") and not weapon.is_empty() and can_counter():
 		_start_counter()
 	elif Input.is_action_just_pressed("attack") and not weapon.is_empty():
@@ -579,7 +581,7 @@ func holy_state() -> Dictionary:
 		var q: Dictionary = GameState.quick_items[slot]
 		if not q.get("on", false):
 			continue
-		var eff: Dictionary = GameData.consumables.get(q.get("id", ""), {}).get("effect", {})
+		var eff: Dictionary = PlayerQuickItems.consumable_for(str(q.get("id", ""))).get("effect", {})
 		if eff.get("weapon_becomes_holy", false):
 			holy = true
 			pct = maxf(pct, float(eff.get("holy_pct", 0.15)))

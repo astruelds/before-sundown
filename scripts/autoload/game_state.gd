@@ -85,7 +85,11 @@ func new_game() -> void:
 	# 시험용 (1-12c): 빛 칸에 횃불 하나. 이야기에서 언제 얻는지는 1장을 만들 때 정한다
 	equipment["light"] = {"id": "torch"}
 	# 시험용 (1-12c): 퀵슬롯 4번에 밤눈 포션 2병. 4 키로 켜고 끔
-	quick_items = {"4": {"id": "night_eye_potion", "count": 2, "left_s": 0.0, "on": false},
+	# 시험용 퀵슬롯 (기본 배치 1 빵 · 2 약 · 3 성수, 4 = 밤눈 포션, quickslots.items.default_layout)
+	quick_items = {"1": {"id": "food_bread", "count": 3, "auto": true},
+		"2": {"id": "potion_1", "count": 2, "auto": true},
+		"3": {"id": "holy_water", "count": 2, "left_s": 0.0, "on": false},
+		"4": {"id": "night_eye_potion", "count": 2, "left_s": 0.0, "on": false},
 		"5": {"id": "throw_stone", "count": 3}}  # 5번 = 던질 것 (시험용 돌 3개)
 	# 시험용 (2026-12-16 빛과 기름): 가방에 횃불 2자루, 등잔 기름 2병
 	bag = [{"id": "torch", "count": 2}, {"id": "lamp_oil", "count": 2}]
