@@ -854,7 +854,7 @@
       "torch": {
         "radius_m": 8.0,
         "color": true,
-        "attracts_undead_m": 16,
+        "attracts_undead_m": "map",
         "fuel": "lamp_oil",
         "light_color": "#ffa040",
         "flicker": 0.12
@@ -862,7 +862,7 @@
       "miner_lamp": {
         "radius_m": 9.0,
         "color": true,
-        "attracts_undead_m": 7,
+        "attracts_undead_m": "facing_8",
         "fuel": "lamp_oil",
         "light_color": "#ffd870",
         "flicker": 0.04
@@ -870,7 +870,7 @@
       "lantern": {
         "radius_m": 10.0,
         "color": true,
-        "attracts_undead_m": 10,
+        "attracts_undead_m": "facing_12",
         "fuel": "lamp_oil",
         "light_color": "#fff4dc",
         "flicker": 0.02
@@ -882,7 +882,7 @@
         "around_m": 2.0,
         "color": true,
         "aim": "cursor",
-        "attracts_undead": "in_cone_only",
+        "attracts_undead": "beam_and_facing",
         "attracts_undead_m": 12,
         "attracts_around_m": 3,
         "fuel": "lamp_oil",
@@ -894,7 +894,7 @@
     "visual": "light_only",
     "visual_note_ko": "2026-12-15 결정: 테오 그림에 횃불·등잔을 그리지 않는다 (디아블로식 — 둘레에 빛만). 손에 들거나 허리에 다는 그림 없음. 빛 종류는 빛 모양으로 구별",
     "light_look_ko": "횃불 = 주황빛, 눈에 띄게 일렁임 / 광부의 등잔 = 노란빛, 조금 일렁임 / 등불 = 하얀빛, 거의 안 일렁이고 넓게",
-    "radius_note_ko": "2026-12-16: 시야 — 빛 없는 테오 3m < 밤 망자 5m < 잉크 6m < 횃불 8m < 광부의 등잔 9m < 등불 10m, 반사 등잔 앞쪽 12m. 망자를 부르는 거리 — 횃불 16m(드러난 불꽃이 일렁여 가장 멀리 보임) > 등불 10m(유리로 감쌈) > 광부의 등잔 7m(덮개로 가림) > 반사 등잔(앞쪽 부채꼴 안만). 좋은 빛일수록 덜 부른다",
+    "radius_note_ko": "2026-12-17: 시야 — 빛 없는 테오 3m < 밤 망자 5m < 잉크 6m < 횃불 8m < 광부의 등잔 9m < 등불 10m, 반사 등잔 앞쪽 12m. 망자를 부르는 방식 — 횃불·모닥불은 맵 전체(가로막히지 않으면 모두), 등불 정면 12m, 광부의 등잔 정면 8m, 반사 등잔은 빛줄기 안 + 정면만",
     "fuel": {
       "note_ko": "2026-12-16 사용자: 모든 빛(횃불·등잔·등불·반사 등잔)은 기름으로 탄다. 자동차 연료통처럼 빛 칸 옆에 기름 게이지가 있고, 켜 있는 동안 줄어든다. 게이지가 0이면 빛이 꺼지고 쓸 수 없다. 부싯돌은 늘 갖고 다녀 불붙이기는 공짜 / 2026-12-16 다시: 등잔류는 기름 효율이 좋다 (등불 50분, 반사 등잔 45분, 광부의 등잔 70분). 횃불은 나뭇가지+천+기름으로 바로 만들어 20분 쓰는 소모품 — 처음엔 횃불로 편하게, 그 뒤는 등잔을 사거나 파밍",
       "oil_item": "lamp_oil",
@@ -941,16 +941,7 @@
       "auto_next_torch_ko": "횃불이 다 타면 가방의 다음 횃불로 저절로 바꿔 단다"
     },
     "light_seen_by_los": {
-      "note_ko": "2026-12-16 사용자: 빛은 벽에 막히지 않으면 멀리서도 보인다. 빛을 켜는 순간, 그 빛까지 선이 이어지는(벽에 안 막힌) 망자는 모두 그쪽으로 모인다. 집 안·지하실·동굴 안처럼 막힌 곳에서 켜면 밖의 망자는 못 본다 — 안전하게 빛을 쓰는 곳. 열린 문·창문으로는 새어 나간다",
-      "max_m": {
-        "torch": 20,
-        "campfire": 20,
-        "thrown_torch": 20,
-        "lantern": 15,
-        "reflector_lamp": "cone_only_18",
-        "miner_lamp": 10
-      },
-      "max_note_ko": "2026-12-16 사용자: 맵 전체는 너무 넓다 → 그 둘레 적당한 거리로. 화면 안쪽(테오에서 화면 끝까지 약 30m)보다 조금 짧게. attracts_undead_m(횃불 16m 등) 안은 바로 달려오고, 그 밖 max_m까지는 걸어서 모인다. 벽에 막히면 못 본다",
+      "note_ko": "2026-12-17 사용자 다시 정함: 횃불(드러난 불꽃)은 맵 전체 — 가로막히지 않은 망자는 모두 달려온다. 등불·반사 등잔은 빛이 퍼지지 않고 바닥만 비춰 정면에서 빛을 받는 망자만 달려온다. 예전 max_m(20m 등)은 by_light로 바꿈",
       "blocked_by": [
         "wall",
         "closed_door",
@@ -969,6 +960,45 @@
         "wander_m": 6,
         "wander_s": 10,
         "then": "return_to_post_slow"
+      },
+      "by_light": {
+        "torch": {
+          "mode": "omni",
+          "range": "map",
+          "cap_m": 60,
+          "react": "run",
+          "ko": "드러난 불꽃은 사방으로 퍼진다 — 켜는 순간 이 맵 안에서 벽·닫힌 문·바위·건물에 가로막히지 않은 망자는 방향과 상관없이 모두 보고 달려온다"
+        },
+        "campfire": {
+          "mode": "omni",
+          "range": "map",
+          "cap_m": 60,
+          "react": "run"
+        },
+        "thrown_torch": {
+          "mode": "omni",
+          "range": "map",
+          "cap_m": 60,
+          "react": "run"
+        },
+        "lantern": {
+          "mode": "facing",
+          "range_m": 12,
+          "react": "run",
+          "ko": "유리로 감싸 빛이 퍼지지 않고 바닥만 비춘다 — 등불을 정면으로 보는 망자(테오가 그 망자의 시야각 90° 안, 12m 안, 벽에 안 막힘)만 알아채고 달려온다. 옆·뒤를 보는 망자는 모른다"
+        },
+        "miner_lamp": {
+          "mode": "facing",
+          "range_m": 8,
+          "react": "run",
+          "ko": "덮개로 가려 더 좁게 — 정면으로 보는 8m 안 망자만"
+        },
+        "reflector_lamp": {
+          "mode": "beam_face",
+          "range_m": 12,
+          "react": "run",
+          "ko": "빛줄기가 바닥으로만 앞을 비춘다 — 빛줄기(앞쪽 60°) 안에 있으면서 테오 쪽을 보고 있는 망자(정면으로 빛을 받는 망자)만 달려온다. 빛줄기 안이라도 등을 돌리고 있으면 모른다"
+        }
       }
     }
   },
