@@ -15,6 +15,9 @@ extends Node2D
 ##   시험용: F4로 빛 칸을 횃불 → 등불 → 광부의 등잔으로 바꿔 단다
 ## - 횃불 만들기 (materials.json torch.craft, 2026-12-17): 나뭇가지 1 + 천 1 → 횃불 1, 2초. 기름은 쓰지 않는다 (등잔류에만).
 ##   가방에서 언제든 (가방 화면은 2-4에서. 지금은 시험용 F6). 만드는 동안 움직이거나 맞으면 멈춘다
+## - 반사 등잔 (2026-12-16, light_slot.items.reflector_lamp): 거울로 빛을 커서 쪽 60° 부채꼴 12m에 모은다.
+##   둘레는 2m만(밤 시야는 빛 없는 시야 그대로 흑백). 부채꼴 안(+둘레 3m)의 망자만 불빛을 보고(seen_from),
+##   빛 줄기를 망자에게 비추면(12m 안, 벽에 안 막힘) 그 망자가 알아챈다(붉은 눈)
 ## 빛 칸 내용: GameState.equipment["light"] = {"id": "torch", "burn_left_s": 남은 초} 또는 {"id": "lantern", "fuel": 0~100}
 
 const LURE_GROUP := "light_lure"
@@ -35,6 +38,11 @@ var _pour_left: float = 0.0      # 기름 붓는 중 (초)
 var _warned_low: bool = false
 var _barked: bool = false
 var _craft_left: float = 0.0   # 횃불 만드는 중 (초)
+var _round_tex: Texture2D       # 둥근 빛 그림
+var _cone_tex: Texture2D        # 부채꼴 빛 그림 (반사 등잔)
+var _beam_check_left: float = 0.0
+## 빛 줄기에 망자가 닿았나 살피는 간격 (초)
+@export var beam_check_s: float = 0.15
 
 
 func _ready() -> void:
@@ -50,6 +58,7 @@ func _ready() -> void:
 	tex.fill_to = Vector2(1.0, 0.5)
 	tex.width = 256
 	tex.height = 256
+	_round_tex = tex
 	_glow = PointLight2D.new()
 	_glow.texture = tex
 	_glow.position = glow_offset
@@ -69,12 +78,45 @@ func has_light() -> bool:
 
 
 ## 지금 시야 반경 (미터). 꺼져 있거나 빛이 없으면 0 → 밤 시야는 빛 없음(3m 흑백)
+## 반사 등잔은 둘레(around_m 2m)만. 앞쪽 부채꼴은 cone_length_m()
 func vision_radius_m() -> float:
-	return float(item().get("radius_m", 0.0)) if lit else 0.0
+	if not lit:
+		return 0.0
+	if is_cone():
+		return float(item().get("around_m", 2.0))
+	return float(item().get("radius_m", 0.0))
 
 
+## 둘레 동그라미를 컬러로 보이나 (반사 등잔은 부채꼴만 컬러, 둘레는 흐릿한 흑백)
 func shows_color() -> bool:
-	return lit and bool(item().get("color", true))
+	return lit and bool(item().get("color", true)) and not is_cone()
+
+
+## 앞쪽으로 모으는 빛인가 (반사 등잔)
+func is_cone() -> bool:
+	return str(item().get("shape", "")) == "cone"
+
+
+## 부채꼴 길이 (미터, 꺼져 있거나 부채꼴 빛이 아니면 0)
+func cone_length_m() -> float:
+	return float(item().get("radius_m", 12.0)) if lit and is_cone() else 0.0
+
+
+## 부채꼴 반각 (라디안)
+func cone_half_rad() -> float:
+	return deg_to_rad(float(item().get("cone_deg", 60))) / 2.0
+
+
+## 빛을 비추는 방향 = 테오가 바라보는 방향 (커서 쪽, Player.get_aim_direction)
+func beam_dir() -> Vector2:
+	var p := get_parent() as Player
+	return p.get_aim_direction() if p else Vector2.RIGHT
+
+
+## 자리 pos가 빛 줄기 부채꼴 안인가 (길이 len_px 안, 각도 안)
+func in_beam(pos: Vector2, len_px: float) -> bool:
+	var v := pos - global_position
+	return v.length() <= len_px and absf(beam_dir().angle_to(v)) <= cone_half_rad()
 
 
 func toggle() -> void:
@@ -202,9 +244,9 @@ func _craft_tick(delta: float) -> void:
 	print("횃불을 만들었다 (가방 횃불 %d)" % GameState.bag_count("torch"))
 
 
-## 시험용 F4: 빛 칸을 횃불 → 등불 → 광부의 등잔으로 바꿔 단다 (새것, 기름 가득)
+## 시험용 F4: 빛 칸을 횃불 → 등불 → 광부의 등잔 → 반사 등잔으로 바꿔 단다 (새것, 기름 가득)
 func _debug_cycle() -> void:
-	var order := ["torch", "lantern", "miner_lamp"]
+	var order := ["torch", "lantern", "miner_lamp", "reflector_lamp"]
 	var id := str(GameState.equipment.get("light", {}).get("id", ""))
 	var next: String = order[(order.find(id) + 1) % order.size()]
 	var was_lit := lit
@@ -248,7 +290,38 @@ func _apply_wobble() -> void:
 	if fuel_ratio() < float(_fuel_rules().get("low_warn", 0.2)):
 		f += 0.15  # 꺼져 가며 더 일렁인다
 	_glow.energy = glow_energy * (1.0 + f * _wobble) * _low_mult()
+	if is_cone():
+		# 부채꼴 그림의 반지름(128px)이 부채꼴 길이가 되게. 커서 쪽으로 돌린다
+		_glow.texture = _cone_texture()
+		_glow.texture_scale = cone_length_m() * NoiseBus.METER / 128.0
+		_glow.rotation = beam_dir().angle()
+		return
+	_glow.texture = _round_tex
+	_glow.rotation = 0.0
 	_glow.texture_scale = vision_radius_m() * NoiseBus.METER * 2.0 / 256.0 * (1.0 + f * 0.3 * _wobble)
+
+
+## 부채꼴 빛 그림 (한 번만 만든다): 가운데에서 오른쪽으로 60° 부채꼴, 멀어질수록 옅게 + 둘레 작은 동그라미
+func _cone_texture() -> Texture2D:
+	if _cone_tex:
+		return _cone_tex
+	var n := 256
+	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	var half := cone_half_rad()
+	var around := float(item().get("around_m", 2.0)) / maxf(1.0, float(item().get("radius_m", 12.0)))
+	for y in n:
+		for x in n:
+			var v := Vector2(x - n / 2.0, y - n / 2.0) / (n / 2.0)  # -1 ~ 1, 가운데 0
+			var d := v.length()
+			var a := 0.0
+			if d < 1.0 and absf(v.angle()) < half:
+				var edge := clampf((half - absf(v.angle())) / 0.12, 0.0, 1.0)
+				a = (1.0 - d) * edge
+			if d < around:
+				a = maxf(a, 0.5 * (1.0 - d / around))  # 둘레 2m 희미하게
+			img.set_pixel(x, y, Color(1, 1, 1, a))
+	_cone_tex = ImageTexture.create_from_image(img)
+	return _cone_tex
 
 
 func _process(delta: float) -> void:
@@ -276,6 +349,28 @@ func _process(delta: float) -> void:
 	_wobble = (sin(_time * 11.0) * 0.5 + sin(_time * 17.3 + 1.3) * 0.3 + sin(_time * 5.1 + 2.1) * 0.2)
 	_apply_wobble()
 	_burn(delta)
+	if is_cone():
+		_beam_check_left -= delta
+		if _beam_check_left <= 0.0:
+			_beam_check_left = beam_check_s
+			_beam_alerts()
+
+
+## 빛 줄기를 망자에게 비추면 그 망자가 알아챈다 (부채꼴 12m 안, 테오와 망자 사이가 벽에 안 막힘)
+func _beam_alerts() -> void:
+	var space := get_world_2d().direct_space_state
+	var len_px := cone_length_m() * NoiseBus.METER
+	for body in get_tree().get_nodes_in_group("targetable"):
+		var u := body as Undead
+		if u == null or u.state != HitBody.State.STAND or u.awareness() == "alerted":
+			continue
+		if not in_beam(u.global_position, len_px):
+			continue
+		var q := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -4), u.global_position + Vector2(0, -4), 1)
+		if not space.intersect_ray(q).is_empty():
+			continue  # 벽에 막혀 빛이 안 닿는다
+		print("%s: 빛 줄기에 비침 → 알아챔" % u.name)
+		u.alert_to(global_position)
 
 
 ## 켜 둔 동안 탄다 (실제 시간. 게임이 멈추면 이 노드도 멈춰서 안 탄다)
@@ -332,11 +427,22 @@ func lure_radius_px() -> float:
 	return float(item().get("attracts_undead_m", 0.0)) * NoiseBus.METER
 
 
-## 걸어서 모이는 거리 (light_seen_by_los.max_m: 횃불 40m·등불 28m·광부의 등잔 18m). 시야선이 이어질 때만
+## 걸어서 모이는 거리 (light_seen_by_los.max_m: 횃불 20m·등불 15m·광부의 등잔 10m, 반사 등잔 "cone_only_18"). 시야선이 이어질 때만
 func lure_max_px() -> float:
 	var id: String = GameState.equipment.get("light", {}).get("id", "")
 	var m: Variant = GameData.player.get("light_slot", {}).get("light_seen_by_los", {}).get("max_m", {}).get(id, 0)
+	if m is String:  # "cone_only_18" → 18 (부채꼴 안만, seen_from)
+		return float(str(m).get_slice("_", str(m).get_slice_count("_") - 1)) * NoiseBus.METER
 	return (float(m) if m is float or m is int else 0.0) * NoiseBus.METER
+
+
+## 망자가 자리 pos에서 이 빛을 볼 수 있나: 보통 빛은 늘, 반사 등잔은 부채꼴 안이나 둘레 3m 안만 (attracts_undead: in_cone_only)
+func seen_from(pos: Vector2) -> bool:
+	if not is_cone():
+		return true
+	if pos.distance_to(global_position) <= float(item().get("attracts_around_m", 3.0)) * NoiseBus.METER:
+		return true
+	return in_beam(pos, INF)
 
 
 ## 빛 둘레 (시야선 검사용)

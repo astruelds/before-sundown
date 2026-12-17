@@ -311,6 +311,8 @@ func _find_lure() -> Node2D:
 		var far := float(lure.call("lure_max_px")) if lure.has_method("lure_max_px") else near
 		if d > maxf(near, far) or d >= best_d:
 			continue
+		if lure.has_method("seen_from") and not lure.call("seen_from", global_position):
+			continue  # 반사 등잔: 부채꼴 밖(둘레 3m 밖)에서는 불빛이 안 보인다
 		var glow := float(lure.call("vision_radius_px")) if lure.has_method("vision_radius_px") else near
 		if not _sees_light(at, glow):
 			continue

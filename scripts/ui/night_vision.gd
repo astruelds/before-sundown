@@ -38,6 +38,9 @@ uniform vec4 lights[8];         // xy = 다른 불빛 자리, z = 반경 (픽셀
 uniform vec3 moon_tint;         // 달빛 보라
 uniform float moon_tint_strength;
 uniform float inside_gain;       // 시야 안 흑백 밝기: 밤 하늘색으로 어두워진 만큼 되돌린다 (또렷하게)
+uniform float cone_len = 0.0;      // 반사 등잔 부채꼴 길이 (픽셀, 0이면 없음)
+uniform float cone_dir = 0.0;      // 부채꼴 방향 (라디안)
+uniform float cone_half = 0.5;     // 부채꼴 반각 (라디안)
 uniform float moon_gain;        // 시야 밖 밝기 (0이면 완전 검정). 밤 하늘색(CanvasModulate)으로 어두워진 만큼 되돌려 곱한다
 
 void fragment() {
@@ -52,6 +55,14 @@ void fragment() {
 	for (int i = 0; i < 8; i++) {
 		if (i >= light_count) { break; }
 		lit = max(lit, 1.0 - smoothstep(lights[i].z - fade, lights[i].z, distance(px, lights[i].xy)));
+	}
+	// 반사 등잔: 앞쪽 부채꼴은 컬러로 멀리 (옆 두 변·끝은 부드럽게)
+	if (cone_len > 0.0) {
+		vec2 v = px - center;
+		float ang = atan(v.y, v.x) - cone_dir;
+		float da = abs(atan(sin(ang), cos(ang)));
+		float cs = (1.0 - smoothstep(cone_len - fade, cone_len, length(v))) * (1.0 - smoothstep(cone_half - 0.12, cone_half, da));
+		lit = max(lit, cs);
 	}
 	vec3 moon = mix(vec3(g), moon_tint, moon_tint_strength) * moon_gain;  // 시야 밖: 흑백 + 보라, 어둡게
 	vec3 col = mix(moon, mix(inside, c, lit), max(see, lit));
@@ -144,6 +155,14 @@ func _process(_delta: float) -> void:
 	_mat.set_shader_parameter("moon_tint", Vector3(tint.r, tint.g, tint.b))
 	_mat.set_shader_parameter("moon_tint_strength", float(moon.get("tint_strength", 0.35)))
 	_mat.set_shader_parameter("moon_gain", gain)
+	# 반사 등잔: 앞쪽 부채꼴 (잉크와 함께면 +2m)
+	var cone_m := light.cone_length_m() if light else 0.0
+	if cone_m > 0.0 and GameState.current_companion == "ink":
+		cone_m += float(nv.get("companion_ink", {}).get("light_add_m", 2.0))
+	_mat.set_shader_parameter("cone_len", cone_m * NoiseBus.METER)
+	if cone_m > 0.0:
+		_mat.set_shader_parameter("cone_dir", light.beam_dir().angle())
+		_mat.set_shader_parameter("cone_half", light.cone_half_rad())
 	# 다른 불빛 (켠 모닥불 등. 테오의 빛은 위에서 따로 셈)
 	var lights: Array[Vector4] = []
 	for n in get_tree().get_nodes_in_group("light_lure"):
