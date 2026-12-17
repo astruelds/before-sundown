@@ -1,8 +1,8 @@
 class_name VisionCones
 extends Node2D
 ## 망자 시야 부채꼴 (2026-12-17 다시, player.json hiding.detection.cone_style).
-## 테오가 숨어 있는 동안(Ctrl) 10m(cone_style.show_within_m) 안 망자의 앞쪽 시야를 바닥에 옅은 빛 부채꼴로 깐다 (GroundFx 셰이더).
-## 낮·밤 모두, 테오 시야 밖이라 망자 몸이 그림자로만 보여도 부채꼴은 보인다.
+## 테오가 몸을 낮췄을 때(detection.show_cone_when: 숨어 있을 때 hiding, 살금 걸을 때 sneaking) 10m(cone_style.show_within_m) 안 망자의 앞쪽 시야를 바닥에 옅은 빛 부채꼴로 깐다 (GroundFx 셰이더).
+## 그냥 걷기·달리기·싸울 때는 안 보인다. 낮·밤 모두, 테오 시야 밖이라 망자 몸이 그림자로만 보여도 부채꼴은 보인다.
 ## - 망자 발밑(눈 바로 아래 바닥)에서 시작해 멀어질수록 사라진다 (낮 alpha_near 22%, 밤 night_alpha_near 20% → 0), 옆 두 변·끝은 점 무늬로 흐리게
 ## - 캐릭터 아래 바닥에 그린다. 낮 따뜻한 빛, 밤 차가운 빛
 ## - 테오가 보이기 시작하면 끝에서부터 붉은빛이 0.25초에 걸쳐 스며든다 (붉은 눈이 되기 전 경고)
@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 	GroundFx.keep_layer(self)
 	_t += delta
 	var keep := {}
-	if player != null and is_instance_valid(player) and Settings.show_vision_cone and player.is_hidden():
+	if player != null and is_instance_valid(player) and Settings.show_vision_cone and _player_low():
 		for body in get_tree().get_nodes_in_group("targetable"):
 			var u := body as Undead
 			if u == null or u.state != HitBody.State.STAND:
@@ -40,6 +40,14 @@ func _process(delta: float) -> void:
 		if not keep.has(id):
 			(_cones[id].fx as Node).queue_free()
 			_cones.erase(id)
+
+
+## 부채꼴을 보여 줄 때인가: 숨어 있거나 살금 걷는 중 (show_cone_when)
+func _player_low() -> bool:
+	var when: Array = GameData.player.get("hiding", {}).get("detection", {}).get("show_cone_when", ["hiding"])
+	if when.has("hiding") and player.is_hidden():
+		return true
+	return when.has("sneaking") and player.steps != null and player.steps.is_sneaking
 
 
 ## 망자 하나의 부채꼴을 갱신. 그리지 않으면 false
