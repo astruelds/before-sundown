@@ -95,6 +95,8 @@ var _patrol_i: int = 0            # 지금 가는 순찰 점 번호
 var _heard_only: bool = false     # 소리만 듣고 찾으러 가는 중 (노란 귀). 테오를 보면 false
 var _go_first: bool = false       # 수색 자리까지 먼저 걸어간다 (닿은 뒤부터 두리번 시간이 준다)    # 마지막 공격이 넘어진 망자를 끝낼 수 있나 (성물·십자가 목걸이)
 var _will_revive: bool = false    # 밤에 보통 무기로 넘어졌다: 다시 일어난다
+var _fire_scared_s: float = 0.0   # 보통 짐승: 불빛 가장자리에서 서성인 시간
+var _fleeing_fire: bool = false   # 보통 짐승: 불을 무서워해 물러나는 중
 var _coins_dropped: bool = false  # 진짜 쓰러져 동전을 떨어뜨렸다 (한 번만)
 
 
@@ -301,6 +303,8 @@ func _find_lure() -> Node2D:
 	var best: Node2D = null
 	var best_d := INF
 	_lure_fast = false
+	if fears_fire_now():
+		return null  # 보통 짐승은 밤에 불빛에 끌리지 않는다 (오히려 피한다)
 	for n in get_tree().get_nodes_in_group("light_lure"):
 		var lure := n as Node2D
 		if lure == null or not lure.call("is_lit"):
@@ -318,8 +322,69 @@ func _find_lure() -> Node2D:
 			continue
 		best = lure
 		best_d = d
-		_lure_fast = d <= near
+		_lure_fast = d <= near or rushes_fire()  # 변이 짐승은 멀리서도 불빛에 달려든다
 	return best
+
+
+# ---------------------------------------------------------------- 짐승과 불 (2026-12-16, undead.json rules.wild_animal.fear_fire)
+## 보통 짐승(fears_fire: true, 늑대 등): 밤에 불빛(횃불·등잔·모닥불·던진 횃불) 반경 + 1m 안으로 들어오지 못한다.
+##   가장자리에서 서성이다(fire_pace_s) 물러난다. 망자처럼 불빛에 끌려오지도 않는다
+## 변이 짐승(fears_fire: false): 장막에 미쳐 불을 무서워하지 않고 불빛을 보면 멀리서도 달려든다
+
+## 가장자리에서 서성이는 시간 (초), 그 뒤 물러난다
+@export var fire_pace_s: float = 4.0
+## 물러나는 거리 (미터, 불빛 가장자리에서)
+@export var fire_retreat_m: float = 6.0
+
+func fears_fire_now() -> bool:
+	if not bool(_data.get("fears_fire", false)) or not GameState.is_night:
+		return false
+	var rule: Dictionary = GameData.undead_all.get("rules", {}).get("wild_animal", {}).get("fear_fire", {})
+	return bool(rule.get("night", true))
+
+
+func rushes_fire() -> bool:
+	return str(_data.get("tier", "")) == "beast" and _data.has("fears_fire") and not bool(_data.get("fears_fire"))
+
+
+## 자리 at을 덮는 켜진 불빛 중 하나 (반경 + 1m 안). 없으면 null
+func _fire_over(at: Vector2) -> Node2D:
+	for n in get_tree().get_nodes_in_group("light_lure"):
+		var lure := n as Node2D
+		if lure == null or not lure.call("is_lit") or not lure.has_method("vision_radius_px"):
+			continue
+		var keep := float(lure.call("vision_radius_px")) + NoiseBus.METER
+		if at.distance_to(lure.call("lure_point")) < keep:
+			return lure
+	return null
+
+
+## 보통 짐승이 불빛 안으로 들어가려는 걸음을 막는다. 막았으면 true (velocity는 가장자리를 따라 옆걸음)
+func _fire_keep_out(delta: float) -> bool:
+	if not fears_fire_now():
+		return false
+	var next := global_position + velocity * delta * 4.0
+	var fire := _fire_over(next)
+	if fire == null:
+		return false
+	var c: Vector2 = fire.call("lure_point")
+	var out := (global_position - c).normalized()
+	var keep := float(fire.call("vision_radius_px")) + NoiseBus.METER
+	if global_position.distance_to(c) < keep:
+		velocity = out * speed  # 이미 안쪽이면 밖으로 물러난다
+	else:
+		velocity = out.orthogonal() * speed * wander_speed_mult * (1.0 if sin(_ai_time * 0.8) > 0.0 else -1.0)  # 가장자리 서성임
+	_facing = (c - global_position).normalized()  # 불(테오) 쪽을 노려본다
+	_fire_scared_s += delta
+	if _fire_scared_s >= fire_pace_s and not _fleeing_fire:
+		_fleeing_fire = true
+		_lure = null
+		_goal = c + out * (keep + fire_retreat_m * NoiseBus.METER)
+		_home = _goal
+		_search_left = 0.0
+		_set_ai(AI.WANDER)
+		print("%s: 불이 무서워 물러남" % name)
+	return true
 
 
 ## 보던 불빛이 꺼졌다(또는 안 보이게 됐다) (light_seen_by_los.on_light_lost):
@@ -497,6 +562,13 @@ func _walk_to(goal: Vector2, spd: float, _delta: float) -> bool:
 		return false
 	_facing = to_goal.normalized()
 	velocity = _facing * spd
+	if _fire_keep_out(get_physics_process_delta_time()):
+		move_and_slide()
+		return false
+	if _fleeing_fire or _fire_scared_s > 0.0:
+		_fire_scared_s = maxf(0.0, _fire_scared_s - get_physics_process_delta_time() * 0.5)
+		if _fire_scared_s <= 0.0:
+			_fleeing_fire = false
 	# 십자가 쉼터: 동그라미 안으로는 못 들어간다 → 경계를 따라 서성인다
 	velocity = ShelterCross.keep_out(get_tree(), global_position, velocity, get_physics_process_delta_time(), goal)
 	if velocity == Vector2.ZERO:
