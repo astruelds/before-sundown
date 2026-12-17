@@ -12,6 +12,8 @@ extends Node2D
 ##     (1초, 그동안 빛이 꺼짐, 빈 병 1개가 남음). 기름이 없으면 꺼지고 C를 눌러도 안 켜진다
 ##   20% 밑이면 빛이 일렁이며 약해진다. 부싯돌은 늘 있다: 켜는 데 1초, 소리 1m
 ##   시험용: F4로 빛 칸을 횃불 → 등불 → 광부의 등잔으로 바꿔 단다
+## - 횃불 만들기 (materials.json torch.craft): 나뭇가지 1 + 천 1 + 등잔 기름 1 → 횃불 1, 2초, 빈 병이 남는다.
+##   가방에서 언제든 (가방 화면은 2-4에서. 지금은 시험용 F6). 만드는 동안 움직이거나 맞으면 멈춘다
 ## 빛 칸 내용: GameState.equipment["light"] = {"id": "torch", "burn_left_s": 남은 초} 또는 {"id": "lantern", "fuel": 0~100}
 
 const LURE_GROUP := "light_lure"
@@ -31,6 +33,7 @@ var _lighting_left: float = 0.0  # 부싯돌로 불붙이는 중 (초)
 var _pour_left: float = 0.0      # 기름 붓는 중 (초)
 var _warned_low: bool = false
 var _barked: bool = false
+var _craft_left: float = 0.0   # 횃불 만드는 중 (초)
 
 
 func _ready() -> void:
@@ -137,6 +140,71 @@ func _try_pour() -> bool:
 	return true
 
 
+## 횃불 만들기 규칙 (materials.json torch.craft)
+func _torch_craft() -> Dictionary:
+	return GameData.get_material("torch").get("craft", {})
+
+
+## 횃불 만들기 시작. 재료가 모자라면 무엇이 모자란지 알림
+func start_craft_torch() -> bool:
+	if _craft_left > 0.0:
+		return false
+	var c := _torch_craft()
+	var short: PackedStringArray = []
+	var needs: Dictionary = c.get("needs", {})
+	for id: String in needs:
+		var have := GameState.bag_count(id)
+		if have < int(needs[id]):
+			short.append("%s %d/%d" % [str(GameData.get_material(id).get("name_ko", id)), have, int(needs[id])])
+	if not short.is_empty():
+		Toast.say(get_tree(), tr("TOAST_CRAFT_NEED").replace("{list}", ", ".join(short)))
+		return false
+	_craft_left = float(c.get("seconds", 2.0))
+	print("횃불 만드는 중...")
+	return true
+
+
+## 만드는 중인가 (0~1 진행, 아니면 -1). 화면 표시용
+func craft_progress() -> float:
+	if _craft_left <= 0.0:
+		return -1.0
+	return 1.0 - _craft_left / float(_torch_craft().get("seconds", 2.0))
+
+
+func _craft_tick(delta: float) -> void:
+	if _craft_left <= 0.0:
+		return
+	var p := get_parent() as CharacterBody2D
+	if p and p.velocity.length() > 1.0:  # 움직이거나 맞아 밀리면 멈춘다
+		_craft_left = 0.0
+		Toast.say(get_tree(), tr("TOAST_CRAFT_STOPPED"))
+		return
+	_craft_left -= delta
+	if _craft_left > 0.0:
+		return
+	_craft_left = 0.0
+	var c := _torch_craft()
+	var needs: Dictionary = c.get("needs", {})
+	for id: String in needs:
+		if GameState.bag_count(id) < int(needs[id]):  # 그 사이 재료가 줄었으면
+			return
+	for id: String in needs:
+		GameState.bag_take(id, int(needs[id]))
+	var oil := str(_fuel_rules().get("oil_item", "lamp_oil"))
+	var bottle := str(_fuel_rules().get("bottle_returns", "empty_bottle"))
+	if needs.has(oil) and bottle != "":
+		GameState.bag_add(bottle, int(needs[oil]))  # 기름병은 빈 병으로 남는다
+	var made := int(c.get("makes", 1))
+	# 빛 칸이 비었으면 바로 단다, 아니면 가방으로
+	if GameState.equipment.get("light", {}).is_empty():
+		GameState.equipment["light"] = {"id": "torch"}
+		made -= 1
+	if made > 0:
+		GameState.bag_add("torch", made)
+	Toast.say(get_tree(), tr("TOAST_TORCH_MADE"))
+	print("횃불을 만들었다 (가방 횃불 %d)" % GameState.bag_count("torch"))
+
+
 ## 시험용 F4: 빛 칸을 횃불 → 등불 → 광부의 등잔으로 바꿔 단다 (새것, 기름 가득)
 func _debug_cycle() -> void:
 	var order := ["torch", "lantern", "miner_lamp"]
@@ -191,6 +259,9 @@ func _process(delta: float) -> void:
 		toggle()
 	if Input.is_action_just_pressed("debug_light_cycle"):
 		_debug_cycle()
+	if Input.is_action_just_pressed("debug_craft_torch"):
+		start_craft_torch()
+	_craft_tick(delta)
 	if _lighting_left > 0.0:
 		_lighting_left -= delta
 		if _lighting_left <= 0.0:

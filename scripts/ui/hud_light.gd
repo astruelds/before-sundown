@@ -62,6 +62,13 @@ func _draw() -> void:
 		_draw_icon(id, c, col)
 		if L.is_pouring():
 			draw_string(font, slot.position + Vector2(4, slot_size - 6), tr("HUD_POURING"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.9, 0.9, 1.0))
+	# 횃불 만드는 중: 칸 아래 진행 막대
+	var cp := L.craft_progress()
+	if cp >= 0.0:
+		var bar := Rect2(slot.position + Vector2(0, slot_size + 6), Vector2(slot_size, 5))
+		draw_rect(bar, NAVY)
+		draw_rect(Rect2(bar.position, Vector2(bar.size.x * cp, bar.size.y)), Color(0.95, 0.72, 0.25))
+		draw_string(font, slot.position + Vector2(0, -24), tr("HUD_CRAFTING"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 0.95, 0.8))
 	# 기름 게이지 (세로)
 	var g := Rect2(slot.end.x + 8.0, slot.position.y, gauge_size.x, gauge_size.y)
 	draw_rect(g, NAVY)

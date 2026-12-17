@@ -359,6 +359,18 @@ func _make_sneak_yard(root: Node2D, world: Node2D, undead_scene: PackedScene) ->
 		stone.position = Vector2(96.0 + i * 0.8, 52.5 + (i % 2) * 0.6) * T
 		world.add_child(stone)
 		stone.owner = root
+	# 나뭇가지 두 곳(1~3개씩)과 천 한 장: G로 주워 가방에 → 시험용 F6으로 횃불 만들기 (나뭇가지 1 + 천 1 + 기름 1)
+	var forage := [["branch", Vector2(94.5, 50.5)], ["branch", Vector2(93.5, 53.5)], ["cloth", Vector2(95.5, 54.5)]]
+	for i in forage.size():
+		var f := ForagePickup.new()
+		f.item_id = forage[i][0]
+		if f.item_id == "cloth":
+			f.min_count = 1
+			f.max_count = 1
+		f.name = "Forage%d_%s" % [i + 1, f.item_id]
+		f.position = forage[i][1] * T
+		world.add_child(f)
+		f.owner = root
 	# 순찰하는 망자 셋: 왼쪽 세로 길, 가운데 네모 길, 오른쪽 세로 길 (서로 엇갈리게)
 	var patrols := [
 		[Vector2(101.5, 41), Vector2(101.5, 53.5)],

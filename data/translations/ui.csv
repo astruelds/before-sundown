@@ -24,6 +24,10 @@ PROMPT_CLOSE,닫기,Close
 HUD_POURING,붓는 중,Pouring
 TOAST_OUT_OF_OIL,기름이 떨어졌다,Out of oil
 TOAST_TORCH_BURNT_OUT,횃불이 다 탔다,The torch burned out
+TOAST_TORCH_MADE,횃불을 만들었다,Made a torch
+TOAST_CRAFT_NEED,재료가 모자란다: {list},Not enough materials: {list}
+TOAST_CRAFT_STOPPED,만들기를 멈췄다,Stopped crafting
+HUD_CRAFTING,만드는 중,Crafting
 PROMPT_PICK_UP,줍기,Pick up
 TOAST_SILVER,은화 +{n},Silver +{n}
 TOAST_COPPER,동화 +{n},Copper +{n}
