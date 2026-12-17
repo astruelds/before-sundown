@@ -1,8 +1,9 @@
 class_name VisionCones
 extends Node2D
 ## 망자 시야 부채꼴 (2026-12-17 다시, player.json hiding.detection.cone_style).
-## 테오가 숨어 있는 동안(Ctrl) 가까운 망자의 앞쪽 시야를 바닥에 옅은 빛 부채꼴로 깐다 (GroundFx 셰이더).
-## - 망자 발밑(눈 바로 아래 바닥)에서 시작해 멀어질수록 사라진다 (cone_style.alpha_near 22% → 0), 옆 두 변·끝은 점 무늬로 흐리게
+## 테오가 숨어 있는 동안(Ctrl) 10m(cone_style.show_within_m) 안 망자의 앞쪽 시야를 바닥에 옅은 빛 부채꼴로 깐다 (GroundFx 셰이더).
+## 낮·밤 모두, 테오 시야 밖이라 망자 몸이 그림자로만 보여도 부채꼴은 보인다.
+## - 망자 발밑(눈 바로 아래 바닥)에서 시작해 멀어질수록 사라진다 (낮 alpha_near 22%, 밤 night_alpha_near 20% → 0), 옆 두 변·끝은 점 무늬로 흐리게
 ## - 캐릭터 아래 바닥에 그린다. 낮 따뜻한 빛, 밤 차가운 빛
 ## - 테오가 보이기 시작하면 끝에서부터 붉은빛이 0.25초에 걸쳐 스며든다 (붉은 눈이 되기 전 경고)
 ## - '?' 상태(소리를 들음·경계)에서는 천천히 숨 쉬듯 밝아졌다 어두워진다
@@ -10,8 +11,6 @@ extends Node2D
 ## 밤에는 밤 시야 셰이더 위로 옮겨 그린다 (GroundFx.keep_layer).
 ## 설정 "망자 시야 표시"(Settings.show_vision_cone)로 끈다.
 
-## 이 거리(미터) 안의 망자만 그린다 (보는 거리 + 이만큼)
-@export var near_extra_m: float = 3.0
 ## 고개를 따라 도는 빠르기 (클수록 빨리)
 @export var turn_speed: float = 10.0
 ## '?' 상태의 숨 쉬는 한 번 길이 (초)
@@ -52,9 +51,10 @@ func _update_cone(u: Undead, delta: float) -> bool:
 		var cau: Dictionary = GameData.player.get("hiding", {}).get("caution", {})
 		half = deg_to_rad(float(cau.get("vision_cone_deg", 120))) / 2.0
 		r += float(cau.get("vision_add_m", 1.0)) * NoiseBus.METER
-	if u.global_position.distance_to(player.global_position) > r + near_extra_m * NoiseBus.METER:
-		return false
 	var st := _style()
+	# 보는 거리와 상관없이 10m 안이면 그린다 (예전: 보는 거리 + 3m → 밤엔 8m 밖 망자가 빠졌다)
+	if u.global_position.distance_to(player.global_position) > float(st.get("show_within_m", 10)) * NoiseBus.METER:
+		return false
 	var ps := float(st.get("pixel_scale", 3))
 	var id := u.get_instance_id()
 	if not _cones.has(id):
@@ -82,7 +82,7 @@ func _update_cone(u: Undead, delta: float) -> bool:
 	fx.set_param("facing", float(c.facing))
 	fx.set_param("seen", float(c.seen))
 	fx.set_param("pulse", pulse)
-	fx.set_param("alpha", float(st.get("alpha_near", 0.22)))
+	fx.set_param("alpha", float(st.get("night_alpha_near", 0.2)) if night else float(st.get("alpha_near", 0.22)))
 	fx.set_param("tint", Color.html(str(st.get("color", {}).get("night" if night else "day", "#f2e6c8"))))
 	fx.set_param("seen_tint", Color.html(str(seen_rule.get("color", "#d0473c"))))
 	return true
