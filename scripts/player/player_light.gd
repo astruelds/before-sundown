@@ -316,6 +316,16 @@ func throw_torch() -> bool:
 	return true
 
 
+## 시험용 F7: 절반쯤 탄 횃불을 켠 채 단다 (빛 칸 원형 덮개 시험)
+func _debug_half_torch() -> void:
+	var full := float(GameData.player.get("light_slot", {}).get("fuel", {}).get("per_item", {}).get("torch", {}).get("burn_min", 20)) * 60.0
+	GameState.equipment["light"] = {"id": "torch", "burn_left_s": full * 0.5}
+	_warned_low = false
+	_barked = false
+	set_lit(true)
+	print("시험: 절반 탄 횃불 (%.0f초 남음)" % (full * 0.5))
+
+
 ## 시험용 F4: 빛 칸을 횃불 → 등불 → 광부의 등잔 → 반사 등잔으로 바꿔 단다 (새것, 기름 가득)
 func _debug_cycle() -> void:
 	var order := ["torch", "lantern", "miner_lamp", "reflector_lamp"]
@@ -400,6 +410,8 @@ func _process(delta: float) -> void:
 	_light_key(delta)
 	if Input.is_action_just_pressed("debug_light_cycle"):
 		_debug_cycle()
+	if Input.is_action_just_pressed("debug_half_torch"):
+		_debug_half_torch()
 	if Input.is_action_just_pressed("debug_craft_torch"):
 		start_craft_torch()
 	_craft_tick(delta)
