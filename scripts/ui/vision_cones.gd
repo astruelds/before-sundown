@@ -1,61 +1,88 @@
 class_name VisionCones
-extends CanvasLayer
-## 망자 시야 부채꼴 (숨기 3단계, player.json hiding.detection.show_cone_ko).
-## 테오가 숨어 있는 동안(Ctrl) 가까운 망자의 앞쪽 부채꼴(120°, 낮 6m·밤 4m)을 바닥에 옅게 그린다.
-## 테오가 부채꼴 안에 있고 실제로 보이면(가림이 없으면) 붉게. 설정 "망자 시야 표시"(Settings.show_vision_cone)로 끈다.
-## 화면 층 6 (밤 시야 셰이더 5 위)에 그린다: 셰이더 아래면 밤의 흑백 시야에서 색이 빠져 안 보이기 때문.
-## 그리는 Node2D에 카메라 변환(get_canvas_transform)을 그대로 씌워 세상 좌표로 그린다.
+extends Node2D
+## 망자 시야 부채꼴 (2026-12-17 다시, player.json hiding.detection.cone_style).
+## 테오가 숨어 있는 동안(Ctrl) 가까운 망자의 앞쪽 시야를 바닥에 옅은 빛 부채꼴로 깐다 (GroundFx 셰이더).
+## - 망자 발밑(눈 바로 아래 바닥)에서 시작해 멀어질수록 사라진다 (14% → 0), 옆 두 변·끝은 점 무늬로 흐리게
+## - 캐릭터 아래 바닥에 그린다. 낮 따뜻한 빛, 밤 차가운 빛
+## - 테오가 보이기 시작하면 끝에서부터 붉은빛이 0.25초에 걸쳐 스며든다 (붉은 눈이 되기 전 경고)
+## - '?' 상태(소리를 들음·경계)에서는 천천히 숨 쉬듯 밝아졌다 어두워진다
+## - 고개를 돌리면 부드럽게 따라 돈다
+## 밤에는 밤 시야 셰이더 위로 옮겨 그린다 (GroundFx.keep_layer).
+## 설정 "망자 시야 표시"(Settings.show_vision_cone)로 끈다.
 
 ## 이 거리(미터) 안의 망자만 그린다 (보는 거리 + 이만큼)
 @export var near_extra_m: float = 3.0
-## 평소 색 / 들켰을 때 색 (반투명)
-@export var calm_color: Color = Color(1.0, 0.95, 0.6, 0.14)
-@export var seen_color: Color = Color(1.0, 0.15, 0.1, 0.30)
-## 부채꼴 둥근 끝을 나누는 조각 수
-@export var segments: int = 24
+## 고개를 따라 도는 빠르기 (클수록 빨리)
+@export var turn_speed: float = 10.0
+## '?' 상태의 숨 쉬는 한 번 길이 (초)
+@export var pulse_s: float = 2.0
 
 var player: Player
-var _drawer: Node2D
+var _cones: Dictionary = {}   # 망자 id → {fx, facing, seen}
+var _t: float = 0.0
 
 
-func _ready() -> void:
-	layer = 6
-	_drawer = Node2D.new()
-	_drawer.name = "Drawer"
-	_drawer.draw.connect(_on_draw)
-	add_child(_drawer)
+func _style() -> Dictionary:
+	return GameData.player.get("hiding", {}).get("detection", {}).get("cone_style", {})
 
 
-func _process(_delta: float) -> void:
-	_drawer.transform = get_viewport().get_canvas_transform()  # 카메라를 따라 세상 좌표 그대로
-	_drawer.queue_redraw()
+func _process(delta: float) -> void:
+	GroundFx.keep_layer(self)
+	_t += delta
+	var keep := {}
+	if player != null and is_instance_valid(player) and Settings.show_vision_cone and player.is_hidden():
+		for body in get_tree().get_nodes_in_group("targetable"):
+			var u := body as Undead
+			if u == null or u.state != HitBody.State.STAND:
+				continue
+			if _update_cone(u, delta):
+				keep[u.get_instance_id()] = true
+	for id in _cones.keys():
+		if not keep.has(id):
+			(_cones[id].fx as Node).queue_free()
+			_cones.erase(id)
 
 
-func _on_draw() -> void:
-	if player == null or not is_instance_valid(player) or not Settings.show_vision_cone:
-		return
-	if not player.is_hidden():
-		return
+## 망자 하나의 부채꼴을 갱신. 그리지 않으면 false
+func _update_cone(u: Undead, delta: float) -> bool:
 	var det: Dictionary = GameData.player.get("hiding", {}).get("detection", {})
-	var half_normal := deg_to_rad(float(det.get("vision_cone_deg", 120))) / 2.0
-	for body in get_tree().get_nodes_in_group("targetable"):
-		var u := body as Undead
-		if u == null or u.state != HitBody.State.STAND:
-			continue
-		var r := u.sight_px
-		var half := half_normal
-		if u.is_cautious():  # 경계 중: 120°·+1m (hiding.caution)
-			var cau: Dictionary = GameData.player.get("hiding", {}).get("caution", {})
-			half = deg_to_rad(float(cau.get("vision_cone_deg", 120))) / 2.0
-			r += float(cau.get("vision_add_m", 1.0)) * NoiseBus.METER
-		if u.global_position.distance_to(player.global_position) > r + near_extra_m * NoiseBus.METER:
-			continue
-		var c := u.global_position + Vector2(0, -4)
-		var dir := u._facing.angle()
-		var pts := PackedVector2Array([c])
-		for i in segments + 1:
-			pts.append(c + Vector2.RIGHT.rotated(dir - half + 2.0 * half * i / segments) * r)
-		var col := seen_color if u._can_see_player() else calm_color
-		_drawer.draw_colored_polygon(pts, col)
-		pts.append(c)
-		_drawer.draw_polyline(pts, Color(col.r, col.g, col.b, minf(1.0, col.a * 2.5)), 1.0)
+	var half := deg_to_rad(float(det.get("vision_cone_deg", 90))) / 2.0
+	var r := u.sight_px
+	if u.is_cautious():  # 경계 중: 120°·+1m (hiding.caution)
+		var cau: Dictionary = GameData.player.get("hiding", {}).get("caution", {})
+		half = deg_to_rad(float(cau.get("vision_cone_deg", 120))) / 2.0
+		r += float(cau.get("vision_add_m", 1.0)) * NoiseBus.METER
+	if u.global_position.distance_to(player.global_position) > r + near_extra_m * NoiseBus.METER:
+		return false
+	var st := _style()
+	var ps := float(st.get("pixel_scale", 3))
+	var id := u.get_instance_id()
+	if not _cones.has(id):
+		var fx := GroundFx.make("cone")
+		fx.set_param("ps", ps)
+		add_child(fx)
+		_cones[id] = {"fx": fx, "facing": u._facing.angle(), "seen": 0.0}
+	var c: Dictionary = _cones[id]
+	var fx: GroundFx = c.fx
+	# 고개를 부드럽게 따라 돈다
+	c.facing = lerp_angle(float(c.facing), u._facing.angle(), 1.0 - exp(-turn_speed * delta))
+	# 보이면 붉은빛이 0.25초에 걸쳐 스며들고, 안 보이면 같은 빠르기로 빠진다
+	var seen_rule: Dictionary = st.get("seen", {})
+	var step := delta / maxf(0.01, float(seen_rule.get("fade_in_s", 0.25)))
+	c.seen = clampf(float(c.seen) + (step if u._can_see_player() else -step), 0.0, 1.0)
+	var pulse := 1.0
+	var aw := u.awareness()
+	if aw == "heard" or aw == "suspicious":
+		pulse = 1.0 + 0.35 * sin(_t * TAU / pulse_s)
+	var night := TimeManager.is_night()
+	fx.position = (u.global_position / ps).floor() * ps
+	fx.r = r + ps * 2.0
+	fx.set_param("radius", r)
+	fx.set_param("half_angle", half)
+	fx.set_param("facing", float(c.facing))
+	fx.set_param("seen", float(c.seen))
+	fx.set_param("pulse", pulse)
+	fx.set_param("alpha", float(st.get("alpha_near", 0.14)))
+	fx.set_param("tint", Color.html(str(st.get("color", {}).get("night" if night else "day", "#f2e6c8"))))
+	fx.set_param("seen_tint", Color.html(str(seen_rule.get("color", "#d0473c"))))
+	return true

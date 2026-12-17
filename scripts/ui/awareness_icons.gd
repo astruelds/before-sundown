@@ -5,11 +5,16 @@ extends CanvasLayer
 ##   흰 '?' 말풍선 = 소리를 들었거나 언뜻 봄 → 그쪽으로 다가와 두리번. 0.15초에 톡 튀어나오며 작은 소리
 ##   붉게 뜬 눈 = 알아차림, 추격 (1.5초 넘게 보임). 크게 튀어나오며 짧은 경고음 + 몸의 붉은 눈빛 (alerted_look)
 ##   놓치면 붉은 눈 → '?' → 감은 눈
+## 모양 (2026-12-17, style_ko): 다른 도트와 같은 3배 픽셀 도트. 머리 위에서 1픽셀 위아래로 떠다닌다.
 ## 화면 층(CanvasLayer) 6 = 밤 시야 셰이더(5) 위, HUD(10) 아래. 그래서 밤에 흑백·어둠 속에서도 색이 그대로 보인다.
 ## 세상 좌표 → 화면 좌표는 망자의 get_global_transform_with_canvas()로 바꾼다 (카메라가 움직여도 맞음).
 
-## 눈 아이콘 크기 (화면 픽셀)
-@export var icon_size: Vector2 = Vector2(26, 14)
+## 도트 한 픽셀 = 화면 몇 픽셀 (다른 도트와 같은 3배, hiding.awareness_icons.style_ko)
+@export var pixel_scale: float = 3.0
+## 위아래로 떠다니는 한 번 길이 (초)
+@export var bob_s: float = 1.6
+## 붉은 눈이 뜨는 순간의 깜빡임 한 프레임 (초)
+@export var blink_frame_s: float = 0.05
 ## 붉은 눈 빛 반지름 (화면 픽셀)
 @export var eye_glow_px: float = 3.0
 ## 감은 눈을 보여 주는 거리 (미터, 숨어 있지 않을 때)
@@ -26,6 +31,8 @@ var _drawer: Node2D
 var _prev: Dictionary = {}   # 망자 id → 지난 표시 ("closed" / "q" / "red")
 var _pop: Dictionary = {}    # 망자 id → 튀어나온 뒤 지난 시간
 var _sound_gap: float = 0.0
+var _t: float = 0.0
+var _red_since: Dictionary = {}   # 망자 id → 붉은 눈이 된 뒤 지난 시간
 static var _blip: AudioStreamWAV
 static var _alarm: AudioStreamWAV
 
@@ -40,6 +47,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_sound_gap = maxf(0.0, _sound_gap - delta)
+	_t += delta
+	for id in _red_since:
+		_red_since[id] += delta
 	for id in _pop:
 		_pop[id] += delta
 	# 표시가 바뀐 망자를 찾아 튀어나오기·소리
@@ -52,6 +62,8 @@ func _process(delta: float) -> void:
 		var before: String = _prev.get(id, "closed")
 		if now != before:
 			_prev[id] = now
+			if now == "red":
+				_red_since[id] = 0.0
 			if (now == "q" and before == "closed") or now == "red":
 				_pop[id] = 0.0
 				_play(now == "red")
@@ -77,7 +89,7 @@ func _on_draw() -> void:
 		var id := u.get_instance_id()
 		var mark := _mark(u)
 		var xf := u.get_global_transform_with_canvas()
-		var c := xf * u.awareness_icon_offset()
+		var c := xf * u.awareness_icon_offset() + _bob(id)
 		var k := _pop_scale(id, mark)
 		match mark:
 			"closed":
@@ -89,7 +101,7 @@ func _on_draw() -> void:
 			"q":
 				_draw_question(c, k)
 			"red":
-				_draw_red_eye(c, k)
+				_draw_red_eye(c, k, float(_red_since.get(id, 1.0)))
 				for e: Vector2 in u.eye_offsets():
 					var at := xf * e
 					_drawer.draw_circle(at, eye_glow_px, Color(1.0, 0.15, 0.1, 0.35))  # 번진 빛
@@ -111,64 +123,90 @@ func _pop_scale(id: int, mark: String) -> float:
 	return lerpf(over, 1.0, (t - 1.0) / 0.5)
 
 
-## 눈 모양의 위·아래 호 (가운데 c, 크기 배율 k)
-func _eye_shape(c: Vector2, k: float) -> Array:
-	var w := icon_size.x / 2.0 * k
-	var h := icon_size.y / 2.0 * k
-	var top := PackedVector2Array()
-	var bottom := PackedVector2Array()
-	for i in 13:
-		var t := float(i) / 12.0
-		var x := lerpf(-w, w, t)
-		var y := sin(t * PI) * h
-		top.append(c + Vector2(x, -y))
-		bottom.append(c + Vector2(x, y))
-	return [top, bottom]
+## 도트 그림 (한 글자 = 한 픽셀, 화면에서는 pixel_scale배): o 테두리, w 흰색, r 붉은 눈동자, p 검은 점
+const CLOSED_EYE := [
+	"w.......w",
+	"ow.....wo",
+	".owwwwwo.",
+	"..ooooo..",
+]
+const QUESTION := [
+	"...ooooo...",
+	".oowwwwwoo.",
+	".owwwwwwwo.",
+	"owwwpppwwwo",
+	"owwwwwpwwwo",
+	"owwwwpwwwwo",
+	"owwwwwwwwwo",
+	".owwwpwwwo.",
+	".oowwwwwoo.",
+	"...owoooo..",
+	"...oo......",
+]
+const RED_EYE := [
+	"...ooooo...",
+	".oowwwwwoo.",
+	"owwwrrrwwwo",
+	"owwrrprrwwo",
+	"owwwrrrwwwo",
+	".oowwwwwoo.",
+	"...ooooo...",
+]
+const RED_EYE_HALF := [
+	".ooooooooo.",
+	"owwwrrrwwwo",
+	"owwrrprrwwo",
+	".ooooooooo.",
+]
+const RED_EYE_SHUT := [
+	"ooooooooooo",
+	".ooooooooo.",
+]
+const DOT_COLORS := {
+	"o": Color(0.08, 0.04, 0.04), "w": Color(0.96, 0.94, 0.9),
+	"r": Color(0.85, 0.12, 0.08), "p": Color(0.08, 0.04, 0.04),
+}
 
 
-## 감은 눈: 아래로 굽은 선 하나 + 속눈썹 세 가닥, 옅게
+## 도트 그림 하나를 가운데 c에 그린다 (픽셀 크기 px, 투명도 a)
+func _draw_dots(rows: Array, c: Vector2, px: float, a: float = 1.0) -> void:
+	var w := float(str(rows[0]).length()) * px
+	var h := float(rows.size()) * px
+	var top_left := (c - Vector2(w, h) / 2.0).round()
+	for y in rows.size():
+		var row := str(rows[y])
+		for x in row.length():
+			var ch := row[x]
+			if DOT_COLORS.has(ch):
+				var col: Color = DOT_COLORS[ch]
+				_drawer.draw_rect(Rect2(top_left + Vector2(x, y) * px, Vector2(px, px)), Color(col.r, col.g, col.b, a))
+
+
+## 머리 위에서 1픽셀(도트 하나) 위아래로 떠다님. 망자마다 박자를 조금씩 달리
+func _bob(id: int) -> Vector2:
+	var phase := float(id % 97) * 0.37
+	return Vector2(0, -pixel_scale if sin(_t * TAU / bob_s + phase) > 0.0 else 0.0)
+
+
+## 감은 눈: 가는 곡선 하나, 옅게
 func _draw_closed_eye(c: Vector2) -> void:
-	var col := Color(0.92, 0.9, 0.85, unaware_alpha)
-	var shade := Color(0.08, 0.04, 0.04, unaware_alpha)
-	var bottom: PackedVector2Array = _eye_shape(c, 1.0)[1]
-	_drawer.draw_polyline(bottom, shade, 4.0)
-	_drawer.draw_polyline(bottom, col, 2.0)
-	for x in [-6.0, 0.0, 6.0]:
-		var base := c + Vector2(x, icon_size.y / 2.0 * sin((x / icon_size.x + 0.5) * PI))
-		_drawer.draw_line(base, base + Vector2(x * 0.25, 4), col, 1.5)
+	_draw_dots(CLOSED_EYE, c, pixel_scale, unaware_alpha)
 
 
-## 흰 '?' 말풍선: 둥근 풍선 + 아래 꼬리 + 가운데 '?'
+## 흰 '?' 말풍선: 둥근 풍선 안 작은 글자
 func _draw_question(c: Vector2, k: float) -> void:
-	var r := 11.0 * k
-	var outline := Color(0.08, 0.04, 0.04)
-	var center := c + Vector2(0, -3 * k)
-	_drawer.draw_colored_polygon(PackedVector2Array([center + Vector2(-4, r - 2), center + Vector2(4, r - 2), center + Vector2(-1, r + 6 * k)]), outline)
-	_drawer.draw_circle(center, r + 1.5, outline)
-	_drawer.draw_circle(center, r, Color.WHITE)
-	_drawer.draw_colored_polygon(PackedVector2Array([center + Vector2(-3, r - 3), center + Vector2(3, r - 3), center + Vector2(-1, r + 4 * k)]), Color.WHITE)
-	var font := ThemeDB.fallback_font
-	var fs := int(round(16 * k))
-	var size := font.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-	_drawer.draw_string(font, center + Vector2(-size.x / 2.0, size.y * 0.32), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, outline)
+	_draw_dots(QUESTION, c + Vector2(0, -3), pixel_scale * k)
 
 
-## 붉게 뜬 눈: 아몬드 + 붉은 눈동자, 둘레 붉은 빛
-func _draw_red_eye(c: Vector2, k: float) -> void:
-	var shape := _eye_shape(c, k)
-	var top: PackedVector2Array = shape[0]
-	var bottom: PackedVector2Array = shape[1]
-	var eye := top.duplicate()
-	for i in range(bottom.size() - 2, 0, -1):
-		eye.append(bottom[i])
-	var outline := Color(0.08, 0.04, 0.04)
-	_drawer.draw_circle(c, icon_size.x * 0.6 * k, Color(1.0, 0.1, 0.05, 0.18))
-	_drawer.draw_colored_polygon(eye, Color(1.0, 0.92, 0.85))
-	var h := icon_size.y / 2.0 * k
-	_drawer.draw_circle(c, h * 0.85, Color(0.85, 0.1, 0.08))
-	_drawer.draw_circle(c, h * 0.35, outline)
-	_drawer.draw_polyline(top, outline, 2.0)
-	_drawer.draw_polyline(bottom, outline, 2.0)
+## 붉게 뜬 눈: 뜨는 순간 2프레임 깜빡 (반쯤 → 감음 → 뜸), 둘레 붉은 빛
+func _draw_red_eye(c: Vector2, k: float, since: float) -> void:
+	_drawer.draw_circle(c, 11.0 * pixel_scale * 0.6 * k, Color(1.0, 0.1, 0.05, 0.18))
+	var rows := RED_EYE
+	if since < blink_frame_s:
+		rows = RED_EYE_HALF
+	elif since < blink_frame_s * 2.0:
+		rows = RED_EYE_SHUT
+	_draw_dots(rows, c, pixel_scale * k)
 
 
 # ---------------------------------------------------------------- 소리 (임시: 코드로 만든 소리, 파일이 생기면 바꿔 끼운다)

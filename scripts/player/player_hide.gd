@@ -44,18 +44,18 @@ func _ready() -> void:
 	_add_vision_cones.call_deferred()
 
 
-## 망자 시야 부채꼴(숨어 있을 때만 그림)을 맵에 붙인다 (화면 층 6)
+## 망자 시야 부채꼴(숨어 있을 때만 그림)과 소리 물결을 맵에 붙인다: 캐릭터 아래·바닥 위 (GroundFx)
 func _add_vision_cones() -> void:
 	var root := get_tree().current_scene
 	if root == null:
 		return
-	var cones := VisionCones.new()
+	var rings := NoiseRings.new()  # 소리 물결 (hiding.noise_ring.style)
+	rings.name = "NoiseRings"
+	GroundFx.put_under_characters(root, rings)
+	var cones := VisionCones.new()  # 망자 시야 (hiding.detection.cone_style)
 	cones.name = "VisionCones"
 	cones.player = _player
-	root.add_child(cones)
-	var rings := NoiseRings.new()  # 소리 고리 (hiding.noise_ring)
-	rings.name = "NoiseRings"
-	root.add_child(rings)
+	GroundFx.put_under_characters(root, cones)
 
 func _rules() -> Dictionary:
 	return GameData.player.get("breath", {})
