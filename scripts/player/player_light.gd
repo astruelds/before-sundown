@@ -5,7 +5,8 @@ extends Node2D
 ## 종류는 빛 모양으로 구별: light_color(색)와 flicker(일렁임 세기). 횃불 주황·크게 일렁, 등잔 노랑·조금, 등불 하양·거의 안.
 ## C(toggle_light)로 켜고 끈다.
 ## - 켜면 밤 시야가 컬러로 넓어진다 (횃불 5m, 광부의 등잔 6m, 등불 7m). 밤 시야 셰이더(NightVision)가 이 값을 읽는다.
-## - 켠 빛은 망자를 부른다 (attracts_undead_m, 횃불 10m): 망자가 불빛 쪽(테오)으로 온다. 그룹 "light_lure".
+## - 켠 빛은 망자를 부른다 (2026-12-17 light_seen_by_los.by_light): 횃불은 맵 전체(가로막히지 않으면 모두),
+##   등불·광부의 등잔은 테오를 정면으로 보는 망자만, 반사 등잔은 빛줄기 안 + 정면만. 그룹 "light_lure".
 ## - 빛과 기름 (2026-12-16, light_slot.fuel):
 ##   시간은 모두 실제 플레이 시간 (게임 속 시계 분이 아니다. 밤 하나 = 실제 30분)
 ##   횃불 = 기름 없는 일회용. 한 자루 20분 타고 없어진다. 다 타면 가방의 다음 횃불로 저절로 (없으면 빛 칸이 빈다)
@@ -447,6 +448,8 @@ func _beam_alerts() -> void:
 		var u := body as Undead
 		if u == null or u.state != HitBody.State.STAND or u.awareness() == "alerted":
 			continue
+		if not u.faces_point(global_position):
+			continue  # 등을 돌린 망자는 빛줄기를 받아도 모른다 (by_light.reflector_lamp beam_face)
 		if not in_beam(u.global_position, len_px):
 			continue
 		var q := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -4), u.global_position + Vector2(0, -4), 1)
@@ -506,26 +509,9 @@ func is_lit() -> bool:
 	return lit
 
 
-func lure_radius_px() -> float:
-	return float(item().get("attracts_undead_m", 0.0)) * NoiseBus.METER
-
-
-## 걸어서 모이는 거리 (light_seen_by_los.max_m: 횃불 20m·등불 15m·광부의 등잔 10m, 반사 등잔 "cone_only_18"). 시야선이 이어질 때만
-func lure_max_px() -> float:
-	var id: String = GameState.equipment.get("light", {}).get("id", "")
-	var m: Variant = GameData.player.get("light_slot", {}).get("light_seen_by_los", {}).get("max_m", {}).get(id, 0)
-	if m is String:  # "cone_only_18" → 18 (부채꼴 안만, seen_from)
-		return float(str(m).get_slice("_", str(m).get_slice_count("_") - 1)) * NoiseBus.METER
-	return (float(m) if m is float or m is int else 0.0) * NoiseBus.METER
-
-
-## 망자가 자리 pos에서 이 빛을 볼 수 있나: 보통 빛은 늘, 반사 등잔은 부채꼴 안이나 둘레 3m 안만 (attracts_undead: in_cone_only)
-func seen_from(pos: Vector2) -> bool:
-	if not is_cone():
-		return true
-	if pos.distance_to(global_position) <= float(item().get("attracts_around_m", 3.0)) * NoiseBus.METER:
-		return true
-	return in_beam(pos, INF)
+## 망자를 부르는 방식의 이름 (light_seen_by_los.by_light의 키): 지금 단 빛의 id
+func lure_kind() -> String:
+	return str(GameState.equipment.get("light", {}).get("id", "torch"))
 
 
 ## 빛 둘레 (시야선 검사용)

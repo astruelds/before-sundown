@@ -3,7 +3,7 @@ extends Interactable
 ## 던진 켠 횃불 (2026-12-16, throwables.json throw_torch). PlayerLight가 C를 0.5초 누르고 있으면 만든다.
 ## - 테오 손에서 떨어질 자리(커서 쪽, 최대 8m, 벽 앞)까지 포물선으로 날아간다
 ## - 떨어진 자리에서 최대 60초(횃불에 남은 시간이 더 짧으면 그만큼) 타며 둘레 5m를 밝힌다
-## - 불빛을 본 망자(16m 안은 달려옴, 20m까지 걸어 모임)가 불 둘레를 서성인다 (모닥불과 같음, 그룹 "light_lure")
+## - 불빛을 본 망자(맵 안에서 가로막히지 않은 망자 모두, by_light.thrown_torch)가 달려와 불 둘레를 서성인다 (모닥불과 같음, 그룹 "light_lure")
 ##   꾀인 망자는 30초 경계가 된다 (hiding.caution, Undead가 is_bait()를 보고)
 ## - 다 타기 전이면 G로 다시 줍는다: 빛 칸이 비었으면 남은 시간 그대로 켠 채 달고, 아니면 가방에 한 자루로
 ## 시험 맵 만들기(script 모드)에서도 쓸 수 있게 Autoload는 /root/에서 찾는다.
@@ -100,13 +100,9 @@ func is_bait() -> bool:
 	return true
 
 
-func lure_radius_px() -> float:
-	return float(_rule().get("attracts_undead_m", 16)) * 32.0
-
-
-func lure_max_px() -> float:
-	var m: Variant = _auto("GameData").player.get("light_slot", {}).get("light_seen_by_los", {}).get("max_m", {}).get("thrown_torch", 20)
-	return float(m) * 32.0
+## 망자를 부르는 방식 (light_seen_by_los.by_light.thrown_torch: 맵 전체)
+func lure_kind() -> String:
+	return "thrown_torch"
 
 
 func vision_radius_px() -> float:

@@ -294,11 +294,13 @@ func _go_search(at: Vector2, radius_m: float) -> void:
 	_set_ai(AI.SEARCH)
 
 
-## 켜진 불빛(그룹 "light_lure") 가운데 이 망자가 볼 수 있는 가장 가까운 것 (2026-12-16 light_seen_by_los)
-##   - lure_radius_px(attracts_undead_m, 횃불 16m) 안: 바로 알아채고 달려온다
-##   - 그 밖 lure_max_px(max_m, 횃불·모닥불 40m)까지: 빛까지 선이 이어지면 걸어서 모인다
-##   - 선: 빛 자리 또는 빛 둘레의 한 점이 망자 눈에서 보이고, 그 점에 빛이 닿을 때 (둘 다 벽·닫힌 문·건물(1번 층)에 안 막힘)
-##     그래서 집 안에서 켜면 밖 망자는 못 본다. 열린 문·창문(1번 층이 아님)으로는 새어 나간다
+## 켜진 불빛(그룹 "light_lure") 가운데 이 망자가 볼 수 있는 가장 가까운 것 (2026-12-17 light_seen_by_los.by_light)
+##   빛마다 방식(lure_kind → by_light):
+##   - omni (횃불·모닥불·던진 횃불): 맵 안(cap_m 60m)에서 빛까지 선이 이어지면 방향과 상관없이 본다
+##     선 = 빛 자리 또는 빛 둘레의 한 점이 망자 눈에서 보이고, 그 점에 빛이 닿을 때 (벽·닫힌 문·건물(1번 층)에 안 막힘)
+##   - facing (등불 12m·광부의 등잔 8m): 빛(테오)이 이 망자 시야각(90°) 안 + range_m 안 + 눈→빛 선이 안 막힘
+##   - beam_face (반사 등잔 12m): facing에 더해 이 망자가 빛줄기(앞쪽 60°) 안
+##   react "run" = 달려온다. 집 안에서 켜면 밖 망자는 못 본다 (열린 문·창문으로는 새어 나감)
 func _find_lure() -> Node2D:
 	var best: Node2D = null
 	var best_d := INF
@@ -311,18 +313,24 @@ func _find_lure() -> Node2D:
 			continue
 		var at: Vector2 = lure.call("lure_point")
 		var d := global_position.distance_to(at)
-		var near := float(lure.call("lure_radius_px"))
-		var far := float(lure.call("lure_max_px")) if lure.has_method("lure_max_px") else near
-		if d > maxf(near, far) or d >= best_d:
+		var r := _lure_rule(lure)
+		var mode := str(r.get("mode", "omni"))
+		var max_px := float(r.get("cap_m", 60) if mode == "omni" else r.get("range_m", 12)) * NoiseBus.METER
+		if d > max_px or d >= best_d:
 			continue
-		if lure.has_method("seen_from") and not lure.call("seen_from", global_position):
-			continue  # 반사 등잔: 부채꼴 밖(둘레 3m 밖)에서는 불빛이 안 보인다
-		var glow := float(lure.call("vision_radius_px")) if lure.has_method("vision_radius_px") else near
-		if not _sees_light(at, glow):
-			continue
+		if mode == "omni":
+			var glow := float(lure.call("vision_radius_px")) if lure.has_method("vision_radius_px") else NoiseBus.METER
+			if not _sees_light(at, glow):
+				continue
+		else:
+			# 등잔류: 바닥만 비춘다 — 빛을 정면으로 봐야(시야각 안, 선이 안 막힘) 안다
+			if not faces_point(at) or not _clear_line(at):
+				continue
+			if mode == "beam_face" and lure.has_method("in_beam") and not lure.call("in_beam", global_position, max_px):
+				continue  # 반사 등잔: 빛줄기 밖
 		best = lure
 		best_d = d
-		_lure_fast = d <= near or rushes_fire()  # 변이 짐승은 멀리서도 불빛에 달려든다
+		_lure_fast = str(r.get("react", "run")) == "run" or rushes_fire()  # 변이 짐승은 늘 달려든다
 	return best
 
 
@@ -385,6 +393,32 @@ func _fire_keep_out(delta: float) -> bool:
 		_set_ai(AI.WANDER)
 		print("%s: 불이 무서워 물러남" % name)
 	return true
+
+
+## 이 불빛이 망자를 부르는 방식 (player.json light_slot.light_seen_by_los.by_light[lure_kind])
+func _lure_rule(lure: Node) -> Dictionary:
+	var kind := str(lure.call("lure_kind")) if lure.has_method("lure_kind") else "torch"
+	return GameData.player.get("light_slot", {}).get("light_seen_by_los", {}).get("by_light", {}).get(kind, {"mode": "omni"})
+
+
+## at이 이 망자 앞쪽 시야각(hiding.detection.vision_cone_deg, 경계 중엔 넓게) 안인가
+func faces_point(at: Vector2) -> bool:
+	var v := at - global_position
+	if v.length() < 1.0:
+		return true
+	var det: Dictionary = GameData.player.get("hiding", {}).get("detection", {})
+	var cone := float(_caution().get("vision_cone_deg", 120)) if is_cautious() else float(det.get("vision_cone_deg", 90))
+	return absf(_facing.angle_to(v)) <= deg_to_rad(cone) / 2.0
+
+
+## 눈에서 at까지 선이 벽·닫힌 문·건물(1번 층)에 안 막히나
+func _clear_line(at: Vector2) -> bool:
+	var q := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -4), at + Vector2(0, -4), 1)
+	var ex: Array[RID] = [get_rid()]
+	if _player is CollisionObject2D:
+		ex.append((_player as CollisionObject2D).get_rid())  # 테오 몸은 선을 막지 않는다
+	q.exclude = ex
+	return get_world_2d().direct_space_state.intersect_ray(q).is_empty()
 
 
 ## 보던 불빛이 꺼졌다(또는 안 보이게 됐다) (light_seen_by_los.on_light_lost):

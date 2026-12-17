@@ -64,13 +64,9 @@ func lure_radius_px() -> float:
 	return m * 32.0
 
 
-## 걸어서 모이는 거리 (light_seen_by_los.max_m.campfire 40m). 시야선이 이어질 때만
-func lure_max_px() -> float:
-	var gd := get_node_or_null("/root/GameData")
-	var m := 40.0
-	if gd:
-		m = float(gd.get("player").get("light_slot", {}).get("light_seen_by_los", {}).get("max_m", {}).get("campfire", 40))
-	return m * 32.0
+## 망자를 부르는 방식 (light_seen_by_los.by_light.campfire: 맵 전체, 가로막히지 않으면 모두)
+func lure_kind() -> String:
+	return "campfire"
 
 
 ## 밤 시야에서 이 불 둘레가 컬러로 보이는 반경 (픽셀) = 빛 반경과 같게
