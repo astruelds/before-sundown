@@ -1908,12 +1908,25 @@
   },
   "crouch": {
     "key": "Ctrl",
-    "only_at_hiding_spot": true,
     "toggle": true,
-    "stand_on_move": true,
+    "anywhere": true,
+    "only_at_hiding_spot": false,
+    "stand_on_move": false,
+    "stand_on": [
+      "Ctrl_again",
+      "sprint",
+      "attack",
+      "dodge",
+      "block",
+      "parry"
+    ],
+    "stand_s": 0.2,
     "no_attack_or_block": true,
     "shape_size_mult": 0.5,
-    "note_ko": "숨을 곳 옆에서 Ctrl → 앉아 숨고 저절로 숨을 참는다. 다시 Ctrl이나 움직이면 조용히 일어선다 / 2026-12-16: Ctrl을 누른 채 움직이면 살금 걷기 (player.json sneak)"
+    "move": "sneak",
+    "hide_behind": "auto_when_stopped_behind_cover",
+    "hide_inside_ko": "속에 숨는 곳(건초더미·옷장 등) 옆에서 Ctrl = 들어가기(0.5초)",
+    "note_ko": "2026-12-17 사용자: Ctrl과 방향키를 같이 누르기 힘들다 → Ctrl 한 번 = 앉기(어디서든), 한 번 더 = 일어서기. 앉은 채 움직이면 살금 걷기. 숨을 곳 뒤에서 앉아 멈추면 저절로 숨고 숨을 참는다. 달리기·공격·구르기·막기·패링을 누르면 0.2초 만에 일어서며 그 동작을 한다"
   },
   "hiding": {
     "rule_ko": "망자는 움직이는 흐릿한 형체와 소리로만 알아챈다. 사물 뒤에서 가만히 있고 소리를 내지 않으면 들키지 않는다 (밤에는 숨까지 참아야)",
@@ -2858,8 +2871,8 @@
     "night_eye_on_new_moon_ko": "밤눈 포션은 삭에도 시야 6m는 그대로, 달빛 올리기(30%)는 달이 없어 효과 없음"
   },
   "sneak": {
-    "key": "Ctrl",
-    "hold": true,
+    "key": "Ctrl_toggle",
+    "hold": false,
     "speed_mult": 0.5,
     "noise_mult": 0.35,
     "floor_noise_mult": 0.4,
@@ -2873,7 +2886,7 @@
       "night": 2.0
     },
     "anim": "sneak_walk (없으면 walk를 0.6배 속도로 + 몸 낮춤)",
-    "with_hide_ko": "숨을 곳 옆에서 멈춘 채 Ctrl = 숨기(지금처럼). Ctrl을 누른 채 움직이면 어디서든 살금 걷기. 숨어 있다가 Ctrl을 누른 채 움직이면 일어서지 않고 살금 걷기로 빠져나간다",
+    "with_hide_ko": "Ctrl 한 번으로 앉은 상태에서 움직이면 살금 걷기, 멈추면 앉기. 숨을 곳 뒤에서 멈추면 저절로 숨기. Ctrl 한 번 더 = 일어서기",
     "note_ko": "2026-12-16 사용자: 살살 걷는 기능 — 소리가 작게 퍼진다. 몸을 낮춰 걸으니 낮은 물건(낮은 담·수풀·통)에도 가려진다. 대신 걷기의 절반 속도라 해 지기 전에 못 닿을 수 있다. (예전 '살금살금 걷기는 없다'는 버림)"
   }
 }
