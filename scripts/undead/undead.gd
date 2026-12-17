@@ -389,6 +389,8 @@ func _act(delta: float) -> void:
 			elif lure:
 				_go_search(lure.call("lure_point"), float(lure.call("lure_pace_m")))
 				_go_first = true  # 빛 자리까지 먼저 간다 (가까우면 달려서)
+				if lure.has_method("is_bait") and lure.call("is_bait"):
+					start_caution(lure.call("lure_point"))  # 던진 횃불에 꾀였다: 30초 경계 (hiding.caution)
 				print("%s: 불빛을 봄 → %s" % [name, "달려옴" if _lure_fast else "걸어서 모임"])
 		elif lure and ai == AI.SEARCH:
 			_search_left = maxf(_search_left, 1.0)  # 불이 켜져 있는 동안은 떠나지 않는다

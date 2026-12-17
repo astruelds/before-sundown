@@ -18,6 +18,9 @@ extends Node2D
 ## - 반사 등잔 (2026-12-16, light_slot.items.reflector_lamp): 거울로 빛을 커서 쪽 60° 부채꼴 12m에 모은다.
 ##   둘레는 2m만(밤 시야는 빛 없는 시야 그대로 흑백). 부채꼴 안(+둘레 3m)의 망자만 불빛을 보고(seen_from),
 ##   빛 줄기를 망자에게 비추면(12m 안, 벽에 안 막힘) 그 망자가 알아챈다(붉은 눈)
+## - 켠 횃불 던지기 (2026-12-16, throwables.json throw_torch): 켠 횃불이 있을 때 C를 0.5초 누르고 있으면
+##   커서 쪽(8m, 벽 앞)으로 던진다(ThrownTorch). 테오 쪽은 어두워지고, 빛 칸엔 가방의 다음 횃불을 꺼진 채 단다.
+##   그래서 켠 횃불이 있을 때 C로 끄기는 뗄 때 된다 (0.5초 전에 떼면 끄기)
 ## 빛 칸 내용: GameState.equipment["light"] = {"id": "torch", "burn_left_s": 남은 초} 또는 {"id": "lantern", "fuel": 0~100}
 
 const LURE_GROUP := "light_lure"
@@ -41,6 +44,7 @@ var _craft_left: float = 0.0   # 횃불 만드는 중 (초)
 var _round_tex: Texture2D       # 둥근 빛 그림
 var _cone_tex: Texture2D        # 부채꼴 빛 그림 (반사 등잔)
 var _beam_check_left: float = 0.0
+var _c_hold: float = -1.0   # 켠 횃불이 있을 때 C를 누르고 있는 시간 (-1 = 안 누름)
 ## 빛 줄기에 망자가 닿았나 살피는 간격 (초)
 @export var beam_check_s: float = 0.15
 
@@ -244,6 +248,74 @@ func _craft_tick(delta: float) -> void:
 	print("횃불을 만들었다 (가방 횃불 %d)" % GameState.bag_count("torch"))
 
 
+## C: 켠 횃불이면 0.5초 누르고 있기 = 던지기, 그 전에 떼면 끄기. 아니면 누르는 순간 켜기·끄기
+func _light_key(delta: float) -> void:
+	if Input.is_action_just_pressed("toggle_light"):
+		if lit and _is_torch():
+			_c_hold = 0.0
+		else:
+			toggle()
+		return
+	if _c_hold < 0.0:
+		return
+	if not Input.is_action_pressed("toggle_light"):
+		_c_hold = -1.0
+		toggle()  # 짧게 눌렀다: 끄기
+		return
+	_c_hold += delta
+	if _c_hold >= float(GameData.get_throwable("throw_torch").get("hold_s", 0.5)):
+		_c_hold = -1.0
+		if not throw_torch():
+			toggle()
+
+
+## 켠 횃불을 커서 쪽으로 던진다. 던졌으면 true
+func throw_torch() -> bool:
+	var p := get_parent() as Player
+	if p == null or not lit or not _is_torch():
+		return false
+	if (p.health and (p.health.is_down() or p.health.is_pushed())) or (p.dodge and p.dodge.is_rolling()) \
+			or (p.attack and p.attack.is_attacking()):
+		return false
+	var rule := GameData.get_throwable("throw_torch")
+	var from := p.global_position
+	var dir := p.get_global_mouse_position() - from
+	var range_px := float(rule.get("throw_range_m", 8)) * NoiseBus.METER
+	if dir.length() > range_px:
+		dir = dir.normalized() * range_px
+	if dir.length() < 8.0:
+		dir = p.get_aim_direction() * range_px
+	var to := from + dir
+	var q := PhysicsRayQueryParameters2D.create(from + Vector2(0, -4), to + Vector2(0, -4), 1)
+	q.exclude = [p.get_rid()]
+	var hit := p.get_world_2d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty():
+		to = hit["position"] + Vector2(0, 4) - dir.normalized() * 6.0  # 벽 앞에 떨어진다
+	var t := ThrownTorch.new()
+	t.from = from + Vector2(0, -2)
+	t.to = to
+	t.burn_left = minf(float(rule.get("ground_burn_s", 60)), float(GameState.equipment["light"].get("burn_left_s", 60.0)))
+	t.flight_s = clampf(from.distance_to(to) / (16.0 * NoiseBus.METER), 0.2, 0.6)
+	# 던지는 걸 본 망자는 불이 아니라 테오를 쫓는다 (던지는 소리 1m)
+	for body in get_tree().get_nodes_in_group("targetable"):
+		var u := body as Undead
+		if u and u.sees_player_now():
+			print("%s: 던지는 걸 봤다 — 테오를 쫓음" % u.name)
+			u.alert_to(from)
+	NoiseBus.make_noise(from, 1.0)
+	p.get_parent().add_child(t)
+	# 손의 횃불은 없어진다: 가방의 다음 횃불을 꺼진 채 단다 (테오 쪽은 어두워짐)
+	set_lit(false)
+	if GameState.bag_take("torch"):
+		GameState.equipment["light"] = {"id": "torch"}
+	else:
+		GameState.equipment["light"] = {}
+	_warned_low = false
+	_barked = false
+	print("켠 횃불 던짐 → %s (%.0f초 탐, 남은 횃불 %d)" % [to.round(), t.burn_left, GameState.bag_count("torch")])
+	return true
+
+
 ## 시험용 F4: 빛 칸을 횃불 → 등불 → 광부의 등잔 → 반사 등잔으로 바꿔 단다 (새것, 기름 가득)
 func _debug_cycle() -> void:
 	var order := ["torch", "lantern", "miner_lamp", "reflector_lamp"]
@@ -325,8 +397,7 @@ func _cone_texture() -> Texture2D:
 
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("toggle_light"):
-		toggle()
+	_light_key(delta)
 	if Input.is_action_just_pressed("debug_light_cycle"):
 		_debug_cycle()
 	if Input.is_action_just_pressed("debug_craft_torch"):
