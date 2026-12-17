@@ -2243,7 +2243,8 @@
       "cone_style": {
         "note_ko": "2026-12-17 사용자: 시야각 표시도 실제 게임에서는 더 세련되게",
         "fill": "radial_gradient",
-        "alpha_near": 0.14,
+        "alpha_near": 0.22,
+        "alpha_near_changed_ko": "2026-12-17 사용자: 낮 밝은 풀밭에서 14%는 너무 옅어 0.22로 올림",
         "alpha_far": 0.0,
         "edge": "pixel_dither",
         "pixel_scale": 3,

@@ -2,7 +2,7 @@ class_name VisionCones
 extends Node2D
 ## 망자 시야 부채꼴 (2026-12-17 다시, player.json hiding.detection.cone_style).
 ## 테오가 숨어 있는 동안(Ctrl) 가까운 망자의 앞쪽 시야를 바닥에 옅은 빛 부채꼴로 깐다 (GroundFx 셰이더).
-## - 망자 발밑(눈 바로 아래 바닥)에서 시작해 멀어질수록 사라진다 (14% → 0), 옆 두 변·끝은 점 무늬로 흐리게
+## - 망자 발밑(눈 바로 아래 바닥)에서 시작해 멀어질수록 사라진다 (cone_style.alpha_near 22% → 0), 옆 두 변·끝은 점 무늬로 흐리게
 ## - 캐릭터 아래 바닥에 그린다. 낮 따뜻한 빛, 밤 차가운 빛
 ## - 테오가 보이기 시작하면 끝에서부터 붉은빛이 0.25초에 걸쳐 스며든다 (붉은 눈이 되기 전 경고)
 ## - '?' 상태(소리를 들음·경계)에서는 천천히 숨 쉬듯 밝아졌다 어두워진다
@@ -82,7 +82,7 @@ func _update_cone(u: Undead, delta: float) -> bool:
 	fx.set_param("facing", float(c.facing))
 	fx.set_param("seen", float(c.seen))
 	fx.set_param("pulse", pulse)
-	fx.set_param("alpha", float(st.get("alpha_near", 0.14)))
+	fx.set_param("alpha", float(st.get("alpha_near", 0.22)))
 	fx.set_param("tint", Color.html(str(st.get("color", {}).get("night" if night else "day", "#f2e6c8"))))
 	fx.set_param("seen_tint", Color.html(str(seen_rule.get("color", "#d0473c"))))
 	return true
