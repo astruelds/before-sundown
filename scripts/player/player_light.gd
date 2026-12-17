@@ -7,12 +7,13 @@ extends Node2D
 ## - 켜면 밤 시야가 컬러로 넓어진다 (횃불 5m, 광부의 등잔 6m, 등불 7m). 밤 시야 셰이더(NightVision)가 이 값을 읽는다.
 ## - 켠 빛은 망자를 부른다 (attracts_undead_m, 횃불 10m): 망자가 불빛 쪽(테오)으로 온다. 그룹 "light_lure".
 ## - 빛과 기름 (2026-12-16, light_slot.fuel):
-##   횃불 = 소모품. 한 자루 20분(실제 시간) 타고 없어진다. 다 타면 가방의 다음 횃불로 저절로 (없으면 빛 칸이 빈다)
+##   시간은 모두 실제 플레이 시간 (게임 속 시계 분이 아니다. 밤 하나 = 실제 30분)
+##   횃불 = 기름 없는 일회용. 한 자루 20분 타고 없어진다. 다 타면 가방의 다음 횃불로 저절로 (없으면 빛 칸이 빈다)
 ##   등잔류(등불 50분·반사 등잔 45분·광부의 등잔 70분) = 기름 게이지(0~100). 0이면 가방의 등잔 기름을 저절로 붓는다
 ##     (1초, 그동안 빛이 꺼짐, 빈 병 1개가 남음). 기름이 없으면 꺼지고 C를 눌러도 안 켜진다
 ##   20% 밑이면 빛이 일렁이며 약해진다. 부싯돌은 늘 있다: 켜는 데 1초, 소리 1m
 ##   시험용: F4로 빛 칸을 횃불 → 등불 → 광부의 등잔으로 바꿔 단다
-## - 횃불 만들기 (materials.json torch.craft): 나뭇가지 1 + 천 1 + 등잔 기름 1 → 횃불 1, 2초, 빈 병이 남는다.
+## - 횃불 만들기 (materials.json torch.craft, 2026-12-17): 나뭇가지 1 + 천 1 → 횃불 1, 2초. 기름은 쓰지 않는다 (등잔류에만).
 ##   가방에서 언제든 (가방 화면은 2-4에서. 지금은 시험용 F6). 만드는 동안 움직이거나 맞으면 멈춘다
 ## 빛 칸 내용: GameState.equipment["light"] = {"id": "torch", "burn_left_s": 남은 초} 또는 {"id": "lantern", "fuel": 0~100}
 
@@ -190,10 +191,6 @@ func _craft_tick(delta: float) -> void:
 			return
 	for id: String in needs:
 		GameState.bag_take(id, int(needs[id]))
-	var oil := str(_fuel_rules().get("oil_item", "lamp_oil"))
-	var bottle := str(_fuel_rules().get("bottle_returns", "empty_bottle"))
-	if needs.has(oil) and bottle != "":
-		GameState.bag_add(bottle, int(needs[oil]))  # 기름병은 빈 병으로 남는다
 	var made := int(c.get("makes", 1))
 	# 빛 칸이 비었으면 바로 단다, 아니면 가방으로
 	if GameState.equipment.get("light", {}).is_empty():
