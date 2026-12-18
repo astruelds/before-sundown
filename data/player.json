@@ -2732,6 +2732,16 @@
         "fullness_at_least": 70,
         "hp_per_5s": 1,
         "out_of_combat_s": 4
+      },
+      "eat": {
+        "ko": "2026-12-18 퀵슬롯 2단계: 먹기 규칙 (game_data.md 'HP와 체력', '회복약과 약초'). 공복률 100%면 못 먹음(말풍선 bark_too_full, 칸 잠깐 흐리게), 넘치는 공복률은 버림. HP = 배부름 × 0.25, 먹기 전 공복률 70% 이상이면 HP 없음, 싸우는 중(최근 5초 안에 맞거나 공격)엔 HP 절반. 먹는 데 0.5초 멈춤 (약은 medicines.json use_seconds)",
+        "cannot_eat_at": 100,
+        "hp_from_fullness": 0.25,
+        "no_hp_if_fullness_at_least": 70,
+        "combat_window_s": 5,
+        "combat_hp_mult": 0.5,
+        "food_use_seconds": 0.5,
+        "refused_flash_s": 0.4
       }
     },
     "stamina": {

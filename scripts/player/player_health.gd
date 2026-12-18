@@ -150,6 +150,11 @@ func _wear_armor(attack: float) -> void:
 	slot["durability"] = maxf(0.0, float(slot["durability"]) - wear)
 
 
+## 최근 window_s초 안에 맞거나 공격했나 (음식 HP 절반 규칙, vitals_2026_12_08.hp.eat.combat_window_s)
+func in_combat(window_s: float) -> bool:
+	return _since_combat < window_s
+
+
 ## 싸우는 중이라고 표시 (맞거나 공격할 때). 배불러 HP가 차는 것이 잠시 멈춘다
 func mark_combat() -> void:
 	_since_combat = 0.0

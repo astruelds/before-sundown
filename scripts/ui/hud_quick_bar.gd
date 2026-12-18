@@ -169,14 +169,16 @@ func _draw() -> void:
 		if id != "":
 			var look := _look(id)
 			_draw_icon(ICONS[look[0]], r.get_center(), look[1], count > 0)
-			if p and p.quick and on:
-				RadialWipe.draw(self, r.grow(-6), p.quick.elapsed_ratio(slot))
+			if p and p.quick and p.quick.wipe_ratio(slot) > 0.0:
+				RadialWipe.draw(self, r.grow(-6), p.quick.wipe_ratio(slot))  # 켠 것의 지나간 시간, 포션 대기시간
 			_outlined(font, "%d" % count, Vector2(r.end.x - 6, r.end.y - 6), 15, cream, true)
 			if bool(e.get("auto", false)) and not (p and p.quick and p.quick.is_toggle_item(slot)):
 				_outlined(font, "A", Vector2(r.end.x - 6, r.position.y + 17), 13, Color(0.6, 0.95, 0.6), true)
 		_outlined(font, slot, r.position + Vector2(6, 17), 14, cream, false)
 		if paused:
 			draw_rect(r, Color(0, 0, 0, 0.45))
+		if p and p.quick and p.quick.is_refused(slot):
+			draw_rect(r.grow(-4), Color(0, 0, 0, 0.5))  # 못 먹음·약 대기 중: 잠깐 흐리게
 
 
 ## 오른쪽 맞춤(right)이면 at의 x가 글자 끝

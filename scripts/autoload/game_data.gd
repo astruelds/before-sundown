@@ -26,6 +26,7 @@ var loot: Dictionary = {}         # data/loot.json (무덤·망자에게서 얻�
 var undead_all: Dictionary = {}   # data/undead.json 전체 (bosses, rules, stat_system …)
 var weapons_all: Dictionary = {}  # data/weapons.json 전체 (combo, hit_feel …)
 var shields_all: Dictionary = {}  # data/shields.json 전체 (block_rules …)
+var medicines_all: Dictionary = {} # data/medicines.json 전체 (shared_cooldown_seconds, bottle_return …)
 var progression: Dictionary = {}  # data/progression.json (장별 적 배율, 난이도 …)
 var terrain: Dictionary = {}     # data/terrain.json (밀밭·옥수수밭 같은 밭 구간, 2026-12-18)
 
@@ -39,7 +40,8 @@ func _ready() -> void:
 	armors = _index_by_id(armors_all)
 	accessories = _index_by_id(_load_json("accessories.json"))
 	foods = _index_by_id(_load_json("foods.json"))
-	medicines = _index_by_id(_load_json("medicines.json"))
+	medicines_all = _load_json("medicines.json")
+	medicines = _index_by_id(medicines_all)
 	materials = _index_by_id(_load_json("materials.json"))
 	throwables = _index_by_id(_load_json("throwables.json"))
 	consumables = _index_by_id(_load_json("consumables.json"))
@@ -60,6 +62,15 @@ func _ready() -> void:
 
 
 # ---------------------------------------------------------------- 찾기 함수
+
+## 포션들이 함께 쓰는 대기시간 (medicines.json shared_cooldown_seconds, 8초)
+func medicines_all_cooldown() -> float:
+	return float(medicines_all.get("shared_cooldown_seconds", 8))
+
+
+## 마시면 남는 빈 병 규칙 (medicines.json bottle_return)
+func medicines_bottle_return() -> Dictionary:
+	return medicines_all.get("bottle_return", {})
 
 func get_weapon(id: String) -> Dictionary:
 	return _find(weapons, id, "무기")

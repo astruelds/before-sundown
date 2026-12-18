@@ -34,6 +34,16 @@
       }
     ]
   },
+  "bark_too_full": {
+    "note_ko": "2026-12-18: 공복률 100%일 때 음식 칸(1~4)을 누르면 테오 머리 위 말풍선 (game_data.md '회복약과 약초')",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "배불러서 더는 못 먹겠어.",
+        "en": "I'm too full to eat any more."
+      }
+    ]
+  },
   "bark_dusk": {
     "note_ko": "낮이 끝나기 2분 전 종소리와 함께 테오 머리 위 말풍선 (game_data.md 1-1, player.json time.dusk_warning_line_ko)",
     "who": "teo",

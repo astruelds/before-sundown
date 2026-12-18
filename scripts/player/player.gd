@@ -132,8 +132,8 @@ func _physics_process(delta: float) -> void:
 	#    대각선이 더 빠르지 않다. 방향키·게임패드 스틱도 같은 액션이라 그대로 된다.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input_dir * walk_speed * (steps.speed_mult() if steps else 1.0)  # Shift 달리기 1.6배
-	if (health and health.is_down()) or pose != "" or is_hidden():
-		velocity = Vector2.ZERO  # 쓰러져 있는 동안·기도하는 동안·숨어 있는 동안은 못 움직인다
+	if (health and health.is_down()) or pose != "" or is_hidden() or (quick and quick.is_using()):
+		velocity = Vector2.ZERO  # 쓰러져 있는 동안·기도하는 동안·숨어 있는 동안·먹고 마시는 동안(퀵슬롯)은 못 움직인다
 	elif health and health.is_pushed():
 		velocity = health.get_push_velocity()  # 맞아서 밀리는 중
 	elif dodge and dodge.is_rolling():
