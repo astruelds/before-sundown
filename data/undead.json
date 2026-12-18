@@ -1708,6 +1708,7 @@
         "day": 0.5,
         "night": 1.0
       },
+      "hearing_mult_note_ko": "2026-12-18: hearing_mult는 설명용(낮엔 귀가 둔하다는 뜻)이고 코드에서는 쓰지 않는다. 소리 거리는 player.json noise_m의 낮·밤 값만 쓴다 (곱하면 낮 소리가 두 번 줄어든다)",
       "states": [
         "unaware",
         "suspicious",

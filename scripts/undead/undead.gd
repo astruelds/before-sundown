@@ -122,6 +122,7 @@ func _load_data() -> void:
 	rank = _data.get("rank", "normal")
 	_base_damage = float(_data.get("damage", 10)) * float(chapter.get("enemy_dmg_mult", 1.0)) * float(diff.get("enemy_damage", 1.0))
 	_apply_time_rules()
+	_apply_time_rules.call_deferred()  # 맵의 dark_dungeon 노드가 나중에 트리에 들어와도 시야를 다시 맞춘다
 
 
 ## 낮·밤에 따라 빠르기·시야·공격력을 맞춘다. 처음과, 때가 바뀔 때마다 (TimeManager.phase_changed, 1-12)
@@ -136,7 +137,9 @@ func _apply_time_rules(_night: bool = false) -> void:
 	else:
 		damage *= float(_data.get("day_weakness", 1.0))
 		speed = float(_data.get("speed_day_mps", 1.0)) * NoiseBus.METER
-		sight_px = _vision_m("day", float(rules.get("sight_day_m", 6))) * NoiseBus.METER
+		# 낮이라도 어두운 던전·동굴이면 밤처럼 5m (senses_key)
+		var key := senses_key()
+		sight_px = _vision_m(key, float(rules.get("sight_%s_m" % key, 6))) * NoiseBus.METER
 
 
 ## 보는 거리 (미터): player.json hiding.detection.vision_m (낮 6·밤 4), 없으면 undead.json perception
@@ -401,11 +404,24 @@ func _lure_rule(lure: Node) -> Dictionary:
 	return GameData.player.get("light_slot", {}).get("light_seen_by_los", {}).get("by_light", {}).get(kind, {"mode": "omni"})
 
 
-## 평소(경계 아님) 시야각: 낮 120°·밤 90° (hiding.detection.vision_cone_deg_by_time, 2026-12-18)
+## 망자 눈이 지금 낮 감각인지 밤 감각인지: 밤이거나, 낮이라도 어두운 던전·동굴이면 "night"
+## (player.json hiding.day_night_senses.dark_dungeon, 2026-12-18). 시야 거리·시야각에만 쓴다
+static func senses_key() -> String:
+	if GameState.is_night:
+		return "night"
+	var rule: Dictionary = GameData.player.get("hiding", {}).get("day_night_senses", {}).get("dark_dungeon", {})
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree and str(rule.get("senses", "night")) == "night" and tree.get_first_node_in_group("dark_dungeon") != null:
+		return "night"
+	return "day"
+
+
+## 평소(경계 아님) 시야각: 낮 120°·밤(어두운 던전 포함) 90° (hiding.detection.vision_cone_deg_by_time, 2026-12-18)
+## 낮 경계는 120° 그대로 (경계는 거리 +1m만 더함, day_night_senses.caution_by_day_ko)
 static func detect_cone_deg() -> float:
 	var det: Dictionary = GameData.player.get("hiding", {}).get("detection", {})
 	var by_time: Dictionary = det.get("vision_cone_deg_by_time", {})
-	return float(by_time.get("night" if GameState.is_night else "day", det.get("vision_cone_deg", 90)))
+	return float(by_time.get(senses_key(), det.get("vision_cone_deg", 90)))
 
 
 ## at이 이 망자 앞쪽 시야각(hiding.detection.vision_cone_deg, 경계 중엔 넓게) 안인가
