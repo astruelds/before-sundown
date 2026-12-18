@@ -142,5 +142,40 @@
         }
       ]
     }
+  },
+  "siege_buddlemok": {
+    "who": "buddlemok_captain",
+    "lines": [
+      {
+        "id": "evacuate",
+        "ko": "아이들과 노인은 교회로! 서둘러!",
+        "en": "Children and elders to the church! Hurry!"
+      },
+      {
+        "id": "fence_falls",
+        "ko": "놈들은 쓰러뜨려도 다시 일어난다. 그래서 이 울타리 하나에 기대 왔던 거다…",
+        "en": "Knock them down and they get back up. That's why we leaned on this one fence…"
+      },
+      {
+        "id": "retreat",
+        "ko": "교회로 물러나라!",
+        "en": "Fall back to the church!"
+      },
+      {
+        "id": "day_retake",
+        "ko": "낮이다. 이제 우리 차례다.",
+        "en": "It's day. Now it's our turn."
+      },
+      {
+        "id": "farewell",
+        "ko": "마을을 지켜 줘서 고맙다. 네가 아니었으면 이 마을은 없었을 거다.",
+        "en": "Thank you for protecting the village. Without you, it would be gone."
+      },
+      {
+        "id": "lantern",
+        "ko": "밤길엔 이게 횃불보다 낫다. 놈들 눈에 덜 띄지.",
+        "en": "This is better than a torch on night roads. They'll notice you less."
+      }
+    ]
   }
 }

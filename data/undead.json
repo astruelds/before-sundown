@@ -1702,7 +1702,7 @@
     "senses": "sound_and_light",
     "perception": {
       "sees": "moving_shapes_only",
-      "sight_day_m": 5,
+      "sight_day_m": 12,
       "sight_night_m": 5.0,
       "hearing_mult": {
         "day": 0.5,
@@ -1717,7 +1717,10 @@
         "give_up"
       ],
       "spirit_senses": "breath",
-      "human_senses": "eyes_need_light_at_night"
+      "human_senses": "eyes_need_light_at_night",
+      "sight_day_cone_deg": 120,
+      "sight_night_cone_deg": 90,
+      "note_2026_12_18_ko": "낮은 사람처럼 잘 보고(12m·120°) 귀가 둔하다(hearing_mult 0.5), 밤은 눈이 나쁘고(5m·90°) 귀가 밝다"
     },
     "region_mult": {
       "part1": 1.0,
@@ -1726,7 +1729,7 @@
       "part4": 1.9,
       "part5": 2.0
     },
-    "sight_day_m": 5,
+    "sight_day_m": 12,
     "sight_night_m": 5.0,
     "region_mult_note_ko": "2026-12-06: 부 배율 대신 장 레벨 배율을 쓴다 (data/progression.json enemy_scaling). region_mult는 옛 값으로 남겨 둠",
     "scaling": "data/progression.json",
@@ -1748,7 +1751,20 @@
     },
     "mutated_beast_fire": {
       "ko": "변이 짐승(변이 늑대 등)은 장막에 미쳐 불을 무서워하지 않고 오히려 불빛에 달려든다 (기존 규칙)"
-    }
+    },
+    "routine": {
+      "note_ko": "2026-12-18 사용자: 망자는 살아 있을 때의 습관대로 늘 가던 곳을 오간다. 패턴을 지켜보고 배우면 계획을 세울 수 있다",
+      "by_kind": {
+        "farmer": "아침에 밭으로 가 서성이거나 주저앉아 쉬고, 저녁에 집 쪽으로",
+        "villager": "우물·집·장터",
+        "miner": "갱도",
+        "monk": "예배당·회랑",
+        "soldier": "성벽·초소"
+      },
+      "night_ko": "밤에는 일과가 흐트러져 넓게 배회하고, 살던 마을로 돌아오려 한다 (마을 울타리·성벽 쪽으로 모임). 밭의 농부 망자는 밤에 밭에 눕는다",
+      "guarded_ko": "울타리가 있는 마을은 자경단이, 성벽 도시는 수비병이 밤마다 문·망루를 지킨다 (횃불). 그래서 마을 바깥은 밤에 가장 위험하고 안쪽은 안전하다"
+    },
+    "field_postures": "terrain.json field_undead_postures"
   },
   "stat_system": {
     "note_ko": "몬스터 능력치 체계 (2026-12-07). 1레벨 기본값 = 등급 × 역할 (tools/monster_stats.py). 실제 값 = 기본값 × 레벨 배율 (progression.json enemy_scaling: HP +15%, 공격 +12%, 경험치 +10%/레벨). 레벨 = 그 장의 적 레벨 (정예 +1, 보스 +2). 같은 몬스터가 뒤 장에 나오면 그 장 레벨로 강해진다. 방어는 레벨로 오르지 않고 등급·역할로만 (최대 60%). 동화·경험치도 등급으로.",
@@ -1854,5 +1870,31 @@
         "ko": "사람(다시 안 일어남)"
       }
     }
+  },
+  "beast_boar_elite": {
+    "tier": "beast",
+    "name_ko": "우두머리 변이 멧돼지",
+    "hp": 140,
+    "damage": 22,
+    "speed_day_mps": 1.8,
+    "speed_night_mps": 3.5,
+    "places": [
+      6
+    ],
+    "body": "boar",
+    "rank": "elite",
+    "defense": 0.1,
+    "charge": {
+      "windup_s": 1.0,
+      "windup_ko": "앞발로 땅을 긁고 콧김 — 1초 예고",
+      "unblockable": true,
+      "unparryable": true,
+      "block_ko": "막으면 그대로 날아간다(피해 + 넘어짐). 반드시 구르기로 피한다",
+      "wall_hit_stun_s": 2.5,
+      "stun_ko": "벽·울타리·바위·나무에 박으면 머리 위로 별이 빙글빙글, 2.5초 멈춤 — 공격할 틈",
+      "fence_damage_per_hit": 1,
+      "fence_ko": "울타리에 박을 때마다 울타리에 금이 간다 (화면에 금이 커짐)"
+    },
+    "note_ko": "2026-12-18 사용자: 6장 버들목 습격 보스. 돌진은 무조건 피하고, 벽에 박아 기절할 때 친다"
   }
 }

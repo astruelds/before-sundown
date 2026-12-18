@@ -50,8 +50,20 @@
       "perks": [
         "undead_scent_warning",
         "fetch_drops",
-        "find_buried_bundles"
-      ]
+        "find_buried_bundles",
+        "scent_point"
+      ],
+      "scent_point": {
+        "radius_m": 10,
+        "growl_noise_m": 1,
+        "detects": [
+          "standing",
+          "sitting",
+          "lying",
+          "hidden_in_crop"
+        ],
+        "ko": "2026-12-18 사용자: 근처(10m)에 망자가 있으면 발리가 멈춰 서서 낮게 으르렁거리며 그쪽으로 고개를 돌린다. 그 방향 바닥에 작은 냄새 표시가 잠깐 뜬다 — 밭에 가려 안 보이는 망자, 누워 있는 망자까지. 으르렁은 아주 작아(1m) 망자를 깨우지 않는다. 발리 없이 밭에 들어가면 누운 망자가 갑자기 일어난다"
+      }
     },
     {
       "id": "ink",
