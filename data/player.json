@@ -3028,5 +3028,28 @@
       "day": 2.0,
       "night": 6.0
     }
+  },
+  "assist_view": {
+    "key": null,
+    "ui": "bottom_bar_toggle_buttons",
+    "buttons": [
+      {
+        "id": "cone",
+        "label_ko": "시야",
+        "shows": "[시야 ON] / [시야 OFF]"
+      },
+      {
+        "id": "ring",
+        "label_ko": "소리",
+        "shows": "[소리 ON] / [소리 OFF]"
+      }
+    ],
+    "ko": "2026-12-18 사용자: 단축키는 잘못 누르면 이상해지니 쓰지 않는다. 화면 아래 키 안내 줄 오른쪽 끝에 작은 버튼 두 개 '[시야 ON]' '[소리 ON]'을 두고 마우스로 눌러 켜고 끈다. 켜짐은 밝게, 꺼짐은 흐리게. 설정 창의 '망자 시야 표시'·'소리 고리 표시'와 같은 값(저장). 키보드로는 바뀌지 않는다",
+    "covers": {
+      "cone": "hiding.detection.cone_style (망자 시야 부채꼴)",
+      "ring": "hiding.noise_ring (소리 물결)"
+    },
+    "not_covered_ko": "알아챔 표시(감은 눈·'?'·붉은 눈)와 발리의 냄새 표시는 끄지 않는다",
+    "touch_ko": "폰에서도 같은 버튼을 누른다"
   }
 }
