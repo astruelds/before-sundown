@@ -401,13 +401,19 @@ func _lure_rule(lure: Node) -> Dictionary:
 	return GameData.player.get("light_slot", {}).get("light_seen_by_los", {}).get("by_light", {}).get(kind, {"mode": "omni"})
 
 
+## 평소(경계 아님) 시야각: 낮 120°·밤 90° (hiding.detection.vision_cone_deg_by_time, 2026-12-18)
+static func detect_cone_deg() -> float:
+	var det: Dictionary = GameData.player.get("hiding", {}).get("detection", {})
+	var by_time: Dictionary = det.get("vision_cone_deg_by_time", {})
+	return float(by_time.get("night" if GameState.is_night else "day", det.get("vision_cone_deg", 90)))
+
+
 ## at이 이 망자 앞쪽 시야각(hiding.detection.vision_cone_deg, 경계 중엔 넓게) 안인가
 func faces_point(at: Vector2) -> bool:
 	var v := at - global_position
 	if v.length() < 1.0:
 		return true
-	var det: Dictionary = GameData.player.get("hiding", {}).get("detection", {})
-	var cone := float(_caution().get("vision_cone_deg", 120)) if is_cautious() else float(det.get("vision_cone_deg", 90))
+	var cone := float(_caution().get("vision_cone_deg", 120)) if is_cautious() else detect_cone_deg()
 	return absf(_facing.angle_to(v)) <= deg_to_rad(cone) / 2.0
 
 
@@ -643,7 +649,7 @@ func _can_see_player() -> bool:
 	# 쫓는 중이고 아주 가까우면(1.5m) 돌아서 본다. 아니면 앞쪽 부채꼴 밖(뒤쪽)은 가까워도 안 보인다
 	var chasing := ai in [AI.CHASE, AI.WINDUP, AI.SWING, AI.RECOVER]
 	if not (chasing and dist <= 1.5 * NoiseBus.METER) and dist > 1.0:
-		var cone := float(_caution().get("vision_cone_deg", 120)) if cautious else float(det.get("vision_cone_deg", 120))
+		var cone := float(_caution().get("vision_cone_deg", 120)) if cautious else detect_cone_deg()
 		var half := deg_to_rad(cone) / 2.0  # 경계 중엔 120°
 		if absf(_facing.angle_to(to - from)) > half:
 			return false

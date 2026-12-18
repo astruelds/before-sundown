@@ -27,6 +27,7 @@ var undead_all: Dictionary = {}   # data/undead.json 전체 (bosses, rules, stat
 var weapons_all: Dictionary = {}  # data/weapons.json 전체 (combo, hit_feel …)
 var shields_all: Dictionary = {}  # data/shields.json 전체 (block_rules …)
 var progression: Dictionary = {}  # data/progression.json (장별 적 배율, 난이도 …)
+var terrain: Dictionary = {}     # data/terrain.json (밀밭·옥수수밭 같은 밭 구간, 2026-12-18)
 
 
 func _ready() -> void:
@@ -46,6 +47,7 @@ func _ready() -> void:
 	currency = _load_json("currency.json")
 	loot = _load_json("loot.json")
 	progression = _load_json("progression.json")
+	terrain = _load_json("terrain.json")
 
 	# undead.json은 맨 위에 망자 종류가 바로 있고, 그 사이에 규칙 묶음(bosses 등)이 섞여 있다.
 	# "tier"(계층)가 있는 것만 망자 종류로 모은다.

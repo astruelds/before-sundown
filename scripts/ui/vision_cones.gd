@@ -53,8 +53,7 @@ func _player_low() -> bool:
 
 ## 망자 하나의 부채꼴을 갱신. 그리지 않으면 false
 func _update_cone(u: Undead, delta: float) -> bool:
-	var det: Dictionary = GameData.player.get("hiding", {}).get("detection", {})
-	var half := deg_to_rad(float(det.get("vision_cone_deg", 90))) / 2.0
+	var half := deg_to_rad(Undead.detect_cone_deg()) / 2.0  # 낮 120°·밤 90°
 	var r := u.sight_px
 	if u.is_cautious():  # 경계 중: 120°·+1m (hiding.caution)
 		var cau: Dictionary = GameData.player.get("hiding", {}).get("caution", {})
