@@ -12,7 +12,7 @@ extends CharacterBody2D
 ##   _on_hit(info)          맞은 순간 (망자: 하던 공격 끊기, 알아채기)
 ##   _on_dead_process(delta) 쓰러진 뒤 (허수아비: 다시 서기, 망자: 흐려지며 사라짐)
 ##   _draw_shape(white, dark) 몸 그림 (발밑 기준). white = 흰 번쩍 비율, dark = 어둡게 비율
-##   _draw_overlay()        기울지 않는 덧그림 (HP 막대, 머리 위 표시)
+##   _draw_overlay(c)       기울지 않는 덧그림 (HP 막대, 머리 위 표시). 맨 위 층(OverHead) c에 그린다
 
 @export var max_hp: float = 30.0
 ## 망자 등급처럼 밀림·넘어짐을 정한다: weak / normal / strong / elite / boss
@@ -50,6 +50,7 @@ func _ready() -> void:
 	motion_mode = MOTION_MODE_FLOATING
 	if Engine.is_editor_hint():
 		return
+	OverHead.attach(self, _draw_overlay)
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)
@@ -280,11 +281,11 @@ func _draw_shape(_white: float, _dark: float) -> void:
 	pass
 
 
-func _draw_overlay() -> void:
+func _draw_overlay(c: CanvasItem) -> void:
 	if show_hp_bar and not Engine.is_editor_hint() and state == State.STAND:
 		var w := 36.0
-		draw_rect(Rect2(-w / 2, hp_bar_y, w, 4), Color(0.1, 0.1, 0.1, 0.8))
-		draw_rect(Rect2(-w / 2, hp_bar_y, w * hp / max_hp, 4), Color(0.85, 0.2, 0.2))
+		c.draw_rect(Rect2(-w / 2, hp_bar_y, w, 4), Color(0.1, 0.1, 0.1, 0.8))
+		c.draw_rect(Rect2(-w / 2, hp_bar_y, w * hp / max_hp, 4), Color(0.85, 0.2, 0.2))
 
 
 # ---------------------------------------------------------------- 그림
@@ -309,4 +310,3 @@ func _draw() -> void:
 	if _parried:
 		draw_rect(get_click_rect().grow(1.0), Color(1.0, 0.88, 0.2), false, 2.0)
 	draw_set_transform(Vector2.ZERO)
-	_draw_overlay()

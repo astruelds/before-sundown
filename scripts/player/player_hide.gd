@@ -38,7 +38,7 @@ var _watchers: Array[Undead] = []  # 속에 들어가는 동안 테오를 본 �
 func _ready() -> void:
 	_player = get_parent() as Player
 	top_level = true  # 일어서기 안내를 세상 좌표로 그린다
-	z_index = 50
+	z_index = OverHead.Z_TEXT
 	breath_left = breath_max()
 	_add_vision_cones.call_deferred()
 

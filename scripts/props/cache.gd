@@ -45,6 +45,7 @@ func _ready() -> void:
 	super._ready()
 	if Engine.is_editor_hint():
 		return
+	OverHead.attach(self, _draw_bar)
 	if look != Look.BUNDLE:
 		# 궤짝·마차는 지나갈 수 없고, 앉으면 뒤에 숨을 수 있는 낮은 물건 (6번 층 props)
 		var body := StaticBody2D.new()
@@ -185,8 +186,12 @@ func _draw() -> void:
 				draw_rect(Rect2(-34, -30, 68, 8), Color(0.1, 0.07, 0.05))
 			else:
 				draw_rect(Rect2(-40, -40, 80, 14), Color(0.72, 0.68, 0.56))  # 천 덮개
+
+
+## 여는 진행 막대: 짐 남쪽에 선 테오에게 가리지 않게 맨 위 층(OverHead)에 그린다
+func _draw_bar(c: CanvasItem) -> void:
 	if opened > 0.0 and opened < open_s:
 		var bw := 40.0
 		var at := Vector2(-bw / 2, -50)
-		draw_rect(Rect2(at, Vector2(bw, 5)), Color(0, 0, 0, 0.6))
-		draw_rect(Rect2(at, Vector2(bw * opened / open_s, 5)), Color(0.85, 0.7, 0.4))
+		c.draw_rect(Rect2(at, Vector2(bw, 5)), Color(0, 0, 0, 0.6))
+		c.draw_rect(Rect2(at, Vector2(bw * opened / open_s, 5)), Color(0.85, 0.7, 0.4))

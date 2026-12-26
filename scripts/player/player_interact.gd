@@ -18,7 +18,7 @@ var _time: float = 0.0
 func _ready() -> void:
 	_player = get_parent() as Player
 	top_level = true   # 테오를 따라 움직이지 않고 세상 좌표 그대로 그린다
-	z_index = 50
+	z_index = OverHead.Z_TEXT
 
 
 func _physics_process(delta: float) -> void:

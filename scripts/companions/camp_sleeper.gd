@@ -39,6 +39,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	super._ready()
+	OverHead.attach(self, _draw_over)
 	add_to_group("camp_sleeper")
 	hp = max_hp
 	_home = global_position
@@ -147,9 +148,6 @@ func _draw() -> void:
 		draw_rect(Rect2(-26, -14, 42, 14), body_color.darkened(0.4 if state == S.DOWN else 0.0))
 		draw_rect(Rect2(-26, -14, 42, 14), line, false, 1.0)
 		draw_circle(Vector2(22, -8), 8, skin)
-		if state == S.SLEEP:
-			var k := fmod(_time * 0.6, 1.0)
-			draw_string(ThemeDB.fallback_font, Vector2(26 + k * 6, -18 - k * 12), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 1, 1, 1.0 - k))
 		return
 	var h := 50.0 if state == S.FIGHT else 28.0
 	draw_rect(Rect2(-12, -h * 0.7, 24, h * 0.7), body_color)
@@ -158,5 +156,15 @@ func _draw() -> void:
 	if _target and is_instance_valid(_target) and state == S.FIGHT:
 		var d := (_target.global_position - global_position).normalized()
 		draw_line(Vector2(0, -24), Vector2(0, -24) + d * (30.0 if _swing > 0.0 else 16.0), Color(0.75, 0.75, 0.8), 4.0)
-	draw_rect(Rect2(-16, -h - 18, 32, 4), Color(0.1, 0.1, 0.1, 0.8))
-	draw_rect(Rect2(-16, -h - 18, 32 * hp / max_hp, 4), Color(0.4, 0.8, 0.4))
+
+
+## 머리 위: 잘 때 z, 깨어 있을 때 HP 막대 (맨 위 층)
+func _draw_over(c: CanvasItem) -> void:
+	if state == S.SLEEP:
+		var k := fmod(_time * 0.6, 1.0)
+		c.draw_string(ThemeDB.fallback_font, Vector2(26 + k * 6, -18 - k * 12), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 1, 1, 1.0 - k))
+	if state in [S.SLEEP, S.DOWN]:
+		return
+	var h := 50.0 if state == S.FIGHT else 28.0
+	c.draw_rect(Rect2(-16, -h - 18, 32, 4), Color(0.1, 0.1, 0.1, 0.8))
+	c.draw_rect(Rect2(-16, -h - 18, 32 * hp / max_hp, 4), Color(0.4, 0.8, 0.4))

@@ -22,6 +22,11 @@ var _cook: Player = null
 var _lure_check_s: float = 0.0
 
 
+func _ready() -> void:
+	super._ready()
+	OverHead.attach(self, _draw_over)
+
+
 func _camp() -> Dictionary:
 	return GameData.player.get("camp", {})
 
@@ -198,22 +203,22 @@ func _lure_to_sleepers() -> void:
 			u.hear(s.global_position, 3.0)
 
 
-func _draw() -> void:
-	super._draw()
+## 불 위 표시: 남은 장작, [R] 안내, 굽기 막대 (맨 위 층)
+func _draw_over(c: CanvasItem) -> void:
 	if lit:
 		# 남은 장작: 머리 위 작은 장작 칸 (꺼지기 전에 붉게 깜빡)
 		var n := int(_fire_rule().get("max_logs", 6))
 		var low := burn_left_s <= _max_s() * float(_fire_rule().get("low_ratio", 0.25))
 		for i in n:
 			var k := clampf(burn_left_s / _log_s() - i, 0.0, 1.0)
-			var r := Rect2(-n * 5.0 + i * 10.0, -78, 8, 5)
-			draw_rect(r, Color(0, 0, 0, 0.55))
+			var r := Rect2(-n * 5.0 + i * 10.0, -60, 8, 5)
+			c.draw_rect(r, Color(0, 0, 0, 0.55))
 			var col := Color(0.85, 0.6, 0.3)
 			if low and sin(_time * 10.0) > 0.0:
 				col = Color(1.0, 0.3, 0.2)
-			draw_rect(Rect2(r.position, Vector2(8 * k, 5)), col)
+			c.draw_rect(Rect2(r.position, Vector2(8 * k, 5)), col)
 	if lit and not _cook and _player_near() and GameState.bag_count("firewood") > 0:
-		PlayerInteract.draw_prompt(self, "add_firewood", tr("PROMPT_ADD_FIREWOOD"), Vector2(0, -98), 16)
+		PlayerInteract.draw_prompt(c, "add_firewood", tr("PROMPT_ADD_FIREWOOD"), Vector2(0, -98), 16)
 	if _cook:
-		draw_rect(Rect2(-24, -92, 48, 6), Color(0, 0, 0, 0.6))
-		draw_rect(Rect2(-24, -92, 48 * (1.0 - _cook_left / _cook_total), 6), Color(0.95, 0.75, 0.4))
+		c.draw_rect(Rect2(-24, -92, 48, 6), Color(0, 0, 0, 0.6))
+		c.draw_rect(Rect2(-24, -92, 48 * (1.0 - _cook_left / _cook_total), 6), Color(0.95, 0.75, 0.4))

@@ -44,6 +44,7 @@ func _ready() -> void:
 	super._ready()
 	if Engine.is_editor_hint():
 		return
+	OverHead.attach(self, _draw_prompt).z_index = OverHead.Z_TEXT
 	process_physics_priority = 5
 	house = get_node_or_null(house_path) as RoofHouse
 	if house:
@@ -213,6 +214,10 @@ func _draw() -> void:
 		draw_line(Vector2(-9, y), Vector2(9, y), wood.lightened(0.1), 3.0)
 		y -= 13.0
 	draw_set_transform(Vector2.ZERO)
+
+
+## 오르기·내려가기 안내 (맨 위 층)
+func _draw_prompt(c: CanvasItem) -> void:
 	if Engine.is_editor_hint() or is_laid or _laying or _climber:
 		return
 	# 오르기 안내 [W] (눕히기 G 안내와 함께 보이게 옆에). 지붕 위에서는 [S] 내려가기
@@ -221,6 +226,6 @@ func _draw() -> void:
 		return
 	if p.is_elevated():
 		if p.global_position.distance_to(_top()) < 40.0:
-			PlayerInteract.draw_prompt(self, "move_down", tr("PROMPT_CLIMB_DOWN"), _top() - global_position + Vector2(0, -84), 18)
+			PlayerInteract.draw_prompt(c, "move_down", tr("PROMPT_CLIMB_DOWN"), _top() - global_position + Vector2(0, -84), 18)
 	elif can_lay and p.global_position.distance_to(global_position) <= get_range_px():
-		PlayerInteract.draw_prompt(self, "move_up", tr("PROMPT_CLIMB"), Vector2(0, -132), 18)
+		PlayerInteract.draw_prompt(c, "move_up", tr("PROMPT_CLIMB"), Vector2(0, -132), 18)

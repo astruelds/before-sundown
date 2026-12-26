@@ -33,7 +33,7 @@ func _ready() -> void:
 	add_theme_color_override("font_outline_color", Color(0.08, 0.08, 0.16))
 	add_theme_constant_override("outline_size", 6)
 	horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	z_index = 50
+	z_index = OverHead.Z_TEXT
 	# 짙은 남색 상자 + 얇은 금빛 테두리 (CLAUDE.md UI 모양)
 	var box := StyleBoxFlat.new()
 	box.bg_color = Color(0.09, 0.1, 0.2, 0.85)

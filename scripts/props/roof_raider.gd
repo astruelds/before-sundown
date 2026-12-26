@@ -31,6 +31,7 @@ var _jar_s: float = 0.7
 func _ready() -> void:
 	add_to_group("roof_raider")
 	z_index = 1                 # 지붕보다 위에 그린다
+	OverHead.attach(self, _draw_stars)
 	_throw_left = throw_every_s
 	_connect_player.call_deferred()
 
@@ -138,10 +139,6 @@ func _draw() -> void:
 	if is_out:
 		draw_rect(Rect2(-26, -16, 40, 16), body_color.darkened(0.3))
 		draw_circle(Vector2(20, -9), 9, Color(0.85, 0.7, 0.58))
-		var t := Time.get_ticks_msec() / 300.0
-		for i in 3:
-			var a := t + TAU * i / 3.0
-			draw_circle(Vector2(20 + cos(a) * 14, -26 + sin(a) * 4), 2.0, Color(1, 0.9, 0.4))
 		return
 	draw_rect(Rect2(-12, -36, 24, 36), body_color)
 	draw_rect(Rect2(-12, -36, 24, 36), line, false, 1.0)
@@ -154,3 +151,13 @@ func _draw() -> void:
 		var to := jar_target - global_position
 		var at := to * _jar + Vector2(0, -40 * (1.0 - _jar) - sin(_jar * PI) * 60.0)
 		draw_circle(at, 7, Color(0.7, 0.42, 0.28))
+
+
+## 기절했을 때 머리 위를 도는 별 (맨 위 층)
+func _draw_stars(c: CanvasItem) -> void:
+	if not is_out:
+		return
+	var t := Time.get_ticks_msec() / 300.0
+	for i in 3:
+		var a := t + TAU * i / 3.0
+		c.draw_circle(Vector2(20 + cos(a) * 14, -26 + sin(a) * 4), 2.0, Color(1, 0.9, 0.4))

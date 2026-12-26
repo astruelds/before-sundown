@@ -296,13 +296,13 @@ func _draw_shape(white: float, dark: float) -> void:
 			draw_circle(Vector2(side * w * 0.35 - side * t * (10.0 + i * 7.0), -2.0 - t * (4.0 + i * 3.0)), 3.5 - t * 2.0, Color(0.6, 0.48, 0.32, 1.0 - t))
 
 
-func _draw_overlay() -> void:
-	super._draw_overlay()
+func _draw_overlay(c: CanvasItem) -> void:
+	super._draw_overlay(c)
 	if boar == B.STUN and state == State.STAND:
 		var t := Time.get_ticks_msec() / 220.0
 		for i in 4:  # 머리 위 뱅글뱅글
 			var a := t + TAU * i / 4.0
-			draw_circle(Vector2(cos(a) * 20.0, hp_bar_y + 14.0 + sin(a) * 6.0), 3.0, Color(1, 0.9, 0.35))
+			c.draw_circle(Vector2(cos(a) * 20.0, hp_bar_y + 14.0 + sin(a) * 6.0), 3.0, Color(1, 0.9, 0.35))
 
 
 func eye_offsets() -> Array[Vector2]:
