@@ -133,7 +133,8 @@ func get_quest(id: String) -> Dictionary:
 	for q: Dictionary in quests_all.get("items", []):
 		if q.get("id", "") == id:
 			return q
-	return {}
+	var siege: Dictionary = quests_all.get("siege_buddlemok", {})  # 6장 수성전은 따로 적혀 있다
+	return siege if siege.get("id", "") == id else {}
 
 
 ## 지금 언어로 된 글자: 데이터의 name_ko·name_en, title_ko·title_en 같은 짝에서 고른다 (영어가 없으면 한국어)

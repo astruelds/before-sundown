@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/ui/bag_window.gd" id="10_bag"]
 [ext_resource type="Script" path="res://scripts/ui/readable_popup.gd" id="11_read"]
 [ext_resource type="Script" path="res://scripts/ui/timing_bar.gd" id="12_timing"]
+[ext_resource type="Script" path="res://scripts/ui/mission_result.gd" id="13_result"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -88,3 +89,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("11_read")
+
+[node name="MissionResult" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("13_result")

@@ -21,6 +21,7 @@
 [ext_resource type="Script" path="res://scripts/props/roof_house.gd" id="31_roof"]
 [ext_resource type="Script" path="res://scripts/props/ladder.gd" id="32_ladder"]
 [ext_resource type="Script" path="res://scripts/props/roof_raider.gd" id="33_raider"]
+[ext_resource type="Script" path="res://scripts/levels/result_test_board.gd" id="34_board"]
 [ext_resource type="Script" path="res://scripts/props/house_door.gd" id="18_lffct"]
 [ext_resource type="PackedScene" path="res://scenes/shelters/cross_prayer.tscn" id="19_vm7k5"]
 [ext_resource type="PackedScene" path="res://scenes/camera/follow_camera.tscn" id="20_4ogkj"]
@@ -1365,6 +1366,10 @@ position = Vector2(1780, 934)
 script = ExtResource("32_ladder")
 house_path = NodePath("../RoofHouse2")
 can_lay = true
+
+[node name="ResultBoard" type="Node2D" parent="World"]
+position = Vector2(1700, 1110)
+script = ExtResource("34_board")
 
 [node name="CrossPrayer" type="Node2D" parent="." unique_id=759767507 instance=ExtResource("19_vm7k5")]
 position = Vector2(1424, 1472)

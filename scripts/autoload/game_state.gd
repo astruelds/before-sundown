@@ -126,6 +126,31 @@ func _copper_per_silver() -> int:
 	return int(GameData.currency.get("copper_per_silver", 10))
 
 
+## 경험치를 얻는다. 게이지가 차면 레벨이 오르고 SP 선물상자가 하나 생긴다. 오른 레벨 수를 돌려준다
+## 부마다 레벨 상한(progression.json part_level_cap)에 닿으면 게이지가 가득 찬 채 멈추고 넘친 경험치는 버린다
+func add_xp(n: int) -> int:
+	var ups := 0
+	xp += maxi(0, n)
+	while xp >= xp_to_next():
+		if level >= level_cap():
+			xp = xp_to_next()
+			break
+		xp -= xp_to_next()
+		level += 1
+		unopened_sp_boxes += 1
+		ups += 1
+	return ups
+
+
+## 지금 장이 든 부의 레벨 상한 (1부 8 · 2부 13 · 3부 18 · 4부 26 · 5부 30)
+func level_cap() -> int:
+	var parts: Dictionary = GameData.progression.get("parts", {})
+	for part: String in parts:
+		if chapter >= int(parts[part][0]) and chapter <= int(parts[part][1]):
+			return int(GameData.progression.get("part_level_cap", {}).get("caps", {}).get(part, 30))
+	return 30
+
+
 ## 다음 레벨까지 필요한 경험치. 식은 data/player.json experience.level.xp_to_next ("50 + 15 * (level - 1)")
 func xp_to_next() -> int:
 	var formula := str(GameData.player.get("experience", {}).get("level", {}).get("xp_to_next", "50"))

@@ -73,3 +73,16 @@ TIMING_CRASH,쨍그랑,Crash
 TIMING_CRASH_OK,소리가 묻혔다,The crash covered it
 TIMING_SMACK,퍽!,Smack!
 TIMING_OK,성공,Success
+MISSION_DONE,미션 완료,Mission complete
+MISSION_FAILED,미션 실패,Mission failed
+MISSION_REWARD,받은 보상,Rewards
+MISSION_XP,경험치 +{n},XP +{n}
+MISSION_SILVER,은화 +{n},Silver +{n}
+MISSION_BONUS,그림자처럼 — 경험치 +{n},Like a shadow — XP +{n}
+MISSION_CHOOSE,하나를 고르세요,Choose one
+MISSION_OK,확인,OK
+MISSION_RESTART,다시 시작하기,Start over
+MISSION_CONTINUE,계속하기,Continue
+MISSION_CONTINUE_NOTE,계속하면 별은 하나까지만 받는다,Continuing earns one star at most
+TOAST_LEVEL_UP,레벨이 올랐다! Lv {n},LEVEL UP! Lv {n}
+PROMPT_TEST_RESULT,별 평가 화면 보기 (시험),Show result screen (test)
