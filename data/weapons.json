@@ -2426,10 +2426,9 @@
     "items": {
       "녹슨 칼": "rusted_iron_sword_1h",
       "녹슨 손도끼": "rusted_iron_axe_1h",
-      "쇠테 방패": "shield_wood_iron",
-      "단검": null
-    },
-    "todo_ko": "단검은 무기 계열(몽둥이·둔기·도끼·검)에 없다. 새로 만들지 녹슨 칼로 합칠지 미정"
+      "녹슨 망치": "rusted_iron_mace",
+      "쇠테 방패": "shield_wood_iron"
+    }
   },
   "ch4_reward_choice": {
     "ko": "4장 별 보상. 처음으로 무기 종류를 고르는 순간",

@@ -5,7 +5,7 @@ extends Control
 ##   - 그 아래에 받은 보상과 경험치. ★ 보상에 "하나 고르기"가 있으면 고른 뒤에 닫을 수 있다
 ##   - 한 갈래 이야기(rating이 없는 미션, 6장)는 별 없이 "미션 완료"만
 ##   - 실패 화면: 다시 시작하기 / 계속하기. 계속하기로 끝낸 미션은 별 하나까지
-## 보상은 여기서 준다 (경험치·은화·고른 장비). 미정(TODO)이라 비어 있는 값은 주지도, 숫자로 적지도 않는다.
+## 보상은 여기서 준다 (경험치·은화·물건 묶음·고른 장비). 미정(TODO)이라 비어 있는 값은 주지도, 숫자로 적지도 않는다.
 ## 부르는 법:
 ##   MissionResult.find(get_tree()).show_result("M04", 2, {"bonus": true}, 끝나면_부를_함수)
 ##   MissionResult.find(get_tree()).show_fail("M04", func(choice): …)   choice = "restart" / "continue"
@@ -87,6 +87,7 @@ func show_result(quest_id: String, stars: int, opts: Dictionary = {}, on_done: C
 	var xp := 0
 	var silver := 0
 	var choices: Array = []
+	var items: Array = []        # 별 보상의 물건 묶음 [{"id", "count"}]
 	var names: Dictionary = {}   # 이 장면에서만 쓰는 이름 (강철 방패 …)
 	if rating.is_empty():
 		var reward: Dictionary = quest.get("reward") if quest.get("reward") is Dictionary else {}
@@ -105,6 +106,7 @@ func show_result(quest_id: String, stars: int, opts: Dictionary = {}, on_done: C
 			if r.get("silver") != null:
 				silver += int(r["silver"])
 			choices.append_array(r.get("choose_one", []))
+			items.append_array(r.get("items", []))
 			names.merge(r.get("choose_names_ko", {}))
 	xp += int(opts.get("extra_xp", 0))
 	var bonus := int((quest.get("bonus", {}) as Dictionary).get("xp", 0)) if bool(opts.get("bonus", false)) and quest.get("bonus") is Dictionary else 0
@@ -115,6 +117,12 @@ func show_result(quest_id: String, stars: int, opts: Dictionary = {}, on_done: C
 		_text(tr("MISSION_BONUS").replace("{n}", str(bonus)), Color(0.75, 0.85, 1.0))
 	if silver > 0:
 		_text(tr("MISSION_SILVER").replace("{n}", str(silver)), Color(0.9, 0.92, 0.98))
+	var got := PackedStringArray()
+	for it: Dictionary in items:
+		GameState.bag_add(str(it["id"]), int(it["count"]))
+		got.append("%s %d" % [GameData.item_name(str(it["id"])), int(it["count"])])
+	if not got.is_empty():
+		_text(", ".join(got), Color(0.8, 0.95, 0.8))
 	GameState.add_money(silver * int(GameData.currency.get("copper_per_silver", 10)))
 	if GameState.add_xp(xp + bonus) > 0:
 		_text(tr("TOAST_LEVEL_UP").replace("{n}", str(GameState.level)), GOLD)

@@ -326,17 +326,29 @@
         {
           "stars": 2,
           "condition_ko": "약탈자가 한 명도 달아나지 못함 (지붕 1에서 안 들킴)",
-          "reward_ko": "+ 은화",
+          "reward_ko": "+ 은화 3닢",
           "xp": 60,
-          "silver": null,
-          "todo_ko": "은화 액수 미정"
+          "silver": 3
         },
         {
           "stars": 3,
           "condition_ko": "교회 담을 지킴 (두 팀 정리 + 망자를 두목 건물로)",
-          "reward_ko": "+ 회복약 꾸러미",
+          "reward_ko": "+ 회복약 꾸러미 (하급 회복 포션 3 · 붕대 3 · 하급 허브 2)",
           "xp": 90,
-          "todo_ko": "회복약 꾸러미 내용 미정"
+          "items": [
+            {
+              "id": "potion_1",
+              "count": 3
+            },
+            {
+              "id": "bandage",
+              "count": 3
+            },
+            {
+              "id": "herb_wound",
+              "count": 2
+            }
+          ]
         }
       ],
       "bonus": {
@@ -372,10 +384,10 @@
         "loot": [
           "rusted_iron_axe_1h",
           "rusted_iron_sword_1h",
+          "rusted_iron_mace",
           "shield_wood_iron"
         ],
-        "trial_ko": "망자 수, 마을 사람 HP·공격력, 두목이 망자를 끄는 힘, 테오 말고는 두목 HP를 35% 밑으로 못 깎는 것, 발리 값 모두 시험값",
-        "todo_ko": "단검은 무기 계열에 없어 아직 안 떨어뜨린다 (weapons.json raider_gear)"
+        "trial_ko": "망자 수, 마을 사람 HP·공격력, 두목이 망자를 끄는 힘, 테오 말고는 두목 HP를 35% 밑으로 못 깎는 것, 발리 값 모두 시험값"
       }
     },
     {
