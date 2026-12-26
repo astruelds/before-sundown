@@ -11,7 +11,7 @@ signal jar_thrown
 signal knocked_out(who: RoofRaider)
 signal noticed(who: RoofRaider)
 
-@export_enum("thrower", "watcher") var role: String = "watcher"
+@export_enum("thrower", "watcher", "chief") var role: String = "watcher"
 ## 같은 지붕의 무리 이름 (서로의 항아리 소리를 듣는다)
 @export var team: String = "roof1"
 ## 항아리가 떨어지는 곳 (맵 좌표)
@@ -20,6 +20,8 @@ signal noticed(who: RoofRaider)
 ## 이 거리 안, 뒤쪽에 있어야 재울 수 있다 (미터)
 @export var reach_m: float = 1.3
 @export var body_color: Color = Color(0.55, 0.35, 0.3)
+## 몸 크기 배율 (두목 1.2)
+@export var size_mult: float = 1.0
 
 var is_out: bool = false
 var is_alert: bool = false
@@ -140,6 +142,7 @@ func _draw() -> void:
 		draw_rect(Rect2(-26, -16, 40, 16), body_color.darkened(0.3))
 		draw_circle(Vector2(20, -9), 9, Color(0.85, 0.7, 0.58))
 		return
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * size_mult)
 	draw_rect(Rect2(-12, -36, 24, 36), body_color)
 	draw_rect(Rect2(-12, -36, 24, 36), line, false, 1.0)
 	draw_circle(Vector2(0, -44), 10, Color(0.85, 0.7, 0.58))
@@ -147,6 +150,10 @@ func _draw() -> void:
 	draw_line(Vector2(0, -28), Vector2(0, -28) + f * 18, Color(1, 0.4, 0.3) if is_alert else Color(0.9, 0.9, 0.6), 3.0)
 	if role == "watcher":
 		draw_rect(Rect2(-13, -56, 26, 5), Color(0.3, 0.3, 0.35))  # 망보는 사람 = 모자
+	if role == "chief":  # 두목 = 어깨에 멘 도끼
+		draw_line(Vector2(14, -4), Vector2(14, -58), Color(0.42, 0.3, 0.18), 4.0)
+		draw_rect(Rect2(12, -62, 14, 14), Color(0.62, 0.63, 0.68))
+	draw_set_transform(Vector2.ZERO)
 	if _jar >= 0.0:
 		var to := jar_target - global_position
 		var at := to * _jar + Vector2(0, -40 * (1.0 - _jar) - sin(_jar * PI) * 60.0)

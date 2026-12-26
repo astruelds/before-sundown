@@ -18,7 +18,7 @@ var _time: float = 0.0
 func _ready() -> void:
 	_player = get_parent() as Player
 	top_level = true   # 테오를 따라 움직이지 않고 세상 좌표 그대로 그린다
-	z_index = OverHead.Z_TEXT
+	OverHead.attach_text(self, _draw_text)
 
 
 func _physics_process(delta: float) -> void:
@@ -74,10 +74,10 @@ static func key_text(action: String) -> String:
 	return "?"
 
 
-func _draw() -> void:
+func _draw_text(c: CanvasItem) -> void:
 	if current == null:
 		return
-	draw_prompt(self, current.action, current.get_label(),
+	draw_prompt(c, current.action, current.get_label(),
 		current.global_position + current.prompt_offset + Vector2(0, sin(_time * TAU * bob_hz) * bob_px), font_size)
 
 

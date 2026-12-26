@@ -28,6 +28,7 @@
 [ext_resource type="Script" path="res://scripts/props/boar_fence.gd" id="38_fence"]
 [ext_resource type="Script" path="res://scripts/levels/plan_test_board.gd" id="39_plan"]
 [ext_resource type="Script" path="res://scripts/levels/click_floor.gd" id="40_floor"]
+[ext_resource type="Script" path="res://scripts/levels/travel_board.gd" id="41_travel"]
 [ext_resource type="Script" path="res://scripts/props/house_door.gd" id="18_lffct"]
 [ext_resource type="PackedScene" path="res://scenes/shelters/cross_prayer.tscn" id="19_vm7k5"]
 [ext_resource type="PackedScene" path="res://scenes/camera/follow_camera.tscn" id="20_4ogkj"]
@@ -1383,6 +1384,11 @@ script = ExtResource("34_board")
 [node name="PlanBoard" type="Node2D" parent="World"]
 position = Vector2(1620, 1110)
 script = ExtResource("39_plan")
+
+[node name="TravelOakring" type="Node2D" parent="World"]
+position = Vector2(1920, 1040)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/oakring.tscn"
 
 [node name="NightCampFire" type="Node2D" parent="World"]
 position = Vector2(980, 1480)

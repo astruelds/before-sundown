@@ -205,6 +205,14 @@ func hear(at: Vector2, look_s: float) -> void:
 	_go_first = true
 
 
+## 이제부터 이 둘레에 머문다: 그리로 걸어가고, 순찰 길 대신 그 자리에서 배회한다 (4장: 남은 항아리로 망자 몰아 두기).
+## 테오를 쫓는 중이면 쫓기를 마친 뒤 그리로 돌아간다
+func settle_near(at: Vector2) -> void:
+	_home = at
+	patrol_points = PackedVector2Array()
+	hear(at, heard_look_s)
+
+
 # ---------------------------------------------------------------- 경계 (2026-12-16, player.json hiding.caution)
 # 돌·횃불에 꾀인 망자는 30초 동안 경계: 흰 '?'가 계속 뜨고, 시야 120°·+1m, 듣는 거리 ×1.5.
 # 같은 자리(8m) 미끼에는 다시 가지 않고 던진 쪽을 돌아본다. 꾀기 + 살금 걷기로 밤에 무적이 되지 않게.

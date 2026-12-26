@@ -90,6 +90,7 @@ func track(id: String) -> void:
 
 func untrack() -> void:
 	quest_id = ""
+	_done_left = 0.0  # ✓ 표시 중에 추적이 끝나도 다음 목표를 찾지 않게
 	visible = false
 
 
@@ -104,6 +105,19 @@ func goals() -> Array[String]:
 ## 지금 목표의 번호 (0부터). 추적 중이 아니면 -1
 func current() -> int:
 	return int(_state().get("goal", 0)) if quest_id != "" else -1
+
+
+## 지금 목표가 quests.json goals_ko의 몇 번째인가 (1부터). 작전에서 빠진 목표(skip_goal)를 건너뛴 원래 번호. 없으면 0
+func current_number() -> int:
+	if quest_id == "" or _done_left > 0.0:
+		return 0
+	var plan: Dictionary = _state().get("plan", {})
+	var n := current() + 1
+	for c: Dictionary in GameData.get_quest(quest_id).get("planning", {}).get("choices", []):
+		for a: Dictionary in c.get("answers", []):
+			if a.get("id", "") == plan.get(c.get("id", ""), "") and a.has("skip_goal") and n >= int(a["skip_goal"]):
+				n += 1
+	return n
 
 
 ## 지금 목표를 마쳤다

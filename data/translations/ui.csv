@@ -99,3 +99,16 @@ PLAN_BACK,← 뒤로,← Back
 PLAN_NEXT,계속 →,Continue →
 PROMPT_TEST_PLAN,작전 회의 (시험),Planning (test)
 PROMPT_ADD_FIREWOOD,장작 넣기,Add firewood
+PROMPT_TALK,말 걸기,Talk
+PROMPT_WALL_LADDER,담 넘기,Cross the wall
+PROMPT_THROW_JAR,항아리 던지기,Throw jar
+PROMPT_REST,쉬기,Rest
+PROMPT_TEST_TRAVEL,오크링으로 (시험),To Oakring (test)
+NAME_RINGER,종지기,Bell-ringer
+NAME_VILLAGER,마을 사람,Villager
+NAME_CHIEF,약탈자 두목,Raider chief
+FAIL_CAUGHT,망자에게 붙잡혔다,The dead caught you
+FAIL_THUD,두목이 사다리로 내려온다,The chief is coming down the ladder
+FAIL_CHIEF,밤의 두목은 이길 수 없다,You cannot beat the chief at night
+FAIL_SPOTTED,약탈자에게 들켰다,The raiders spotted you
+FAIL_DAWN,날이 밝아 버렸다,Dawn has broken

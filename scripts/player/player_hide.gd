@@ -38,7 +38,7 @@ var _watchers: Array[Undead] = []  # 속에 들어가는 동안 테오를 본 �
 func _ready() -> void:
 	_player = get_parent() as Player
 	top_level = true  # 일어서기 안내를 세상 좌표로 그린다
-	z_index = OverHead.Z_TEXT
+	OverHead.attach_text(self, _draw_text)
 	breath_left = breath_max()
 	_add_vision_cones.call_deferred()
 
@@ -206,28 +206,28 @@ func _gasp() -> void:
 
 ## 숨어 있는 동안 머리 위에 "[Ctrl] 일어서기"와 숨 게이지
 ## (나중에 아이템 바가 생기면 게이지는 바 위로 옮긴다: player.json item_bar.breath_gauge)
-func _draw() -> void:
+func _draw_text(c: CanvasItem) -> void:
 	if not is_hidden():
-		_draw_crouch_prompt()
+		_draw_crouch_prompt(c)
 		return
 	var head := _player.global_position + Vector2(0, -_player.body_size.y * crouch_height - 30)
 	if is_instance_valid(spot) and (_inside or _enter_left > 0.0):
 		head = spot.global_position + spot.prompt_offset
-	PlayerInteract.draw_prompt(self, "crouch", tr("PROMPT_STAND_UP"), head, 18)
+	PlayerInteract.draw_prompt(c, "crouch", tr("PROMPT_STAND_UP"), head, 18)
 	# 숨 게이지: 하늘색 막대, 2초 남으면 빨강
 	var w := 48.0
 	var r := Rect2(head.x - w / 2, head.y + 18, w, 5)
 	var ratio := clampf(breath_left / maxf(0.01, breath_max()), 0.0, 1.0)
-	draw_rect(r.grow(1), Color(0.05, 0.06, 0.12, 0.85))
-	draw_rect(Rect2(r.position, Vector2(w * ratio, r.size.y)),
+	c.draw_rect(r.grow(1), Color(0.05, 0.06, 0.12, 0.85))
+	c.draw_rect(Rect2(r.position, Vector2(w * ratio, r.size.y)),
 		Color(0.9, 0.25, 0.2) if breath_left <= shake_last_s else Color(0.55, 0.8, 1.0))
 
 
 ## 앉아 있을 때(숨지 않음·살금 걷기) 머리 위 "[Ctrl] 일어서기". 속에 숨는 곳 옆이면 그 안내([Ctrl] 속에 숨기)가 대신 뜬다
-func _draw_crouch_prompt() -> void:
+func _draw_crouch_prompt(c: CanvasItem) -> void:
 	if _player.steps == null or not _player.steps.is_crouched:
 		return
 	if _player.interact and _player.interact.current is HidingSpot:
 		return
 	var head := _player.global_position + Vector2(0, -_player.body_size.y * crouch_height - 30)
-	PlayerInteract.draw_prompt(self, "crouch", tr("PROMPT_STAND_UP"), head, 18)
+	PlayerInteract.draw_prompt(c, "crouch", tr("PROMPT_STAND_UP"), head, 18)

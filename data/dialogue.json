@@ -241,5 +241,121 @@
         "en": "That's enough wood."
       }
     ]
+  },
+  "ch4_before_plan": {
+    "note_ko": "docs/script_review.md 4장. 교회 마당에서 핍에게 말을 걸면. 이어서 PlanWindow",
+    "who": "pip",
+    "lines": [
+      {
+        "who": "teo",
+        "ko": "저 사람들… 소리로 망자를 불러들이고 있어!",
+        "en": "Those men... they're using noise to draw the dead here!"
+      },
+      {
+        "who": "ringer",
+        "ko": "망자를 이용해 담을 무너뜨리려는 거다. 무너지면 저 틈으로 들어오겠지.",
+        "en": "They mean to bring the wall down with the dead. Once it falls, they'll come in through the gap."
+      },
+      {
+        "who": "teo",
+        "ko": "…저 사람들이 소리로 망자를 부른다면, 우리도 똑같이 하면 돼. 망자를 다른 데로 보내는 거야.",
+        "en": "...If they can call the dead with noise, so can we. We'll send them somewhere else."
+      },
+      {
+        "who": "pip",
+        "ko": "그럼 지붕 위 저 사람들은?",
+        "en": "And the men on the roofs?"
+      },
+      {
+        "who": "teo",
+        "ko": "내가 올라가서 조용히 재울게. 그리고 사다리를 치우면… 내려오지도 못하겠지.",
+        "en": "I'll climb up and knock them out quietly. And if I take the ladders away... they can't get down."
+      },
+      {
+        "who": "pip",
+        "ko": "그래서, 어떻게 할 건데?",
+        "en": "So, what's the plan?"
+      }
+    ]
+  },
+  "ch4_ringer_before": {
+    "note_ko": "작전 회의 전에 종지기에게 (임시 안내 대사, 극본에 없음)",
+    "who": "ringer",
+    "lines": [
+      {
+        "ko": "저 약초 줍는 아이가 할 말이 있는 것 같더구나.",
+        "en": "That herb-gathering child seems to have something to say."
+      }
+    ]
+  },
+  "ch4_ringer_night": {
+    "note_ko": "작전 뒤 종지기에게 (임시 안내 대사, 극본에 없음)",
+    "who": "ringer",
+    "lines": [
+      {
+        "ko": "뒷담에서 부르거라. 사다리를 내려 주마. 들키거든 담 아래로 돌아오고.",
+        "en": "Call me at the back wall and I'll lower the ladder. If they spot you, come back to it."
+      }
+    ]
+  },
+  "ch4_villager": {
+    "note_ko": "담을 지키는 마을 사람 (극본 4장 상황)",
+    "who": "villager",
+    "lines": [
+      {
+        "ko": "웃기지 마라! 너희한테 줄 건 한 톨도 없다!",
+        "en": "Not a chance! You're not getting a single grain!"
+      }
+    ]
+  },
+  "ch4_chief_shout": {
+    "note_ko": "docs/script_review.md 4장 들켰을 때",
+    "who": "chief",
+    "lines": [
+      {
+        "ko": "저기다! 저놈 잡아라! …아니, 아무나 잡아!",
+        "en": "There! Get him! ...No, somebody just grab him!"
+      }
+    ]
+  },
+  "ch4_chief_quiet": {
+    "note_ko": "두목이 사다리로 내려오려 할 때 (임시 대사, 극본에 없음. 3단계에서 다시 본다)",
+    "who": "chief",
+    "lines": [
+      {
+        "ko": "왜 이렇게 조용해? 누구야!",
+        "en": "Why's it so quiet? Who's there!"
+      }
+    ]
+  },
+  "ch4_chief_trapped": {
+    "note_ko": "docs/script_review.md 4장 두목이 갇힌 걸 알았을 때",
+    "who": "chief",
+    "lines": [
+      {
+        "ko": "누구야! 사다리 어디 갔어! …야, 조용히 해! 저것들이 듣는다고!",
+        "en": "Who's there! Where's the ladder! ...Hey, quiet! Those things can hear you!"
+      }
+    ]
+  },
+  "bark_not_yet": {
+    "note_ko": "4장: 할 일이 남았는데 교회 문에서 쉬려 할 때",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "아직 쉴 때가 아니야.",
+        "en": "It's not time to rest yet."
+      }
+    ]
+  },
+  "bark_ladders_left": {
+    "note_ko": "4장: 지붕 1·2의 사다리가 아직 서 있을 때",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "지붕의 사다리를 아직 안 눕혔어.",
+        "en": "I haven't laid the roof ladders down yet."
+      }
+    ]
   }
 }

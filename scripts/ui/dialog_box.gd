@@ -32,6 +32,18 @@ static func find(tree: SceneTree) -> DialogBox:
 	return tree.get_first_node_in_group(GROUP) as DialogBox
 
 
+## dialogue.json의 대사를 이어서 보여 준다. 줄마다 "who"가 있으면 그 사람, 없으면 대사 전체의 "who" (이름 = ui.csv NAME_…)
+static func play(tree: SceneTree, id: String, on_done: Callable = Callable()) -> void:
+	var data: Dictionary = GameData.dialogue.get(id, {})
+	var en := TranslationServer.get_locale().begins_with("en")
+	var lines: Array = []
+	for l: Dictionary in data.get("lines", []):
+		var who := str(l.get("who", data.get("who", "")))
+		var shown := GameState.player_name if who == "teo" else (tree.root.tr("NAME_" + who.to_upper()) if who != "" else "")
+		lines.append({"name": shown, "text": TextUtil.fill(str(l.get("en" if en else "ko", "")))})
+	find(tree).show_lines(lines, on_done)
+
+
 func _ready() -> void:
 	add_to_group(GROUP)
 	process_mode = Node.PROCESS_MODE_ALWAYS  # 게임이 멈춰도 대화창은 움직인다

@@ -131,15 +131,21 @@ func show_result(quest_id: String, stars: int, opts: Dictionary = {}, on_done: C
 	print("미션 결과: %s 별 %d, 경험치 %d, 은화 %d" % [quest_id, _stars, xp + bonus, silver])
 
 
-func show_fail(quest_id: String, on_choice: Callable) -> void:
+## options를 주면 그 버튼만 (예: ["restart"]), note = 왜 실패했나 한 줄
+func show_fail(quest_id: String, on_choice: Callable, options: Array = [], note: String = "") -> void:
 	var quest := GameData.get_quest(quest_id)
 	_on_done = on_choice
 	_stars = 0
 	_need_choice = true
 	_begin(str(quest.get("title_ko", "")), tr("MISSION_FAILED"), Color(1.0, 0.5, 0.4))
-	_text(tr("MISSION_CONTINUE_NOTE"), GRAY, 22)
+	if options.is_empty():
+		options = _rules().get("fail_options", ["restart", "continue"])
+	if note != "":
+		_text(note, Color(1, 0.96, 0.9))
+	if "continue" in options:
+		_text(tr("MISSION_CONTINUE_NOTE"), GRAY, 22)
 	var row := _button_row()
-	for o: String in _rules().get("fail_options", ["restart", "continue"]):
+	for o: String in options:
 		_button(row, tr("MISSION_" + o.to_upper()), _close.bind(o))
 	_open()
 
@@ -263,9 +269,10 @@ func _choose(id: String) -> void:
 
 
 func _close(choice: String) -> void:
+	var tree := get_tree()  # 부른 쪽이 장면을 다시 열면 이 창이 트리에서 빠진다: 먼저 적어 둔다
 	visible = false
 	var cb := _on_done
 	_on_done = Callable()
 	if cb.is_valid():
 		cb.call(choice)
-	DialogBox.resume_when_released(get_tree())
+	DialogBox.resume_when_released(tree)

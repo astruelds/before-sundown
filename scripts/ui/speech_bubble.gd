@@ -3,6 +3,8 @@ extends Label
 ## 머리 위 말풍선 (짧은 혼잣말). 창을 열지 않고 게임도 멈추지 않는다.
 ## 쓰는 법: SpeechBubble.say(테오, "bark_dusk")  → data/dialogue.json의 첫 줄을 머리 위에 몇 초 띄움
 
+var _who: Node2D
+
 ## 떠 있는 시간 (초)
 @export var show_s: float = 3.0
 ## 머리 위 높이 (발밑 기준 픽셀)
@@ -19,11 +21,18 @@ static func say(who: Node2D, id: String) -> void:
 	var text: String = TextUtil.fill(str(lines[0].get("en" if en else "ko", "")))
 	# 같은 사람 머리 위에 이미 있으면 바꿔 쓴다
 	for c in who.get_children():
-		if c is SpeechBubble:
+		if c is CanvasLayer and c.has_meta("speech"):
 			c.queue_free()
 	var b := SpeechBubble.new()
 	b.text = text
-	who.add_child(b)
+	b._who = who
+	# 밤 시야 어둠보다 위 층에 그려 밤에도 읽히게 (OverHead와 같은 방법)
+	var layer := CanvasLayer.new()
+	layer.layer = OverHead.NIGHT_LAYER
+	layer.follow_viewport_enabled = true
+	layer.set_meta("speech", true)
+	layer.add_child(b)
+	who.add_child(layer)
 
 
 func _ready() -> void:
@@ -33,7 +42,7 @@ func _ready() -> void:
 	add_theme_color_override("font_outline_color", Color(0.08, 0.08, 0.16))
 	add_theme_constant_override("outline_size", 6)
 	horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	z_index = OverHead.Z_TEXT
+	z_index = 1  # 같은 층의 키 안내보다 위
 	# 짙은 남색 상자 + 얇은 금빛 테두리 (CLAUDE.md UI 모양)
 	var box := StyleBoxFlat.new()
 	box.bg_color = Color(0.09, 0.1, 0.2, 0.85)
@@ -44,8 +53,17 @@ func _ready() -> void:
 	box.content_margin_right = 10
 	add_theme_stylebox_override("normal", box)
 	reset_size()
-	position = Vector2(-size.x / 2.0, -height_px - size.y)
+	_follow()
 	var t := create_tween()
 	t.tween_interval(show_s)
 	t.tween_property(self, "modulate:a", 0.0, 0.4)
-	t.tween_callback(queue_free)
+	t.tween_callback(get_parent().queue_free)
+
+
+func _process(_delta: float) -> void:
+	_follow()
+
+
+func _follow() -> void:
+	if is_instance_valid(_who):
+		position = _who.global_position + Vector2(-size.x / 2.0, -height_px - size.y)

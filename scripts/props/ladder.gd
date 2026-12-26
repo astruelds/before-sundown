@@ -17,7 +17,10 @@ signal thudded
 @export var house_path: NodePath
 ## G로 눕힐 수 있나 (아니면 G도 오르기)
 @export var can_lay: bool = false:
-	set(v): can_lay = v; queue_redraw()
+	set(v):
+		can_lay = v
+		label_key = "LADDER_LAY_START" if v else "PROMPT_CLIMB"  # 미션이 도중에 켤 수 있다 (4장 지붕 1·2)
+		queue_redraw()
 ## 에디터에서 보이는 높이 (게임에서는 집 앞벽 높이를 쓴다)
 @export var height: float = 88.0:
 	set(v): height = v; queue_redraw()
@@ -44,14 +47,12 @@ func _ready() -> void:
 	super._ready()
 	if Engine.is_editor_hint():
 		return
-	OverHead.attach(self, _draw_prompt).z_index = OverHead.Z_TEXT
+	OverHead.attach_text(self, _draw_prompt)
 	process_physics_priority = 5
 	house = get_node_or_null(house_path) as RoofHouse
 	if house:
 		height = house.wall_h
 		house.ladders.append(self)
-	if can_lay:
-		label_key = "LADDER_LAY_START"
 
 
 func _rule() -> Dictionary:
