@@ -13,6 +13,8 @@
 [ext_resource type="Script" path="res://scripts/ui/readable_popup.gd" id="11_read"]
 [ext_resource type="Script" path="res://scripts/ui/timing_bar.gd" id="12_timing"]
 [ext_resource type="Script" path="res://scripts/ui/mission_result.gd" id="13_result"]
+[ext_resource type="Script" path="res://scripts/ui/plan_window.gd" id="14_plan"]
+[ext_resource type="Script" path="res://scripts/ui/quest_tracker.gd" id="15_quest"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -49,6 +51,14 @@ script = ExtResource("9_assist")
 [node name="Time" type="TextureRect" parent="."]
 mouse_filter = 2
 script = ExtResource("4_time")
+
+[node name="QuestTracker" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("15_quest")
 
 [node name="TimingBar" type="Control" parent="."]
 layout_mode = 3
@@ -97,3 +107,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("13_result")
+
+[node name="PlanWindow" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("14_plan")

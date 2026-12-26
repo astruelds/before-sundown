@@ -187,5 +187,29 @@
         "en": "This is better than a torch on night roads. They'll notice you less."
       }
     ]
+  },
+  "ch4_plan_open": {
+    "note_ko": "4장 작전 회의를 열 때 (docs/script_review.md). 이어서 PlanWindow",
+    "who": "pip",
+    "lines": [
+      {
+        "ko": "그래서, 어떻게 할 건데?",
+        "en": "So, what's the plan?"
+      }
+    ]
+  },
+  "ch4_plan_close": {
+    "note_ko": "4장 작전 회의가 끝날 때. 두 번째 줄은 괜히 고개를 돌리며",
+    "who": "pip",
+    "lines": [
+      {
+        "ko": "…조심해. 망하면 바로 돌아와.",
+        "en": "...Be careful. If it goes wrong, come straight back."
+      },
+      {
+        "ko": "너 걱정하는 거 아니거든.",
+        "en": "Not that I'm worried about you."
+      }
+    ]
   }
 }

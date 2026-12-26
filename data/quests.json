@@ -190,7 +190,10 @@
                 "pip_ko": "두목은 너보다 덩치가 두 배야. 정면으로 붙으면 질걸? …마음대로 해.",
                 "right": false,
                 "goal2_ko": "두목 건물의 사다리를 올라 두목을 쓰러뜨리시오",
-                "then_ko": "밤의 두목은 못 이긴다 → [탈출] 지붕에서 내려와 망자를 피해 교회로 → 실패"
+                "then_ko": "밤의 두목은 못 이긴다 → [탈출] 지붕에서 내려와 망자를 피해 교회로 → 실패",
+                "en": "I'll take down the chief first.",
+                "pip_en": "He's twice your size. Go at him head-on and you'll lose. ...But suit yourself.",
+                "goal2_en": "Climb the ladder of the chief's building and defeat him"
               },
               {
                 "id": "men",
@@ -198,15 +201,20 @@
                 "pip_ko": "그러다 두목이 눈치채면? 사다리 타고 바로 건너올 텐데.",
                 "right": false,
                 "skip_goal": 2,
-                "then_ko": "지붕 1·2 뒤 두목이 내려와 쫓는다 → [탈출] 두목과 망자를 피해 교회로 → 실패"
+                "then_ko": "지붕 1·2 뒤 두목이 내려와 쫓는다 → [탈출] 두목과 망자를 피해 교회로 → 실패",
+                "en": "I'll knock out his men first.",
+                "pip_en": "And if the chief notices? He'll climb straight down the ladder after you."
               },
               {
                 "id": "ladder",
                 "ko": "두목이 못 내려오게 사다리부터 치울게.",
                 "pip_ko": "오, 그건 괜찮네. 그다음은?",
-                "right": true
+                "right": true,
+                "en": "I'll take away the ladder so the chief can't get down.",
+                "pip_en": "Oh, that's not bad. Then what?"
               }
-            ]
+            ],
+            "ask_en": "What do we do first?"
           },
           {
             "id": "how",
@@ -217,15 +225,20 @@
                 "id": "smack",
                 "ko": "뒤에서 바로 후려칠게.",
                 "pip_ko": "퍽! 하는 소리, 두목이 다 들을걸.",
-                "right": false
+                "right": false,
+                "en": "I'll just whack them from behind.",
+                "pip_en": "The chief will hear that whack loud and clear."
               },
               {
                 "id": "timed",
                 "ko": "항아리 깨지는 소리에 맞춰서 때릴게.",
                 "pip_ko": "머리 좀 쓰네. 저놈들이 던지는 소리가 널 가려 주는 거야.",
-                "right": true
+                "right": true,
+                "en": "I'll strike right when a jar shatters.",
+                "pip_en": "Now you're thinking. The noise they make will cover for you."
               }
-            ]
+            ],
+            "ask_en": "And his men?"
           },
           {
             "id": "rest",
@@ -237,16 +250,25 @@
                 "ko": "교회에서 멀리, 개울 쪽으로 던질게.",
                 "pip_ko": "나쁘진 않아. 근데 두목은 밤새 편히 자겠네.",
                 "right": true,
-                "three_stars": false
+                "three_stars": false,
+                "en": "I'll throw them far from the church, toward the creek.",
+                "pip_en": "Not bad. But the chief gets to sleep easy all night.",
+                "goal5_ko": "지붕 2에 남은 항아리를 개울 쪽으로 던지시오",
+                "goal5_en": "Throw the jars left on roof 2 toward the creek"
               },
               {
                 "id": "chief_house",
                 "ko": "두목이 있는 건물 쪽으로 던져서 망자를 거기 모을게.",
                 "pip_ko": "그럼 두목은 밤새 지붕에서 망자 구경이네.",
                 "right": true,
-                "three_stars": true
+                "three_stars": true,
+                "en": "I'll throw them at the chief's building and gather the dead there.",
+                "pip_en": "Then the chief gets to watch the dead from his roof all night.",
+                "goal5_ko": "지붕 2에 남은 항아리를 두목의 건물 쪽으로 던지시오",
+                "goal5_en": "Throw the jars left on roof 2 toward the chief's building"
               }
-            ]
+            ],
+            "ask_en": "What about the leftover jars?"
           }
         ]
       },
@@ -312,7 +334,16 @@
       "bonus": {
         "ko": "한 번도 들키지 않음 (\"그림자처럼\")",
         "xp": 10
-      }
+      },
+      "title_en": "Defend the church from the raiders",
+      "goals_en": [
+        "Climb down the ladder behind the church and slip past the dead to the chief's building",
+        "Lay down the ladder at the chief's building quietly (timing bar)",
+        "Climb roof 1 and knock out the raiders as the jars shatter (lookout first)",
+        "Knock out the raiders on roof 2 (leather clothes drop)",
+        "Throw the jars left on roof 2 where you planned",
+        "Lay down the ladders at roofs 1 and 2, then return to the church and rest"
+      ]
     },
     {
       "id": "M05",

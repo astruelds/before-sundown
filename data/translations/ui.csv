@@ -93,3 +93,8 @@ PROMPT_WAKE,깨우기,Wake up
 TOAST_NEED_FIREWOOD,장작이 모자라다 ({n}/{m}),Not enough firewood ({n}/{m})
 TOAST_FIRE_OUT,모닥불이 꺼졌다,The fire went out
 TOAST_CAMP_MEAL,다 함께 구운 고기 {n}개를 먹었다,Everyone shared {n} roast meat
+NAME_PIP,핍,Pip
+PLAN_TITLE,작전 회의,Planning
+PLAN_BACK,← 뒤로,← Back
+PLAN_NEXT,계속 →,Continue →
+PROMPT_TEST_PLAN,작전 회의 (시험),Planning (test)
