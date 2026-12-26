@@ -25,10 +25,15 @@ func _auto(n: String) -> Node:
 func _draw() -> void:
 	draw_circle(Vector2(0, -2), 8, Color(0, 0, 0, 0.22))
 	var line := Color(0.12, 0.08, 0.05)
-	if item_id == "cloth":
+	if item_id == "cloth" or item_id.ends_with("_hide"):
 		draw_rect(Rect2(-9, -10, 18, 10), line)
-		draw_rect(Rect2(-8, -9, 16, 8), Color(0.82, 0.76, 0.62))
+		draw_rect(Rect2(-8, -9, 16, 8), Color(0.82, 0.76, 0.62) if item_id == "cloth" else Color(0.5, 0.36, 0.24))
 		draw_line(Vector2(-8, -5), Vector2(8, -5), Color(0.66, 0.6, 0.48), 1.0)
+		return
+	if item_id.begins_with("food_"):  # 고기: 붉은 덩이 + 흰 뼈
+		draw_line(Vector2(4, -6), Vector2(12, -9), Color(0.92, 0.9, 0.84), 3.0)
+		draw_circle(Vector2(-2, -6), 7, line)
+		draw_circle(Vector2(-2, -6), 6, Color(0.72, 0.28, 0.26))
 		return
 	var wood := Color(0.52, 0.36, 0.2)
 	for s: Array in [[Vector2(-10, -3), Vector2(9, -7)], [Vector2(-8, -8), Vector2(10, -2)], [Vector2(-3, -10), Vector2(2, 0)]]:

@@ -87,6 +87,7 @@ func show_result(quest_id: String, stars: int, opts: Dictionary = {}, on_done: C
 	var xp := 0
 	var silver := 0
 	var choices: Array = []
+	var names: Dictionary = {}   # 이 장면에서만 쓰는 이름 (강철 방패 …)
 	if rating.is_empty():
 		var reward: Dictionary = quest.get("reward") if quest.get("reward") is Dictionary else {}
 		xp = int(reward.get("xp", 0))
@@ -104,6 +105,7 @@ func show_result(quest_id: String, stars: int, opts: Dictionary = {}, on_done: C
 			if r.get("silver") != null:
 				silver += int(r["silver"])
 			choices.append_array(r.get("choose_one", []))
+			names.merge(r.get("choose_names_ko", {}))
 	xp += int(opts.get("extra_xp", 0))
 	var bonus := int((quest.get("bonus", {}) as Dictionary).get("xp", 0)) if bool(opts.get("bonus", false)) and quest.get("bonus") is Dictionary else 0
 	_box.add_child(HSeparator.new())
@@ -121,7 +123,7 @@ func show_result(quest_id: String, stars: int, opts: Dictionary = {}, on_done: C
 		_text(tr("MISSION_CHOOSE"), GOLD, 24)
 		var row := _button_row()
 		for id: String in choices:
-			_button(row, GameData.item_name(id), _choose.bind(id))
+			_button(row, str(names[id]) if names.has(id) and TranslationServer.get_locale().begins_with("ko") else GameData.item_name(id), _choose.bind(id))
 	else:
 		_button(_button_row(), tr("MISSION_OK"), _close.bind(""))
 	_reveal_left = float(_rules().get("star_reveal_s", 0.5))

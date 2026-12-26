@@ -287,7 +287,11 @@
             "shield_iron_plate",
             "steel_axe_1h",
             "steel_mace"
-          ]
+          ],
+          "choose_names_ko": {
+            "shield_iron_plate": "강철 방패",
+            "steel_mace": "강철 워해머"
+          }
         },
         {
           "stars": 2,

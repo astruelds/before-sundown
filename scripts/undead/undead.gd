@@ -390,16 +390,39 @@ func _fire_keep_out(delta: float) -> bool:
 	else:
 		velocity = out.orthogonal() * speed * wander_speed_mult * (1.0 if sin(_ai_time * 0.8) > 0.0 else -1.0)  # 가장자리 서성임
 	_facing = (c - global_position).normalized()  # 불(테오) 쪽을 노려본다
+	# 가끔은 불빛만 보고도 깜짝 놀라 바로 달아난다 (camp.night_watch.self_flee_chance)
+	var watch: Dictionary = GameData.player.get("camp", {}).get("night_watch", {})
+	var startled := _fire_scared_s <= 0.0 and randf() < float(watch.get("self_flee_chance", 0.3))
 	_fire_scared_s += delta
-	if _fire_scared_s >= fire_pace_s and not _fleeing_fire:
-		_fleeing_fire = true
-		_lure = null
-		_goal = c + out * (keep + fire_retreat_m * NoiseBus.METER)
-		_home = _goal
-		_search_left = 0.0
-		_set_ai(AI.WANDER)
-		print("%s: 불이 무서워 물러남" % name)
+	if (startled or _fire_scared_s >= fire_pace_s) and not _fleeing_fire:
+		_flee_fire(c, keep)
 	return true
+
+
+## 테오가 횃불(켠 빛)을 들고 다가오면 불을 무서워하는 짐승은 바로 달아난다 (player.json camp.night_watch)
+func _torch_scare() -> void:
+	if _fleeing_fire or not fears_fire_now() or not (_player is Player):
+		return
+	var light := (_player as Player).light
+	if light == null or not light.is_lit():
+		return
+	var keep := light.vision_radius_px() + NoiseBus.METER
+	if global_position.distance_to(light.lure_point()) < keep:
+		_flee_fire(light.lure_point(), keep)
+
+
+## 불(가운데 c, 반경 keep)에서 멀리 달아난다
+func _flee_fire(c: Vector2, keep: float) -> void:
+	_fleeing_fire = true
+	_fire_scared_s = maxf(_fire_scared_s, fire_pace_s)
+	_lure = null
+	_goal = c + (global_position - c).normalized() * (keep + fire_retreat_m * NoiseBus.METER)
+	_home = _goal
+	_wait_left = 0.0
+	_search_left = 0.0
+	_see_time = 0.0
+	_set_ai(AI.WANDER)
+	print("%s: 불이 무서워 물러남" % name)
 
 
 ## 이 불빛이 망자를 부르는 방식 (player.json light_slot.light_seen_by_los.by_light[lure_kind])
@@ -495,7 +518,8 @@ func _act(delta: float) -> void:
 	_find_player()
 	_ai_time += delta
 	_caution_left = maxf(0.0, _caution_left - delta)
-	var sees := _can_see_player()
+	_torch_scare()
+	var sees := _can_see_player() and not _fleeing_fire
 	if sees:
 		_last_seen = _player.global_position
 		_see_time += delta
@@ -530,7 +554,7 @@ func _act(delta: float) -> void:
 			elif not patrol_points.is_empty():
 				_patrol(delta)
 			else:
-				_wander(delta, _home, wander_radius_m, wander_speed_mult)
+				_wander(delta, _home, wander_radius_m, 1.2 if _fleeing_fire else wander_speed_mult)  # 달아날 땐 뛴다
 		AI.SEARCH:
 			if sees:
 				_notice(delta)
@@ -842,6 +866,7 @@ func _drop_coins() -> void:
 	var rules: Dictionary = GameData.loot.get("coin_drops", {})
 	for pat in rules.get("no_coins", []):
 		if kind.match(str(pat)):
+			_drop_items()
 			return
 	# 장막 망자는 등급표 대신 은화 1닢만 (loot.json coin_drops.veil_dust)
 	var dust := _dust_rule()
@@ -866,6 +891,22 @@ func _drop_coins() -> void:
 		CoinPickup.drop(get_parent(), at, at + Vector2(10 if silver > 0 else 0, 16), false, copper)
 	if silver > 0:
 		CoinPickup.drop(get_parent(), at, at + Vector2(-10, 16), true, silver)
+
+
+## 짐승은 동전 대신 고기·가죽을 남긴다 (undead.json drops: 물건 id → 확률). 바닥에 떨어져 G로 줍는다
+func _drop_items() -> void:
+	var drops: Dictionary = _data.get("drops", {})
+	var x := -14.0
+	for id: String in drops:
+		if randf() >= float(drops[id]):
+			continue
+		var it := ForagePickup.new()
+		it.item_id = id
+		it.min_count = 1
+		it.max_count = 1
+		get_parent().add_child(it)
+		it.global_position = global_position + Vector2(x, 14)
+		x += 26.0
 
 
 ## 지금 장이 몇 부인지로 동화 배수 (progression.json parts, loot.json coin_drops.part_mult)

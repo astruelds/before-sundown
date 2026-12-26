@@ -18,6 +18,7 @@ const DIR := "res://assets/ui/dialog/"
 
 var _items: Array = []          # player.json shelter_menu.items 순서
 var _buttons: Array[Button] = []
+var _custom: Array[Dictionary] = []   # open_items로 연 메뉴 (비어 있으면 쉼터 메뉴)
 var _panel: NinePatchRect
 var _title: Label
 var _selected: int = 0
@@ -55,6 +56,13 @@ func _ready() -> void:
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_title)
 
+	_make_buttons()
+
+
+func _make_buttons() -> void:
+	for b in _buttons:
+		b.queue_free()
+	_buttons.clear()
 	for i in _items.size():
 		var b := Button.new()
 		b.text = "CAMP_" + str(_items[i]).to_upper()   # CAMP_TALK / CAMP_SLEEP / CAMP_LOAD
@@ -77,14 +85,34 @@ func is_open() -> bool:
 	return visible
 
 
+## 다른 메뉴로 열기 (야영 모닥불): items = [{"id", "text"(이미 번역한 글자), "on"(지금 되나)}]
+func open_items(items: Array[Dictionary], on_choose: Callable) -> void:
+	_custom = items
+	_items = items.map(func(e: Dictionary) -> String: return e["id"])
+	_make_buttons()
+	for i in items.size():
+		_buttons[i].disabled = not bool(items[i].get("on", true))
+		_buttons[i].auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_buttons[i].tooltip_text = ""
+	_show(on_choose)
+
+
 func open(on_choose: Callable) -> void:
+	if not _custom.is_empty():
+		_custom = []
+		_items = GameData.player.get("shelter_menu", {}).get("items", ["talk", "sleep", "load"])
+		_make_buttons()
+	_show(on_choose)
+
+
+func _show(on_choose: Callable) -> void:
 	_on_choose = on_choose
 	_opened_frame = Engine.get_process_frames()
 	visible = true
 	get_tree().paused = true
 	# 자기: 밤이면 "자기 (아침까지)", 낮이면 "밤까지 쉬기" (player.json time.shelter_rest_options)
 	for i in _items.size():
-		if str(_items[i]) == "sleep":
+		if str(_items[i]) == "sleep" and _custom.is_empty():
 			_buttons[i].text = "CAMP_SLEEP" if GameState.is_night else "CAMP_SLEEP_UNTIL_NIGHT"
 	_layout()
 	# 처음 고른 칸 = 되는 것 중 첫째 (자기)
@@ -112,8 +140,8 @@ func _select(i: int) -> void:
 	for j in _buttons.size():
 		var b := _buttons[j]
 		var mark := "▶ " if j == i else "   "
-		b.text = mark + tr("CAMP_" + str(_items[j]).to_upper())
-		if b.disabled:
+		b.text = mark + (str(_custom[j]["text"]) if not _custom.is_empty() else tr("CAMP_" + str(_items[j]).to_upper()))
+		if b.disabled and _custom.is_empty():
 			b.text += "  " + tr("CAMP_LATER")
 
 

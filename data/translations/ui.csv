@@ -86,3 +86,10 @@ MISSION_CONTINUE,계속하기,Continue
 MISSION_CONTINUE_NOTE,계속하면 별은 하나까지만 받는다,Continuing earns one star at most
 TOAST_LEVEL_UP,레벨이 올랐다! Lv {n},LEVEL UP! Lv {n}
 PROMPT_TEST_RESULT,별 평가 화면 보기 (시험),Show result screen (test)
+CAMP_FEED,장작 넣기 (가방에 {n}개),Add firewood ({n} in bag)
+CAMP_COOK,요리하기 (날고기 {n}개),Cook (raw meat {n})
+CAMP_MEAL,야영 식사 (구운 고기 {n}개),Camp meal (roast meat {n})
+PROMPT_WAKE,깨우기,Wake up
+TOAST_NEED_FIREWOOD,장작이 모자라다 ({n}/{m}),Not enough firewood ({n}/{m})
+TOAST_FIRE_OUT,모닥불이 꺼졌다,The fire went out
+TOAST_CAMP_MEAL,다 함께 구운 고기 {n}개를 먹었다,Everyone shared {n} roast meat
