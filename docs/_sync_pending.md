@@ -40,3 +40,9 @@
 7. (선택) 대검 플라잉킥 칼 사라지는 장, 방패 플라잉킥 방패 사라지는 장, 망치 플라잉킥 남·북 망치 없음
 - 새 캐릭터 23묶음(PixelLab 원본): assets/characters_pixellab/pixellab_raw_2026-12-12/ (약 44MB) — 목록.json에 묶음별 캐릭터·동작·방향 수
 - 새 캐릭터 21명 게임용 프레임: assets/characters_pixellab/<영문>_v2 등 (build_npc_batch.py, 각 frames/report.json에 모습·동작·방향)
+
+## 2026-12-26 — 극본 점검판 반영 (웹에서 맥에 직접 올림)
+- docs/script_review.md (새로): Claude Doc 「해 지기 전에 — 극본 점검판」 내보낸 것, 프롤로그~8장 손봄. 장면·대사의 기준
+- docs/script_changes_2026-12.md (새로): 바뀐 규칙·데이터만 모은 목록. story.md·data/*.json·코드는 이 목록대로 반영할 것
+- docs/art/maps/map_ch07.jpg: 덫에 걸린 사냥꾼들을 야영지 바로 북쪽으로 옮김
+- 아직 안 한 것: story.md·characters.md·quests.json·undead.json·tutorial.json 등 반영 (Claude Code에 맡김), 6장 지도 다시 그리기
