@@ -19,7 +19,7 @@ extends CharacterBody2D
 @export_enum("weak", "normal", "strong", "elite", "boss") var rank: String = "normal"
 ## 클릭해서 대상으로 지정할 수 있는가 (1-6)
 @export var can_target: bool = true
-## 머리 위 HP 막대 (시험용)
+## 머리 위 HP 막대. HP가 깎인 적에게만 보인다 (2026-12-26: 안 맞은 적은 집·나무 뒤에 숨어 있어도 막대로 드러나지 않게)
 @export var show_hp_bar: bool = true
 ## HP 막대 높이 (발밑에서 위로 px)
 @export var hp_bar_y: float = -72.0
@@ -282,7 +282,7 @@ func _draw_shape(_white: float, _dark: float) -> void:
 
 
 func _draw_overlay(c: CanvasItem) -> void:
-	if show_hp_bar and not Engine.is_editor_hint() and state == State.STAND:
+	if show_hp_bar and hp < max_hp and not Engine.is_editor_hint() and state == State.STAND:
 		var w := 36.0
 		c.draw_rect(Rect2(-w / 2, hp_bar_y, w, 4), Color(0.1, 0.1, 0.1, 0.8))
 		c.draw_rect(Rect2(-w / 2, hp_bar_y, w * hp / max_hp, 4), Color(0.85, 0.2, 0.2))
