@@ -127,6 +127,10 @@ func apply_hit(info: Dictionary) -> float:
 		push_m *= float(rules.get("shield_block_mult", 0.3))
 	var push_time := float(rules.get("push_time_s", 0.15))
 	var dir: Vector2 = info.get("dir", Vector2.ZERO)
+	# 튕겨 나감 (멧돼지 돌진, undead.json charge.throw_m): 더 멀리, 조금 더 오래
+	if float(info.get("throw_m", 0.0)) > 0.0:
+		push_m = float(info["throw_m"])
+		push_time *= 2.0
 	_push_left = push_time
 	_push_velocity = dir.normalized() * push_m * NoiseBus.METER / push_time
 	if block == "hit" and _player.attack:

@@ -1940,7 +1940,9 @@
       "wall_hit_stun_s": 5.0,
       "stun_ko": "돌담에 박으면 머리 위 뱅글뱅글 + 5초 기절 + 방어력 크게 감소 → 이때 때린다",
       "fence_damage_per_hit": 1,
-      "fence_ko": "촌장 집 울타리에 박을 때마다 금이 간다"
+      "fence_ko": "촌장 집 울타리에 박을 때마다 금이 간다",
+      "throw_m": 2.5,
+      "rest_s": 1.0
     },
     "note_ko": "2026-12 극본 점검판 반영: 변이가 아닌 보통 멧돼지. 폐교회 돌담으로 유인해 박게 한다",
     "mutated": false,
@@ -1962,8 +1964,12 @@
         }
       ]
     },
-    "trial_ko": "defense·speed_mps·max_m·far_m·melee_s·damage_mult는 시험값",
-    "fears_fire": true
+    "trial_ko": "defense·speed_mps·max_m·far_m·melee_s·damage_mult는 시험값 throw_m·rest_s도 시험값",
+    "fears_fire": true,
+    "drops": {
+      "food_raw_meat": 1.0,
+      "boar_hide": 1.0
+    }
   },
   "beast_boar_piglet": {
     "tier": "beast",
@@ -1993,10 +1999,15 @@
       "speed_mps": 5.0,
       "max_m": 5.0,
       "unblockable": false,
-      "unparryable": false
+      "unparryable": false,
+      "rest_s": 1.0,
+      "wall_hit_stun_s": 1.0
     },
     "flee_ko": "다섯 가운데 셋이 쓰러지면 남은 둘은 달아난다",
     "trial_ko": "hp·damage·속도는 시험값",
-    "fears_fire": true
+    "fears_fire": true,
+    "drops": {
+      "food_raw_meat": 1.0
+    }
   }
 }

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/undead/boar.gd" id="1_boar"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(44, 16)
+
+[node name="Boar" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 39
+motion_mode = 1
+script = ExtResource("1_boar")
+kind = "beast_boar_elite"
+body_size = Vector2(64, 48)
+body_color = Color(0.36, 0.27, 0.22, 1)
+
+[node name="Foot" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -24)
+script = ExtResource("2_hurt")
+radius = 24.0

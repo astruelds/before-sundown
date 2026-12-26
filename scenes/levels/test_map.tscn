@@ -22,6 +22,10 @@
 [ext_resource type="Script" path="res://scripts/props/ladder.gd" id="32_ladder"]
 [ext_resource type="Script" path="res://scripts/props/roof_raider.gd" id="33_raider"]
 [ext_resource type="Script" path="res://scripts/levels/result_test_board.gd" id="34_board"]
+[ext_resource type="Script" path="res://scripts/shelters/night_camp_fire.gd" id="35_camp"]
+[ext_resource type="Script" path="res://scripts/companions/camp_sleeper.gd" id="36_sleep"]
+[ext_resource type="PackedScene" path="res://scenes/undead/boar.tscn" id="37_boar"]
+[ext_resource type="Script" path="res://scripts/props/boar_fence.gd" id="38_fence"]
 [ext_resource type="Script" path="res://scripts/props/house_door.gd" id="18_lffct"]
 [ext_resource type="PackedScene" path="res://scenes/shelters/cross_prayer.tscn" id="19_vm7k5"]
 [ext_resource type="PackedScene" path="res://scenes/camera/follow_camera.tscn" id="20_4ogkj"]
@@ -192,6 +196,9 @@ size = Vector2(20, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rsau8"]
 size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ruin"]
+size = Vector2(36, 170)
 
 [node name="TestMap" type="Node2D" unique_id=1654366583]
 
@@ -1370,6 +1377,130 @@ can_lay = true
 [node name="ResultBoard" type="Node2D" parent="World"]
 position = Vector2(1700, 1110)
 script = ExtResource("34_board")
+
+[node name="NightCampFire" type="Node2D" parent="World"]
+position = Vector2(980, 1480)
+script = ExtResource("35_camp")
+
+[node name="SleeperBram" type="Node2D" parent="World"]
+position = Vector2(910, 1450)
+script = ExtResource("36_sleep")
+who_ko = "브람"
+body_color = Color(0.5, 0.4, 0.35, 1)
+
+[node name="SleeperPip" type="Node2D" parent="World"]
+position = Vector2(1055, 1455)
+script = ExtResource("36_sleep")
+who_ko = "핍"
+body_color = Color(0.35, 0.5, 0.45, 1)
+
+[node name="SleeperHunter1" type="Node2D" parent="World"]
+position = Vector2(920, 1530)
+script = ExtResource("36_sleep")
+who_ko = "사냥꾼"
+body_color = Color(0.42, 0.45, 0.3, 1)
+
+[node name="SleeperHunter2" type="Node2D" parent="World"]
+position = Vector2(1045, 1535)
+script = ExtResource("36_sleep")
+who_ko = "사냥꾼"
+body_color = Color(0.42, 0.45, 0.3, 1)
+
+[node name="CampForage1" type="Node2D" parent="World"]
+position = Vector2(1180, 1440)
+script = ExtResource("17_ci5m6")
+item_id = "firewood"
+min_count = 4
+max_count = 4
+
+[node name="CampForage2" type="Node2D" parent="World"]
+position = Vector2(1200, 1500)
+script = ExtResource("17_ci5m6")
+item_id = "firewood"
+min_count = 4
+max_count = 4
+
+[node name="CampForage3" type="Node2D" parent="World"]
+position = Vector2(1170, 1560)
+script = ExtResource("17_ci5m6")
+item_id = "firewood"
+min_count = 4
+max_count = 4
+
+[node name="CampForage4" type="Node2D" parent="World"]
+position = Vector2(1130, 1470)
+script = ExtResource("17_ci5m6")
+item_id = "food_raw_meat"
+min_count = 1
+max_count = 1
+
+[node name="CampWolf1" parent="World" instance=ExtResource("15_fop34")]
+position = Vector2(740, 1180)
+kind = "beast_wolf_plain"
+body_size = Vector2(40, 26)
+body_color = Color(0.5, 0.5, 0.52, 1)
+
+[node name="CampWolf2" parent="World" instance=ExtResource("15_fop34")]
+position = Vector2(900, 1800)
+kind = "beast_wolf_plain"
+body_size = Vector2(40, 26)
+body_color = Color(0.5, 0.5, 0.52, 1)
+
+[node name="CampMutantWolf" parent="World" instance=ExtResource("15_fop34")]
+position = Vector2(1200, 2120)
+kind = "beast_wolf"
+body_size = Vector2(40, 26)
+body_color = Color(0.42, 0.3, 0.45, 1)
+
+[node name="RuinWall" type="StaticBody2D" parent="World" groups=["boar_wall"]]
+position = Vector2(3350, 1240)
+script = ExtResource("5_1ua3s")
+shape = 4
+body_size = Vector2(36, 210)
+body_color = Color(0.5, 0.5, 0.52, 1)
+top_color = Color(0.62, 0.62, 0.64, 1)
+label = "폐교회 돌담"
+
+[node name="Foot" type="CollisionShape2D" parent="World/RuinWall"]
+position = Vector2(0, -85)
+shape = SubResource("RectangleShape2D_ruin")
+
+[node name="ChiefFence" type="StaticBody2D" parent="World"]
+position = Vector2(2740, 1230)
+script = ExtResource("38_fence")
+
+[node name="BoarElite" parent="World" instance=ExtResource("37_boar")]
+position = Vector2(3040, 1150)
+
+[node name="Piglet1" parent="World" instance=ExtResource("37_boar")]
+position = Vector2(2900, 760)
+kind = "beast_boar_piglet"
+herd = "path"
+body_color = Color(0.55, 0.4, 0.28, 1)
+
+[node name="Piglet2" parent="World" instance=ExtResource("37_boar")]
+position = Vector2(2950, 720)
+kind = "beast_boar_piglet"
+herd = "path"
+body_color = Color(0.55, 0.4, 0.28, 1)
+
+[node name="Piglet3" parent="World" instance=ExtResource("37_boar")]
+position = Vector2(3000, 780)
+kind = "beast_boar_piglet"
+herd = "path"
+body_color = Color(0.55, 0.4, 0.28, 1)
+
+[node name="Piglet4" parent="World" instance=ExtResource("37_boar")]
+position = Vector2(2880, 820)
+kind = "beast_boar_piglet"
+herd = "path"
+body_color = Color(0.55, 0.4, 0.28, 1)
+
+[node name="Piglet5" parent="World" instance=ExtResource("37_boar")]
+position = Vector2(2960, 830)
+kind = "beast_boar_piglet"
+herd = "path"
+body_color = Color(0.55, 0.4, 0.28, 1)
 
 [node name="CrossPrayer" type="Node2D" parent="." unique_id=759767507 instance=ExtResource("19_vm7k5")]
 position = Vector2(1424, 1472)
