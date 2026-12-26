@@ -49,3 +49,5 @@ PROMPT_FIRE_PUT_OUT,불 끄기,Put out fire
 PARRY_HINT_OK,패링 성공 ({s}초 전),Parry! ({s}s before)
 PARRY_HINT_LATE,너무 늦음 ({s}초 늦음),Too late ({s}s late)
 PARRY_HINT_EARLY,너무 이름 ({s}초 전),Too early ({s}s before)
+HUD_ASSIST_CONE,시야,Sight
+HUD_ASSIST_RING,소리,Sound
