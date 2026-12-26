@@ -58,6 +58,9 @@ enum AI { WANDER, CHASE, SEARCH, WINDUP, SWING, RECOVER }
 ## 속에 들어가는 걸 본 숨을 곳을 뒤지는 시간 (초)
 @export var spot_search_s: float = 8.0
 
+## 쓰러진 뒤 먼지가 되기 시작할 때까지 (초)
+@export var dust_wait_s: float = 0.5
+
 @export_group("그림 (임시 네모)")
 @export var body_size: Vector2 = Vector2(26, 52):
 	set(v): body_size = v; queue_redraw()
@@ -97,6 +100,7 @@ var _go_first: bool = false       # 수색 자리까지 먼저 걸어간다 (닿
 var _will_revive: bool = false    # 밤에 보통 무기로 넘어졌다: 다시 일어난다
 var _fire_scared_s: float = 0.0   # 보통 짐승: 불빛 가장자리에서 서성인 시간
 var _fleeing_fire: bool = false   # 보통 짐승: 불을 무서워해 물러나는 중
+var _dust: float = 0.0            # 먼지가 되는 중 (0 → 1)
 var _coins_dropped: bool = false  # 진짜 쓰러져 동전을 떨어뜨렸다 (한 번만)
 
 
@@ -801,12 +805,26 @@ func _on_dead_process(delta: float) -> void:
 	if not _coins_dropped:
 		_coins_dropped = true
 		_drop_coins()
+	# 장막 망자: 잠깐 누워 있다가 회색 먼지가 되어 흩어진다 (undead.json rules.day.dust). 은화 1닢만 남는다
+	var dust := _dust_rule()
+	if not dust.is_empty():
+		_dust = clampf((_state_time - dust_wait_s) / maxf(0.1, float(dust.get("dust_s", 0.9))), 0.0, 1.0)
+		if _dust >= 1.0:
+			queue_free()
+		return
 	# death_ko: 쓰러짐 → 2초 뒤 흐려지며 사라짐
 	if _state_time >= 2.0:
 		_fade += delta / 0.5
 		modulate.a = 1.0 - _fade
 		if _fade >= 1.0:
 			queue_free()
+
+
+## 먼지 규칙 (undead.json rules.day.dust, 2026-12 극본 점검판): 장막 망자(tier veil)만. 아니면 빈 Dictionary
+## 낮에 쓰러졌거나 밤에 성물로 끝낸 몸에만 쓴다 (다시 일어날 몸은 여기까지 오지 않는다)
+func _dust_rule() -> Dictionary:
+	var rule: Dictionary = GameData.undead_all.get("rules", {}).get("day", {}).get("dust", {})
+	return rule if str(_data.get("tier", "")) in rule.get("tiers", []) else {}
 
 
 ## 동전 떨어뜨리기 (loot.json coin_drops): 등급(undead.json rank)의 동화 × 부 배수는 반드시,
@@ -816,6 +834,13 @@ func _drop_coins() -> void:
 	for pat in rules.get("no_coins", []):
 		if kind.match(str(pat)):
 			return
+	# 장막 망자는 등급표 대신 은화 1닢만 (loot.json coin_drops.veil_dust)
+	var dust := _dust_rule()
+	if bool(dust.get("only_coin", false)):
+		var coins := int(dust.get("silver", 1))
+		print("%s: 먼지가 됨, 은화 %d" % [name, coins])
+		CoinPickup.drop(get_parent(), global_position, global_position + Vector2(0, 16), true, coins)
+		return
 	var data: Dictionary = GameData.undead.get(kind, {})
 	var grade: Dictionary = rules.get("grades", {}).get(str(data.get("rank", "normal")), {})
 	var copper := int(grade.get("copper", 0)) * _part_mult(rules)
@@ -847,6 +872,9 @@ func _part_mult(rules: Dictionary) -> int:
 # ---------------------------------------------------------------- 그림
 
 func _draw_shape(white: float, dark: float) -> void:
+	if _dust > 0.0:
+		_draw_dust()
+		return
 	var col := body_color
 	if state == State.STAND:
 		match ai:
@@ -871,6 +899,25 @@ func _draw_shape(white: float, dark: float) -> void:
 		var hand := shoulder + (Vector2(side * 4, -22) if ai == AI.WINDUP else _facing * 22)
 		draw_line(shoulder, hand, col.darkened(0.2), 5.0)
 		draw_line(shoulder, hand, outline, 1.0)
+
+
+## 먼지 (임시 그림): 몸 네모를 작은 칸으로 쪼개, 머리 쪽부터 한 칸씩 회색이 되어 바람에 떠오르며 사라진다
+func _draw_dust() -> void:
+	var cell := 5.0
+	var cols := int(body_size.x / cell)
+	var rows := int(body_size.y / cell)
+	var up := Vector2(0.45, -1.0).rotated(-PI / 2.0 * _side())  # 누운 몸 그림 안에서 '화면 위쪽'
+	for r in rows:
+		for c in cols:
+			var seed_v := fmod(sin(float(r * 13 + c * 37)) * 43758.5, 1.0)
+			var start := 0.55 * float(rows - 1 - r) / rows + 0.15 * absf(seed_v)
+			var k := clampf((_dust - start) / 0.3, 0.0, 1.0)
+			if k >= 1.0:
+				continue
+			var gray := body_color.lerp(Color(0.6, 0.6, 0.62), clampf(_dust * 4.0, 0.0, 1.0))
+			gray.a = 1.0 - k
+			var at := Vector2(-body_size.x / 2 + c * cell, -body_size.y + r * cell) + up * k * (14.0 + 10.0 * seed_v)
+			draw_rect(Rect2(at, Vector2.ONE * cell * (1.0 - 0.5 * k)), gray)
 
 
 ## 알아챔 정도 (머리 위 눈 표시, player.json hiding.awareness_icons): "" / "suspicious"(노란 반쯤 뜬 눈) / "alerted"(붉은 눈)
