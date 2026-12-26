@@ -14,7 +14,7 @@ enum S { SLEEP, GETUP, FIGHT, DOWN }
 @export var damage: float = 6.0
 @export var attack_every_s: float = 1.2
 @export var speed_mps: float = 3.0
-## 잠자리에서 이 거리 안의 적과 싸운다 (미터). 불빛 밖 짐승까지 쫓아가지 않게 불빛(6m)과 같다
+## 잠자리에서 이 거리 안의 적과 싸운다 (미터). 불가를 서성이는 짐승까지 쫓아가지 않게, 짐승이 못 들어오는 거리(6m)와 같다
 @export var fight_m: float = 6.0
 ## 적이 옆에 온 뒤 얻어맞기까지 (초)
 @export var hit_after_s: float = 1.0

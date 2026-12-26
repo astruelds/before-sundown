@@ -2644,7 +2644,9 @@
     "shelter": "full",
     "camp_per_second": 2,
     "camp_noise_radius_m": 6,
-    "camp_light_radius_m": 6
+    "camp_light_radius_m": 6,
+    "camp_vision_radius_m": 12,
+    "radius_ko": "2026-12-26 사용자: 모닥불이 횃불(8m)보다 넓어야 한다 → 밝히는 범위 12m(시험값, 등불 10m보다도 넓게). camp_light_radius_m 6 = 보통 짐승이 못 들어오는 거리"
   },
   "quickslots": {
     "gear": {

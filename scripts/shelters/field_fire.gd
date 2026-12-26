@@ -1,8 +1,9 @@
 class_name FieldFire
 extends Campfire
 ## 들판 모닥불 (쉼터 밖 야영 불). G로 켜고 끈다.
-## 켜져 있으면 빛(PointLight2D)이 나고, 반경(player.json rest.camp_light_radius_m, 6m) 안의 망자가
-## 불빛을 보고 다가와 불 둘레를 서성인다 (game_data.md "모닥불 빛과 연기(6m)에 망자가 올 수 있다").
+## 켜져 있으면 둘레 12m(player.json rest.camp_vision_radius_m)를 밝힌다. 횃불(8m)·등불(10m)보다 넓다.
+## 가로막히지 않은 망자는 불빛을 보고 다가와 불 둘레를 서성이고,
+## 보통 짐승은 불빛이 보여도 불에서 6m(rest.camp_light_radius_m) 안으로는 못 들어온다.
 ## 쉼터 모닥불(Campfire)과 그림은 같고, 메뉴 대신 켜기·끄기만 한다.
 
 ## 처음에 켜져 있나
@@ -46,7 +47,7 @@ func _ready() -> void:
 	_light.position = Vector2(0, -16)
 	_light.energy = light_energy
 	# 빛 그림 지름(256px)을 반경 × 2에 맞춘다
-	_light.texture_scale = lure_radius_px() * 2.0 / 256.0
+	_light.texture_scale = vision_radius_px() * 2.0 / 256.0
 	add_child(_light)
 	_apply()
 
@@ -55,13 +56,14 @@ func is_lit() -> bool:
 	return lit
 
 
-## 망자를 부르는 반경 (픽셀)
-func lure_radius_px() -> float:
+func _rest_m(key: String, fallback: float) -> float:
 	var gd := get_node_or_null("/root/GameData")
-	var m := 6.0
-	if gd:
-		m = float(gd.get("player").get("rest", {}).get("camp_light_radius_m", 6))
-	return m * 32.0
+	return float(gd.get("player").get("rest", {}).get(key, fallback)) if gd else fallback
+
+
+## 보통 짐승이 불에서 이만큼은 떨어진다 (픽셀)
+func beast_keep_px() -> float:
+	return _rest_m("camp_light_radius_m", 6.0) * 32.0
 
 
 ## 망자를 부르는 방식 (light_seen_by_los.by_light.campfire: 맵 전체, 가로막히지 않으면 모두)
@@ -69,9 +71,9 @@ func lure_kind() -> String:
 	return "campfire"
 
 
-## 밤 시야에서 이 불 둘레가 컬러로 보이는 반경 (픽셀) = 빛 반경과 같게
+## 밤 시야에서 이 불 둘레가 컬러로 보이는 반경 (픽셀) = 빛 반경
 func vision_radius_px() -> float:
-	return lure_radius_px()
+	return _rest_m("camp_vision_radius_m", 12.0) * 32.0
 
 
 ## 망자가 모여드는 곳 = 불 자리

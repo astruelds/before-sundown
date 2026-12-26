@@ -362,13 +362,18 @@ func rushes_fire() -> bool:
 	return str(_data.get("tier", "")) == "beast" and _data.has("fears_fire") and not bool(_data.get("fears_fire"))
 
 
+## 짐승이 불에서 떨어지는 거리 (픽셀): 모닥불은 불 둘레 6m(밝히는 범위는 더 넓다), 횃불·등잔은 빛 반경. 거기에 + 1m
+func _fire_keep_px(fire: Node2D) -> float:
+	return float(fire.call("beast_keep_px" if fire.has_method("beast_keep_px") else "vision_radius_px")) + NoiseBus.METER
+
+
 ## 자리 at을 덮는 켜진 불빛 중 하나 (반경 + 1m 안). 없으면 null
 func _fire_over(at: Vector2) -> Node2D:
 	for n in get_tree().get_nodes_in_group("light_lure"):
 		var lure := n as Node2D
 		if lure == null or not lure.call("is_lit") or not lure.has_method("vision_radius_px"):
 			continue
-		var keep := float(lure.call("vision_radius_px")) + NoiseBus.METER
+		var keep := _fire_keep_px(lure)
 		if at.distance_to(lure.call("lure_point")) < keep:
 			return lure
 	return null
@@ -384,7 +389,7 @@ func _fire_keep_out(delta: float) -> bool:
 		return false
 	var c: Vector2 = fire.call("lure_point")
 	var out := (global_position - c).normalized()
-	var keep := float(fire.call("vision_radius_px")) + NoiseBus.METER
+	var keep := _fire_keep_px(fire)
 	if global_position.distance_to(c) < keep:
 		velocity = out * speed  # 이미 안쪽이면 밖으로 물러난다
 	else:
