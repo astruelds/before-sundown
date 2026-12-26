@@ -8,7 +8,6 @@ signal finished(extra_xp: int)
 
 ## 두목이 쓰러진 뒤 결과가 뜰 때까지 (초)
 @export var end_wait_s: float = 3.0
-@export var fade_s: float = 0.6
 
 var world: Node2D
 var player: Player
@@ -16,7 +15,7 @@ var chief: Brawler
 var bali: BaliHelper
 var _bodies: Array[Node] = []
 var _xp: int = 0
-var _fade: ColorRect
+var _fade: ScreenFade
 var _over: bool = false
 var _start: Dictionary = {}      # 난전을 시작할 때의 가방·장비·돈 (다시 할 때 되돌린다)
 const KEEP := ["bag", "quick_items", "equipment", "money_copper"]
@@ -27,30 +26,20 @@ func _data() -> Dictionary:
 
 
 func _ready() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 50
-	add_child(layer)
-	_fade = ColorRect.new()
-	_fade.color = Color(0, 0, 0, 0)
-	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(_fade)
+	_fade = ScreenFade.new()
+	add_child(_fade)
 
 
 ## 어두워진 사이 prepare를 부르고(밤의 것 치우기, 아침으로), 밝아지면 담이 무너지고 싸움이 시작된다
 func begin(prepare: Callable) -> void:
 	player.pose = "climb"  # 어두워지는 동안 못 움직이게
-	var t := create_tween()
-	t.tween_property(_fade, "color:a", 1.0, fade_s)
-	await t.finished
+	await _fade.to(1.0)
 	prepare.call()
 	player.health.respawned.connect(_again)
 	_set_round()
 	player.health.respawn_point = player.global_position
-	t = create_tween()
-	t.tween_interval(0.4)
-	t.tween_property(_fade, "color:a", 0.0, fade_s)
-	await t.finished
+	await get_tree().create_timer(0.4, false).timeout
+	await _fade.to(0.0)
 	# 우르르: 금 간 담이 무너진다
 	(world.get_node("WallSouthCracked") as StoneWall).broken = true
 	HitFeel.shake_camera(get_tree(), HitFeel.grade("crit"), 1.5)
@@ -123,14 +112,8 @@ func _set_round() -> void:
 
 
 func _make(side: String, kind: String, at: Vector2, col: Color) -> Brawler:
-	var b := (load("res://scenes/undead/undead.tscn") as PackedScene).instantiate() as Node
-	b.set_script(load("res://scripts/undead/brawler.gd"))
-	var w := b as Brawler
-	w.side = side
-	w.kind = kind
-	w.body_color = col
+	var w := Brawler.create(side, kind, at, col)
 	w.hold = true
-	w.position = at
 	return w
 
 

@@ -393,5 +393,40 @@
         "en": "Woof! Woof woof!"
       }
     ]
+  },
+  "ch4_tied": {
+    "note_ko": "docs/script_review.md 4장 마을 되찾기 뒤, 교회 앞 마당에 묶인 약탈자들",
+    "who": "chief",
+    "lines": [
+      {
+        "who": "chief",
+        "ko": "…사다리를 치운 게 네놈이었구나. 쥐새끼 같은 놈.",
+        "en": "...So you're the one who took the ladder. You little rat."
+      },
+      {
+        "who": "pip",
+        "ko": "그러게 누가 남의 곡식을 넘보래?",
+        "en": "Well, who told you to go after other people's grain?"
+      },
+      {
+        "who": "villager",
+        "ko": "영주님 병사들이 올 때까지 창고에 가둬 두자.",
+        "en": "Let's lock them in the storehouse until the lord's soldiers come."
+      }
+    ]
+  },
+  "ch4_ringer_reward": {
+    "note_ko": "docs/script_review.md 4장 별 보상을 건넨 뒤 (★ 보상의 십자가 동굴 이야기). 두 번째 줄부터 목소리를 낮춘다",
+    "who": "ringer",
+    "lines": [
+      {
+        "ko": "언덕 너머 옛 수도사들이 십자가를 새긴 동굴이 있다.",
+        "en": "Over the hill there's a cave where the old monks carved crosses."
+      },
+      {
+        "ko": "그리고… 심문관들이 물린 자를 찾아다닌다. 흉터를 가려라.",
+        "en": "And... the inquisitors are hunting for the bitten. Hide that scar."
+      }
+    ]
   }
 }

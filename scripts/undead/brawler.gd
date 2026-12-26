@@ -49,6 +49,18 @@ var _last_by_teo: bool = false
 var _told_down: bool = false
 
 
+## 싸우는 몸 하나를 만든다 (add_child는 부른 쪽에서)
+static func create(on_side: String, of_kind: String, at: Vector2, col: Color) -> Brawler:
+	var n := (load("res://scenes/undead/undead.tscn") as PackedScene).instantiate() as Node
+	n.set_script(load("res://scripts/undead/brawler.gd"))
+	var b := n as Brawler
+	b.side = on_side
+	b.kind = of_kind
+	b.body_color = col
+	b.position = at
+	return b
+
+
 func _init() -> void:
 	attack_range_m = 1.1
 	windup_s = 0.6

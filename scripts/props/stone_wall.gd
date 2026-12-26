@@ -13,6 +13,9 @@ extends StaticBody2D
 ## 금이 간 담 (약탈자들이 항아리를 던지는 곳)
 @export var cracked: bool = false:
 	set(v): cracked = v; queue_redraw()
+## 금이 더 커졌다 (4장 아침, 망자를 두목 건물로 보내지 못했을 때). cracked와 함께 쓴다
+@export var worse: bool = false:
+	set(v): worse = v; queue_redraw()
 ## 무너졌다 (4장 새벽): 지나갈 수 있고 돌무더기만 남는다
 @export var broken: bool = false:
 	set(v):
@@ -64,4 +67,8 @@ func _draw() -> void:
 	if cracked:
 		for k: float in [-0.3, 0.05, 0.32]:
 			var c := Vector2(size.x * k, -tall)
-			draw_polyline(PackedVector2Array([c, c + Vector2(7, 12), c + Vector2(-3, 22), c + Vector2(9, tall)]), Color(0.08, 0.06, 0.05), 2.5)
+			draw_polyline(PackedVector2Array([c, c + Vector2(7, 12), c + Vector2(-3, 22), c + Vector2(9, tall)]), Color(0.08, 0.06, 0.05), 5.0 if worse else 2.5)
+		if worse:
+			for k: float in [-0.42, -0.14, 0.2, 0.44]:
+				var c := Vector2(size.x * k, 0)
+				draw_polyline(PackedVector2Array([c, c + Vector2(-6, -11), c + Vector2(5, -20), c + Vector2(-4, -tall)]), Color(0.08, 0.06, 0.05), 3.0)

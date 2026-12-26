@@ -18,6 +18,7 @@ const GOLD := Color(0.95, 0.82, 0.5)
 var quest_id: String = ""
 ## 비어 있지 않으면 목표 대신 이 글자를 보여 준다 (도망·싸움처럼 목표가 잠시 바뀔 때)
 var special: String = ""
+var _special_n: int = -1
 var _title: Label
 var _goal: Label
 var _done_left: float = 0.0
@@ -142,9 +143,10 @@ func _process(delta: float) -> void:
 		_refresh()
 
 
-## 목표를 잠시 바꾼다 (key = ui.csv). 빈 글자면 원래 목표로 돌아간다
-func set_special(key: String) -> void:
+## 목표를 잠시 바꾼다 (key = ui.csv). 빈 글자면 원래 목표로 돌아간다. n = 글자의 {n} 자리에 넣을 수
+func set_special(key: String, n: int = -1) -> void:
 	special = key
+	_special_n = n
 	if quest_id != "":
 		_done_left = 0.0
 		_refresh()
@@ -153,7 +155,7 @@ func set_special(key: String) -> void:
 func _refresh() -> void:
 	if special != "":
 		_title.text = GameData.localized(GameData.get_quest(quest_id), "title")
-		_goal.text = tr(special)
+		_goal.text = tr(special).replace("{n}", str(_special_n))
 		_goal.add_theme_color_override("font_color", Color(1.0, 0.75, 0.55))
 		return
 	var list := goals()

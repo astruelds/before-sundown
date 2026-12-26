@@ -127,6 +127,10 @@ func _show_line() -> void:
 	_name_tab.visible = who != ""
 	_name.visible = who != ""
 	_name.text = who
+	# 이름이 길면 이름표도 넓게 ("약탈자 두목")
+	var wide := _name.get_theme_font("font").get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, _name.get_theme_font_size("font_size")).x
+	_name_tab.size.x = maxf(67.0, ceilf((wide + 60.0) / ui_scale))
+	_name.size.x = _name_tab.size.x * ui_scale - 48.0
 	_text.text = str(line.get("text", ""))
 
 

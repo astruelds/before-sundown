@@ -1,13 +1,13 @@
 class_name OakringMission
 extends Node2D
 ## 4장 오크링 마을 — "약탈자에게서 교회를 지켜라" (quests.json M04, docs/script_review.md 4장). 이 장면(oakring.tscn)의 맨 위 노드.
-## 밤의 교회 마당 → 핍과 작전 회의 → 잠입 → 교회로 돌아와 쉬기 → 아침 별 평가.
+## 밤의 교회 마당 → 핍과 작전 회의 → 잠입 → 교회로 돌아와 쉬기 → 아침 마을 되찾기(OakringMorning) → 묶인 약탈자 → 별 평가 → 종지기의 이야기.
 ## 목표가 끝났는지는 0.2초마다 지금 상태를 보고 판단한다(_goal_met). 순서를 조금 바꿔 해도 막히지 않게.
 ## 들켰을 때 (_caught, 미션은 끝까지 간다): 두목이 고함쳐 망자가 두목 건물로 몰리고 몇은 테오에게 온다
 ##   - 첫 지붕에서: 도망. 다른 지붕의 약탈자가 내려와 동료를 구해 달아난다 → 별 1개
 ##   - 두 번째 지붕에서: 지붕 위에서 정면 승부 → 별 2개까지, 가죽옷 없음
 ## 두목이 자유로울 때 (_chase_by_chief·_thrown_by_chief): 교회로 도망쳐도 실패 → 다시 시작하기 / 계속하기(새벽 난전, OakringDawn)
-## 아직 없는 것 (4단계): 낮의 마을 되찾기, 묶인 약탈자, 종지기의 보상 장면.
+## 아직 없는 것: 저녁의 도착 장면, 5장 동굴로 가는 길.
 
 const QUEST := "M04"
 
@@ -23,6 +23,8 @@ const QUEST := "M04"
 @export var last_jar_noise_m: float = 28.0
 ## 돌아온 망자가 모여 있을 자리의 흩어짐 (픽셀)
 @export var gather_spread_px: float = 90.0
+## 아침에 두목 건물 둘레에 남는 망자: 새벽에 이 거리 안에 있던 수 (미터, 시험값)
+@export var morning_gather_m: float = 10.0
 
 @onready var _pip: TownPerson = $World/Pip
 @onready var _ringer: TownPerson = $World/Ringer
@@ -32,7 +34,7 @@ const QUEST := "M04"
 @onready var _chief: RoofRaider = $World/Chief
 
 var spotted: bool = false     # 한 번이라도 들켰다 (덤 "그림자처럼"을 못 받는다)
-var _state: String = "before" # before(작전 전) → night(잠입) → [escape(두목에게서 도망)] → rest(쉬는 중) → over / dawn(난전)
+var _state: String = "before" # before(작전 전) → night(잠입) → [escape(두목에게서 도망)] → rest(쉬는 중) → morning(마을 되찾기) / dawn(난전) → over
 var max_stars: int = 3        # 들키면 줄어든다
 var _fleeing: bool = false    # 첫 지붕에서 들켜 도망치는 중 (교회에 가면 쉴 수 있다)
 var _fighting: String = ""    # 정면 승부 중인 지붕
@@ -56,7 +58,7 @@ func _ready() -> void:
 	GameState.quests.erase(QUEST)
 	_pip.interacted.connect(func(_p: Player): _on_pip())
 	_ringer.interacted.connect(func(_p: Player):
-		DialogBox.play(get_tree(), "ch4_ringer_before" if _state == "before" else "ch4_ringer_night"))
+		DialogBox.play(get_tree(), {"before": "ch4_ringer_before", "over": "ch4_ringer_reward"}.get(_state, "ch4_ringer_night")))
 	_door.interacted.connect(func(p: Player): _on_door(p))
 	for n in [$World/WallLadderIn, $World/WallLadderOut]:
 		n.enabled = false
@@ -307,14 +309,7 @@ func _fight_on_roof(r: RoofRaider, house: RoofHouse) -> void:
 
 
 func _fighter(kind: String, at: Vector2, col: Color) -> Brawler:
-	var n := (load("res://scenes/undead/undead.tscn") as PackedScene).instantiate() as Node
-	n.set_script(load("res://scripts/undead/brawler.gd"))
-	var b := n as Brawler
-	b.side = "raider"
-	b.kind = kind
-	b.body_color = col
-	b.position = at
-	return b
+	return Brawler.create("raider", kind, at, col)
 
 
 # ---------------------------------------------------------------- 두목이 자유로울 때 (quests.json fail)
@@ -405,17 +400,47 @@ func _on_phase(night: bool) -> void:
 	if _state in ["night", "escape"]:
 		_fail("FAIL_DAWN")
 	elif _state == "rest":
-		_state = "over"
-		QuestTracker.find(get_tree()).untrack()
-		var stars := mini(max_stars, 3 if _jars_to_chief() else 2)
-		if _fleeing:  # 부하들은 두목을 버려 두고 새벽에 달아났다
-			for r in _raiders(""):
-				if r != _chief:
-					r.queue_free()
-		GameState.quests[QUEST]["stars"] = stars
-		GameState.quests[QUEST]["done"] = true
-		await get_tree().create_timer(_player().health.fade_s + 0.7, true).timeout  # 화면이 밝아진 뒤
-		MissionResult.find(get_tree()).show_result(QUEST, stars, {"bonus": not spotted})
+		_go_morning()
+
+
+## 화면이 깜깜하다: 밤의 망자를 치우고 두목 건물 둘레의 무리로 바꿔 세운다
+func _go_morning() -> void:
+	_state = "morning"
+	var stars := mini(max_stars, 3 if _jars_to_chief() else 2)
+	var near := 0
+	for n in get_tree().get_nodes_in_group("targetable"):
+		if n is Undead and not n is Brawler and n.global_position.distance_to($JarToChief.global_position) <= morning_gather_m * NoiseBus.METER:
+			near += 1
+	_clear_night()
+	if _fleeing:  # 부하들은 두목을 버려 두고 새벽에 달아났다
+		for r in _raiders(""):
+			if r != _chief:
+				r.queue_free()
+	if stars < 3:  # 담은 무너지지 않았지만 금이 더 커졌다
+		($World/WallSouthCracked as StoneWall).worse = true
+	QuestTracker.find(get_tree()).track(QUEST)
+	var m := OakringMorning.new()
+	m.name = "Morning"
+	m.world = $World
+	m.player = _player()
+	m.chief_only = _fleeing
+	add_child(m)
+	m.prepare(near, $JarToChief.global_position)
+	m.finished.connect(func(xp: int): _finish(stars, {"bonus": not spotted, "extra_xp": xp}))
+	await get_tree().create_timer(_player().health.fade_s + 0.7, true).timeout  # 화면이 밝아진 뒤
+	m.start()
+
+
+## 끝: 별 보상 → 종지기의 이야기 → 자유롭게 걷기
+func _finish(stars: int, opts: Dictionary) -> void:
+	_state = "over"
+	QuestTracker.find(get_tree()).untrack()
+	GameState.quests[QUEST]["stars"] = stars
+	GameState.quests[QUEST]["done"] = true
+	MissionResult.find(get_tree()).show_result(QUEST, stars, opts, func(_choice: String):
+		DialogBox.play(get_tree(), "ch4_ringer_reward", func():
+			for n in [$World/WallLadderIn, $World/WallLadderOut, _ringer]:
+				n.enabled = true))
 
 
 ## 실패: 잠시 뒤 실패 화면 → 다시 시작하기(작전 회의부터) / 계속하기(새벽 난전)
@@ -449,21 +474,25 @@ func _go_dawn() -> void:
 	d.world = $World
 	d.player = _player()
 	add_child(d)
-	d.finished.connect(func(xp: int):
-		_state = "over"
-		QuestTracker.find(get_tree()).untrack()
-		GameState.quests[QUEST]["stars"] = 1
-		GameState.quests[QUEST]["done"] = true
-		MissionResult.find(get_tree()).show_result(QUEST, 1, {"continued": true, "extra_xp": xp}))
-	d.begin(_clear_night)
+	d.finished.connect(func(xp: int): _finish(1, {"continued": true, "extra_xp": xp}))
+	d.begin(_clear_for_dawn)
 
 
-## 화면이 깜깜할 때: 밤의 망자·약탈자를 치우고 아침으로. 담의 막힌 바닥도 열어 준다
+## 난전 준비: 약탈자는 싸우는 몸으로 바뀌므로 치우고, 담의 막힌 바닥도 열어 준다
+func _clear_for_dawn() -> void:
+	_clear_night()
+	for r in _raiders(""):
+		r.queue_free()
+	$ClickFloors/BlockWallSouthCracked.blocked = false
+	TimeManager.start_phase(false)
+	QuestTracker.find(get_tree()).track(QUEST)
+	QuestTracker.find(get_tree()).set_special("GOAL_DAWN")
+
+
+## 화면이 깜깜할 때: 밤의 망자를 치우고 사람들을 아침 자리로
 func _clear_night() -> void:
 	for n in get_tree().get_nodes_in_group("targetable"):
 		n.queue_free()
-	for r in _raiders(""):
-		r.queue_free()
 	for l: Ladder in _ladders.values():
 		l.enabled = false
 		l.set_physics_process(false)
@@ -481,7 +510,3 @@ func _clear_night() -> void:
 	var p := _player()
 	p.set_elevated(0.0)
 	p.velocity = Vector2.ZERO
-	$ClickFloors/BlockWallSouthCracked.blocked = false
-	TimeManager.start_phase(false)
-	QuestTracker.find(get_tree()).track(QUEST)
-	QuestTracker.find(get_tree()).set_special("GOAL_DAWN")

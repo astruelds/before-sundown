@@ -364,6 +364,24 @@
         "Throw the jars left on roof 2 where you planned",
         "Lay down the ladders at roofs 1 and 2, then return to the church and rest"
       ],
+      "morning": {
+        "note_ko": "[마을 되찾기] 성공한 다음 날 아침. 망자 수 = 새벽에 두목 건물 둘레에 있던 수 (밤에 많이 보냈을수록 크다), 적어도 undead_min. 마을 사람 수는 people.fighters",
+        "undead_min": 4,
+        "undead_kind": "veil_drowned",
+        "villager": {
+          "hp": 60,
+          "damage": 5
+        },
+        "villager_min_hp": 0.2,
+        "loot": [
+          "rusted_iron_axe_1h",
+          "rusted_iron_sword_1h",
+          "rusted_iron_mace",
+          "shield_wood_iron"
+        ],
+        "loot_ko": "빼앗은 장비는 한 종류에 하나씩 테오가 챙긴다. 첫 지붕에서 들켜 부하들이 달아났으면 두목의 손도끼(첫 번째)만",
+        "trial_ko": "가장 적은 망자 수 4, 마을 사람 HP·공격력, 마을 사람이 HP 20% 밑으로 안 내려가 아무도 죽지 않는 것은 시험값"
+      },
       "dawn": {
         "note_ko": "[계속하기] 새벽 무너진 담, 세 갈래 난전. 마을 사람 수는 people.fighters, 약탈자는 people.raiders",
         "undead": 10,

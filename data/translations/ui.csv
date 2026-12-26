@@ -118,4 +118,5 @@ GOAL_FLEE,[도망] 교회 뒷담 사다리로 도망치시오,[Flee] Run to the 
 GOAL_FLEE_REST,교회에서 새벽까지 쉬시오,Rest in the church until dawn
 GOAL_FIGHT_ROOF,[싸움] 지붕 위의 약탈자를 모두 쓰러뜨리시오,[Fight] Take down every raider on the roof
 GOAL_DAWN,[전투] 약탈자 두목을 쓰러뜨리시오,[Battle] Take down the raider chief
+GOAL_MORNING,[전투] 마을 사람들과 두목 건물 둘레의 망자를 모두 쓰러뜨리시오 (남은 망자 {n}),"[Battle] With the villagers, defeat all the dead around the chief's building ({n} left)"
 TOAST_DAWN_AGAIN,다시 일어나 싸운다,Back on your feet
