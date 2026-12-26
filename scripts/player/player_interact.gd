@@ -39,6 +39,8 @@ func _can_use() -> bool:
 		return false
 	if _player.attack and _player.attack.is_attacking():
 		return false
+	if _player.is_locked_pose():
+		return false  # 사다리를 오르거나 타이밍 바를 보는 중
 	if _player.is_hidden():
 		return false  # 숨어 있는 동안은 안내를 띄우지 않는다 (일어서기 안내는 PlayerHide가 그린다)
 	return true

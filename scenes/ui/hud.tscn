@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://scripts/ui/hud_assist_buttons.gd" id="9_assist"]
 [ext_resource type="Script" path="res://scripts/ui/bag_window.gd" id="10_bag"]
 [ext_resource type="Script" path="res://scripts/ui/readable_popup.gd" id="11_read"]
+[ext_resource type="Script" path="res://scripts/ui/timing_bar.gd" id="12_timing"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -47,6 +48,14 @@ script = ExtResource("9_assist")
 [node name="Time" type="TextureRect" parent="."]
 mouse_filter = 2
 script = ExtResource("4_time")
+
+[node name="TimingBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("12_timing")
 
 [node name="DialogBox" type="Control" parent="."]
 layout_mode = 3

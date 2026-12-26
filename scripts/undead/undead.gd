@@ -691,7 +691,14 @@ func _reach_px() -> float:
 	return attack_range_m * NoiseBus.METER
 
 
+## 사다리·지붕 위 테오는 손이 닿지 않는다 (rules.cannot_climb). 사다리 아래쪽 1m까지는 닿는다
+func _too_high() -> bool:
+	return _player is Player and (_player as Player).height_px > NoiseBus.METER
+
+
 func _in_attack_reach() -> bool:
+	if _too_high():
+		return false
 	return _center().distance_to(_player_hurtbox.get_center()) <= _reach_px() + _player_hurtbox.radius
 
 
@@ -701,6 +708,8 @@ func _try_hit_player() -> void:
 		return
 	if ShelterCross.find_at(get_tree(), _player.global_position) != null:
 		return  # 휘두르는 사이 테오가 쉼터 안으로 들어갔다: 안 맞음
+	if _too_high():
+		return
 	var to := _player_hurtbox.get_center() - _center()
 	if to.length() > _reach_px() + _player_hurtbox.radius:
 		return

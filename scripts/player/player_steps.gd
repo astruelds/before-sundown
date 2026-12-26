@@ -152,6 +152,8 @@ func check_bump(want: Vector2, delta: float) -> void:
 		var owner_node: Node = body if body.get_parent() == null else body.get_parent()
 		if bool(rule.get("hide_spot_exempt", true)) and (body is HidingSpot or owner_node is HidingSpot):
 			continue  # 숨을 곳: 몸을 낮추고 조심히 붙는 것으로 친다
+		if body is RoofHouse and (body as RoofHouse).near_ladder(_player.global_position):
+			continue  # 사다리를 붙잡으려고 다가선 것
 		var id := body.get_instance_id()
 		if _bumped.has(id):
 			continue

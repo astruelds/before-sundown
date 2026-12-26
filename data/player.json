@@ -3085,7 +3085,7 @@
     "touch_ko": "폰에서도 같은 버튼을 누른다"
   },
   "ladder": {
-    "note_ko": "2026-12 극본 점검판 반영 (4장). 사다리 앞에서 G → 붙잡고 W·S로 오르내린다. 오르는 동안 공격·막기·구르기 못 함",
+    "note_ko": "2026-12 극본 점검판 반영 (4장). 사다리 앞에서 W = 붙잡고 오르기, S = 내려가기. 오르는 동안 공격·막기·구르기 못 함. 눕힐 수 있는 사다리는 G = 눕히기",
     "climb_mps": 1.6,
     "range_m": 1.0,
     "noise_m": {
@@ -3130,7 +3130,14 @@
         ],
         "zone_label": "TIMING_QUIET",
         "miss_text": "TIMING_THUD",
-        "miss_noise_m": 12.0
+        "miss_noise_m": 12.0,
+        "hint": "LADDER_LAY_STOP",
+        "stop_keys": [
+          "interact",
+          "dodge",
+          "attack"
+        ],
+        "ok_text": "TIMING_QUIET_OK"
       },
       "roof_knockout": {
         "seconds": 1.4,
@@ -3143,7 +3150,11 @@
           "attack"
         ],
         "miss_text": "TIMING_SMACK",
-        "miss_noise_m": 12.0
+        "miss_noise_m": 12.0,
+        "hint": "ROOF_HIT_STOP",
+        "ok_text": "TIMING_CRASH_OK",
+        "skip_ok": true,
+        "skip_ko": "안 때리면 소리도 없다: 다음 항아리를 기다린다"
       }
     },
     "trial_ko": "seconds·zone·miss_noise_m은 시험값"

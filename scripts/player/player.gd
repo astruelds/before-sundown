@@ -23,6 +23,11 @@ const DIRS: Array[String] = ["right", "down_right", "down", "down_left", "left",
 var aim_override: Vector2 = Vector2.ZERO
 ## 특별한 자세 (""= 평소, "pray" = 무릎 꿇고 기도). 자세 중에는 움직이지 않는다
 var pose: String = ""
+## 손이 묶인 자세: 공격·막기·패링·구르기·던지기·G를 못 한다 (사다리 오르기 climb · 사다리 눕히기 lay · 지붕에서 때릴 때 재기 timing · 요리 cook)
+const LOCK_POSES: Array[String] = ["climb", "lay", "timing", "cook"]
+## 발밑 높이 (픽셀). 0 = 땅. 사다리·지붕 위면 그만큼 높다 → 망자가 닿지 못한다 (undead.json rules.cannot_climb)
+var height_px: float = 0.0
+var _ground_mask: int = 0        # 땅에 있을 때의 부딪힘 층 (지붕에서 내려오면 되돌림)
 
 ## 걷는 속도 (픽셀/초). data/player.json walk_speed_mps × METER. _ready에서 채운다.
 var walk_speed: float = 0.0
@@ -78,6 +83,11 @@ func _ready() -> void:
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)
+	if health:
+		health.respawned.connect(func():  # 쓰러졌다 다시 시작: 땅에서, 평소 자세로
+			pose = ""
+			get_tree().call_group("roof_house", "leave")
+			set_elevated(0.0))
 	# 낮이 끝나기 2분 전: 머리 위 말풍선 "해가 진다. 쉼터로 가야 해." (1-12)
 	TimeManager.dusk_warning.connect(func(): SpeechBubble.say(self, "bark_dusk"))
 
@@ -186,6 +196,26 @@ func _physics_process(delta: float) -> void:
 			queue_redraw()
 
 
+## 높이를 바꾼다 (Ladder·RoofHouse가 부름). 높은 곳에서는 땅의 벽에 부딪히지 않고, 집보다 앞에 그려진다
+func set_elevated(px: float) -> void:
+	if px > 0.0 and height_px <= 0.0:
+		_ground_mask = collision_mask
+		collision_mask = 0
+		z_index = 2
+	elif px <= 0.0 and height_px > 0.0:
+		collision_mask = _ground_mask
+		z_index = 0
+	height_px = px
+
+
+func is_elevated() -> bool:
+	return height_px > 0.0
+
+
+func is_locked_pose() -> bool:
+	return pose in LOCK_POSES
+
+
 ## 숨을 곳 뒤에 숨어 있는가 (1-12-1)
 ## 마우스가 화면 버튼(퀵슬롯 칸 등) 위에 있나: 그 클릭은 공격이 아니다
 func mouse_on_ui() -> bool:
@@ -204,7 +234,7 @@ func is_low() -> bool:
 
 ## 앉아 있거나(살금 걷기 포함) 일어서는 중: 공격·막기·패링·구르기 못 함 (누르면 일어선 뒤 한다)
 func combat_locked_by_sneak() -> bool:
-	return steps != null and steps.blocks_combat()
+	return is_locked_pose() or (steps != null and steps.blocks_combat())
 
 
 ## 바라보는 방향(길이 1). **방향은 여기 한 곳에서만 정한다** (CLAUDE.md 5절 "플랫폼").
@@ -269,6 +299,15 @@ func _draw() -> void:
 		var tip := Vector2(w * 0.9, -4.0 - 10.0 * (1.0 - bend))
 		draw_line(Vector2(w * 0.3, -dh * 0.6), tip, Color(0.45, 0.32, 0.2), 3.0)
 		draw_rect(Rect2(tip - Vector2(4, 2), Vector2(8, 7)), Color(0.6, 0.6, 0.62))
+		queue_redraw()
+		return
+	if not Engine.is_editor_hint() and pose in ["climb", "lay"]:
+		# 사다리 오르기·눕히기 (임시 그림): 등을 보이고 두 손을 위로
+		draw_rect(Rect2(-w / 2, -h * 0.66, w, h * 0.66), body_color)
+		draw_circle(Vector2(0, -h * 0.78), w * 0.45, Color(0.3, 0.2, 0.14))  # 뒷머리
+		var sway := 4.0 * signf(sin(height_px * 0.25)) if pose == "climb" else 0.0
+		draw_circle(Vector2(-w * 0.35, -h * 0.85 - sway), w * 0.15, Color(0.93, 0.8, 0.66))
+		draw_circle(Vector2(w * 0.35, -h * 0.85 + sway), w * 0.15, Color(0.93, 0.8, 0.66))
 		queue_redraw()
 		return
 	if not Engine.is_editor_hint() and health and health.is_down():

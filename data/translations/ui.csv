@@ -60,3 +60,16 @@ BAG_READ_EMPTY,아직 주운 읽을거리가 없다,Nothing to read yet
 BAG_CLOSE_HINT,닫기,Close
 READ_CLOSE_HINT,덮기,Close
 READ_KEEP_HINT,가방의 읽을거리에서 다시 볼 수 있다,You can read it again in your bag
+PROMPT_CLIMB,오르기,Climb
+PROMPT_CLIMB_DOWN,내려가기,Climb down
+LADDER_LAY_START,사다리 눕히기,Lower the ladder
+LADDER_LAY_STOP,'조용히' 구간에서 눌러 내려놓기,Press inside 'Quiet' to set it down
+ROOF_HIT_STOP,'쨍그랑' 구간에서 때리기,Strike inside 'Crash'
+KEY_CLICK,클릭,Click
+TIMING_QUIET,조용히,Quiet
+TIMING_QUIET_OK,스르륵…,Softly…
+TIMING_THUD,쿵!,Thud!
+TIMING_CRASH,쨍그랑,Crash
+TIMING_CRASH_OK,소리가 묻혔다,The crash covered it
+TIMING_SMACK,퍽!,Smack!
+TIMING_OK,성공,Success

@@ -39,7 +39,7 @@ func _draw() -> void:
 func _on_interact(_player: Player) -> void:
 	var n := randi_range(min_count, max_count)
 	_auto("GameState").bag_add(item_id, n)
-	var nm := str(_auto("GameData").get_material(item_id).get("name_ko", item_id))
+	var nm := str(_auto("GameData").item_name(item_id))
 	Toast.say(get_tree(), "%s +%d" % [nm, n])
 	print("%s %d개 주움 (가방 %d)" % [nm, n, _auto("GameState").bag_count(item_id)])
 	queue_free()

@@ -18,6 +18,9 @@
 [ext_resource type="Script" path="res://scripts/items/stone_pickup.gd" id="16_5msxl"]
 [ext_resource type="Script" path="res://scripts/items/forage_pickup.gd" id="17_ci5m6"]
 [ext_resource type="Script" path="res://scripts/items/readable_pickup.gd" id="30_read"]
+[ext_resource type="Script" path="res://scripts/props/roof_house.gd" id="31_roof"]
+[ext_resource type="Script" path="res://scripts/props/ladder.gd" id="32_ladder"]
+[ext_resource type="Script" path="res://scripts/props/roof_raider.gd" id="33_raider"]
 [ext_resource type="Script" path="res://scripts/props/house_door.gd" id="18_lffct"]
 [ext_resource type="PackedScene" path="res://scenes/shelters/cross_prayer.tscn" id="19_vm7k5"]
 [ext_resource type="PackedScene" path="res://scenes/camera/follow_camera.tscn" id="20_4ogkj"]
@@ -1329,6 +1332,39 @@ readable_id = "excavation_order"
 position = Vector2(1904, 1200)
 script = ExtResource("30_read")
 readable_id = "digger_diary"
+
+[node name="RoofHouse1" type="StaticBody2D" parent="World"]
+position = Vector2(2050, 930)
+script = ExtResource("31_roof")
+width = 170.0
+
+[node name="Ladder1" type="Node2D" parent="World"]
+position = Vector2(1990, 934)
+script = ExtResource("32_ladder")
+house_path = NodePath("../RoofHouse1")
+
+[node name="RoofWatcher" type="Node2D" parent="World"]
+position = Vector2(2040, 812)
+script = ExtResource("33_raider")
+role = "watcher"
+jar_target = Vector2(2336, 1000)
+
+[node name="RoofThrower" type="Node2D" parent="World"]
+position = Vector2(2095, 822)
+script = ExtResource("33_raider")
+role = "thrower"
+jar_target = Vector2(2336, 1000)
+
+[node name="RoofHouse2" type="StaticBody2D" parent="World"]
+position = Vector2(1800, 930)
+script = ExtResource("31_roof")
+width = 170.0
+
+[node name="Ladder2" type="Node2D" parent="World"]
+position = Vector2(1780, 934)
+script = ExtResource("32_ladder")
+house_path = NodePath("../RoofHouse2")
+can_lay = true
 
 [node name="CrossPrayer" type="Node2D" parent="." unique_id=759767507 instance=ExtResource("19_vm7k5")]
 position = Vector2(1424, 1472)
