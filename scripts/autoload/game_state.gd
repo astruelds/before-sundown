@@ -81,7 +81,7 @@ func new_game() -> void:
 
 	for slot: String in equipment:
 		equipment[slot] = {}
-	# 시제품 시작 장비: 브람이 쥐여 주는 각목 + 가죽옷 (CLAUDE.md 10절, armors.json armor_leather "프롤로그에서 브람이 준다")
+	# 시제품 시작 장비: 브람이 쥐여 주는 몽둥이 + 가죽옷 (CLAUDE.md 10절, armors.json armor_leather "프롤로그에서 브람이 준다")
 	equipment["hand_weapon"] = {"id": "club_wood", "quality": "normal", "appraised": true}
 	equipment["armor"] = {"id": "armor_leather", "quality": "normal", "appraised": true}
 	# 시험용 (1-12c): 빛 칸에 횃불 하나. 이야기에서 언제 얻는지는 1장을 만들 때 정한다

@@ -45,4 +45,4 @@
 - docs/script_review.md (새로): Claude Doc 「해 지기 전에 — 극본 점검판」 내보낸 것, 프롤로그~8장 손봄. 장면·대사의 기준
 - docs/script_changes_2026-12.md (새로): 바뀐 규칙·데이터만 모은 목록. story.md·data/*.json·코드는 이 목록대로 반영할 것
 - docs/art/maps/map_ch07.jpg: 덫에 걸린 사냥꾼들을 야영지 바로 북쪽으로 옮김
-- 아직 안 한 것: story.md·characters.md·quests.json·undead.json·tutorial.json 등 반영 (Claude Code에 맡김), 6장 지도 다시 그리기
+- 맥에서 반영 끝 (Claude Code): story.md·characters.md·data/*.json, 읽을거리·먼지·사다리·타이밍 바·별 평가·야영·멧돼지 코드. 남은 것: 6장 지도 다시 그리기
