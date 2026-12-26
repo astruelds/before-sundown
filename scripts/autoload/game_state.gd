@@ -31,6 +31,8 @@ var equipment: Dictionary = {
 var quick_items: Dictionary = {}   # 소모품 퀵슬롯 1~4: 칸 → {"id", "count", "left_s", "on"} (가방·아이템 바 단계에서 채운다)
 var bag: Array = []                # 가방 칸 목록 [{"id", "count"}] (칸 수·겹치기 한도는 2-4 가방에서)
 
+var readables: Array = []          # 주운 읽을거리 id (주운 차례대로). 칸을 차지하지 않고, 버리거나 팔 수 없다
+
 # ---------------------------------------------------------------- 성장
 var level: int = 1
 var xp: int = 0
@@ -101,6 +103,7 @@ func new_game() -> void:
 	joined_companions.clear()
 	quests.clear()
 	flags.clear()
+	readables.clear()
 	today_log.clear()
 	prayed_shelters.clear()
 	opened_caches.clear()
@@ -133,6 +136,14 @@ func xp_to_next() -> int:
 
 
 # ---------------------------------------------------------------- 가방 (임시: 개수만. 칸·겹치기 한도·무거움은 2-4 가방에서)
+
+## 읽을거리를 얻는다. 이미 있으면 그대로 (false)
+func add_readable(id: String) -> bool:
+	if id in readables:
+		return false
+	readables.append(id)
+	return true
+
 
 func bag_count(id: String) -> int:
 	var n := 0

@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://scenes/undead/undead.tscn" id="15_fop34"]
 [ext_resource type="Script" path="res://scripts/items/stone_pickup.gd" id="16_5msxl"]
 [ext_resource type="Script" path="res://scripts/items/forage_pickup.gd" id="17_ci5m6"]
+[ext_resource type="Script" path="res://scripts/items/readable_pickup.gd" id="30_read"]
 [ext_resource type="Script" path="res://scripts/props/house_door.gd" id="18_lffct"]
 [ext_resource type="PackedScene" path="res://scenes/shelters/cross_prayer.tscn" id="19_vm7k5"]
 [ext_resource type="PackedScene" path="res://scenes/camera/follow_camera.tscn" id="20_4ogkj"]
@@ -1313,6 +1314,21 @@ label = "창문"
 [node name="Foot" type="CollisionShape2D" parent="World/HouseWindow" unique_id=674731971]
 position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_rsau8")
+
+[node name="Readable1" type="Node2D" parent="World"]
+position = Vector2(1840, 1200)
+script = ExtResource("30_read")
+readable_id = "letter_moon_tower"
+
+[node name="Readable2" type="Node2D" parent="World"]
+position = Vector2(1872, 1200)
+script = ExtResource("30_read")
+readable_id = "excavation_order"
+
+[node name="Readable3" type="Node2D" parent="World"]
+position = Vector2(1904, 1200)
+script = ExtResource("30_read")
+readable_id = "digger_diary"
 
 [node name="CrossPrayer" type="Node2D" parent="." unique_id=759767507 instance=ExtResource("19_vm7k5")]
 position = Vector2(1424, 1472)

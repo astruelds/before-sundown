@@ -1,0 +1,45 @@
+{
+  "note_ko": "읽을거리 (2026-12 극본 점검판). 편지·명령서·일지는 줍는 순간 팝업으로 뜨고 게임이 멈춘다. 가방의 읽을거리 탭에서 다시 읽는다. 버리거나 팔 수 없다. 글은 여기 body_ko·body_en에 적는다 (주인공 이름은 {name})",
+  "rules": {
+    "popup_on_pickup": true,
+    "pause_game": true,
+    "sellable": false,
+    "droppable": false,
+    "counts_bag_slot": false
+  },
+  "items": [
+    {
+      "id": "letter_moon_tower",
+      "kind": "letter",
+      "chapter": 2,
+      "title_ko": "달 모양 인장이 찍힌 편지",
+      "title_en": "Letter with a moon seal",
+      "where_ko": "이장 하몬의 집, 탁자 위 상자",
+      "look_ko": "프롤로그에서 하몬이 급히 품에 숨기던 그 편지",
+      "body_ko": "하슬 이장 하몬에게.\n\n지난봄 그대가 길을 안내한 왕실 발굴대는 동쪽 언덕 너머 옛 동굴에서 ‘거울’을 찾아 왕도로 가져왔다. 그 대가는 충분히 치렀으니, 이 일에 대해서는 누구에게도 말하지 말라. 누가 동굴을 물어도 아무것도 없었다고 답하라.\n\n그리고 만일 북쪽 하늘에 보랏빛 달이 뜨거든, 마을 문을 닫고 묘지를 지켜라.\n\n— 달의 탑에서",
+      "body_en": "To Harmon, headman of Hasl.\n\nThe royal expedition you guided last spring found the ‘Mirror’ in the old cave beyond the eastern hill and brought it to the capital. You were paid well for it, so speak of this to no one. If anyone asks about the cave, say there was nothing there.\n\nAnd if a violet moon should rise in the northern sky, shut the village gates and guard the graveyard.\n\n— From the Moon Tower"
+    },
+    {
+      "id": "excavation_order",
+      "kind": "order",
+      "chapter": 2,
+      "title_ko": "왕실 발굴 의뢰서 사본",
+      "title_en": "Copy of the royal excavation order",
+      "where_ko": "이장 하몬의 집, 편지 밑",
+      "clue": 1,
+      "body_ko": "하슬 동쪽 언덕 너머 옛 동굴, 거울.\n\n길잡이: 하슬 이장 하몬.\n발굴대: 말콤, 칼렙 외 넷.",
+      "body_en": "The old cave beyond the hill east of Hasl. The Mirror.\n\nGuide: Harmon, headman of Hasl.\nExpedition: Malcolm, Kaleb and four others."
+    },
+    {
+      "id": "digger_diary",
+      "kind": "diary",
+      "chapter": 3,
+      "title_ko": "발굴꾼의 일지 조각",
+      "title_en": "Torn page of a digger's diary",
+      "where_ko": "방앗간 뒤, 쓰러진 발굴꾼의 짐",
+      "look_ko": "젖고 찢겨 군데군데만 읽힌다",
+      "body_ko": "…동굴 안쪽 제단에 거울이 있었다. 하몬 이장이 알려 준 대로…\n\n…말콤이 칼렙과 몫을 두고 다퉜다. 말콤이 칼을…\n\n…칼렙이 거울 앞에 쓰러졌… 피가 거울로 스며…\n\n…칼렙이 일어났다. 눈이 보랏…\n\n…우리는 흩어졌다. 말콤은 리벤으로 간다고…",
+      "body_en": "…the mirror was on the altar deep in the cave. Just as headman Harmon told us…\n\n…Malcolm quarreled with Kaleb over the shares. Malcolm drew his kn…\n\n…Kaleb fell before the mirr… his blood seeping into it…\n\n…Kaleb stood up. His eyes were viol…\n\n…we scattered. Malcolm said he was going to Riven…"
+    }
+  ]
+}

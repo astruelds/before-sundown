@@ -151,13 +151,13 @@ func _close() -> void:
 static func resume_when_released(tree: SceneTree) -> void:
 	while Input.is_action_pressed("interact") or Input.is_action_pressed("dodge") \
 			or Input.is_action_pressed("attack") or Input.is_action_pressed("cancel") \
-			or Input.is_action_pressed("ui_accept"):
+			or Input.is_action_pressed("ui_accept") or Input.is_action_pressed("open_bag"):
 		await tree.process_frame
 	await tree.process_frame
-	for g in [GROUP, "camp_menu"]:
-		var n := tree.get_first_node_in_group(g) as Control
-		if n and n.visible:
-			return
+	for g in [GROUP, "camp_menu", "pause_window"]:
+		for n in tree.get_nodes_in_group(g):
+			if n is Control and (n as Control).visible:
+				return
 	if tree.get_meta("pause_hold", false):
 		return  # 잠자기처럼 다른 일이 멈춤을 쥐고 있다
 	tree.paused = false

@@ -28,6 +28,9 @@ var weapons_all: Dictionary = {}  # data/weapons.json 전체 (combo, hit_feel �
 var shields_all: Dictionary = {}  # data/shields.json 전체 (block_rules …)
 var medicines_all: Dictionary = {} # data/medicines.json 전체 (shared_cooldown_seconds, bottle_return …)
 var progression: Dictionary = {}  # data/progression.json (장별 적 배율, 난이도 …)
+var readables: Dictionary = {}   # 읽을거리 (data/readables.json, 편지·명령서·일지) id → 정보
+var hunting: Dictionary = {}     # data/hunting.json 전체 (camp_cooking 모닥불 요리 …)
+var quests_all: Dictionary = {}  # data/quests.json 전체 (mission_rating 별 평가 …)
 var terrain: Dictionary = {}     # data/terrain.json (밀밭·옥수수밭 같은 밭 구간, 2026-12-18)
 
 
@@ -50,6 +53,9 @@ func _ready() -> void:
 	loot = _load_json("loot.json")
 	progression = _load_json("progression.json")
 	terrain = _load_json("terrain.json")
+	readables = _index_by_id(_load_json("readables.json"))
+	hunting = _load_json("hunting.json")
+	quests_all = _load_json("quests.json")
 
 	# undead.json은 맨 위에 망자 종류가 바로 있고, 그 사이에 규칙 묶음(bosses 등)이 섞여 있다.
 	# "tier"(계층)가 있는 것만 망자 종류로 모은다.
@@ -116,6 +122,34 @@ func holy_pct(power: float) -> float:
 func holy_time_ratio() -> float:
 	var hr: Dictionary = weapons_all.get("holy_rule", {})
 	return float(hr.get("night_ratio", 1.0)) if GameState.is_night else float(hr.get("day_ratio", 0.3))
+
+
+func get_readable(id: String) -> Dictionary:
+	return _find(readables, id, "읽을거리")
+
+
+## 퀘스트 하나 (quests.json items). 없으면 빈 Dictionary
+func get_quest(id: String) -> Dictionary:
+	for q: Dictionary in quests_all.get("items", []):
+		if q.get("id", "") == id:
+			return q
+	return {}
+
+
+## 지금 언어로 된 글자: 데이터의 name_ko·name_en, title_ko·title_en 같은 짝에서 고른다 (영어가 없으면 한국어)
+func localized(entry: Dictionary, field: String) -> String:
+	var en := str(entry.get(field + "_en", ""))
+	if TranslationServer.get_locale().begins_with("en") and en != "":
+		return en
+	return str(entry.get(field + "_ko", ""))
+
+
+## 가방에 든 물건의 이름 (음식·약·소모품·재료·던질 것을 차례로 찾는다)
+func item_name(id: String) -> String:
+	for table: Dictionary in [foods, medicines, consumables, materials, throwables, weapons, shields, armors, accessories]:
+		if table.has(id):
+			return localized(table[id], "name")
+	return id
 
 
 func get_undead(kind: String) -> Dictionary:
