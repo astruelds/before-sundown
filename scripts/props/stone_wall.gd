@@ -13,8 +13,18 @@ extends StaticBody2D
 ## 금이 간 담 (약탈자들이 항아리를 던지는 곳)
 @export var cracked: bool = false:
 	set(v): cracked = v; queue_redraw()
+## 무너졌다 (4장 새벽): 지나갈 수 있고 돌무더기만 남는다
+@export var broken: bool = false:
+	set(v):
+		broken = v
+		if _shape:
+			_shape.set_deferred("disabled", v)
+		queue_redraw()
 @export var stone_color: Color = Color(0.55, 0.53, 0.5):
 	set(v): stone_color = v; queue_redraw()
+
+
+var _shape: CollisionShape2D
 
 
 func _ready() -> void:
@@ -28,10 +38,21 @@ func _ready() -> void:
 	cs.shape = r
 	cs.position = Vector2(0, -size.y / 2.0)
 	add_child(cs)
+	_shape = cs
+	cs.disabled = broken
 
 
 func _draw() -> void:
 	var line := Color(0.16, 0.13, 0.11)
+	if broken:
+		for i in int(size.x / 11.0):  # 양 끝에 많고 가운데는 낮은 돌무더기
+			var x := -size.x / 2 + 6 + i * 11.0
+			var edge := absf(x) / (size.x / 2)
+			var r := 3.0 + 6.0 * edge + (i * 7 % 4)
+			var at := Vector2(x, -4.0 - (i * 5 % 13))
+			draw_circle(at, r + 1.0, line)
+			draw_circle(at, r, stone_color.darkened(0.08 * (i % 3)))
+		return
 	draw_rect(Rect2(-size.x / 2, -size.y - tall, size.x, size.y), stone_color.lightened(0.15))  # 윗면
 	var front := Rect2(-size.x / 2, -tall, size.x, tall)
 	draw_rect(front, stone_color)

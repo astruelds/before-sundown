@@ -55,7 +55,7 @@ func _process(delta: float) -> void:
 	# 표시가 바뀐 망자를 찾아 튀어나오기·소리
 	for body in get_tree().get_nodes_in_group("targetable"):
 		var u := body as Undead
-		if u == null:
+		if u == null or u is Brawler:  # 난전 중인 몸에는 표시하지 않는다
 			continue
 		var id := u.get_instance_id()
 		var now := _mark(u)
@@ -84,7 +84,7 @@ func _on_draw() -> void:
 	var player := get_tree().get_first_node_in_group("player") as Player
 	for body in get_tree().get_nodes_in_group("targetable"):
 		var u := body as Undead
-		if u == null or not u.is_visible_in_tree() or u.state != HitBody.State.STAND:
+		if u == null or u is Brawler or not u.is_visible_in_tree() or u.state != HitBody.State.STAND:
 			continue
 		var id := u.get_instance_id()
 		var mark := _mark(u)

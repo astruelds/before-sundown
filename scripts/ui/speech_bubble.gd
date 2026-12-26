@@ -20,9 +20,7 @@ static func say(who: Node2D, id: String) -> void:
 	var en := TranslationServer.get_locale().begins_with("en")
 	var text: String = TextUtil.fill(str(lines[0].get("en" if en else "ko", "")))
 	# 같은 사람 머리 위에 이미 있으면 바꿔 쓴다
-	for c in who.get_children():
-		if c is CanvasLayer and c.has_meta("speech"):
-			c.queue_free()
+	clear(who)
 	var b := SpeechBubble.new()
 	b.text = text
 	b._who = who
@@ -33,6 +31,13 @@ static func say(who: Node2D, id: String) -> void:
 	layer.set_meta("speech", true)
 	layer.add_child(b)
 	who.add_child(layer)
+
+
+## 머리 위에 떠 있는 말풍선을 지운다
+static func clear(who: Node2D) -> void:
+	for c in who.get_children():
+		if c is CanvasLayer and c.has_meta("speech"):
+			c.queue_free()
 
 
 func _ready() -> void:

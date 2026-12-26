@@ -457,6 +457,8 @@ func _check_hits() -> void:
 	for hb: Hurtbox in get_tree().get_nodes_in_group("hurtbox"):
 		if hb in _already_hit or _player.is_ancestor_of(hb):
 			continue
+		if hb.get_parent() is Brawler and ((hb.get_parent() as Brawler).side == "villager" or (hb.get_parent() as Brawler).yielded):
+			continue  # 우리 편과 항복한 사람은 치지 않는다
 		var to_target := hb.get_center() - origin
 		var dist := to_target.length()
 		# ① 거리: 원이 [안쪽 반지름, 바깥 반지름] 띠와 겹치는가

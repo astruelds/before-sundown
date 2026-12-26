@@ -16,6 +16,8 @@ const GOLD := Color(0.95, 0.82, 0.5)
 @export var done_s: float = 1.2
 
 var quest_id: String = ""
+## 비어 있지 않으면 목표 대신 이 글자를 보여 준다 (도망·싸움처럼 목표가 잠시 바뀔 때)
+var special: String = ""
 var _title: Label
 var _goal: Label
 var _done_left: float = 0.0
@@ -83,6 +85,7 @@ func _label(box: Control, size_px: int, col: Color) -> Label:
 
 func track(id: String) -> void:
 	quest_id = id
+	special = ""
 	_done_left = 0.0
 	visible = true
 	_refresh()
@@ -90,6 +93,7 @@ func track(id: String) -> void:
 
 func untrack() -> void:
 	quest_id = ""
+	special = ""
 	_done_left = 0.0  # ✓ 표시 중에 추적이 끝나도 다음 목표를 찾지 않게
 	visible = false
 
@@ -109,7 +113,7 @@ func current() -> int:
 
 ## 지금 목표가 quests.json goals_ko의 몇 번째인가 (1부터). 작전에서 빠진 목표(skip_goal)를 건너뛴 원래 번호. 없으면 0
 func current_number() -> int:
-	if quest_id == "" or _done_left > 0.0:
+	if quest_id == "" or special != "" or _done_left > 0.0:
 		return 0
 	var plan: Dictionary = _state().get("plan", {})
 	var n := current() + 1
@@ -138,7 +142,20 @@ func _process(delta: float) -> void:
 		_refresh()
 
 
+## 목표를 잠시 바꾼다 (key = ui.csv). 빈 글자면 원래 목표로 돌아간다
+func set_special(key: String) -> void:
+	special = key
+	if quest_id != "":
+		_done_left = 0.0
+		_refresh()
+
+
 func _refresh() -> void:
+	if special != "":
+		_title.text = GameData.localized(GameData.get_quest(quest_id), "title")
+		_goal.text = tr(special)
+		_goal.add_theme_color_override("font_color", Color(1.0, 0.75, 0.55))
+		return
 	var list := goals()
 	var n := current()
 	if n >= list.size():

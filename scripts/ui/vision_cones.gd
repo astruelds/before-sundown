@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 	if player != null and is_instance_valid(player) and Settings.show_vision_cone and _player_low():
 		for body in get_tree().get_nodes_in_group("targetable"):
 			var u := body as Undead
-			if u == null or u.state != HitBody.State.STAND:
+			if u == null or u is Brawler or u.state != HitBody.State.STAND:
 				continue
 			if _update_cone(u, delta):
 				keep[u.get_instance_id()] = true

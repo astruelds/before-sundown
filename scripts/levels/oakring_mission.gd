@@ -1,17 +1,24 @@
 class_name OakringMission
 extends Node2D
 ## 4장 오크링 마을 — "약탈자에게서 교회를 지켜라" (quests.json M04, docs/script_review.md 4장). 이 장면(oakring.tscn)의 맨 위 노드.
-## 2단계까지 만든 것: 밤의 교회 마당 → 핍과 작전 회의 → 잠입 → 교회로 돌아와 쉬기 → 아침 별 평가.
+## 밤의 교회 마당 → 핍과 작전 회의 → 잠입 → 교회로 돌아와 쉬기 → 아침 별 평가.
 ## 목표가 끝났는지는 0.2초마다 지금 상태를 보고 판단한다(_goal_met). 순서를 조금 바꿔 해도 막히지 않게.
-## 아직 없는 것 (3·4단계): 들킨 뒤의 갈래, 실패 뒤 "계속하기", 낮의 마을 되찾기.
-##   그때까지는 들키거나 실패하면 모두 "다시 시작하기"(작전 회의부터)로 간다.
+## 들켰을 때 (_caught, 미션은 끝까지 간다): 두목이 고함쳐 망자가 두목 건물로 몰리고 몇은 테오에게 온다
+##   - 첫 지붕에서: 도망. 다른 지붕의 약탈자가 내려와 동료를 구해 달아난다 → 별 1개
+##   - 두 번째 지붕에서: 지붕 위에서 정면 승부 → 별 2개까지, 가죽옷 없음
+## 두목이 자유로울 때 (_chase_by_chief·_thrown_by_chief): 교회로 도망쳐도 실패 → 다시 시작하기 / 계속하기(새벽 난전, OakringDawn)
+## 아직 없는 것 (4단계): 낮의 마을 되찾기, 묶인 약탈자, 종지기의 보상 장면.
 
 const QUEST := "M04"
 
 ## 두목 건물에 다 왔다고 보는 거리 (미터, 두목 사다리에서)
 @export var arrive_m: float = 3.0
-## 들킨 뒤 실패 화면이 뜰 때까지 (초). 두목의 고함을 볼 틈
-@export var fail_wait_s: float = 2.0
+## 교회로 도망쳐 온 뒤 실패 화면이 뜰 때까지 (초)
+@export var fail_wait_s: float = 0.8
+## 밤의 두목이 더 못 올라오는 선 (맵 y, 교회 앞 큰길. 망자에 막힌다)
+@export var chief_north_limit: float = 1080.0
+## 교회 마당 (여기 들어오면 도망 성공)
+@export var yard: Rect2 = Rect2(1226, 484, 620, 424)
 ## 남은 항아리가 깨지는 소리가 들리는 거리 (미터, 시험값)
 @export var last_jar_noise_m: float = 28.0
 ## 돌아온 망자가 모여 있을 자리의 흩어짐 (픽셀)
@@ -25,7 +32,12 @@ const QUEST := "M04"
 @onready var _chief: RoofRaider = $World/Chief
 
 var spotted: bool = false     # 한 번이라도 들켰다 (덤 "그림자처럼"을 못 받는다)
-var _state: String = "before" # before(작전 전) → night(잠입) → rest(쉬는 중) → over
+var _state: String = "before" # before(작전 전) → night(잠입) → [escape(두목에게서 도망)] → rest(쉬는 중) → over / dawn(난전)
+var max_stars: int = 3        # 들키면 줄어든다
+var _fleeing: bool = false    # 첫 지붕에서 들켜 도망치는 중 (교회에 가면 쉴 수 있다)
+var _fighting: String = ""    # 정면 승부 중인 지붕
+var _no_leather: bool = false # 지붕 2에서 들켰다: 가죽옷 없음
+var _escape_reason: String = ""
 var _check_left: float = 0.0
 var _got_leather: bool = false
 
@@ -51,13 +63,13 @@ func _ready() -> void:
 	for r in _raiders(""):
 		r.noticed.connect(_on_noticed)
 	var chief_ladder: Ladder = _ladders["roof3"]
-	chief_ladder.thudded.connect(func(): _fail("FAIL_THUD"))
+	chief_ladder.thudded.connect(func(): _chase_by_chief("ch4_chief_shout"))
 	for t in ["roof1", "roof2"]:
-		(_ladders[t] as Ladder).thudded.connect(func(): spotted = true)
+		(_ladders[t] as Ladder).thudded.connect(_caught.bind(t))
 	_jars.noise_m = last_jar_noise_m
 	_jars.broke.connect(_on_jar_broke)
 	TimeManager.phase_changed.connect(_on_phase)
-	_player().health.respawned.connect(func(): _fail("FAIL_CAUGHT", _player().health.fade_s + 0.5))
+	_player().health.respawned.connect(func(): _fail(_escape_reason if _state == "escape" else "FAIL_CAUGHT", _player().health.fade_s + 0.5))
 
 
 func _player() -> Player:
@@ -117,12 +129,16 @@ func _jars_to_chief() -> bool:
 
 func _physics_process(delta: float) -> void:
 	_check_left -= delta
-	if _check_left > 0.0 or _state != "night":
+	if _check_left > 0.0 or _state not in ["night", "escape"]:
 		return
 	_check_left = 0.2
+	if _state == "escape":
+		if _home_safe():
+			_fail(_escape_reason)
+		return
 	if not spotted:
 		for u in get_tree().get_nodes_in_group("targetable"):
-			if u is Undead and (u as Undead).awareness() == "alerted":
+			if u is Undead and not u is Brawler and (u as Undead).awareness() == "alerted":
 				spotted = true
 				print("오크링: 망자에게 들켰다 (덤 없음)")
 				break
@@ -130,25 +146,38 @@ func _physics_process(delta: float) -> void:
 	_ladders["roof1"].can_lay = _cleared("roof1")
 	_ladders["roof2"].can_lay = _cleared("roof2") and _jars.count == 0
 	_jars.active = _cleared("roof2")
-	if _cleared("roof2") and not _got_leather:
+	if _cleared("roof2") and not _got_leather and not _no_leather:
 		_got_leather = true  # 가죽은 덜그럭거리지 않아 밤에도 챙긴다 (loot_rule_ko)
 		GameState.bag_add("armor_leather")
 		Toast.say(get_tree(), "%s +1" % GameData.item_name("armor_leather"))
+	var tracker := QuestTracker.find(get_tree())
 	# 두목의 지붕에 올라섰다: 밤의 두목은 이길 수 없다
 	var p := _player()
-	if p.is_elevated() and p.pose == "" and p.global_position.distance_to(_chief.global_position) < 6.0 * NoiseBus.METER \
-			and ($World/Roof3 as RoofHouse).roof_rect().grow(4).has_point(p.global_position):
-		_chief.notice()
-		_fail("FAIL_CHIEF")
+	if p.is_elevated() and p.pose == "" and _on_roof($World/Roof3):
+		_thrown_by_chief()
 		return
 	# 두목의 사다리를 그냥 두고 지붕 1·2를 다 재웠다: 항아리 소리가 끊겨 두목이 내려온다
 	if _cleared("roof1") and _cleared("roof2") and not _ladders["roof3"].is_laid:
-		SpeechBubble.say(_chief, "ch4_chief_quiet")
-		_fail("FAIL_THUD")
+		_chase_by_chief("ch4_chief_quiet")
 		return
-	var tracker := QuestTracker.find(get_tree())
+	if _fleeing:
+		tracker.set_special("GOAL_FLEE_REST" if _home_safe() else "GOAL_FLEE")
+		return
+	if _fighting != "" and _cleared(_fighting):
+		_fighting = ""
+		tracker.set_special("")
 	if _goal_met(tracker.current_number()):
 		tracker.complete()
+
+
+func _on_roof(house: RoofHouse) -> bool:
+	return house.roof_rect().grow(4).has_point(_player().global_position)
+
+
+## 교회 마당 안에 내려섰나
+func _home_safe() -> bool:
+	var p := _player()
+	return p.pose == "" and not p.is_elevated() and yard.has_point(p.global_position)
 
 
 ## 목표 번호(quests.json goals_ko, 1부터)를 마쳤나
@@ -156,7 +185,7 @@ func _goal_met(n: int) -> bool:
 	match n:
 		1: return _ladders["roof3"].is_laid or (not _player().is_elevated() and \
 			_player().global_position.distance_to(_ladders["roof3"].global_position) <= arrive_m * NoiseBus.METER)
-		2: return _ladders["roof3"].is_laid and str(_answer("first").get("id", "")) != "chief"
+		2: return _ladders["roof3"].is_laid
 		3: return _cleared("roof1")
 		4: return _cleared("roof2")
 		5: return _jars.count == 0
@@ -167,25 +196,194 @@ func _goal_met(n: int) -> bool:
 func _on_jar_broke(left: int) -> void:
 	for n in get_tree().get_nodes_in_group("targetable"):
 		var u := n as Undead
-		if u and u.global_position.distance_to(_jars.target) <= last_jar_noise_m * NoiseBus.METER:
+		if u and not u is Brawler and u.global_position.distance_to(_jars.target) <= last_jar_noise_m * NoiseBus.METER:
 			u.settle_near(_jars.target + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * gather_spread_px)
 	if left == 0 and _jars_to_chief():
 		SpeechBubble.say(_chief, "ch4_chief_trapped")
 
 
 func _on_noticed(who: RoofRaider) -> void:
+	if who.team != "roof3":
+		_caught(who.team)
+
+
+# ---------------------------------------------------------------- 들켰을 때 (quests.json caught)
+
+## 그 지붕에서 들켰다 (타이밍 바를 놓침, 사다리 쿵)
+func _caught(team: String) -> void:
+	if _state != "night" or _fleeing or _fighting != "":
+		return
 	spotted = true
-	if who.team == "roof3":
-		return  # 두목의 지붕은 _physics_process가 맡는다
+	if not _ladders["roof3"].is_laid:
+		_chase_by_chief("ch4_chief_shout")  # 두목이 아직 자유롭다
+		return
+	_shout()
+	var other := "roof2" if team == "roof1" else "roof1"
+	if not _cleared(other):
+		max_stars = 1
+		_fleeing = true
+		print("오크링: 첫 지붕에서 들킴 → 도망")
+		QuestTracker.find(get_tree()).set_special("GOAL_FLEE")
+		_rescue(other, team)
+		return
+	max_stars = mini(max_stars, 2)
+	print("오크링: 두 번째 지붕에서 들킴 → 정면 승부")
+	if _cleared(team):
+		return  # 이미 다 재운 뒤 사다리만 쿵: 싸울 사람은 없다
+	_fighting = team
+	if team == "roof2":
+		_no_leather = true
+	QuestTracker.find(get_tree()).set_special("GOAL_FIGHT_ROOF")
+	for r in _raiders(team):
+		if not r.is_out:
+			_fight_on_roof(r, $World/Roof1 if team == "roof1" else $World/Roof2)
+
+
+## 두목의 고함: 거리의 망자가 두목 건물로 몰리고, 가까운 몇 마리는 테오에게 온다
+func _shout() -> void:
 	SpeechBubble.say(_chief, "ch4_chief_shout")
+	_pip.global_position = Vector2(1480, 894)  # 담 위에서 내다본다
+	get_tree().create_timer(1.2, false).timeout.connect(func():
+		if _state in ["night", "escape"]:
+			SpeechBubble.say(_pip, "ch4_pip_run"))
 	NoiseBus.make_noise(_chief.global_position, float(GameData.player.get("noise_lure", {}).get("shout_noise_m", 18.0)))
-	_fail("FAIL_SPOTTED")
+	var at := _player().global_position
+	var list: Array[Undead] = []
+	for n in get_tree().get_nodes_in_group("targetable"):
+		if n is Undead and not n is Brawler:
+			list.append(n)
+	list.sort_custom(func(a: Undead, b: Undead) -> bool:
+		return a.global_position.distance_to(at) < b.global_position.distance_to(at))
+	var few := int(GameData.get_quest(QUEST).get("caught", {}).get("undead_to_teo", 2))
+	for i in list.size():
+		if i < few:
+			list[i].alert_to(at)
+		else:
+			list[i].settle_near($JarToChief.global_position + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * gather_spread_px)
+
+
+## 다른 지붕의 약탈자들이 내려와 사다리를 다시 세우고 동료를 구한다 (테오가 멀어진 뒤)
+func _rescue(from_team: String, to_team: String) -> void:
+	var from_l: Ladder = _ladders[from_team]
+	var to_l: Ladder = _ladders[to_team]
+	for r in _raiders(from_team):
+		r.is_alert = true  # 항아리 던지기를 그만둔다
+	while is_inside_tree() and _state == "night" and _player().global_position.distance_to(to_l.global_position) < 7.0 * NoiseBus.METER:
+		await get_tree().create_timer(0.3, false).timeout
+	if not is_inside_tree() or _state != "night":
+		return
+	var i := 0
+	for r in _raiders(from_team):
+		if r.is_out:
+			continue
+		var t := r.create_tween()
+		t.tween_interval(i * 0.8)
+		var at := r.global_position
+		for to: Vector2 in [from_l._top(), from_l.global_position + Vector2(0, 14), to_l.global_position + Vector2(20 + i * 30, 18)]:
+			t.tween_property(r, "global_position", to, at.distance_to(to) / (2.4 * NoiseBus.METER))
+			at = to
+		if i == 0:
+			t.tween_callback(func():
+				if to_l.is_laid:
+					to_l.stand_up())
+		i += 1
+
+
+## 지붕 위 정면 승부: 서 있던 약탈자를 싸우는 몸(Brawler)으로 바꾼다. 쓰러지면 기절한 모습으로 되돌린다
+func _fight_on_roof(r: RoofRaider, house: RoofHouse) -> void:
+	r.is_alert = true
+	r.visible = false
+	var b := _fighter("human_looter", r.global_position, r.body_color)
+	b.roof = house
+	b.no_loot = true
+	b.downed.connect(func(who: Brawler, _by: bool):
+		await get_tree().create_timer(0.9, false).timeout
+		if is_instance_valid(r):
+			r.global_position = who.global_position
+			r.visible = true
+			r.is_out = true
+			who.queue_free())
+	$World.add_child(b)
+
+
+func _fighter(kind: String, at: Vector2, col: Color) -> Brawler:
+	var n := (load("res://scenes/undead/undead.tscn") as PackedScene).instantiate() as Node
+	n.set_script(load("res://scripts/undead/brawler.gd"))
+	var b := n as Brawler
+	b.side = "raider"
+	b.kind = kind
+	b.body_color = col
+	b.position = at
+	return b
+
+
+# ---------------------------------------------------------------- 두목이 자유로울 때 (quests.json fail)
+
+## 두목이 지붕에서 내려와 쫓는다. 교회까지 도망치거나 붙잡히면 실패
+func _chase_by_chief(line: String) -> void:
+	if _state != "night":
+		return
+	_escape("FAIL_THUD", "GOAL_ESCAPE_CHIEF")
+	_shout()
+	SpeechBubble.say(_chief, line)
+	var rule: Dictionary = GameData.get_quest(QUEST).get("fail", {}).get("chief_night", {})
+	await get_tree().create_timer(float(rule.get("start_delay_s", 1.5)), false).timeout
+	if _state != "escape":
+		return
+	_chief.visible = false
+	var b := _fighter("human_looter_chief", _ladders["roof3"].global_position + Vector2(0, 16), _chief.body_color)
+	b.name = "ChiefDown"
+	b.is_chief = true
+	b.unbeatable = true
+	b.only_teo = true
+	b.no_loot = true
+	b.north_limit = chief_north_limit
+	$World.add_child(b)
+
+
+## 두목의 지붕에 올라갔다: 도끼자루에 맞아 지붕 아래로 나가떨어진다. 두목은 몰려든 망자 때문에 못 내려온다
+func _thrown_by_chief() -> void:
+	_escape("FAIL_CHIEF", "GOAL_ESCAPE_ROOF")
+	_chief.notice()
+	await get_tree().create_timer(0.5, false).timeout
+	if _state != "escape":
+		return
+	var p := _player()
+	var l: Ladder = _ladders["roof3"]
+	if l._climber:
+		l._release(p, p.global_position)
+	($World/Roof3 as RoofHouse).leave()
+	p.pose = "climb"  # 떨어지는 동안 못 움직인다
+	p.set_elevated(1.0)
+	var rule: Dictionary = GameData.get_quest(QUEST).get("fail", {}).get("chief_night", {})
+	GameState.energy = maxf(1.0, GameState.energy - GameState.energy_max * float(rule.get("throw_hp_pct", 0.3)))
+	p.health.hp_changed.emit(GameState.energy, GameState.energy_max)
+	HitFeel.spawn_impact(p.get_parent(), p.global_position + Vector2(0, -30), "heavy", 3)
+	HitFeel.shake_camera(get_tree(), HitFeel.grade("heavy"))
+	var t := create_tween()
+	t.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	t.tween_property(p, "global_position", l.global_position + Vector2(70, 40), 0.35)
+	await t.finished
+	p.pose = ""
+	p.set_elevated(0.0)
+	_shout()
+
+
+func _escape(reason: String, goal: String) -> void:
+	spotted = true
+	_state = "escape"
+	_escape_reason = reason
+	print("오크링: 탈출 — ", tr(reason))
+	QuestTracker.find(get_tree()).set_special(goal)
 
 
 # ---------------------------------------------------------------- 돌아와 쉬기, 끝
 
 func _on_door(p: Player) -> void:
-	if _state == "over":
+	if _state not in ["before", "night"]:
+		return
+	if _fleeing:
+		_rest(p)
 		return
 	if _state != "night" or not (_cleared("roof1") and _cleared("roof2") and _jars.count == 0):
 		SpeechBubble.say(p, "bark_not_yet")
@@ -193,6 +391,10 @@ func _on_door(p: Player) -> void:
 	if not (_ladders["roof1"].is_laid and _ladders["roof2"].is_laid):
 		SpeechBubble.say(p, "bark_ladders_left")
 		return
+	_rest(p)
+
+
+func _rest(p: Player) -> void:
 	_state = "rest"
 	p.health.sleep_at(_door.global_position + Vector2(0, 40))  # 화면이 깜깜한 사이 아침이 된다 → _on_phase
 
@@ -200,27 +402,35 @@ func _on_door(p: Player) -> void:
 func _on_phase(night: bool) -> void:
 	if night:
 		return
-	if _state == "night":
+	if _state in ["night", "escape"]:
 		_fail("FAIL_DAWN")
 	elif _state == "rest":
 		_state = "over"
 		QuestTracker.find(get_tree()).untrack()
-		var stars := 3 if _jars_to_chief() else 2
+		var stars := mini(max_stars, 3 if _jars_to_chief() else 2)
+		if _fleeing:  # 부하들은 두목을 버려 두고 새벽에 달아났다
+			for r in _raiders(""):
+				if r != _chief:
+					r.queue_free()
 		GameState.quests[QUEST]["stars"] = stars
 		GameState.quests[QUEST]["done"] = true
 		await get_tree().create_timer(_player().health.fade_s + 0.7, true).timeout  # 화면이 밝아진 뒤
 		MissionResult.find(get_tree()).show_result(QUEST, stars, {"bonus": not spotted})
 
 
-## 실패: 잠시 뒤 실패 화면 → 작전 회의부터 다시 (3단계에서 갈래가 생긴다)
+## 실패: 잠시 뒤 실패 화면 → 다시 시작하기(작전 회의부터) / 계속하기(새벽 난전)
 func _fail(reason_key: String, wait_s: float = -1.0) -> void:
-	if _state in ["over", "rest"]:
+	if _state not in ["night", "escape"]:
 		return
 	_state = "over"
 	print("오크링 실패: ", tr(reason_key))
 	QuestTracker.find(get_tree()).untrack()
 	await get_tree().create_timer(fail_wait_s if wait_s < 0.0 else wait_s, false).timeout
-	MissionResult.find(get_tree()).show_fail(QUEST, func(_c: String): _restart(), ["restart"], tr(reason_key))
+	MissionResult.find(get_tree()).show_fail(QUEST, func(c: String):
+		if c == "continue":
+			_go_dawn()
+		else:
+			_restart(), [], tr(reason_key))
 
 
 func _restart() -> void:
@@ -228,3 +438,50 @@ func _restart() -> void:
 	GameState.quick_items = _start_items["quick"].duplicate(true)
 	GameState.energy = GameState.energy_max
 	get_tree().reload_current_scene()
+
+
+# ---------------------------------------------------------------- 계속하기: 새벽 난전
+
+func _go_dawn() -> void:
+	_state = "dawn"
+	var d := OakringDawn.new()
+	d.name = "Dawn"
+	d.world = $World
+	d.player = _player()
+	add_child(d)
+	d.finished.connect(func(xp: int):
+		_state = "over"
+		QuestTracker.find(get_tree()).untrack()
+		GameState.quests[QUEST]["stars"] = 1
+		GameState.quests[QUEST]["done"] = true
+		MissionResult.find(get_tree()).show_result(QUEST, 1, {"continued": true, "extra_xp": xp}))
+	d.begin(_clear_night)
+
+
+## 화면이 깜깜할 때: 밤의 망자·약탈자를 치우고 아침으로. 담의 막힌 바닥도 열어 준다
+func _clear_night() -> void:
+	for n in get_tree().get_nodes_in_group("targetable"):
+		n.queue_free()
+	for r in _raiders(""):
+		r.queue_free()
+	for l: Ladder in _ladders.values():
+		l.enabled = false
+		l.set_physics_process(false)
+	for n: Node in [$World/WallLadderIn, $World/WallLadderOut, _door, _jars]:
+		n.set("enabled", false)
+	_jars.active = false
+	for v in $World.get_children():
+		if str(v.name).begins_with("Villager"):
+			v.queue_free()  # 싸우는 몸으로 바뀐다
+	for who: TownPerson in [_pip, _ringer]:
+		who.enabled = false
+		SpeechBubble.clear(who)
+	_pip.global_position = Vector2(1580, 740)
+	_ringer.global_position = Vector2(1500, 780)
+	var p := _player()
+	p.set_elevated(0.0)
+	p.velocity = Vector2.ZERO
+	$ClickFloors/BlockWallSouthCracked.blocked = false
+	TimeManager.start_phase(false)
+	QuestTracker.find(get_tree()).track(QUEST)
+	QuestTracker.find(get_tree()).set_special("GOAL_DAWN")

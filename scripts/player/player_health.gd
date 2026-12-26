@@ -107,7 +107,7 @@ func apply_hit(info: Dictionary) -> float:
 		return 0.0
 	mark_combat()
 	var block: String = info.get("block", "hit")
-	var dmg := float(info.get("damage", 0.0)) * (1.0 - get_defense(info.get("attacker") is Undead))
+	var dmg := float(info.get("damage", 0.0)) * (1.0 - get_defense(_is_undead(info.get("attacker"))))
 	if block == "hit":
 		_wear_armor(float(info.get("damage", 0.0)))
 	GameState.energy = maxf(0.0, GameState.energy - dmg)
@@ -138,6 +138,11 @@ func apply_hit(info: Dictionary) -> float:
 	if GameState.energy <= 0.0:
 		_go_down()
 	return dmg
+
+
+## 때린 쪽이 사람이 아닌 적인가 (신성 갑옷은 사람에게 안 통한다)
+func _is_undead(by: Variant) -> bool:
+	return by is Undead and not (by is Brawler and (by as Brawler).is_human())
 
 
 func _wear_armor(attack: float) -> void:

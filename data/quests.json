@@ -283,7 +283,10 @@
       "caught": {
         "roof1_ko": "교회 뒷담으로 도망. 지붕 2 약탈자가 사다리를 다시 세워 동료를 구하고 새벽에 달아난다. 두목만 남는다 → ★까지",
         "roof2_ko": "정면 승부. 남은 항아리를 던져 그 틈에 이동. 아무도 못 달아난다 → ★★까지",
-        "chief_shout_ko": "저기다! 저놈 잡아라! …아니, 아무나 잡아!"
+        "chief_shout_ko": "저기다! 저놈 잡아라! …아니, 아무나 잡아!",
+        "undead_to_teo": 2,
+        "ladder_thud_ko": "지붕 1·2 사다리를 눕히다 쿵 = 그 지붕에서 들킨 것과 같다",
+        "trial_ko": "undead_to_teo(고함 뒤 테오 쪽으로 오는 망자 수)는 시험값"
       },
       "fail": {
         "when_ko": [
@@ -294,6 +297,11 @@
         "options": {
           "restart": "작전 회의부터 다시",
           "continue": "새벽에 담이 무너짐 → 낮 세 갈래 난전 (망자는 덩치 큰 두목을 더 노림, 발리가 두목 뒷다리를 물고 빠짐) → ★만"
+        },
+        "chief_night": {
+          "throw_hp_pct": 0.3,
+          "start_delay_s": 1.5,
+          "trial_ko": "지붕에서 두목에게 나가떨어질 때 최대 HP의 30% (쓰러지지는 않음), 내려온 두목이 쫓기 시작하는 시간. 시험값"
         }
       },
       "after_success_ko": "낮 [마을 되찾기]: 마을 사람들과 두목 건물 둘레의 망자를 치운다 → 약탈자들이 묶인 장면",
@@ -343,7 +351,32 @@
         "Knock out the raiders on roof 2 (leather clothes drop)",
         "Throw the jars left on roof 2 where you planned",
         "Lay down the ladders at roofs 1 and 2, then return to the church and rest"
-      ]
+      ],
+      "dawn": {
+        "note_ko": "[계속하기] 새벽 무너진 담, 세 갈래 난전. 마을 사람 수는 people.fighters, 약탈자는 people.raiders",
+        "undead": 10,
+        "undead_kind": "veil_drowned",
+        "villager": {
+          "hp": 60,
+          "damage": 5
+        },
+        "chief_pull": 2.5,
+        "chief_others_min_hp": 0.35,
+        "bali": {
+          "help_below_hp": 0.6,
+          "cooldown_s": 12,
+          "stagger_s": 1.6,
+          "rush_mps": 6.5
+        },
+        "lose_ko": "테오가 쓰러지면 난전을 처음부터 다시 (극본에 없음)",
+        "loot": [
+          "rusted_iron_axe_1h",
+          "rusted_iron_sword_1h",
+          "shield_wood_iron"
+        ],
+        "trial_ko": "망자 수, 마을 사람 HP·공격력, 두목이 망자를 끄는 힘, 테오 말고는 두목 HP를 35% 밑으로 못 깎는 것, 발리 값 모두 시험값",
+        "todo_ko": "단검은 무기 계열에 없어 아직 안 떨어뜨린다 (weapons.json raider_gear)"
+      }
     },
     {
       "id": "M05",

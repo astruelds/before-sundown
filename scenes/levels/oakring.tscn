@@ -916,9 +916,21 @@ polygon = PackedVector2Array(1206, 424, 1866, 424, 1866, 484, 1206, 484)
 script = ExtResource("17_click_fl")
 blocked = true
 
-[node name="BlockWallSouth" type="Polygon2D" parent="ClickFloors"]
+[node name="BlockWallSouth1" type="Polygon2D" parent="ClickFloors"]
 color = Color(0.95, 0.25, 0.2, 0.3)
-polygon = PackedVector2Array(1206, 868, 1866, 868, 1866, 928, 1206, 928)
+polygon = PackedVector2Array(1206, 868, 1426, 868, 1426, 928, 1206, 928)
+script = ExtResource("17_click_fl")
+blocked = true
+
+[node name="BlockWallSouthCracked" type="Polygon2D" parent="ClickFloors"]
+color = Color(0.95, 0.25, 0.2, 0.3)
+polygon = PackedVector2Array(1426, 868, 1646, 868, 1646, 928, 1426, 928)
+script = ExtResource("17_click_fl")
+blocked = true
+
+[node name="BlockWallSouth2" type="Polygon2D" parent="ClickFloors"]
+color = Color(0.95, 0.25, 0.2, 0.3)
+polygon = PackedVector2Array(1646, 868, 1866, 868, 1866, 928, 1646, 928)
 script = ExtResource("17_click_fl")
 blocked = true
 

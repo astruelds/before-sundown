@@ -1120,6 +1120,32 @@
     "damage_old": 10,
     "first_level": 4
   },
+  "human_looter_chief": {
+    "tier": "human",
+    "name_ko": "약탈자 두목",
+    "hp": 100,
+    "damage": 22,
+    "bite": 0,
+    "speed_day_mps": 1.8,
+    "speed_night_mps": 2.4,
+    "day_weakness": 1.0,
+    "places": [
+      4
+    ],
+    "drops_copper": [
+      5,
+      20
+    ],
+    "body": "adult_male",
+    "defense": 0.15,
+    "rank": "elite",
+    "roles": [
+      "human"
+    ],
+    "first_level": 4,
+    "scale": 1.2,
+    "trial_ko": "HP·공격·방어는 stat_system 정예 기본값, 빠르기는 시험값. 장 배율은 다른 적과 같이 곱한다"
+  },
   "human_river_thief": {
     "tier": "human",
     "name_ko": "나루 강도",

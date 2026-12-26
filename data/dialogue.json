@@ -357,5 +357,41 @@
         "en": "I haven't laid the roof ladders down yet."
       }
     ]
+  },
+  "ch4_pip_run": {
+    "note_ko": "docs/script_review.md 4장 들켰을 때 핍이 담 위에서",
+    "who": "pip",
+    "lines": [
+      {
+        "ko": "{name}! 지금이야! 몇 마리는 그쪽으로 가, 피해!",
+        "en": "{name}! Now! A few are heading your way, move!"
+      }
+    ]
+  },
+  "ch4_dawn": {
+    "note_ko": "docs/script_review.md 4장 [계속하기] 담이 무너진 뒤",
+    "who": "ringer",
+    "lines": [
+      {
+        "who": "ringer",
+        "ko": "다들 몽둥이 들어라! 성미 창고를 지켜라!",
+        "en": "Clubs up, everyone! Guard the storehouse!"
+      },
+      {
+        "who": "chief",
+        "ko": "밤새 쥐새끼처럼 돌아다닌 게 네놈이었구나.",
+        "en": "So you're the rat who was scurrying around all night."
+      }
+    ]
+  },
+  "ch4_bali_bark": {
+    "note_ko": "docs/script_review.md 4장 발리가 두목에게 달려들 때",
+    "who": "bali",
+    "lines": [
+      {
+        "ko": "왕! 왕왕!",
+        "en": "Woof! Woof woof!"
+      }
+    ]
   }
 }
