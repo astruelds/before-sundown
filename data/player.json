@@ -85,7 +85,10 @@
     "parry": "Mouse2",
     "parry_note_ko": "2026-12-14 세키로식 (1-9c): 패링 = F(block)를 맞기 직전 0.2초 안에 누르기 시작, 계속 누르고 있으면 막기. 우클릭(parry)도 당분간 같은 패링으로 남긴다",
     "throw_weapon": "Shift+T",
-    "throw_note_ko": "T = 5번 칸 투척물(방패를 들었으면 방패), Shift+T = 손에 든 무기 던지기. 달리는 중(Shift)에 T를 누르면 무기 던지기가 되니 투척물을 쓰려면 Shift를 떼고 T"
+    "throw_note_ko": "T = 5번 칸 투척물(방패를 들었으면 방패), Shift+T = 손에 든 무기 던지기. 달리는 중(Shift)에 T를 누르면 무기 던지기가 되니 투척물을 쓰려면 Shift를 떼고 T",
+    "attack_note_ko": "2026-12-26: 빈 땅 클릭 = 걷기, 적 클릭 = 다가가서 공격, Shift+클릭 = 제자리 휘두르기 (click_move)",
+    "add_firewood": "R",
+    "add_firewood_note_ko": "야영 모닥불 3m 안에서만 장작 넣기. 다른 곳의 R은 기술 칸 3번 (기술 칸을 만들 때 모닥불 3m 안이면 장작이 먼저)"
   },
   "dodge": {
     "distance_m": 2.5,
@@ -2594,6 +2597,12 @@
       "ko": "모닥불 앞에서 요리하기. 날고기 1 → 구운 고기 10. 야영 식사는 일행 수만큼",
       "recipe": "hunting.json camp_cooking",
       "from_chapter": 7
+    },
+    "firewood_key": {
+      "action": "add_firewood",
+      "range_m": 3.0,
+      "hint_m": 12.0,
+      "trial_ko": "range_m·hint_m 시험값. hint_m = 이 안에서 누르면 '불에서 너무 멀다' 안내 (불빛 범위와 같게)"
     }
   },
   "shelter_menu": {
@@ -3171,5 +3180,18 @@
   "readables": {
     "data": "data/readables.json",
     "ko": "편지·명령서·일지는 줍는 순간 팝업으로 뜨고 게임이 멈춘다. 가방의 읽을거리 탭에서 다시 읽는다. 버리거나 팔 수 없다"
+  },
+  "click_move": {
+    "note_ko": "2026-12-26 사용자: 클릭으로 이동·공격. 길을 찾지 않고 곧장만. 조건 = 칠해 둔 바닥(ClickFloor) 안 + 직선에 막는 물체 없음. WASD가 늘 우선",
+    "enemy_pick_m": 0.6,
+    "enemy_chase_max_m": 8.0,
+    "arrive_m": 0.1,
+    "fx": {
+      "show_s": 0.4,
+      "rings": 3,
+      "ring_px": 26,
+      "ko": "갈 수 있는 곳 = 동심원이 퍼지며 사라짐, 누르는 동안 커서 아래 작은 원, 못 가는 곳 = 작은 ✕"
+    },
+    "trial_ko": "거리·시간·크기 모두 시험값"
   }
 }

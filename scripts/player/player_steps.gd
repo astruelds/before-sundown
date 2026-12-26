@@ -100,7 +100,7 @@ func _on_ctrl() -> void:
 
 
 ## 앉아 있다가 달리기·공격·구르기·막기·패링을 눌렀다: 0.2초 만에 일어서며 그 동작
-func _stand_for(action: String) -> void:
+func stand_for(action: String) -> void:
 	set_crouched(false)
 	_stand_left = float(_crouch().get("stand_s", 0.2))
 	if action in ["attack", "dodge", "parry"]:
@@ -118,11 +118,18 @@ func _cover_here() -> HidingSpot:
 	return null
 
 
+## 일어서며 하려던 동작을 대신 눌러 주는 중인가 (진짜 클릭과 구별)
+func is_replaying() -> bool:
+	return _replay_release != ""
+
+
 ## 지금 달릴 수 있는가: Shift를 누르고, 움직이고, 다른 행동 중이 아니고, 기운이 있을 때
 func _want_sprint(moving: bool) -> bool:
 	if not moving or not Input.is_action_pressed("sprint"):
 		return false
 	var p := _player
+	if p.click_move and p.click_move.is_moving():
+		return false  # 클릭 이동은 늘 걷는 속도
 	if p.pose != "" or (p.health and (p.health.is_down() or p.health.is_pushed())):
 		return false
 	if (p.dodge and p.dodge.is_rolling()) or (p.attack and p.attack.is_attacking()) \
@@ -181,9 +188,8 @@ func _material_of(body: Node) -> String:
 
 func _physics_process(delta: float) -> void:
 	var p := _player
-	var moving := Input.get_vector("move_left", "move_right", "move_up", "move_down") != Vector2.ZERO \
-		and p.velocity.length() > 1.0
-	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var input := p.move_input()  # WASD 또는 클릭 이동
+	var moving := input != Vector2.ZERO and p.velocity.length() > 1.0
 	# 일어선 뒤 대신 눌러 준 동작은 다음 프레임에 뗀다
 	if _replay_release != "":
 		Input.action_release(_replay_release)
@@ -200,8 +206,10 @@ func _physics_process(delta: float) -> void:
 			_on_ctrl()
 		elif is_crouched:
 			for a: String in ["sprint", "attack", "dodge", "block", "parry"]:
+				if a == "attack" and p.click_move and p.click_move.claimed:
+					continue  # 이 클릭은 이동: 앉은 채로 간다
 				if a in _crouch().get("stand_on", []) and Input.is_action_just_pressed(a):
-					_stand_for(a)
+					stand_for(a)
 					break
 	# 숨어 있다가 움직이면: 숨기만 풀고 앉은 채 살금 걷기로 (속에서는 들어간 자리로 나온다)
 	if p.is_hidden() and input != Vector2.ZERO and p.hiding.can_leave():

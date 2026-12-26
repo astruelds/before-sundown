@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" path="res://scenes/undead/boar.tscn" id="37_boar"]
 [ext_resource type="Script" path="res://scripts/props/boar_fence.gd" id="38_fence"]
 [ext_resource type="Script" path="res://scripts/levels/plan_test_board.gd" id="39_plan"]
+[ext_resource type="Script" path="res://scripts/levels/click_floor.gd" id="40_floor"]
 [ext_resource type="Script" path="res://scripts/props/house_door.gd" id="18_lffct"]
 [ext_resource type="PackedScene" path="res://scenes/shelters/cross_prayer.tscn" id="19_vm7k5"]
 [ext_resource type="PackedScene" path="res://scenes/camera/follow_camera.tscn" id="20_4ogkj"]
@@ -1506,6 +1507,44 @@ position = Vector2(2960, 830)
 kind = "beast_boar_piglet"
 herd = "path"
 body_color = Color(0.55, 0.4, 0.28, 1)
+
+[node name="ClickFloors" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Ground" type="Polygon2D" parent="ClickFloors"]
+color = Color(0.3, 0.9, 0.4, 0.15)
+polygon = PackedVector2Array(32, 32, 3808, 32, 3808, 2208, 32, 2208)
+script = ExtResource("40_floor")
+
+[node name="BlockHouse1" type="Polygon2D" parent="ClickFloors"]
+color = Color(0.95, 0.25, 0.2, 0.3)
+polygon = PackedVector2Array(1192, 832, 1368, 832, 1368, 960, 1192, 960)
+script = ExtResource("40_floor")
+blocked = true
+
+[node name="BlockHouse2" type="Polygon2D" parent="ClickFloors"]
+color = Color(0.95, 0.25, 0.2, 0.3)
+polygon = PackedVector2Array(1528, 832, 1672, 832, 1672, 960, 1528, 960)
+script = ExtResource("40_floor")
+blocked = true
+
+[node name="BlockHouse3" type="Polygon2D" parent="ClickFloors"]
+color = Color(0.95, 0.25, 0.2, 0.3)
+polygon = PackedVector2Array(2136, 816, 2344, 816, 2344, 960, 2136, 960)
+script = ExtResource("40_floor")
+blocked = true
+
+[node name="BlockRoof1" type="Polygon2D" parent="ClickFloors"]
+color = Color(0.95, 0.25, 0.2, 0.3)
+polygon = PackedVector2Array(1959, 770, 2141, 770, 2141, 930, 1959, 930)
+script = ExtResource("40_floor")
+blocked = true
+
+[node name="BlockRoof2" type="Polygon2D" parent="ClickFloors"]
+color = Color(0.95, 0.25, 0.2, 0.3)
+polygon = PackedVector2Array(1709, 770, 1891, 770, 1891, 930, 1709, 930)
+script = ExtResource("40_floor")
+blocked = true
 
 [node name="CrossPrayer" type="Node2D" parent="." unique_id=759767507 instance=ExtResource("19_vm7k5")]
 position = Vector2(1424, 1472)

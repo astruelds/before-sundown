@@ -211,5 +211,35 @@
         "en": "Not that I'm worried about you."
       }
     ]
+  },
+  "bark_no_firewood": {
+    "note_ko": "야영 모닥불 R 장작 넣기 안내 (player.json camp.firewood_key)",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "장작이 없다.",
+        "en": "No firewood."
+      }
+    ]
+  },
+  "bark_fire_far": {
+    "note_ko": "야영 모닥불 R 장작 넣기 안내 (player.json camp.firewood_key)",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "불에서 너무 멀다.",
+        "en": "Too far from the fire."
+      }
+    ]
+  },
+  "bark_fire_full": {
+    "note_ko": "야영 모닥불 R 장작 넣기 안내 (player.json camp.firewood_key)",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "장작은 충분하다.",
+        "en": "That's enough wood."
+      }
+    ]
   }
 }

@@ -41,6 +41,24 @@ func pick_at(point: Vector2) -> HitBody:
 	return best
 
 
+## point에서 slack 픽셀 안의 몸. 정확히 누른 몸이 먼저, 없으면 가장 가까운 몸
+func pick_near(point: Vector2, slack: float) -> HitBody:
+	var best := pick_at(point)
+	if best:
+		return best
+	var best_d := INF
+	for body: HitBody in get_tree().get_nodes_in_group("targetable"):
+		if body.is_dead():
+			continue
+		var r := body.get_click_rect()
+		r.position += body.global_position
+		var d := point.distance_to(point.clamp(r.position, r.end))
+		if d <= slack and d < best_d:
+			best = body
+			best_d = d
+	return best
+
+
 func set_target(body: HitBody) -> void:
 	if body == target:
 		return

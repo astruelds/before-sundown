@@ -55,6 +55,8 @@ var steps: PlayerSteps
 ## 숨기 (1-12-1, 숨을 곳 옆에서 Ctrl). _ready에서 만든다
 var hiding: PlayerHide
 var throwing: PlayerThrow  # T 던지기 (돌 꾀어내기)
+## 클릭으로 이동·공격 (2026-12-26). _ready에서 만든다
+var click_move: PlayerClickMove
 
 
 func _ready() -> void:
@@ -80,6 +82,9 @@ func _ready() -> void:
 	throwing = PlayerThrow.new()
 	throwing.name = "Throw"
 	add_child(throwing)
+	click_move = PlayerClickMove.new()
+	click_move.name = "ClickMove"
+	add_child(click_move)
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)
@@ -140,7 +145,8 @@ func _physics_process(delta: float) -> void:
 		return
 	# 1) 이동: 네 키를 하나의 방향으로 합친다. 두 키를 함께 누르면 대각선, 길이는 1로 맞춰져
 	#    대각선이 더 빠르지 않다. 방향키·게임패드 스틱도 같은 액션이라 그대로 된다.
-	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	#    WASD를 안 누르면 클릭 이동의 방향을 쓴다
+	var input_dir := move_input()
 	velocity = input_dir * walk_speed * (steps.speed_mult() if steps else 1.0)  # Shift 달리기 1.6배
 	if (health and health.is_down()) or pose != "" or is_hidden() or (quick and quick.is_using()):
 		velocity = Vector2.ZERO  # 쓰러져 있는 동안·기도하는 동안·숨어 있는 동안·먹고 마시는 동안(퀵슬롯)은 못 움직인다
@@ -160,6 +166,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()  # 벽에 막히면 미끄러지듯 옆으로 비켜 간다
 	if steps:
 		steps.check_bump(move_before, delta)  # 정면으로 부딪히면 '쿵' (noise_m.bump)
+	click_move.check_blocked(move_before)
 	if health:
 		var a := 1.0 if health.blink_visible() else 0.35
 		if modulate.a != a:
@@ -194,6 +201,12 @@ func _physics_process(delta: float) -> void:
 		if _pending_time >= turn_delay:
 			facing = want
 			queue_redraw()
+
+
+## 걸으려는 방향: WASD(방향키·스틱)가 늘 먼저, 없으면 클릭 이동 (PlayerClickMove)
+func move_input() -> Vector2:
+	var keys := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	return keys if keys != Vector2.ZERO or click_move == null else click_move.get_input()
 
 
 ## 높이를 바꾼다 (Ladder·RoofHouse가 부름). 높은 곳에서는 땅의 벽에 부딪히지 않고, 집보다 앞에 그려진다

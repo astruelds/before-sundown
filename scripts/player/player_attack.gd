@@ -169,6 +169,8 @@ func _physics_process(delta: float) -> void:
 		pass  # 막는 동안·쳐내는 동안은 치지 않는다 (자동 공격도 쉼). 단 반격은 쳐내는 중에도 된다
 	elif Input.is_action_just_pressed("attack") and _player.mouse_on_ui():
 		pass  # 퀵슬롯 칸 같은 화면 버튼을 눌렀다: 공격하지 않는다
+	elif Input.is_action_just_pressed("attack") and _player.click_move.claimed:
+		pass  # 클릭 이동에 쓴 클릭 (PlayerClickMove)
 	elif Input.is_action_just_pressed("attack") and not weapon.is_empty() and can_counter():
 		_start_counter()
 	elif Input.is_action_just_pressed("attack") and not weapon.is_empty():
@@ -194,25 +196,33 @@ func _physics_process(delta: float) -> void:
 
 ## 좌클릭: 망자 몸 위면 그 망자를 대상으로 지정하고 그쪽으로, 빈 곳이면 커서 쪽으로 벤다 (대상은 그대로)
 func _on_click() -> void:
+	if _player.click_move.swing_here:
+		_press(false)  # Shift + 클릭, 또는 다가갈 수 없는 적: 제자리에서 커서 쪽으로
+		return
 	var targeting := _player.targeting
-	var picked: HitBody = targeting.pick_at_mouse() if targeting else null
+	var picked: HitBody = targeting.pick_near(_player.click_move.point(), _click_slack()) if targeting else null
 	if picked:
 		targeting.set_target(picked)
-		if _target_in_reach():
+		if target_in_reach():
 			_press(true)
 	else:
 		_press(false)
+
+
+## 적 몸에서 이만큼 빗나간 클릭까지 적을 클릭한 것으로 본다 (픽셀, player.json click_move.enemy_pick_m)
+func _click_slack() -> float:
+	return float(GameData.player.get("click_move", {}).get("enemy_pick_m", 0.6)) * NoiseBus.METER
 
 
 ## 자동 공격 (1-6): 대상이 있고, 무기가 닿고, 지금 휘두르는 중이 아니면 한 번 누른 것처럼.
 ## 이어 치기 창이 열려 있으면 다음 타로 이어진다 (1 → 2 → 3 → 4타 → 쉬고 다시).
 func _should_auto_attack() -> bool:
 	return not _attacking and not weapon.is_empty() and _player.targeting != null \
-		and _player.targeting.has_target() and _target_in_reach()
+		and _player.targeting.has_target() and target_in_reach()
 
 
 ## 대상의 맞는 원이 1타 판정 띠의 바깥 반지름 안에 걸치는가
-func _target_in_reach() -> bool:
+func target_in_reach() -> bool:
 	var targeting := _player.targeting
 	if targeting == null or not targeting.has_target():
 		return false
