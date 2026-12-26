@@ -53,7 +53,8 @@
       "durability": 70,
       "size": "mid",
       "throw_return": false,
-      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손"
+      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손",
+      "raider_ko": "4장 약탈자의 쇠테 방패 (낮에만 얻음)"
     },
     {
       "id": "shield_iron_plate",
@@ -72,7 +73,8 @@
       "durability": 120,
       "size": "mid",
       "throw_return": false,
-      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손"
+      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손",
+      "reward_ko": "4장 별 보상의 강철 방패"
     },
     {
       "id": "shield_silver",

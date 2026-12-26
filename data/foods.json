@@ -81,7 +81,8 @@
       ],
       "cook_into": "food_roast_meat",
       "hp_restore": 4,
-      "energy_old_hp": 10
+      "energy_old_hp": 10,
+      "cook_yield": 10
     },
     {
       "id": "food_roast_meat",
@@ -93,7 +94,8 @@
         "campfire"
       ],
       "hp_restore": 8,
-      "energy_old_hp": 30
+      "energy_old_hp": 30,
+      "name_note_ko": "날고기 1개로 10개 (모닥불)"
     },
     {
       "id": "food_stew",

@@ -1180,7 +1180,7 @@
         "ko_plain": "다리 걸기",
         "invent": {
           "chapter_end": 2,
-          "scene_ko": "2장 끝: 낫으로 망자 다리를 걸어 넘어뜨린 뒤 — \"…쉿. 이건 이름 없이 하자. 소리 내면 몰려오니까.\"",
+          "scene_ko": "2장 끝: 몽둥이로 망자 다리를 걸어 넘어뜨린 뒤 — \"…쉿. 이건 이름 없이 하자. 소리 내면 몰려오니까.\"",
           "rule_ko": "장이 넘어갈 때(다음 장 첫 쉼터 전) 테오가 \"이렇게 하면 더 낫겠는데?\" 하고 스스로 기술을 만들고 이름 붙이는 짧은 장면 → 기술창에 새 기술. 이후 단계 승급은 포인트"
         },
         "silent_ko": "조용히 지나가야 하는 밤에 쓰는 기술이라 이름을 붙이지 않고 외치지도 않는다. 소리도 작게(망자를 부르지 않음)"
@@ -2562,7 +2562,39 @@
     "dawn_bonus_xp": 50,
     "tip_ko": "밤에 쓰러뜨린 망자는 성물이 아니면 다시 일어나니, 5장에서 얻은 빛바랜 성수 강철검으로 마무리한다",
     "ends_at": "dawn",
-    "campfire_vs_beasts_ko": "2026-12-16: 망자가 없는 곳의 모닥불은 짐승을 쫓는 데 쓴다 — 보통 짐승은 밤에 불 6m 안으로 들어오지 못한다. 망자가 있는 곳에서는 불이 망자를 부르니 조심 (벽에 가려진 곳이면 괜찮다)"
+    "campfire_vs_beasts_ko": "2026-12-16: 망자가 없는 곳의 모닥불은 짐승을 쫓는 데 쓴다 — 보통 짐승은 밤에 불 6m 안으로 들어오지 못한다. 망자가 있는 곳에서는 불이 망자를 부르니 조심 (벽에 가려진 곳이면 괜찮다)",
+    "barricade_chapters": [
+      10,
+      19
+    ],
+    "firewood_needed": 10,
+    "fire": {
+      "max_logs": 6,
+      "log_burn_s": 45.0,
+      "start_logs": 2,
+      "low_ratio": 0.25,
+      "out_ko": "꺼지면 늑대가 다가온다",
+      "trial_ko": "시험값"
+    },
+    "night_watch": {
+      "ko": "돌아가며 불침번. 불빛 가장자리의 보통 짐승은 횃불을 켜고 다가가면 달아나고, 가끔은 불빛만 보고도 달아난다",
+      "scare_m": 3.0,
+      "self_flee_chance": 0.3,
+      "trial_ko": "시험값",
+      "wake": {
+        "key": "interact",
+        "range_m": 1.2,
+        "one_at_a_time": true,
+        "getup_s": 0.6,
+        "prompt": "PROMPT_WAKE",
+        "ko": "자는 동료에게 다가가 G. 깨어난 동료는 바로 싸운다. 늦으면 적이 자는 사람을 먼저 친다"
+      }
+    },
+    "cook": {
+      "ko": "모닥불 앞에서 요리하기. 날고기 1 → 구운 고기 10. 야영 식사는 일행 수만큼",
+      "recipe": "hunting.json camp_cooking",
+      "from_chapter": 7
+    }
   },
   "shelter_menu": {
     "key": "G (모닥불 앞)",
@@ -3051,5 +3083,80 @@
     },
     "not_covered_ko": "알아챔 표시(감은 눈·'?'·붉은 눈)와 발리의 냄새 표시는 끄지 않는다",
     "touch_ko": "폰에서도 같은 버튼을 누른다"
+  },
+  "ladder": {
+    "note_ko": "2026-12 극본 점검판 반영 (4장). 사다리 앞에서 G → 붙잡고 W·S로 오르내린다. 오르는 동안 공격·막기·구르기 못 함",
+    "climb_mps": 1.6,
+    "range_m": 1.0,
+    "noise_m": {
+      "day": 0.5,
+      "night": 1.0
+    },
+    "no_action_while": [
+      "attack",
+      "block",
+      "dodge",
+      "throw",
+      "skill"
+    ],
+    "undead_can_climb": false,
+    "trial_ko": "climb_mps·noise_m은 시험값",
+    "lay_down": {
+      "start_key": "interact",
+      "stop_keys": [
+        "interact",
+        "dodge",
+        "attack"
+      ],
+      "hint_start": "LADDER_LAY_START",
+      "hint_stop": "LADDER_LAY_STOP",
+      "bar": "ladder_lay",
+      "ok_ko": "소리 없이 내려놓는다",
+      "miss_ko": "일찍 멈추면 미끄러져, 늦으면 놓쳐서 쿵 → 들킴"
+    }
+  },
+  "timing_bar": {
+    "note_ko": "2026-12 극본 점검판 반영. 골프 게임처럼 바늘이 왼쪽에서 오른쪽으로 한 번 지나간다. 성공 구간에서 누르면 멈춘다. 끝까지 안 누르면 늦음",
+    "size_px": [
+      360,
+      26
+    ],
+    "bars": {
+      "ladder_lay": {
+        "seconds": 2.2,
+        "zone": [
+          0.78,
+          0.92
+        ],
+        "zone_label": "TIMING_QUIET",
+        "miss_text": "TIMING_THUD",
+        "miss_noise_m": 12.0
+      },
+      "roof_knockout": {
+        "seconds": 1.4,
+        "zone": [
+          0.42,
+          0.58
+        ],
+        "zone_label": "TIMING_CRASH",
+        "stop_keys": [
+          "attack"
+        ],
+        "miss_text": "TIMING_SMACK",
+        "miss_noise_m": 12.0
+      }
+    },
+    "trial_ko": "seconds·zone·miss_noise_m은 시험값"
+  },
+  "noise_lure": {
+    "ko": "망자는 짖는 소리, 넘어지는 수레, 던진 돌·항아리 소리 쪽으로 몰린다. 숨으면 놓친다. 두목의 고함에도 몰린다",
+    "thrown_noise": "data/throwables.json",
+    "jar_noise_m": 14.0,
+    "shout_noise_m": 18.0,
+    "trial_ko": "거리(m)는 시험값"
+  },
+  "readables": {
+    "data": "data/readables.json",
+    "ko": "편지·명령서·일지는 줍는 순간 팝업으로 뜨고 게임이 멈춘다. 가방의 읽을거리 탭에서 다시 읽는다. 버리거나 팔 수 없다"
   }
 }

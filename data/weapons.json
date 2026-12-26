@@ -456,7 +456,7 @@
   "items": [
     {
       "id": "club_wood",
-      "name_ko": "각목",
+      "name_ko": "몽둥이",
       "name_en": "Wooden Club",
       "type": "starter_mid",
       "material": "farm",
@@ -479,11 +479,13 @@
       "unique": false,
       "line": "starter",
       "size": "mid",
-      "crit_chance": 0.05
+      "crit_chance": 0.05,
+      "nickname_ko": "다크니스 브레이커",
+      "nickname_when_ko": "1장 첫 망자를 쓰러뜨린 뒤 테오가 이름을 붙인다"
     },
     {
       "id": "club_studded",
-      "name_ko": "못 박은 각목",
+      "name_ko": "쇠징 박은 몽둥이",
       "name_en": "Studded Club",
       "type": "starter_mid",
       "material": "farm",
@@ -506,7 +508,9 @@
       "note_ko": "양손 농기구. 길게 찌르듯 휘두른다",
       "line": "starter",
       "size": "mid",
-      "crit_chance": 0.05
+      "crit_chance": 0.05,
+      "nickname_ko": "다크니스 브레이커",
+      "nickname_when_ko": "2장에서 브람이 쇠테와 쇠징을 둘러 준다 — \"다크니스 브레이커 강화!\""
     },
     {
       "id": "bronze_sword_1h",
@@ -2416,5 +2420,22 @@
     "show_ko": "화면에는 ★ 다섯 칸 + 마우스를 올리면 '신성 +25% (낮 +7.5%)'",
     "accessory_holy_ko": "십자가 목걸이: 보통 무기로도 넘어진 망자를 마무리할 수 있고, 망령에게 공격력의 30%로 닿는다. 신성 반지(은·미스릴)는 망자·망령에게 주는 피해 +% (낮·밤 모두)",
     "replaced_ko": "2026-12-15 사용자: '밤에는 무기 공격력이 안 통하고 신성력 × 15만' 규칙(night_mult)은 버림"
+  },
+  "raider_gear": {
+    "note_ko": "2026-12 극본 점검판 반영: 4장 약탈자의 장비. 낮에 붙잡거나 쓰러뜨린 약탈자에게서만. 다크니스 브레이커보다 조금 좋다",
+    "items": {
+      "녹슨 칼": "rusted_iron_sword_1h",
+      "녹슨 손도끼": "rusted_iron_axe_1h",
+      "쇠테 방패": "shield_wood_iron",
+      "단검": null
+    },
+    "todo_ko": "단검은 무기 계열(각목·둔기·도끼·검)에 없다. 새로 만들지 녹슨 칼로 합칠지 미정"
+  },
+  "ch4_reward_choice": {
+    "ko": "4장 별 보상. 처음으로 무기 종류를 고르는 순간",
+    "강철검": "steel_sword_1h",
+    "강철 방패": "shield_iron_plate",
+    "강철 도끼": "steel_axe_1h",
+    "강철 워해머": "steel_mace"
   }
 }

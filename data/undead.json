@@ -135,7 +135,11 @@
     "roles": [],
     "hp_old": 40,
     "damage_old": 12,
-    "first_level": 3
+    "first_level": 3,
+    "note_ko": "3장 헛간에서 등불을 들고 도는 일꾼 셋은 피하는 적. 등불은 떨어뜨리지 않는다 (첫 등불은 6장)",
+    "no_drop": [
+      "lantern"
+    ]
   },
   "veil_drowned": {
     "tier": "veil",
@@ -593,7 +597,19 @@
     ],
     "hp_old": 8,
     "damage_old": 4,
-    "first_level": 3
+    "first_level": 3,
+    "on_block": {
+      "effect": "fall",
+      "down_s": 1.5,
+      "ko": "내리꽂을 때 막으면 떨어진다 → 그때 친다"
+    },
+    "on_parry": {
+      "effect": "fall",
+      "down_s": 3.0,
+      "counter_kills": true,
+      "ko": "패링하면 더 오래 떨어져 있고 반격 한 번에 잡힌다"
+    },
+    "down_trial_ko": "down_s는 시험값"
   },
   "beast_bat": {
     "tier": "beast",
@@ -640,7 +656,8 @@
     ],
     "hp_old": 35,
     "damage_old": 14,
-    "first_level": 7
+    "first_level": 7,
+    "mutated": true
   },
   "beast_wolf_plain": {
     "tier": "animal",
@@ -1127,7 +1144,8 @@
     ],
     "hp_old": 40,
     "damage_old": 11,
-    "first_level": 8
+    "first_level": 8,
+    "group_ko": "8장 창고: 문 앞 셋, 망꾼 하나, 갈대밭에서 쉬는 하나 (quests.json M08 thieves)"
   },
   "human_bandit": {
     "tier": "human",
@@ -1235,7 +1253,7 @@
       "chapter": 4,
       "body": "adult_male",
       "scale": 1.2,
-      "note_ko": "약탈자 우두머리. 4장은 새벽까지 교회를 지키면 끝"
+      "note_ko": "약탈자 두목. 밤에는 이길 수 없다. 지붕에 가두고 낮에 잡는다 (quests.json M04)"
     },
     "boss_boar_king": {
       "chapter": 7,
@@ -1375,11 +1393,12 @@
       "pattern": {
         "attacks": [
           "staff_slam(raise)",
+          "staff_sweep",
           "grab_and_bite(arms_open)",
-          "ring_bell_call_2_villagers"
+          "ring_handbell_call_2_villagers"
         ],
         "phase2": "bell_more_often",
-        "weakness_ko": "종탑 밧줄을 끊으면 부르지 못한다"
+        "weakness_ko": "종 든 손을 치면 손종을 떨어뜨려 망자를 부르지 못한다"
       },
       "attack_shapes": {
         "staff_slam": {
@@ -1448,7 +1467,7 @@
         },
         "_rule_ko": "2026-12-06 결정: PixelLab 동작을 그대로 쓰고 효과는 작게 (자연스럽게). 날아가는 초승달·땅 충격파는 쓰지 않는다 (fx/_old_unused). 모든 공격 전 0.4~0.5초 멈춤. 프레임 순서·시간: assets/characters_pixellab/harmon_undead/harmon_attack_seq.json",
         "bell_ring": {
-          "note_ko": "종을 든 채 0.4초 멈췄다가 두 번 흔든다 → 마을 망자 2마리를 부른다. 효과는 종소리만. 종탑 밧줄을 끊으면 못 부른다.",
+          "note_ko": "손종을 든 채 0.4초 멈췄다가 두 번 흔든다 → 마을 망자 2마리를 부른다. 효과는 종소리만. 종 든 손을 치면 손종을 떨어뜨려 못 부른다.",
           "hold_s": 0.4
         },
         "_hit_rule_ko": "타격 판정 (2026-12-06): 맞는 순간 프레임에 타격 표시(fx/hit_star) 자리를 판정 원으로 쓴다. 이 원이 테오의 맞는 범위(허트박스)와 겹치면 맞은 것이고, 그때만 타격 표시를 그린다. 피했거나(구르기 무적 포함) 겹치지 않으면 표시도 없다. 막기로 막으면 방패 쪽 막기 효과를 쓴다. 위치: harmon_attack_seq.json fx.<slam|sweep>_hit_star (x,y, 100 캔버스 기준). 판정 원 반지름 7px. 북·북동·북서는 표시 위치가 없으므로 지팡이 끝 근처 같은 크기 원으로 판정만 하고 표시는 그리지 않는다."
@@ -1663,7 +1682,17 @@
   },
   "rules": {
     "day": {
-      "dies_at_zero_hp": true
+      "dies_at_zero_hp": true,
+      "dust": {
+        "ko": "낮에 쓰러진 망자는 회색 먼지가 되어 사라지고 은화 1닢만 남는다. 밤에도 성물로 끝낸 망자는 같다",
+        "tiers": [
+          "veil"
+        ],
+        "silver": 1,
+        "only_coin": true,
+        "dust_s": 0.9,
+        "holy_kill_at_night": true
+      }
     },
     "night": {
       "normal_weapon": "knockdown_then_revive_full_hp",
@@ -1686,7 +1715,8 @@
       "undead_defense_add": 0.15,
       "holy_armor_exempt_from_half": true,
       "note_ko": "2026-12-15: 밤의 망자는 공격 ×1.3, 방어 +15% (맨몸 0 → 15%, 갑옷 20 → 35%), 더 빠르고 멀리 듣는다. 테오의 성물이 아닌 갑옷·방패는 방어 절반 (신성 장비는 빠짐). 보통 무기로 HP 0이면 넘어졌다 4초 뒤 HP 가득 일어남, 신성 무기로는 죽는다",
-      "by_moon_phase": "player.json moon_cycle.phases — 밤 망자 공격 ×1.0(삭)~×1.4(보름), 방어 +0~+20%. 위 1.3·0.15는 반달 기준"
+      "by_moon_phase": "player.json moon_cycle.phases — 밤 망자 공격 ×1.0(삭)~×1.4(보름), 방어 +0~+20%. 위 1.3·0.15는 반달 기준",
+      "todo_ko": "미정: 변이 짐승이 밤에 보통 무기로 쓰러뜨리면 다시 일어나는지"
     },
     "spirit": {
       "holy_only": true,
@@ -1765,7 +1795,19 @@
       "night_ko": "밤에는 일과가 흐트러져 넓게 배회하고, 살던 마을로 돌아오려 한다 (마을 울타리·성벽 쪽으로 모임). 밭의 농부 망자는 밤에 밭에 눕는다",
       "guarded_ko": "울타리가 있는 마을은 자경단이, 성벽 도시는 수비병이 밤마다 문·망루를 지킨다 (횃불). 그래서 마을 바깥은 밤에 가장 위험하고 안쪽은 안전하다"
     },
-    "field_postures": "terrain.json field_undead_postures"
+    "field_postures": "terrain.json field_undead_postures",
+    "cannot_climb": {
+      "tiers": [
+        "veil",
+        "beast",
+        "thrall"
+      ],
+      "what": [
+        "ladder",
+        "roof"
+      ],
+      "ko": "망자는 사다리와 지붕을 오르지 못한다"
+    }
   },
   "stat_system": {
     "note_ko": "몬스터 능력치 체계 (2026-12-07). 1레벨 기본값 = 등급 × 역할 (tools/monster_stats.py). 실제 값 = 기본값 × 레벨 배율 (progression.json enemy_scaling: HP +15%, 공격 +12%, 경험치 +10%/레벨). 레벨 = 그 장의 적 레벨 (정예 +1, 보스 +2). 같은 몬스터가 뒤 장에 나오면 그 장 레벨로 강해진다. 방어는 레벨로 오르지 않고 등급·역할로만 (최대 60%). 동화·경험치도 등급으로.",
@@ -1874,7 +1916,7 @@
   },
   "beast_boar_elite": {
     "tier": "beast",
-    "name_ko": "우두머리 변이 멧돼지",
+    "name_ko": "우두머리 멧돼지",
     "hp": 140,
     "damage": 22,
     "speed_day_mps": 1.8,
@@ -1884,18 +1926,77 @@
     ],
     "body": "boar",
     "rank": "elite",
-    "defense": 0.1,
+    "defense": 0.85,
     "charge": {
       "windup_s": 1.0,
-      "windup_ko": "앞발로 땅을 긁고 콧김 — 1초 예고",
+      "windup_ko": "앞발로 땅을 긁는다 — 돌진 신호",
+      "straight_only": true,
+      "speed_mps": 8.0,
+      "max_m": 14.0,
+      "far_m": 4.0,
       "unblockable": true,
       "unparryable": true,
-      "block_ko": "막으면 그대로 날아간다(피해 + 넘어짐). 반드시 구르기로 피한다",
-      "wall_hit_stun_s": 2.5,
-      "stun_ko": "벽·울타리·바위·나무에 박으면 머리 위로 별이 빙글빙글, 2.5초 멈춤 — 공격할 틈",
+      "block_ko": "막거나 패링하면 테오가 튕겨 나가 다친다. 반드시 피한다",
+      "wall_hit_stun_s": 5.0,
+      "stun_ko": "돌담에 박으면 머리 위 뱅글뱅글 + 5초 기절 + 방어력 크게 감소 → 이때 때린다",
       "fence_damage_per_hit": 1,
-      "fence_ko": "울타리에 박을 때마다 울타리에 금이 간다 (화면에 금이 커짐)"
+      "fence_ko": "촌장 집 울타리에 박을 때마다 금이 간다"
     },
-    "note_ko": "2026-12-18 사용자: 6장 버들목 습격 보스. 돌진은 무조건 피하고, 벽에 박아 기절할 때 친다"
+    "note_ko": "2026-12 극본 점검판 반영: 변이가 아닌 보통 멧돼지. 폐교회 돌담으로 유인해 박게 한다",
+    "mutated": false,
+    "defense_stunned": 0.1,
+    "dies_day_with_normal_weapon": true,
+    "after_stun": {
+      "melee_s": 8.0,
+      "ko": "기절이 풀리면 가까이서 보통 공격(엄니 휘두르기·들이받기, 막기·패링 가능). 멀어지면 다시 땅을 긁고 돌진",
+      "attacks": [
+        {
+          "id": "tusk_swipe",
+          "ko": "엄니 휘두르기",
+          "damage_mult": 0.6
+        },
+        {
+          "id": "headbutt",
+          "ko": "들이받기",
+          "damage_mult": 0.8
+        }
+      ]
+    },
+    "trial_ko": "defense·speed_mps·max_m·far_m·melee_s·damage_mult는 시험값",
+    "fears_fire": true
+  },
+  "beast_boar_piglet": {
+    "tier": "beast",
+    "name_ko": "새끼 멧돼지",
+    "mutated": false,
+    "hp": 12,
+    "damage": 6,
+    "bite": 0,
+    "speed_day_mps": 1.8,
+    "speed_night_mps": 1.8,
+    "day_weakness": 1.0,
+    "places": [
+      6
+    ],
+    "body": "boar",
+    "scale": 0.6,
+    "defense": 0.0,
+    "rank": "weak",
+    "roles": [
+      "charge"
+    ],
+    "first_level": 6,
+    "charge": {
+      "windup_s": 0.7,
+      "windup_ko": "앞발로 땅을 긁는다",
+      "straight_only": true,
+      "speed_mps": 5.0,
+      "max_m": 5.0,
+      "unblockable": false,
+      "unparryable": false
+    },
+    "flee_ko": "다섯 가운데 셋이 쓰러지면 남은 둘은 달아난다",
+    "trial_ko": "hp·damage·속도는 시험값",
+    "fears_fire": true
   }
 }

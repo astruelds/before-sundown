@@ -104,6 +104,10 @@
         1
       ],
       "note_ko": "죽은 자의 입에 물린 은화"
+    },
+    "veil_dust": {
+      "ko": "장막 망자(tier veil)는 등급표 대신 은화 1닢만 남긴다 (2026-12 극본 점검판, undead.json rules.day.dust). 동화·아이템 없음. 부하·사람·보스는 등급표 그대로",
+      "rule": "undead.json rules.day.dust"
     }
   },
   "drop_pools": {

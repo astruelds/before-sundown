@@ -14,27 +14,31 @@
   "steps": [
     {
       "chapter": "prologue",
-      "scene_ko": "밀밭에서 발리와 뛰기",
+      "quest": "P1",
+      "scene_ko": "대장간까지 걷기 (마르타와 리나를 만남)",
       "action": "move",
-      "hint_ko": "WASD로 걸어 보자. 발리가 저기서 기다려!"
+      "hint_ko": "WASD로 걸어 보자. 할아버지가 대장간에서 기다려."
     },
     {
       "chapter": "prologue",
-      "scene_ko": "발리를 따라잡기",
-      "action": "sprint",
-      "hint_ko": "Shift를 누르고 있으면 달려. 빵 기운을 써."
-    },
-    {
-      "chapter": "prologue",
-      "scene_ko": "대장간 앞 낫 줍기",
+      "quest": "P2",
+      "scene_ko": "길에 떨어진 은화 줍기",
       "action": "interact",
-      "hint_ko": "가까이 가서 G. 줍기·열기·말 걸기는 모두 G야."
+      "hint_ko": "은화는 가까이 지나가면 저절로 주워. 물건 줍기·열기·말 걸기는 모두 G야."
     },
     {
       "chapter": "prologue",
-      "scene_ko": "허수아비 치기 (축제 준비)",
+      "quest": "P3",
+      "scene_ko": "해 지기 전에 손종 갖다드리기",
+      "action": "sprint",
+      "hint_ko": "Shift를 누르고 있으면 달려. 기운을 써."
+    },
+    {
+      "chapter": "prologue",
+      "quest": "P4",
+      "scene_ko": "허수아비 세 번 치기",
       "action": "attack",
-      "hint_ko": "왼쪽 클릭으로 휘둘러 보자."
+      "hint_ko": "왼쪽 클릭으로 휘둘러 보자. 세 번!"
     },
     {
       "chapter": "ch1",
@@ -68,9 +72,9 @@
     },
     {
       "chapter": "ch1",
-      "scene_ko": "어두운 골목, 브람의 등불",
+      "scene_ko": "어두운 골목, 횃불",
       "action": "light",
-      "hint_ko": "C로 등불을 켜고 끌 수 있어. 불빛은 망자 눈에도 띄어."
+      "hint_ko": "C로 횃불을 켜고 끌 수 있어. 불빛은 망자 눈에도 띄어."
     },
     {
       "chapter": "ch1",
@@ -80,15 +84,15 @@
     },
     {
       "chapter": "ch1",
-      "scene_ko": "짚더미 뒤로 지나가기",
+      "scene_ko": "발리가 짖어 망자가 몰림, 수레 뒤에 숨기",
       "action": "hide",
-      "hint_ko": "Ctrl로 몸을 숨기자. 우는 망자가 울면 다른 망자가 몰려와."
+      "hint_ko": "Ctrl로 앉아 숨자. 소리가 나면 망자가 몰려오지만, 숨으면 놓쳐."
     },
     {
       "chapter": "ch1",
-      "scene_ko": "팔을 물림",
+      "scene_ko": "물린 팔에 붕대 감기",
       "action": "item",
-      "hint_ko": "숫자 1~4로 아이템을 써. 붕대는 HP(하트)를 채워."
+      "hint_ko": "숫자 1~4로 붕대를 써. 붕대는 HP를 채워."
     },
     {
       "chapter": "ch1",
@@ -104,9 +108,15 @@
     },
     {
       "chapter": "ch1",
-      "scene_ko": "울타리 너머 망자가 브람을 붙잡음",
+      "scene_ko": "마차에 깔린 브람에게 다가오는 망자",
       "action": "throw_weapon",
       "hint_ko": "Shift+T로 들고 있는 무기를 던져! 던진 무기는 주우러 가야 해."
+    },
+    {
+      "chapter": "ch1",
+      "scene_ko": "마차를 밀어 브람 꺼내기",
+      "action": "push",
+      "hint_ko": "마차 옆에서 G를 누른 채 움직이면 밀 수 있어. 미는 동안은 못 싸워."
     },
     {
       "chapter": "ch1",
@@ -181,6 +191,18 @@
       "action": "quickslot_toggle",
       "hint_ko": "1~4로 바로 먹거나 써. 칸을 클릭하면 자동으로 켜져서, 빵 막대나 HP가 20% 아래로 떨어지면 알아서 써 줘. 숨어 있을 땐 다 멈춰.",
       "note_ko": "2026-12-13 퀵슬롯 켜기·자동 사용"
+    },
+    {
+      "chapter": "ch4",
+      "scene_ko": "뒷담 사다리",
+      "action": "ladder",
+      "hint_ko": "사다리 앞에서 G. W·S로 오르내려. 오르는 동안은 공격도 막기도 못 해."
+    },
+    {
+      "chapter": "ch4",
+      "scene_ko": "두목 건물의 사다리",
+      "action": "ladder_lay",
+      "hint_ko": "G로 눕히기 시작, '조용히' 구간에서 다시 G. 벗어나면 쿵 소리가 나."
     },
     {
       "chapter": "ch5",

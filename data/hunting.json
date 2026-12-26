@@ -255,5 +255,20 @@
       "drowned_chance": 0.15
     },
     "xp": 1
+  },
+  "camp_cooking": {
+    "note_ko": "2026-12 극본 점검판 반영 (7장부터). 모닥불 앞 요리하기",
+    "from": "food_raw_meat",
+    "from_count": 1,
+    "to": "food_roast_meat",
+    "to_count": 10,
+    "cook_s": 2.0,
+    "camp_meal": {
+      "per_person": 1,
+      "party_ch7": 5,
+      "party_ko": "테오·브람·핍·사냥꾼 둘",
+      "ko": "야영 식사는 일행 수만큼 구운 고기를 먹는다. 남은 것은 가방에"
+    },
+    "todo_ko": "미정: 발리 몫, 고기가 모자랄 때 불이익"
   }
 }
