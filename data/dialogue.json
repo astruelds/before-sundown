@@ -643,5 +643,15 @@
         "en": "There were three suns on the mural. Let me check my notes in the bag."
       }
     ]
+  },
+  "bark_bronze_crumble": {
+    "note_ko": "임시 대사 (극본에 없음). 고대 무기고의 청동 무기에 손대면 부서진다",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "손만 댔는데… 푸석하게 부서졌어.",
+        "en": "I barely touched it... and it crumbled."
+      }
+    ]
   }
 }

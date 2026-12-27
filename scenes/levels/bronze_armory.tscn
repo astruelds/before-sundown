@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scripts/items/forage_pickup.gd" id="forage"]
 [ext_resource type="Script" path="res://scripts/props/skylight.gd" id="sky"]
 [ext_resource type="Script" path="res://scripts/levels/click_floor.gd" id="floor"]
-[ext_resource type="Script" path="res://scripts/props/gear_stand.gd" id="stand"]
+[ext_resource type="Script" path="res://scripts/props/armory_relic.gd" id="stand"]
 [ext_resource type="Script" path="res://scripts/props/sun_lock.gd" id="lock"]
 [ext_resource type="Script" path="res://scripts/props/sun_door.gd" id="door"]
 [ext_resource type="Script" path="res://scripts/interact/interactable.gd" id="look"]
@@ -45,12 +45,20 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAGAAAAAAABAAAAAAAGAAAAAAACAAAAAAAGAAA
 tile_set = ExtResource("tiles")
 
 
-[node name="Stand" type="Node2D" parent="World"]
+[node name="Relic1" type="Node2D" parent="World"]
+position = Vector2(896, 542)
+script = ExtResource("stand")
+look = "sword"
+
+[node name="Relic2" type="Node2D" parent="World"]
 position = Vector2(1024, 542)
 script = ExtResource("stand")
-item_id = "bronze_axe_1h"
+look = "axe"
 
-
+[node name="Relic3" type="Node2D" parent="World"]
+position = Vector2(1152, 542)
+script = ExtResource("stand")
+look = "mace"
 
 [node name="Warrior1" parent="World" instance=ExtResource("undead")]
 position = Vector2(1232, 756)

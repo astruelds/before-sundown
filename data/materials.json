@@ -54,6 +54,14 @@
       "note_ko": "부러진 무기를 분해해서 얻는다"
     },
     {
+      "id": "bronze_scrap",
+      "name_ko": "청동 조각",
+      "name_en": "Bronze Scrap",
+      "weight": 0.5,
+      "note_ko": "대장간 재료. 청동기 전사가 떨어뜨린다 (5·21장)",
+      "todo_ko": "어디에 쓰는지(forge.json 재료)와 파는 값은 미정"
+    },
+    {
       "id": "hilt",
       "name_ko": "칼자루",
       "weight": 0.3,

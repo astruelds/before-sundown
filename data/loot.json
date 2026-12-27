@@ -146,9 +146,7 @@
         ],
         "items": {
           "iron_scrap": 30,
-          "bronze_sword_1h": 15,
-          "bronze_axe_1h": 12,
-          "bronze_mace": 12,
+          "bronze_scrap": 39,
           "hilt": 15,
           "cross_necklace": 6,
           "gem": 10,
@@ -487,14 +485,7 @@
     },
     "bronze_armory": {
       "ko": "청동기 부족 유적의 고대 무기고 (5장)",
-      "rule_ko": "2026-12-27 사용자: 테오가 든 무기와 같은 종류 하나만 놓여 있다. 무기고에 처음 들어선 순간의 손 무기로 정하고 바뀌지 않는다. 몽둥이는 둔기로 친다",
-      "match_hand": {
-        "sword": "bronze_sword_1h",
-        "axe": "bronze_axe_1h",
-        "blunt": "bronze_mace",
-        "shield": "shield_bronze",
-        "starter": "bronze_mace"
-      }
+      "rule_ko": "2026-12-27 사용자: 무기 보상 없음. 받침의 청동 무기는 장식이라 손대면 푸석하게 부서진다 (ArmoryRelic). 청동 조각은 청동기 전사가 떨어뜨린다 (undead.json veil_bronze drops)"
     },
     "monk_cell": {
       "ko": "버려진 수도사 거처의 궤짝",
@@ -562,7 +553,7 @@
     },
     "ch5_seal_chamber": {
       "ko": "봉인의 방, 수도사의 유골이 안은 첫 성물 (5장)",
-      "rule_ko": "2026-12-27 사용자: 든 무기 종류에 맞춰 하나만 나온다. 얻는 순간의 손 무기로 정한다. 몽둥이는 둔기로 친다",
+      "rule_ko": "5장의 무기 보상은 이것 하나. 2026-12-27 사용자: 든 무기 종류에 맞춰 하나만 나온다. 얻는 순간의 손 무기로 정한다. 몽둥이는 둔기로 친다",
       "match_hand": {
         "sword": "faded_holy_steel_sword",
         "axe": "faded_holy_steel_axe",

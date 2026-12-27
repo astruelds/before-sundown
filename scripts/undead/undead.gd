@@ -933,6 +933,7 @@ func _drop_coins() -> void:
 		var coins := int(dust.get("silver", 1))
 		print("%s: 먼지가 됨, 은화 %d" % [name, coins])
 		CoinPickup.drop(get_parent(), global_position, global_position + Vector2(0, 16), true, coins)
+		_drop_items()  # 따로 남기는 재료가 있으면 (청동기 전사: 청동 조각)
 		return
 	var data: Dictionary = GameData.undead.get(kind, {})
 	var grade: Dictionary = rules.get("grades", {}).get(str(data.get("rank", "normal")), {})
@@ -952,7 +953,7 @@ func _drop_coins() -> void:
 		CoinPickup.drop(get_parent(), at, at + Vector2(-10, 16), true, silver)
 
 
-## 짐승은 동전 대신 고기·가죽을 남긴다 (undead.json drops: 물건 id → 확률). 바닥에 떨어져 G로 줍는다
+## 물건 떨어뜨리기: 짐승은 동전 대신 고기·가죽, 청동기 전사는 청동 조각 (undead.json drops: 물건 id → 확률). 바닥에 떨어져 G로 줍는다
 func _drop_items() -> void:
 	var drops: Dictionary = _data.get("drops", {})
 	var x := -14.0

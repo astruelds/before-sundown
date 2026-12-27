@@ -30,6 +30,12 @@ func _draw() -> void:
 		draw_rect(Rect2(-8, -9, 16, 8), Color(0.82, 0.76, 0.62) if item_id == "cloth" else Color(0.5, 0.36, 0.24))
 		draw_line(Vector2(-8, -5), Vector2(8, -5), Color(0.66, 0.6, 0.48), 1.0)
 		return
+	if item_id == "bronze_scrap":  # 푸른 녹이 슨 청동 조각
+		for pts: Array in [[Vector2(-10, -2), Vector2(-6, -10), Vector2(1, -4)], [Vector2(0, -1), Vector2(6, -9), Vector2(11, -3)]]:
+			draw_colored_polygon(PackedVector2Array(pts), Color(0.75, 0.53, 0.28))
+			draw_polyline(PackedVector2Array(pts + [pts[0]]), line, 1.5)
+			draw_circle(pts[1] + Vector2(0, 4), 1.5, Color(0.35, 0.62, 0.52))
+		return
 	if item_id.begins_with("food_"):  # 고기: 붉은 덩이 + 흰 뼈
 		draw_line(Vector2(4, -6), Vector2(12, -9), Color(0.92, 0.9, 0.84), 3.0)
 		draw_circle(Vector2(-2, -6), 7, line)

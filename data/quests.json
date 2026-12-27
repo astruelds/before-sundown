@@ -415,7 +415,7 @@
       "giver_ko": "오크링 아이들의 부모",
       "title_ko": "보물 동굴에 들어간 아이 셋을 데려와라",
       "type": "rescue",
-      "reward_ko": "청동 무기 하나, 첫 성물 하나 (든 무기 종류에 맞춰), 단서 2, 숲길",
+      "reward_ko": "첫 성물 하나 (빛바랜 성수 강철 무기, 든 무기 종류에 맞춰), 단서 2, 숲길",
       "unlock_by": "보스",
       "lend_item": {
         "item": "neck_ancient_cross",

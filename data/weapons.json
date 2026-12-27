@@ -528,16 +528,15 @@
       "weight": 1.8,
       "holy": false,
       "holy_power": 0.0,
-      "sources": [
-        "loot"
-      ],
+      "sources": [],
       "price": 0,
       "value": 60,
       "unique": false,
       "line": "sword",
       "size": "mid",
       "_line_mult_applied": 0.9,
-      "crit_chance": 0.15
+      "crit_chance": 0.15,
+      "retired_ko": "2026-12-27 사용자: 얻는 곳 없음 (4장에서 이미 강철 무기를 받아 쓸 데가 없다). 5장 무기고에서는 부서지는 장식으로만 보인다. 시험 팻말에서만 쓴다"
     },
     {
       "id": "bronze_axe_1h",
@@ -558,16 +557,15 @@
       "weight": 2.2,
       "holy": false,
       "holy_power": 0.0,
-      "sources": [
-        "loot"
-      ],
+      "sources": [],
       "price": 0,
       "value": 50,
       "unique": false,
       "line": "axe",
       "size": "mid",
       "_line_mult_applied": 1.2,
-      "crit_chance": 0.12
+      "crit_chance": 0.12,
+      "retired_ko": "2026-12-27 사용자: 얻는 곳 없음 (4장에서 이미 강철 무기를 받아 쓸 데가 없다). 5장 무기고에서는 부서지는 장식으로만 보인다. 시험 팻말에서만 쓴다"
     },
     {
       "id": "bronze_mace",
@@ -587,16 +585,15 @@
       "weight": 2.3,
       "holy": false,
       "holy_power": 0.0,
-      "sources": [
-        "loot"
-      ],
+      "sources": [],
       "price": 0,
       "value": 70,
       "unique": false,
       "line": "blunt",
       "size": "mid",
       "_line_mult_applied": 1.0,
-      "crit_chance": 0.06
+      "crit_chance": 0.06,
+      "retired_ko": "2026-12-27 사용자: 얻는 곳 없음 (4장에서 이미 강철 무기를 받아 쓸 데가 없다). 5장 무기고에서는 부서지는 장식으로만 보인다. 시험 팻말에서만 쓴다"
     },
     {
       "id": "rusted_iron_sword_1h",
@@ -1716,7 +1713,7 @@
       "unique": true,
       "found_at": "ch5_seal_chamber",
       "guaranteed": true,
-      "note_ko": "5장 봉인의 방, 수도사의 유골이 안고 있던 첫 성물. 테오가 든 무기 종류에 맞춰 검·도끼·워해머·방패 중 하나만 나온다 (loot.json caches.ch5_seal_chamber). 오래전 성수로 담금질했지만 세월이 지나 힘이 다소 미약해졌다. 성수로 다시 담금질하면 성수 강철검",
+      "note_ko": "5장의 하나뿐인 무기 보상. 봉인의 방, 수도사의 유골이 안고 있던 첫 성물. 테오가 든 무기 종류에 맞춰 검·도끼·워해머·방패 중 하나만 나온다 (loot.json caches.ch5_seal_chamber). 오래전 성수로 담금질했지만 세월이 지나 힘이 다소 미약해졌다. 성수로 다시 담금질하면 성수 강철검",
       "line": "sword",
       "size": "mid",
       "_line_mult_applied": 0.9,

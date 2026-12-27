@@ -43,25 +43,6 @@
       "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손"
     },
     {
-      "id": "shield_bronze",
-      "name_ko": "청동 방패",
-      "tier": 1,
-      "block": 0.5,
-      "weight": 3.5,
-      "holy": false,
-      "sources": [
-        "dungeon"
-      ],
-      "price": 0,
-      "value": 40,
-      "durability": 45,
-      "size": "mid",
-      "throw_return": false,
-      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손",
-      "name_en": "Bronze Shield",
-      "trial_ko": "시험값 (2026-12-27): 5장 고대 무기고의 방패. 막기·내구도·값은 같은 등급(1)의 나무+가죽 방패와 같다"
-    },
-    {
       "id": "shield_wood_iron",
       "name_ko": "나무+철판 방패",
       "tier": 2,
