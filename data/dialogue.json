@@ -490,5 +490,25 @@
         "en": "Still, no discounts. But I never sell anything spoiled."
       }
     ]
+  },
+  "bark_creek_slip": {
+    "note_ko": "4장 끝, 개울 둑에서 미끄러지는 순간의 말풍선 (임시 대사, 극본에 없음)",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "어, 어어어—!",
+        "en": "Whoa, whoa—!"
+      }
+    ]
+  },
+  "ch4_rolling_thunder": {
+    "note_ko": "4장 끝, 굴러떨어지며 망자를 덮친 뒤 기술을 만든다 (player.json sk_rolling_thunder.invent)",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "구르면서 치면 안 맞고 때리잖아! 롤링 썬더!",
+        "en": "If I roll and swing, I hit them and they can't hit me! ROLLING THUNDER!"
+      }
+    ]
   }
 }

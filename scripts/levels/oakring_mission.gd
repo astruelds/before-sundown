@@ -7,6 +7,7 @@ extends Node2D
 ##   - 첫 지붕에서: 도망. 다른 지붕의 약탈자가 내려와 동료를 구해 달아난다 → 별 1개
 ##   - 두 번째 지붕에서: 지붕 위에서 정면 승부 → 별 2개까지, 가죽옷 없음
 ## 두목이 자유로울 때 (_chase_by_chief·_thrown_by_chief): 교회로 도망쳐도 실패 → 다시 시작하기 / 계속하기(새벽 난전, OakringDawn)
+## 다 끝난 아침: 음식 상인이 좌판을 열고, 개울 둑에서 기술 "롤링 썬더"를 만든다 (CreekTumble)
 ## 아직 없는 것: 5장 동굴로 가는 길.
 
 const QUEST := "M04"
@@ -25,6 +26,9 @@ const QUEST := "M04"
 @export var gather_spread_px: float = 90.0
 ## 아침에 두목 건물 둘레에 남는 망자: 새벽에 이 거리 안에 있던 수 (미터, 시험값)
 @export var morning_gather_m: float = 10.0
+
+## 개울 둑의 망자가 서 있는 자리 (장이 끝난 아침)
+@export var creek_at: Vector2 = Vector2(735, 760)
 
 ## 도착 장면의 노을: 해가 지기까지 남은 시간 (초. 60 = 낮빛, 30 = 가장 붉음)
 @export var evening_left_s: float = 46.0
@@ -481,7 +485,24 @@ func _finish(stars: int, opts: Dictionary) -> void:
 			for n in [$World/WallLadderIn, $World/WallLadderOut, _ringer]:
 				n.enabled = true
 			($World/FoodMerchant as FoodMerchant).open_stall()
-			Toast.say(get_tree(), tr("TOAST_MERCHANT_OPEN"))))
+			Toast.say(get_tree(), tr("TOAST_MERCHANT_OPEN"))
+			_open_creek()))
+
+
+## 개울 둑의 망자: 다가가면 테오가 굴러떨어지며 "롤링 썬더"를 만든다. 이미 배웠으면 없다
+func _open_creek() -> void:
+	if CreekTumble.SKILL in GameState.skills_known:
+		return
+	var tracker := QuestTracker.find(get_tree())
+	tracker.track(QUEST)
+	tracker.set_special("GOAL_CREEK")
+	var c := CreekTumble.new()
+	c.name = "CreekTumble"
+	c.world = $World
+	c.player = _player()
+	c.position = creek_at
+	c.finished.connect(tracker.untrack)
+	add_child(c)
 
 
 ## 실패: 잠시 뒤 실패 화면 → 다시 시작하기(작전 회의부터) / 계속하기(새벽 난전)

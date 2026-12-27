@@ -35,6 +35,7 @@
 [ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="21_3ftgo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="22_hdolq"]
 [ext_resource type="Script" path="res://scripts/companions/food_merchant.gd" id="90_merchant"]
+[ext_resource type="Script" path="res://scripts/levels/skill_test_board.gd" id="91_skill"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_56hnm"]
 size = Vector2(160, 40)
@@ -1385,6 +1386,10 @@ script = ExtResource("34_board")
 [node name="PlanBoard" type="Node2D" parent="World"]
 position = Vector2(1620, 1110)
 script = ExtResource("39_plan")
+
+[node name="SkillBoard" type="Node2D" parent="World"]
+position = Vector2(1780, 1110)
+script = ExtResource("91_skill")
 
 [node name="FoodMerchant" type="Node2D" parent="World"]
 position = Vector2(2040, 1040)

@@ -79,6 +79,11 @@ static func spawn_parry(parent: Node, at: Vector2) -> void:
 	fx.real_time = true
 
 
+## 롤링 썬더가 땅을 치는 순간: 노란 번개 줄기 + "쾅!" 글자. at = 내려친 땅
+static func spawn_thunder(parent: Node, at: Vector2) -> void:
+	_spawn(parent, at, HitFx.Kind.THUNDER, 0.45, 0.0, 1.0, 3)
+
+
 static func _spawn(parent: Node, at: Vector2, kind: HitFx.Kind, time_s: float, ring: float, scale_: float, line: int) -> HitFx:
 	var fx := HitFx.new()
 	fx.kind = kind

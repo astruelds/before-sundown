@@ -44,6 +44,8 @@ var unopened_sp_boxes: int = 0
 var own_stats: Dictionary = {}     # 능력치 이름 → 나눈 포인트(P). 효과는 GameData.stat_bonus (소프트캡)
 
 # ---------------------------------------------------------------- 이야기와 하루
+var skills_known: Array = []       # 배운 기술 id (player.json skills.list)
+var skill_slots: Dictionary = {}   # 기술 칸 "1"~"3"(Q·E·R) → 기술 id
 var chapter: int = 1               # 장 진행은 여기 한 곳에서만
 var difficulty: String = "normal"  # easy / normal / hard (시작할 때 고름, 적에게만 적용)
 var day: int = 1
@@ -101,6 +103,8 @@ func new_game() -> void:
 	bag_id = str(p.get("bag", {}).get("start", "bag_old"))
 	bag = [{"id": "torch", "count": 2}, {"id": "lamp_oil", "count": 2}]
 
+	skills_known.clear()
+	skill_slots.clear()
 	chapter = 1
 	day = 1
 	is_night = false
@@ -113,6 +117,18 @@ func new_game() -> void:
 	prayed_shelters.clear()
 	opened_caches.clear()
 	repaired_forges.clear()
+
+
+## 기술을 배운다. 빈 기술 칸이 있으면 저절로 들어간다. 이미 아는 기술이면 false
+func learn_skill(id: String) -> bool:
+	if id in skills_known:
+		return false
+	skills_known.append(id)
+	for slot: String in ["1", "2", "3"]:
+		if not skill_slots.has(slot):
+			skill_slots[slot] = id
+			break
+	return true
 
 
 # ---------------------------------------------------------------- 돈

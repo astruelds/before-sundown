@@ -6,7 +6,11 @@ extends Node2D
 ## ALERT  : 머리 위 빨간 "!" — 작게 튀어 올랐다 0.3초 안에 사라짐
 ## PARRY  : 패링 성공 — 흰 불꽃(굵은 빛줄기) 크게 터지고, 하늘빛 고리가 바깥으로 퍼지며 흐려짐
 
-enum Kind { IMPLODE, IMPACT, ALERT, PARRY }
+## THUNDER: 롤링 썬더 — 노란 번개 줄기 3개(0.1초)와 함께 "쾅!" 글자
+
+enum Kind { IMPLODE, IMPACT, ALERT, PARRY, THUNDER }
+
+const BOLT_S := 0.1   # 번개가 보이는 시간 (sk_rolling_thunder.fx_ko "짧게 0.1초")
 
 const LIGHT := Color(1.0, 0.97, 0.85)
 const ALERT_RED := Color(0.9, 0.12, 0.1)
@@ -22,6 +26,17 @@ var texture: Texture2D
 var real_time: bool = false  # 슬로우·멈춤과 상관없이 실제 시간으로 흐름 (패링)
 
 var _age: float = 0.0
+var _bolts: Array[PackedVector2Array] = []
+
+
+func _ready() -> void:
+	if kind != Kind.THUNDER:
+		return
+	for i in 3:  # 땅에서 위로 갈라지는 지그재그 줄기 셋
+		var pts := PackedVector2Array([Vector2.ZERO])
+		for k in range(1, 6):
+			pts.append(Vector2((i - 1) * 9.0 * k + randf_range(-9, 9), -17.0 * k))
+		_bolts.append(pts)
 
 
 func _process(delta: float) -> void:
@@ -65,6 +80,19 @@ func _draw() -> void:
 			# 바깥으로 퍼지는 고리 (하늘빛, 8px → 56px)
 			draw_arc(Vector2.ZERO, lerpf(ring_px, 56.0, ease_out), 0, TAU, 40, Color(0.7, 0.9, 1.0, 1.0 - t), 3.0)
 			draw_arc(Vector2.ZERO, lerpf(ring_px, 40.0, ease_out), 0, TAU, 32, Color(1, 1, 1, (1.0 - t) * 0.6), 1.0)
+		Kind.THUNDER:
+			if _age < BOLT_S:
+				for pts in _bolts:
+					draw_polyline(pts, Color(1.0, 0.75, 0.1, 0.55), float(line_px) + 5.0)
+					draw_polyline(pts, Color(1.0, 0.95, 0.55), float(line_px))
+				draw_circle(Vector2.ZERO, 12.0, Color(1.0, 0.95, 0.6, 0.8))
+			var font := ThemeDB.fallback_font
+			var word := tr("SKILL_BOOM")
+			var fs := int(lerpf(46.0, 34.0, clampf(_age / 0.08, 0.0, 1.0)))  # 크게 나타났다가 제 크기로
+			var alpha := clampf((life - _age) / 0.15, 0.0, 1.0)
+			var pos := Vector2(-font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x / 2.0, 34)
+			draw_string_outline(font, pos, word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 8, Color(0.25, 0.08, 0.03, alpha))
+			draw_string(font, pos, word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.85, 0.25, alpha))
 		Kind.ALERT:
 			# 처음 0.08초 동안 6px 튀어 오르고, 끝 0.1초에 흐려짐
 			var y := -6.0 * minf(_age / 0.08, 1.0)

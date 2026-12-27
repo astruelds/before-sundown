@@ -170,3 +170,8 @@ SHOP_LEAVE,나가기,Leave
 MONEY_SILVER,{n}은화,{n} silver
 MONEY_COPPER,{n}동화,{n} copper
 TOAST_MERCHANT_OPEN,마을 북서쪽에 음식 상인이 좌판을 열었다,A food merchant has set up a stall in the northwest
+SKILL_BOOM,쾅!,BOOM!
+SKILL_WRONG_WEAPON,도끼나 망치를 들어야 쓸 수 있다,Needs an axe or a hammer
+TOAST_NEW_SKILL,새 기술: {name} [{key}],New skill: {name} [{key}]
+GOAL_CREEK,개울 둑에 남은 망자 하나를 살펴보시오,Check on the last of the dead by the creek
+PROMPT_TEST_SKILL,롤링 썬더 배우기 (시험),Learn Rolling Thunder (test)

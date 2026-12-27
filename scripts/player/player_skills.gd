@@ -1,0 +1,105 @@
+class_name PlayerSkills
+extends Node
+## 기술 쓰기 (Q·E·R, 또는 왼쪽 아래 기술 칸 클릭). 테오(Player)의 자식 노드 "Skills".
+## 규칙 (data/player.json skills·skill_bar, docs/game_data.md "기술"): 마나 없음. 대기 시간 + 기운(vitals stamina.cost.skill)만 쓴다.
+## 지금 있는 기술: 롤링 썬더 = 앞으로 구르고(PlayerDodge.roll, 끝까지 무적) → 멈춤 없이 크게 내려친다(PlayerAttack.start_skill_strike).
+## 새 기술을 만들면 _perform에 한 줄씩 더한다.
+## R은 야영 모닥불 3m 안에서는 장작 넣기라 기술이 나가지 않는다 (CLAUDE.md 5절)
+
+const SLOTS := ["1", "2", "3"]
+
+var _player: Player
+var _cooldown_left: Dictionary = {}   # 기술 id → 남은 초
+var _strike: Dictionary = {}          # 구르기가 끝나면 내려칠 것: {"dir", "stage"}
+var _last_id: String = ""             # 바로 전에 쓴 기술 (연달아 쓰면 3번에 1번만 외친다)
+var _repeat: int = 0
+
+
+func _ready() -> void:
+	_player = get_parent() as Player
+	_player.dodge.rolled_out.connect(_on_rolled_out)
+
+
+func slot_id(slot: String) -> String:
+	return str(GameState.skill_slots.get(slot, ""))
+
+
+## 칸의 원형 덮개: 0 = 막 썼다 → 1 = 다 됐다. 쓸 수 있으면 0 (덮개 없음)
+func wipe_ratio(slot: String) -> float:
+	var id := slot_id(slot)
+	var left := float(_cooldown_left.get(id, 0.0))
+	return 1.0 - left / SkillRules.cooldown(id) if left > 0.0 else 0.0
+
+
+func is_cooling(slot: String) -> bool:
+	return float(_cooldown_left.get(slot_id(slot), 0.0)) > 0.0
+
+
+func _physics_process(delta: float) -> void:
+	for id: String in _cooldown_left:
+		_cooldown_left[id] = maxf(0.0, float(_cooldown_left[id]) - delta)
+	for slot: String in SLOTS:
+		if Input.is_action_just_pressed("skill_" + slot):
+			use(slot, _player.get_aim_direction())
+
+
+## 칸을 마우스로 눌렀다: 커서가 칸 위에 있으니 커서 쪽 대신 지정한 대상 쪽(없으면 바라보던 쪽)으로
+func use_by_click(slot: String) -> bool:
+	var dir := Vector2.RIGHT.rotated(Player.DIRS.find(_player.facing) * PI / 4.0)
+	if _player.targeting and _player.targeting.has_target():
+		dir = (_player.targeting.target.global_position - _player.global_position).normalized()
+	return use(slot, dir)
+
+
+## 기술을 쓴다. 지금 쓸 수 없으면 false
+func use(slot: String, dir: Vector2) -> bool:
+	var id := slot_id(slot)
+	if id == "" or is_cooling(slot) or not SkillRules.fits_hand(id) or not _free(slot):
+		return false
+	if not _player.stamina.try_spend("skill"):
+		return false
+	_cooldown_left[id] = SkillRules.cooldown(id)
+	_repeat = _repeat + 1 if id == _last_id else 0
+	_last_id = id
+	_player.health.mark_combat()
+	_perform(id, dir, SkillRules.stage(id), _repeat % 3 == 0)
+	return true
+
+
+## 다른 행동을 하고 있지 않은가 (구르기를 시작할 수 있는 때와 같다)
+func _free(slot: String) -> bool:
+	var p := _player
+	if p.pose != "" or p.is_hidden() or p.combat_locked_by_sneak() or p.quick.is_using() \
+			or p.health.is_down() or p.health.is_pushed() or p.dodge.is_rolling() or p.parry.is_parrying():
+		return false
+	if not p.attack.can_cancel():
+		return false
+	return slot != "3" or not NightCampFire.takes_firewood_key(get_tree(), p.global_position)
+
+
+func _perform(id: String, dir: Vector2, st: Dictionary, shout: bool) -> void:
+	match id:
+		"sk_rolling_thunder":
+			roll_and_strike(id, dir, st, float(st.get("reach_m", 1.5)), shout)
+
+
+## 굴러 파고들어 내려치기. 배우는 장면(CreekTumble)도 이것을 쓴다 (그때는 무기·대기 시간을 따지지 않는다)
+func roll_and_strike(id: String, dir: Vector2, st: Dictionary, reach_m: float, shout: bool) -> void:
+	var anim: Dictionary = SkillRules.info(id).get("anim", {})
+	var seconds := float(anim.get("roll_loop_s", 0.24)) * float(st.get("roll_loops", 1)) + float(anim.get("roll_ends_s", 0.12))
+	_player.attack.reset_combo()
+	_strike = {"dir": dir, "stage": st}
+	_player.dodge.roll(dir, reach_m * NoiseBus.METER, seconds)
+	_player.make_noise("dodge")
+	if shout:
+		# 구르기 시작부터 내려친 뒤 0.2초까지, 짧아도 0.8초 (skill_calls.bubble)
+		SpeechBubble.shout(_player, GameData.localized(SkillRules.info(id), "shout_line"), maxf(0.8, seconds + 0.2))
+
+
+func _on_rolled_out() -> void:
+	if _strike.is_empty():
+		return  # 보통 구르기(Space)였다
+	var s := _strike
+	_strike = {}
+	if not _player.health.is_down():
+		_player.attack.start_skill_strike(s["dir"], float(s["stage"].get("dmg", 2.0)), float(s["stage"].get("ring_m", 0.0)))

@@ -55,6 +55,8 @@ var _queued_toward_target: bool = false
 var _chain_left: float = 0.0      # 다음 타로 이어 칠 수 있는 남은 시간
 var _rest_left: float = 0.0       # 4타 뒤 쉬는 시간
 var _cooldown_left: float = 0.0   # 1타를 새로 시작할 수 있을 때까지 (무기 cooldown)
+var _skill_strike: bool = false   # 지금 타가 기술의 내려치기인가 (PlayerSkills)
+var _ring_px: float = 0.0         # 기술: 테오 둘레 이 안은 방향과 상관없이 맞는다
 var _kick_target: Hurtbox = null  # 3타에 맞은 적 → 4타가 달려갈 곳
 var _dash_velocity: Vector2 = Vector2.ZERO
 var _zone_time_left: float = 0.0
@@ -95,7 +97,7 @@ func is_attacking() -> bool:
 func can_cancel() -> bool:
 	if not _attacking:
 		return true
-	if step >= 4 and not _is_counter:
+	if step >= 4 and not _is_counter and not _skill_strike:
 		return false  # 날아 차는 중: 착지할 때까지
 	if _hit_windows.is_empty():
 		return true
@@ -125,6 +127,7 @@ func reset_combo() -> void:
 	_kick_target = null
 	_dash_velocity = Vector2.ZERO
 	_is_counter = false
+	_skill_strike = false
 	if _slash:
 		_slash.visible = false
 
@@ -270,9 +273,10 @@ func _finish_step() -> void:
 	_attacking = false
 	_dash_velocity = Vector2.ZERO
 	_slash.visible = false
-	if _is_counter:
-		# 반격 뒤에는 연속 공격이 처음부터
+	if _is_counter or _skill_strike:
+		# 반격·기술 뒤에는 연속 공격이 처음부터
 		_is_counter = false
+		_skill_strike = false
 		step = 0
 		_queued = false
 		_chain_left = 0.0
@@ -388,6 +392,36 @@ func _start_counter() -> void:
 	queue_redraw()
 
 
+## 기술의 내려치기 (롤링 썬더): 1타 내려치기를 맞는 장부터 재생한다. 준비 동작·타격 멈칫 없음 (sk_rolling_thunder.anim).
+## 4타처럼 맞은 적이 넘어진다. 바로 앞까지 파고들었으니 띠의 안쪽(가까운 적)도 맞는다. mult = 피해 배율, ring_m = 둘레 범위
+func start_skill_strike(dir: Vector2, mult: float, ring_m: float) -> void:
+	reset_combo()
+	var zone: Dictionary = weapon_type.get("hit_zone", {})
+	_arc_deg = float(weapon_type.get("arc_deg_by_step", {}).get("1", 70))
+	_outer_px = float(zone.get("outer_m", weapon.get("range_m", 1.5))) * NoiseBus.METER
+	_inner_px = 0.0
+	_ring_px = ring_m * NoiseBus.METER
+	_step_mult = mult
+	_dir = dir
+	_skill_strike = true
+	_read_timing("atk1", 1)
+	var from: float = _hit_windows[0][0]
+	_hit_windows = [[0.0, float(_hit_windows[0][1]) - from]]
+	_total -= from
+	step = 4
+	_attacking = true
+	_time = 0.0
+	_window_index = -1
+	_already_hit.clear()
+	_zone_time_left = _total + zone_linger
+	_load_slash(1)
+	swung.emit(4)
+	HitFeel.spawn_thunder(_player.get_parent(), _player.global_position + dir * _outer_px * 0.7)
+	HitFeel.shake_camera(get_tree(), HitFeel.grade("heavy"))
+	_player.make_noise("attack_block")
+	queue_redraw()
+
+
 ## 공격 동작의 시간표: combo.frame_timing.atkN = [[프레임 번호, 밀리초], ...], hit_frame = 맞는 장 번호.
 ## 맞는 장과 그다음 한 장 동안 판정한다. 두 번 치는 타는 "맞는 장 3장 앞부터 다시 휘둘러" 한 번 더.
 func _read_timing(key: String, hits: int) -> void:
@@ -465,12 +499,13 @@ func _check_hits() -> void:
 		var to_target := hb.get_center() - origin
 		var dist := to_target.length()
 		# ① 거리: 원이 [안쪽 반지름, 바깥 반지름] 띠와 겹치는가
-		if dist + hb.radius < _inner_px or dist - hb.radius > _outer_px:
+		var in_ring := _skill_strike and dist - hb.radius <= _ring_px
+		if not in_ring and (dist + hb.radius < _inner_px or dist - hb.radius > _outer_px):
 			continue
 		# ② 각도: 원의 가장자리까지 쳐서 공격 각도 안에 드는가
 		var angle: float = abs(_dir.angle_to(to_target)) if dist > 0.01 else 0.0
 		var edge: float = asin(clamp(hb.radius / max(dist, 0.01), 0.0, 1.0))
-		if angle - edge > half_arc:
+		if not in_ring and angle - edge > half_arc:
 			continue
 		_already_hit.append(hb)
 		if step == 3 and (_kick_target == null or not is_instance_valid(_kick_target) \

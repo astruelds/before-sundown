@@ -58,6 +58,7 @@ var swap: PlayerSwap  # 손·등 무기 바꾸기 (휠·X)
 var throwing: PlayerThrow  # T 던지기 (돌 꾀어내기)
 ## 클릭으로 이동·공격 (2026-12-26). _ready에서 만든다
 var click_move: PlayerClickMove
+var skills: PlayerSkills
 
 
 func _ready() -> void:
@@ -90,6 +91,9 @@ func _ready() -> void:
 	click_move = PlayerClickMove.new()
 	click_move.name = "ClickMove"
 	add_child(click_move)
+	skills = PlayerSkills.new()
+	skills.name = "Skills"
+	add_child(skills)
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)

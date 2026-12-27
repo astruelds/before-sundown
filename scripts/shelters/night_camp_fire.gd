@@ -110,6 +110,15 @@ func _key_rule() -> Dictionary:
 	return _camp().get("firewood_key", {})
 
 
+## 이 자리에서 R은 장작 넣기인가 (불 3m 안). 그러면 기술 칸 3번은 나가지 않는다 (PlayerSkills)
+static func takes_firewood_key(tree: SceneTree, at: Vector2) -> bool:
+	for n in tree.get_nodes_in_group(LURE_GROUP):
+		var f := n as NightCampFire
+		if f and at.distance_to(f.global_position) <= float(f._key_rule().get("range_m", 3.0)) * NoiseBus.METER:
+			return true
+	return false
+
+
 ## R을 눌렀다: 가장 가까운 야영 모닥불 하나만 답한다. 멀어도 불이 보이는 거리(hint_m)면 머리 위에 짧은 안내
 func _firewood_key() -> void:
 	var p := get_tree().get_first_node_in_group("player") as Player
