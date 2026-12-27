@@ -32,7 +32,8 @@ var equipment: Dictionary = {
 	"light": {},       # 빛 칸 (허리): {"id": "torch", "burn_left_s": 남은 초}
 }
 var quick_items: Dictionary = {}   # 소모품 퀵슬롯 1~4: 칸 → {"id", "count", "left_s", "on"} (가방·아이템 바 단계에서 채운다)
-var bag: Array = []                # 가방 칸 목록 [{"id", "count"}] (칸 수·겹치기 한도는 2-4 가방에서)
+var bag: Array = []                # 가방 칸 목록 [{"id", "count"}]. 한 원소 = 한 칸 (겹치기 한도 GameData.stack_max)
+var bag_id: String = "bag_old"     # 지금 쓰는 가방 (player.json bags: 칸 수·그림)
 
 var readables: Array = []          # 주운 읽을거리 id (주운 차례대로). 칸을 차지하지 않고, 버리거나 팔 수 없다
 
@@ -97,6 +98,7 @@ func new_game() -> void:
 		"4": {"id": "night_eye_potion", "count": 2, "left_s": 0.0, "on": false},
 		"5": {"id": "throw_stone", "count": 3}}  # 5번 = 던질 것 (시험용 돌 3개)
 	# 시험용 (2026-12-16 빛과 기름): 가방에 횃불 2자루, 등잔 기름 2병
+	bag_id = str(p.get("bag", {}).get("start", "bag_old"))
 	bag = [{"id": "torch", "count": 2}, {"id": "lamp_oil", "count": 2}]
 
 	chapter = 1
@@ -163,7 +165,7 @@ func xp_to_next() -> int:
 	return int(e.execute([level]))
 
 
-# ---------------------------------------------------------------- 가방 (임시: 개수만. 칸·겹치기 한도·무거움은 2-4 가방에서)
+# ---------------------------------------------------------------- 가방 (칸: player.json bag.slot_system)
 
 ## 읽을거리를 얻는다. 이미 있으면 그대로 (false)
 func add_readable(id: String) -> bool:
@@ -181,29 +183,71 @@ func bag_count(id: String) -> int:
 	return n
 
 
-func bag_add(id: String, n: int = 1) -> void:
-	if GameData.gear_slot_of(id) != "":
-		for i in n:
-			bag.append({"id": id, "count": 1})  # 장비는 겹치지 않는다 (하나하나 내구도·품질이 다르다)
-		return
+## 지금 가방의 정보 (player.json bags)
+func bag_info() -> Dictionary:
+	for b: Dictionary in GameData.player.get("bags", []):
+		if b.get("id", "") == bag_id:
+			return b
+	return {}
+
+
+func bag_slots() -> int:
+	return int(bag_info().get("slots", 18))
+
+
+## 빈 칸 수 (넘쳤으면 0)
+func bag_free() -> int:
+	return maxi(0, bag_slots() - bag.size())
+
+
+## 다 찼는가 → 걸음 80%, 달리기 안 됨, 새 칸이 필요한 것은 못 주움 (when_full)
+func bag_full() -> bool:
+	return bag_free() == 0
+
+
+## 이 물건을 몇 개나 더 주울 수 있나 (겹칠 자리 + 빈 칸)
+func bag_room(id: String) -> int:
+	var top := GameData.stack_max(id)
+	var room := bag_free() * top
 	for e: Dictionary in bag:
 		if e.get("id", "") == id:
-			e["count"] = int(e.get("count", 0)) + n
-			return
-	bag.append({"id": id, "count": n})
+			room += maxi(0, top - int(e.get("count", 0)))
+	return room
 
 
-## n개를 꺼낸다. 모자라면 꺼내지 않고 false
+## 넣는다: 있는 칸에 한도까지 겹치고, 남으면 새 칸으로.
+## 여기서는 막지 않는다 (보상이 사라지지 않게, 넘치면 19/18). 땅에서 줍는 쪽이 bag_room을 먼저 본다
+func bag_add(id: String, n: int = 1) -> void:
+	var top := GameData.stack_max(id)
+	for e: Dictionary in bag:
+		if n > 0 and e.get("id", "") == id:
+			var put := clampi(top - int(e.get("count", 0)), 0, n)
+			e["count"] = int(e.get("count", 0)) + put
+			n -= put
+	while n > 0:
+		bag.append({"id": id, "count": mini(n, top)})
+		n -= top
+
+
+## n개를 꺼낸다 (뒤 칸부터). 모자라면 꺼내지 않고 false
 func bag_take(id: String, n: int = 1) -> bool:
 	if bag_count(id) < n:
 		return false
-	for e: Dictionary in bag:
-		if e.get("id", "") == id:
+	for i in range(bag.size() - 1, -1, -1):
+		var e: Dictionary = bag[i]
+		if n > 0 and e.get("id", "") == id:
 			var take := mini(n, int(e.get("count", 0)))
 			e["count"] = int(e["count"]) - take
 			n -= take
 	bag = bag.filter(func(e: Dictionary) -> bool: return int(e.get("count", 0)) > 0)
 	return true
+
+
+## 가방 한 칸을 통째로 버린다 (사라진다)
+func bag_discard(entry: Dictionary) -> void:
+	var at := bag.find(entry)
+	if at >= 0:
+		bag.remove_at(at)
 
 
 # ---------------------------------------------------------------- 가방에서 장비 갈아 들기
@@ -322,7 +366,7 @@ func gear_too_heavy(id: String) -> bool:
 
 # ---------------------------------------------------------------- 퀵슬롯 1~4에 넣고 빼기
 
-## 가방의 물건을 퀵슬롯 칸에 넣는다 (가진 만큼 모두). 그 칸에 있던 것은 가방으로. 못 넣으면 false
+## 가방의 물건을 퀵슬롯 칸에 넣는다 (한 칸 한도까지, 나머지는 가방에). 그 칸에 있던 것은 가방으로. 못 넣으면 false
 ## 같은 물건이 이미 다른 칸에 있으면 그 칸에서 옮겨 와 합친다
 func quick_put(id: String, slot: String) -> bool:
 	if not GameData.is_quick_item(id) or bag_count(id) <= 0:
@@ -333,15 +377,18 @@ func quick_put(id: String, slot: String) -> bool:
 	for other: String in ["1", "2", "3", "4"]:
 		if other != slot and str(quick_items.get(other, {}).get("id", "")) == id:
 			quick_take_out(other)
+	var have := int(quick_items.get(slot, {}).get("count", 0))
+	var n := mini(GameData.stack_max(id) - have, bag_count(id))
+	if n <= 0:
+		return false
 	var left := float(quick_items.get(slot, {}).get("left_s", 0.0))
 	var on := bool(quick_items.get(slot, {}).get("on", false))
 	for e: Dictionary in bag:
 		if e.get("id", "") == id:
-			left = maxf(left, float(e.get("left_s", 0.0)))
-	var n := bag_count(id)
+			left = maxf(left, float(e.get("left_s", 0.0)))  # 쓰던 병의 남은 시간을 가져온다
+			e.erase("left_s")
 	bag_take(id, n)
-	n += int(quick_items.get(slot, {}).get("count", 0))
-	quick_items[slot] = {"id": id, "count": n, "left_s": left, "on": on, "auto": auto}
+	quick_items[slot] = {"id": id, "count": have + n, "left_s": left, "on": on, "auto": auto}
 	return true
 
 
@@ -356,3 +403,4 @@ func quick_take_out(slot: String) -> void:
 		for b: Dictionary in bag:
 			if b.get("id", "") == e["id"]:
 				b["left_s"] = e["left_s"]
+				break

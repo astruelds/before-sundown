@@ -45,11 +45,17 @@ func _ready() -> void:
 		_player.stamina.breath_started.connect(_on_out_of_breath)
 
 
-## 이동 속도에 곱할 값: 달리면 1.6, 살금 걸으면 0.5, 아니면 1
+## 이동 속도에 곱할 값: 달리면 1.6, 살금 걸으면 0.5, 아니면 1. 가방이 다 차면 거기에 0.8
 func speed_mult() -> float:
+	var heavy := float(_when_full().get("walk_mult", 0.8)) if GameState.bag_full() else 1.0
 	if is_sneaking:
-		return float(_sneak().get("speed_mult", 0.5))
-	return float(_sprint.get("speed_mult", 1.6)) if is_sprinting else 1.0
+		return float(_sneak().get("speed_mult", 0.5)) * heavy
+	return float(_sprint.get("speed_mult", 1.6)) if is_sprinting else heavy
+
+
+## 가방이 다 찼을 때의 규칙 (player.json bag.slot_system.when_full)
+func _when_full() -> Dictionary:
+	return GameData.player.get("bag", {}).get("slot_system", {}).get("when_full", {})
 
 
 func _sneak() -> Dictionary:
@@ -127,6 +133,8 @@ func is_replaying() -> bool:
 func _want_sprint(moving: bool) -> bool:
 	if not moving or not Input.is_action_pressed("sprint"):
 		return false
+	if GameState.bag_full() and not bool(_when_full().get("sprint", false)):
+		return false  # 가방이 다 차 무겁다
 	var p := _player
 	if p.click_move and p.click_move.is_moving():
 		return false  # 클릭 이동은 늘 걷는 속도

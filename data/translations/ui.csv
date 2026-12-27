@@ -139,3 +139,8 @@ BAG_ON_BACK,등에,On back
 BAG_TO_BAG,가방으로,To bag
 BAG_SWAP_HINT,[{key}·휠] 바꿔 들기,[{key}/Wheel] Swap
 BAG_KEY_OFF,{n}번 칸에서 빼기,Remove from slot {n}
+BAG_DROP,버리기,Discard
+BAG_DROP_SURE,정말?,Sure?
+BAG_FULL_HINT,가득 차서 무겁다: 느려지고 달릴 수 없다,Full and heavy: slower and no sprinting
+TOAST_BAG_FULL,가방에 빈 칸이 없다,No room in the bag
+TOAST_BAG_HEAVY,가방이 가득 차 무거워졌다,The bag is full and heavy

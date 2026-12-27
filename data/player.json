@@ -171,6 +171,7 @@
         "gem": 10,
         "lamp_oil": 10,
         "hunt_byproduct": 20,
+        "bottle": 99,
         "no_slot": [
           "equipped",
           "light_slot",
@@ -179,6 +180,21 @@
           "fishing_rod"
         ]
       },
+      "group_of": {
+        "holy_water": "holy_water",
+        "holy_oil": "holy_water",
+        "torch": "torch",
+        "lamp_oil": "lamp_oil",
+        "gem": "gem",
+        "herb_cure": "herb",
+        "evening_primrose": "herb",
+        "empty_bottle": "bottle",
+        "lantern": "equipment",
+        "miner_lamp": "equipment",
+        "reflector_lamp": "equipment"
+      },
+      "group_note_ko": "2026-12-27: 물건 → stack_max의 무리. 여기 없으면 장비 = equipment, 음식 = food, 약·포션 = herb, 던질 것 = throwables.json stack, 나머지 = material. 성유(5)와 달맞이꽃(10)은 docs/bag_items.md에 없어 비슷한 것에 맞춘 시험값",
+      "overflow_ko": "2026-12-27: 막히는 것은 줍기뿐이다. 보상·요리·만든 것·빈 병·칸에서 뺀 것은 넘쳐도 들어간다 (19/18). 퀵슬롯 1~5에 든 것은 가방 칸을 쓰지 않는다",
       "when_full": {
         "walk_mult": 0.8,
         "sprint": false,

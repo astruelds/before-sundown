@@ -127,6 +127,9 @@ func _on_interact(player: Player) -> void:
 		gs.equipment["light"] = {"id": "torch", "burn_left_s": burn_left}
 		player.light.set_lit(true)
 		print("던진 횃불을 주워 들었다 (%.0f초 남음)" % burn_left)
+	elif gs.bag_room("torch") <= 0:
+		Toast.say(get_tree(), tr("TOAST_BAG_FULL"))
+		return
 	else:
 		gs.bag_add("torch")
 		print("던진 횃불을 주워 가방에 넣었다")

@@ -4,7 +4,8 @@ extends Control
 ## 물건 탭: 위 = 손에 든 것·등에 멘 것·입은 것·퀵슬롯 1~4(누르면 가방으로 뺌), 아래 = 가방에 든 것.
 ##   장비 줄의 [들기]·[등에]·[입기] = 갈아 걸치기 (지금 것과 견준 ▲▼), [7]~[9] = 장비 퀵슬롯에 등록(다시 누르면 풀림), 음식·약 줄의 [1]~[4] = 그 퀵슬롯에 넣기.
 ##   규칙은 GameState.equip_from_bag · quick_put · quick_take_out에 있다. 이 창은 보여 주고 누르기만 한다.
-## 칸 그림·끌어다 놓기·무거움은 가방 단계(roadmap 2-4)에서 이 창에 붙인다.
+##   [버리기]는 두 번 눌러야 버려진다. 제목 옆 숫자 = 쓴 칸 / 전체 칸.
+## 칸 그림·끌어다 놓기는 가방 단계(roadmap 2-4)에서 이 창에 붙인다.
 ## 열려 있는 동안 게임은 멈춘다. [Tab·Esc] = 닫기, [A·D] = 탭 바꾸기.
 ## 읽을거리는 칸을 차지하지 않고 버리거나 팔 수 없다 (data/readables.json rules).
 
@@ -16,7 +17,7 @@ const BETTER := Color(0.55, 0.92, 0.55)
 const WORSE := Color(0.95, 0.5, 0.45)
 const NAME_W := 300.0             # 이름 칸 너비 (줄을 맞춘다)
 
-@export var window_size: Vector2 = Vector2(1240, 880)
+@export var window_size: Vector2 = Vector2(1300, 880)
 @export var font_size: int = 28
 
 var tab: String = "items"
@@ -25,6 +26,8 @@ var _tab_buttons: Dictionary = {}
 var _head: VBoxContainer          # 물건 탭 위쪽: 걸친 것과 퀵슬롯 (굴러가지 않는다)
 var _list: VBoxContainer
 var _scroll: ScrollContainer
+var _slots_label: Label         # 제목 옆 "12 / 18"
+var _to_drop: Dictionary = {}   # [버리기]를 한 번 누른 칸 (한 번 더 누르면 버린다)
 var _opened_frame: int = -1
 
 
@@ -53,6 +56,10 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color", Color(0.95, 0.82, 0.5))
 	title.position = Vector2(40, 24)
 	_panel.add_child(title)
+	_slots_label = Label.new()
+	_slots_label.add_theme_font_size_override("font_size", 28)
+	_slots_label.position = Vector2(150, 31)
+	_panel.add_child(_slots_label)
 	for i in TABS.size():
 		var b := Button.new()
 		b.text = "BAG_TAB_ITEMS" if TABS[i] == "items" else "BAG_TAB_READ"
@@ -100,6 +107,7 @@ func open(which: String = "") -> void:
 	(_panel.get_node("Hint") as Label).text = "[%s] %s" % [PlayerInteract.key_text("open_bag"), tr("BAG_CLOSE_HINT")]
 	visible = true
 	get_tree().paused = true
+	_to_drop = {}
 	show_tab(tab)
 
 
@@ -112,6 +120,10 @@ func show_tab(which: String) -> void:
 			box.remove_child(c)
 			c.queue_free()
 	_head.visible = tab == "items"
+	_slots_label.text = "%d / %d" % [GameState.bag.size(), GameState.bag_slots()]
+	if GameState.bag_full():
+		_slots_label.text += "   " + tr("BAG_FULL_HINT")
+	_slots_label.add_theme_color_override("font_color", HudBagButton.fill_color())
 	var top := 160.0 if tab == "read" else 400.0
 	_scroll.position = Vector2(40, top)
 	_scroll.size = Vector2(window_size.x - 80, window_size.y - top - 70)
@@ -163,7 +175,7 @@ func _fill_head() -> void:
 		var b := _button(quick, "%s  %s" % [slot, "%s ×%d" % [GameData.item_name(str(q["id"])), int(q["count"])] if has else "—"],
 			func(): _do(func(): GameState.quick_take_out(slot)))
 		b.name = "Quick_" + slot
-		b.custom_minimum_size.x = 252
+		b.custom_minimum_size.x = 266
 		b.clip_text = true
 		b.add_theme_font_size_override("font_size", 20)
 		b.tooltip_text = tr("BAG_QUICK_OUT") if has else ""
@@ -210,11 +222,30 @@ func _item_row(e: Dictionary) -> void:
 			b.name = "Put_%s_%s" % [id, q]
 			b.custom_minimum_size.x = 52
 			b.tooltip_text = tr("BAG_QUICK_PUT").replace("{n}", q)
+	else:
+		_spacer(row)
+	var sure := is_same(_to_drop, e)  # 같은 칸인가 (내용이 아니라 그 칸 자체)
+	var drop := _button(row, tr("BAG_DROP_SURE" if sure else "BAG_DROP"), func(): _do_drop(e))
+	drop.name = "Drop_" + id
+	drop.custom_minimum_size.x = 84
+	if sure:
+		drop.add_theme_color_override("font_color", WORSE)
+
+
+## [버리기]: 한 번 누르면 "정말?", 같은 단추를 한 번 더 누르면 그 칸을 통째로 버린다
+func _do_drop(e: Dictionary) -> void:
+	var sure := is_same(_to_drop, e)
+	_do(func():
+		if sure:
+			GameState.bag_discard(e)
+		else:
+			_to_drop = e)
 
 
 ## 바꾸고 나서 창을 다시 그린다 (굴려 둔 자리는 그대로)
 func _do(change: Callable) -> void:
 	var at := _scroll.scroll_vertical
+	_to_drop = {}  # 다른 것을 누르면 버리기는 취소
 	change.call()
 	show_tab.call_deferred("items")  # 누른 단추를 지금 지우지 않고 한 박자 뒤에
 	_scroll.set_deferred("scroll_vertical", at)

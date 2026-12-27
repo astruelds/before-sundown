@@ -1,7 +1,7 @@
 class_name ForagePickup
 extends Interactable
 ## 들판·숲에서 G로 줍는 재료 (2026-12-16, materials.json forage_ko). 나뭇가지는 한 곳에 1~3개.
-## 주우면 가방에 들어간다 (GameState.bag_add). 칸 수·무거움은 가방 단계(2-4)에서.
+## 주우면 가방에 들어간다 (GameState.bag_add). 가방에 자리가 모자라면 들어가는 만큼만 줍고 나머지는 남는다.
 ## 시험 맵 만들기(script 모드)에서도 쓰므로 Autoload는 이름 대신 /root/에서 찾는다.
 
 ## 주울 재료 id (materials.json): branch 나뭇가지, cloth 천
@@ -43,8 +43,17 @@ func _draw() -> void:
 
 func _on_interact(_player: Player) -> void:
 	var n := randi_range(min_count, max_count)
+	var left := maxi(0, n - int(_auto("GameState").bag_room(item_id)))
+	if left > 0:
+		min_count = left  # 못 담은 것은 여기 그대로 (다시 눌러도 새로 뽑지 않는다)
+		max_count = left
+		n -= left
+		Toast.say(get_tree(), tr("TOAST_BAG_FULL"))
+		if n <= 0:
+			return
 	_auto("GameState").bag_add(item_id, n)
 	var nm := str(_auto("GameData").item_name(item_id))
 	Toast.say(get_tree(), "%s +%d" % [nm, n])
 	print("%s %d개 주움 (가방 %d)" % [nm, n, _auto("GameState").bag_count(item_id)])
-	queue_free()
+	if left <= 0:
+		queue_free()

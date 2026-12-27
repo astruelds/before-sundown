@@ -184,6 +184,24 @@ func hand_gear(id: String) -> Dictionary:
 		"holy_power": s.get("holy_power", 0.0)}
 
 
+## 가방 한 칸에 몇 개까지 겹치나 (player.json bag.slot_system: group_of로 무리를 찾아 stack_max)
+func stack_max(id: String) -> int:
+	var rule: Dictionary = player.get("bag", {}).get("slot_system", {})
+	var group := str(rule.get("group_of", {}).get(id, ""))
+	if group == "":
+		if gear_slot_of(id) != "" or accessories.has(id):
+			group = "equipment"
+		elif foods.has(id):
+			group = "food"
+		elif medicines.has(id) or consumables.has(id):
+			group = "herb"
+		elif throwables.has(id):
+			return int(throwables[id].get("stack", 10))
+		else:
+			group = "material"
+	return maxi(1, int(rule.get("stack_max", {}).get(group, 20)))
+
+
 ## 소모품 퀵슬롯 1~4에 넣을 수 있는가: 음식·약·켜고 끄는 것(성수·성유·밤눈 포션) (player.json quickslots.items.accepts)
 func is_quick_item(id: String) -> bool:
 	if foods.has(id) or medicines.has(id):
