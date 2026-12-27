@@ -62,8 +62,12 @@ func _draw() -> void:
 		var b := OCHRE.darkened(0.35 * (1.0 - k))
 		match i:
 			0:  # 해를 섬기던 부족
-				draw_pattern(self, o + Vector2(0, -h * 0.68), 20.0, b)
-				for x: float in [-52.0, -28.0, 28.0, 52.0]:
+				# 가운데: 네모 칸 사이의 세 해 = 무기고 '해의 자물쇠' 단서 (data/puzzles.json)
+				if Engine.is_editor_hint():
+					draw_pattern(self, o + Vector2(0, -h * 0.6), 20.0, b)
+				else:
+					SunLock.draw_plan(self, "sun_lock_ch5", o + Vector2(-35, -h + 11), 14.0, a, 0.3 * (1.0 - k))
+				for x: float in [-62.0, -47.0, 47.0, 62.0]:
 					_man(o + Vector2(x, -8), 38.0, a)
 			1:  # 거울
 				draw_set_transform(o + Vector2(0, -h * 0.52), 0.0, Vector2(0.62, 1.0))

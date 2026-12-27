@@ -49,8 +49,9 @@
       "title_en": "What the cave murals showed",
       "where_ko": "십자가 동굴, 벽화의 방 (줍는 것이 아니라 장면을 보면 적힌다)",
       "clue": 2,
-      "body_ko": "십자가 동굴의 벽화 네 폭.\n\n해를 섬기던 부족.\n거울.\n피 흘리는 사람. 팔에 무늬가 있다.\n일어나는 망자들.",
-      "body_en": "Four murals in the Cross Cave.\n\nA tribe that worshipped the sun.\nA mirror.\nA bleeding figure, with a pattern on the arm.\nThe dead, rising."
+      "body_ko": "십자가 동굴의 벽화 네 폭.\n\n해를 섬기던 부족. 네모 칸 사이에 해 셋을 그려 놓았다. (아래)\n거울.\n피 흘리는 사람. 팔에 무늬가 있다.\n일어나는 망자들.",
+      "body_en": "Four murals in the Cross Cave.\n\nA tribe that worshipped the sun. Three suns are drawn among square cells. (below)\nA mirror.\nA bleeding figure, with a pattern on the arm.\nThe dead, rising.",
+      "picture": "sun_lock_ch5"
     }
   ]
 }

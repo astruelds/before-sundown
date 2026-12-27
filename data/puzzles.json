@@ -1,0 +1,27 @@
+{
+  "note_ko": "밀고 당기기 퍼즐 (docs/game_data.md 13-9). 칸 좌표는 문양 판의 왼쪽 위 칸이 [0, 0], 오른쪽으로 x, 아래로 y",
+  "rules": {
+    "step_s": {"light": 0.6, "heavy": 1.2},
+    "reset_hold_s": 2.0,
+    "hint_after_resets": 3
+  },
+  "items": [
+    {
+      "id": "sun_lock_ch5",
+      "type": "glyph_lock",
+      "chapter": 5,
+      "name_ko": "해의 자물쇠",
+      "grid": [5, 5],
+      "room": [-3, -2, 11, 9],
+      "weight": "heavy",
+      "ordered": false,
+      "clue": "mural_cross_cave",
+      "stones": [
+        {"glyph": "rise", "start": [4, 5], "slot": [4, 3]},
+        {"glyph": "noon", "start": [4, 1], "slot": [2, 1]},
+        {"glyph": "set", "start": [0, 1], "slot": [0, 3]}
+      ],
+      "trial_ko": "시험값 (2026-12-27): 세 해의 자리와 처음 자리. 문서에는 '벽화 단서대로 3개, 3~6번 밀면 풀림'만 있다. 뜨는 해 = 동쪽(오른쪽), 한낮의 해 = 가운데 위, 지는 해 = 서쪽(왼쪽). 모두 6번 밀면 풀린다"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ extends Node2D
 ## 입구 → 갈림길: 북쪽 = 발굴꾼 야영지(망자, 낡은 보급굴) / 남쪽 = 박쥐 굴 → 두 길이 동쪽 큰 굴에서 만난다
 ##   → 벽화의 방 (MuralScene, 단서 2) → 꺼지는 바닥 (CrumbleFloor) → 아래 = 고대 무기고
 ##   야영지: 발굴꾼 망자는 빛을 보고 온다. 박쥐 굴: 변이 박쥐는 빛과 소리에 깬다 → 빛을 끄고 살금 지나가면 자고 있다.
-## 아직 없는 것: 고대 무기고와 보스, 봉인의 방, 아이 셋 (떨어지면 안내 뒤 구멍 앞으로 돌아온다).
+## 떨어지면 bronze_armory.tscn. 아직 없는 것: 보스, 봉인의 방, 아이 셋.
 
 const QUEST := "M05"
 
@@ -39,6 +39,8 @@ func _ready() -> void:
 	_look.interacted.connect(func(_p: Player): DialogBox.play(get_tree(), "ch5_mural_again"))
 	_crumble.fell.connect(_on_fell)
 	_crumble.set_physics_process(seen)  # 벽화를 보기 전에는 무너지지 않는다
+	if SceneRouter.last_entrance == "armory":
+		_player.global_position = _bram_wait + Vector2(-40, 0)  # 무기고에서 올라왔다: 구멍 앞
 	MapExit.arrive(self)
 
 
@@ -75,15 +77,6 @@ func _start_scene() -> void:
 	add_child(s)
 
 
-## 바닥이 꺼져 떨어졌다. 고대 무기고는 다음 단계에서 만든다 → 지금은 구멍 앞으로 되돌린다
+## 바닥이 꺼져 떨어졌다 → 아래층 고대 무기고
 func _on_fell() -> void:
-	var fade := ScreenFade.new()
-	add_child(fade)
-	fade.cover()
-	Toast.say(get_tree(), tr("TOAST_ARMORY_TODO"))
-	_player.global_position = _bram_wait + Vector2(-40, 0)
-	_crumble.release(_player)
-	_crumble.reset()
-	await get_tree().create_timer(0.8, false).timeout
-	await fade.to(0.0)
-	fade.queue_free()
+	MapExit.leave(self, "res://scenes/levels/bronze_armory.tscn", "fell")

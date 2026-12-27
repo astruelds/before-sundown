@@ -1413,6 +1413,12 @@ script = ExtResource("41_travel")
 to_scene = "res://scenes/levels/cross_cave.tscn"
 text = "동굴 안"
 
+[node name="TravelArmory" type="Node2D" parent="World"]
+position = Vector2(2080, 980)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/bronze_armory.tscn"
+text = "무기고"
+
 [node name="NightCampFire" type="Node2D" parent="World"]
 position = Vector2(980, 1480)
 script = ExtResource("35_camp")

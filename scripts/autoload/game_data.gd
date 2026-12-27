@@ -33,6 +33,7 @@ var progression: Dictionary = {}  # data/progression.json (장별 적 배율, �
 var readables: Dictionary = {}   # 읽을거리 (data/readables.json, 편지·명령서·일지) id → 정보
 var hunting: Dictionary = {}     # data/hunting.json 전체 (camp_cooking 모닥불 요리 …)
 var quests_all: Dictionary = {}  # data/quests.json 전체 (mission_rating 별 평가 …)
+var puzzles_all: Dictionary = {}  # data/puzzles.json 전체 (밀고 당기기 퍼즐)
 var terrain: Dictionary = {}     # data/terrain.json (밀밭·옥수수밭 같은 밭 구간, 2026-12-18)
 
 
@@ -60,6 +61,7 @@ func _ready() -> void:
 	readables = _index_by_id(_load_json("readables.json"))
 	hunting = _load_json("hunting.json")
 	quests_all = _load_json("quests.json")
+	puzzles_all = _load_json("puzzles.json")
 
 	# undead.json은 맨 위에 망자 종류가 바로 있고, 그 사이에 규칙 묶음(bosses 등)이 섞여 있다.
 	# "tier"(계층)가 있는 것만 망자 종류로 모은다.
@@ -72,6 +74,18 @@ func _ready() -> void:
 
 
 # ---------------------------------------------------------------- 찾기 함수
+
+## 퍼즐 하나 (puzzles.json items)
+func get_puzzle(id: String) -> Dictionary:
+	for p: Dictionary in puzzles_all.get("items", []):
+		if p.get("id", "") == id:
+			return p
+	return {}
+
+
+func puzzle_rules() -> Dictionary:
+	return puzzles_all.get("rules", {})
+
 
 ## 포션들이 함께 쓰는 대기시간 (medicines.json shared_cooldown_seconds, 8초)
 func medicines_all_cooldown() -> float:

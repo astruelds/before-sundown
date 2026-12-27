@@ -180,9 +180,14 @@ GOAL_CAVE_MOTHER,숲길을 지나 동굴 입구의 아이 엄마와 이야기하
 NAME_MOTHER,아이 엄마,Mother
 PROMPT_ENTER_CAVE,들어가기,Enter
 TOAST_BORROWED,{name} — 빌린 목걸이를 찼다,{name} — put on the borrowed necklace
-TOAST_ARMORY_TODO,이 아래(고대 무기고)는 아직 만들지 않았다,The ancient armory below isn't built yet
 BAG_NECK,목걸이,Necklace
 BAG_BORROWED, (빌린 물건), (borrowed)
 PROMPT_LOOK,살펴보기,Look
 TOAST_CLUE,단서: {name},Clue: {name}
 CLUE_MURAL,동굴 벽화,Cave murals
+TOAST_BOSS_TODO,이 방의 주인(보스)은 아직 만들지 않았다,The master of this hall (boss) isn't built yet
+PROMPT_GRAB,누르고 있기: 잡기,Hold: Grab
+PROMPT_PUZZLE_RESET,되돌리기,Reset
+PROMPT_ROPE_UP,위로 올라가기 (임시),Climb back up (temporary)
+TOAST_SHIELD_FRONT,앞은 방패에 막힌다. 뒤로 돌거나 도끼로 부수자,The shield blocks the front. Get behind it or break it with an axe
+TOAST_SHIELD_BROKEN,방패를 부쉈다!,Shield broken!

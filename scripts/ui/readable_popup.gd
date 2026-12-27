@@ -18,6 +18,8 @@ var _title: Label
 var _look: Label
 var _body: RichTextLabel
 var _hint: Label
+var _picture: Control     # 글 아래 그림 (readables.json picture = puzzles.json의 id)
+var _picture_id: String = ""
 var _opened_frame: int = -1
 var _on_close: Callable
 
@@ -59,6 +61,12 @@ func _ready() -> void:
 	_body.add_theme_constant_override("line_separation", 6)
 	_body.mouse_filter = Control.MOUSE_FILTER_PASS  # 휠로 넘기되 클릭은 팝업이 받는다
 	_paper.add_child(_body)
+	_picture = Control.new()
+	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_picture.draw.connect(func():
+		if _picture_id != "":
+			SunLock.draw_plan(_picture, _picture_id, Vector2.ZERO, 44.0, Color(0.42, 0.3, 0.18), 0.2))
+	_paper.add_child(_picture)
 	_hint = _label(22, ink.lightened(0.2))
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
@@ -88,6 +96,8 @@ func open(id: String, on_close: Callable = Callable()) -> void:
 	_look.text = GameData.localized(data, "look") if TranslationServer.get_locale().begins_with("ko") else ""
 	_body.text = TextUtil.fill(GameData.localized(data, "body"))
 	_body.scroll_to_line(0)
+	_picture_id = str(data.get("picture", ""))
+	_picture.queue_redraw()
 	_hint.text = "[%s] %s   ·   %s" % [PlayerInteract.key_text("interact"), tr("READ_CLOSE_HINT"), tr("READ_KEEP_HINT")]
 	_layout()
 	visible = true
@@ -104,6 +114,7 @@ func _layout() -> void:
 	_look.size = Vector2(paper_size.x - 80, 30)
 	_body.position = Vector2(70, 136)
 	_body.size = Vector2(paper_size.x - 140, paper_size.y - 136 - 80)
+	_picture.position = Vector2(paper_size.x / 2 - 110, paper_size.y - 320)
 	_hint.position = Vector2(20, paper_size.y - 56)
 	_hint.size = Vector2(paper_size.x - 40, 30)
 

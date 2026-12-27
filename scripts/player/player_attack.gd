@@ -530,6 +530,7 @@ func _check_hits() -> void:
 			"hit_point": HitFeel.hit_point(hb.get_center(), hb.radius, dir),
 			"attacker": _player,
 		}
+		info["break_shield"] = "break_shield" in weapon_type.get("special", [])  # 도끼: 적의 방패를 부순다
 		info.merge(holy_state())  # 신성 (1-12): 성물인가·신성 옵션·넘어진 망자를 끝낼 수 있나
 		# ① 축소 효과를 먼저 보여 주고, implode_ms 뒤에 실제로 맞힌다
 		var g := HitFeel.grade(grade_name)

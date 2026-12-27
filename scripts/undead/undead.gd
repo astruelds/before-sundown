@@ -32,6 +32,9 @@ enum AI { WANDER, CHASE, SEARCH, WINDUP, SWING, RECOVER }
 ## 휘두른 뒤 숨 고르기 (이 틈에 반격)
 @export var recover_s: float = 0.7
 
+## 방패가 막는 앞쪽 각도 (도, 시험값)
+@export var shield_arc_deg: float = 120.0
+
 @export_group("움직임")
 ## 배회: 처음 자리에서 이 반지름 안을 천천히 걷는다 (미터)
 @export var wander_radius_m: float = 3.0
@@ -102,6 +105,8 @@ var _will_revive: bool = false    # 밤에 보통 무기로 넘어졌다: 다시
 var _fire_scared_s: float = 0.0   # 보통 짐승: 불빛 가장자리에서 서성인 시간
 var _fleeing_fire: bool = false   # 보통 짐승: 불을 무서워해 물러나는 중
 var _dust: float = 0.0            # 먼지가 되는 중 (0 → 1)
+var _shield_up: bool = false      # 앞을 막는 방패를 들고 있다 (undead.json shield_front)
+var _shield_flash: float = 0.0    # 방패가 막은 순간 하얗게
 var _coins_dropped: bool = false  # 진짜 쓰러져 동전을 떨어뜨렸다 (한 번만)
 
 
@@ -125,6 +130,7 @@ func _load_data() -> void:
 	max_hp = float(_data.get("hp", 30)) * float(chapter.get("enemy_hp_mult", 1.0)) * float(diff.get("enemy_hp", 1.0))
 	hp = max_hp
 	rank = _data.get("rank", "normal")
+	_shield_up = bool(_data.get("shield_front", false))
 	_base_damage = float(_data.get("damage", 10)) * float(chapter.get("enemy_dmg_mult", 1.0)) * float(diff.get("enemy_damage", 1.0))
 	_apply_time_rules()
 	_apply_time_rules.call_deferred()  # 맵의 dark_dungeon 노드가 나중에 트리에 들어와도 시야를 다시 맞춘다
@@ -531,6 +537,7 @@ func _set_ai(a: AI) -> void:
 func _act(delta: float) -> void:
 	_find_player()
 	_ai_time += delta
+	_shield_flash = maxf(0.0, _shield_flash - delta)
 	_caution_left = maxf(0.0, _caution_left - delta)
 	_torch_scare()
 	var sees := _can_see_player() and not _fleeing_fire
@@ -804,7 +811,25 @@ func _adjust_damage(info: Dictionary) -> float:
 		dmg *= 1.0 + float(info.get("holy_pct", 0.0)) * GameData.holy_time_ratio()
 	if _holy_works():
 		dmg *= float(info.get("undead_mult", 1.0))  # 고대 십자가 (목걸이)
-	return dmg * (1.0 - get_defense())
+	return dmg * (1.0 - get_defense()) * _shield_mult(info)
+
+
+## 정면 방패 (undead.json shield_front_block): 앞에서 맞으면 피해를 막는다. 도끼(break_shield)는 방패를 부순다.
+## 뒤나 옆에서 때리면 그대로 들어간다. 공격을 예고한 뒤에는 돌아서지 못하니 그때 돌아가면 된다
+func _shield_mult(info: Dictionary) -> float:
+	var dir: Vector2 = info.get("dir", Vector2.ZERO)
+	if not _shield_up or state != State.STAND or dir == Vector2.ZERO \
+			or absf(_facing.angle_to(-dir)) > deg_to_rad(shield_arc_deg / 2.0):
+		return 1.0
+	if bool(info.get("break_shield", false)):
+		_shield_up = false
+		Toast.say(get_tree(), tr("TOAST_SHIELD_BROKEN"))
+		return 1.0
+	_shield_flash = 0.2
+	if not GameState.flags.get("told_shield_front", false):
+		GameState.flags["told_shield_front"] = true
+		Toast.say(get_tree(), tr("TOAST_SHIELD_FRONT"))
+	return 1.0 - float(_data.get("shield_front_block", 0.6))
 
 
 ## 밤에 넘어져 다시 일어나려는 몸은 맞을 수 있다 (성물로 마무리)
@@ -952,6 +977,8 @@ func _draw_shape(white: float, dark: float) -> void:
 	var outline := Color(0.12, 0.16, 0.1)
 	var w := body_size.x
 	var h := body_size.y
+	if _facing.y < -0.3:
+		_draw_shield(dark)  # 뒤를 보이면 방패는 몸에 가린다
 	draw_rect(Rect2(-w / 2, -h, w, h), col)
 	draw_rect(Rect2(-w / 2, -h, w, h), outline, false, 1.0)
 	# 눈 두 점: 바라보는 쪽으로 치우침 (위를 보면 안 보임)
@@ -967,6 +994,19 @@ func _draw_shape(white: float, dark: float) -> void:
 		var hand := shoulder + (Vector2(side * 4, -22) if ai == AI.WINDUP else _facing * 22)
 		draw_line(shoulder, hand, col.darkened(0.2), 5.0)
 		draw_line(shoulder, hand, outline, 1.0)
+	if _facing.y >= -0.3:
+		_draw_shield(dark)
+
+
+## 방패 (임시 그림): 바라보는 쪽 앞에 든 둥근 판
+func _draw_shield(dark: float) -> void:
+	if not _shield_up or state == State.DEAD:
+		return
+	var at := Vector2(0, -body_size.y * 0.45) + Vector2(_facing.x, _facing.y * 0.5) * 16.0
+	var col := Color(0.72, 0.52, 0.28).darkened(dark).lerp(Color.WHITE, _shield_flash * 4.0)
+	draw_circle(at, 14, Color(0.12, 0.1, 0.08))
+	draw_circle(at, 12, col)
+	draw_circle(at, 4, col.lightened(0.35))
 
 
 ## 먼지 (임시 그림): 몸 네모를 작은 칸으로 쪼개, 머리 쪽부터 한 칸씩 회색이 되어 바람에 떠오르며 사라진다

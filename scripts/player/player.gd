@@ -23,8 +23,8 @@ const DIRS: Array[String] = ["right", "down_right", "down", "down_left", "left",
 var aim_override: Vector2 = Vector2.ZERO
 ## 특별한 자세 (""= 평소, "pray" = 무릎 꿇고 기도). 자세 중에는 움직이지 않는다
 var pose: String = ""
-## 손이 묶인 자세: 공격·막기·패링·구르기·던지기·G를 못 한다 (사다리 오르기 climb · 사다리 눕히기 lay · 지붕에서 때릴 때 재기 timing · 요리 cook)
-const LOCK_POSES: Array[String] = ["climb", "lay", "timing", "cook"]
+## 손이 묶인 자세: 공격·막기·패링·구르기·던지기·G를 못 한다 (사다리 오르기 climb · 사다리 눕히기 lay · 지붕에서 때릴 때 재기 timing · 요리 cook · 바위 밀기 push)
+const LOCK_POSES: Array[String] = ["climb", "lay", "timing", "cook", "push"]
 ## 발밑 높이 (픽셀). 0 = 땅. 사다리·지붕 위면 그만큼 높다 → 망자가 닿지 못한다 (undead.json rules.cannot_climb)
 var height_px: float = 0.0
 var _ground_mask: int = 0        # 땅에 있을 때의 부딪힘 층 (지붕에서 내려오면 되돌림)
