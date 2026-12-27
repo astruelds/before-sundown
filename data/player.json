@@ -994,6 +994,11 @@
           "cap_m": 60,
           "react": "run"
         },
+        "skylight": {
+          "mode": "facing",
+          "range_m": 0,
+          "ko": "동굴 천장 틈의 햇빛. 늘 있던 빛이라 망자를 부르지 않는다"
+        },
         "thrown_torch": {
           "mode": "omni",
           "range": "map",

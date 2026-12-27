@@ -633,7 +633,22 @@
     ],
     "hp_old": 8,
     "damage_old": 4,
-    "first_level": 5
+    "first_level": 5,
+    "swarm": {
+      "note_ko": "천장에 모여 자다가 빛이나 소리에 떼로 깨어 흩어진 뒤 내리꽂는다 (docs/characters.md). 빛을 끄고 살금 걸으면 깨지 않는다",
+      "trial_ko": "아래 숫자는 모두 시험값",
+      "hearing_mult": 2.0,
+      "scatter_s": 0.8,
+      "circle_m": 2.5,
+      "aim_s": 0.45,
+      "dive_mps": 7.0,
+      "dive_m": 4.0,
+      "dive_gap_min_s": 1.2,
+      "dive_gap_max_s": 2.6,
+      "max_divers": 2,
+      "lose_m": 9.0,
+      "lose_s": 4.0
+    }
   },
   "beast_boar": {
     "tier": "beast",

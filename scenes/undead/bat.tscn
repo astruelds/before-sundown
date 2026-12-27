@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/undead/bat.gd" id="1_undead"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(18, 10)
+
+[node name="Bat" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_undead")
+kind = "beast_bat"
+body_color = Color(0.42, 0.3, 0.46, 1)
+hp_bar_y = -54.0
+
+[node name="Foot" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -30)
+script = ExtResource("2_hurt")
+radius = 12.0

@@ -3,7 +3,7 @@ extends Node2D
 ## 5장 — 오크링 동쪽 숲길과 십자가 동굴 입구 (docs/script_review.md 5장 "상황", docs/art/maps/map_cave_ch05_21.jpg의 왼쪽 끝).
 ## 서쪽 끝 = 오크링, 가운데 = 숲길(발굴꾼 망자), 동쪽 = 수도사들의 십자가와 동굴 입구(쉼터: 기도·모닥불).
 ## 아이 엄마와 이야기하면 고대 십자가를 빌리고 퀘스트 M05가 시작되며, 그때부터 동굴에 들어갈 수 있다.
-## 아직 없는 것: 동굴 안.
+## 동굴 안은 cross_cave. 동굴에서 나오면(입구 이름 "cave") 동굴 문 앞에 선다.
 
 const QUEST := "M05"
 
@@ -22,6 +22,9 @@ func _ready() -> void:
 	_mouth.interacted.connect(func(_p: Player): _on_mouth())
 	_mouth.enabled = GameState.quests.has(QUEST)
 	_track()
+	if SceneRouter.last_entrance == "cave":
+		_player.global_position = _mouth.global_position + Vector2(0, 60)
+		_player.health.respawn_point = _player.global_position
 	MapExit.arrive(self)
 
 
@@ -47,6 +50,5 @@ func _on_mother() -> void:
 		_track())
 
 
-## 동굴 안은 다음 단계에서 만든다
 func _on_mouth() -> void:
-	Toast.say(get_tree(), tr("TOAST_CAVE_TODO"))
+	MapExit.leave(self, "res://scenes/levels/cross_cave.tscn", "mouth")

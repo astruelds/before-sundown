@@ -6,7 +6,7 @@ extends StaticBody2D
 ## 그림은 원점에서 위로 그린다. 부딪히는 곳(CollisionShape2D)은 발밑 띠만 — 테오가 집 뒤로 걸어갈 수 있게.
 ## @tool이라 에디터에서도 색 네모가 보이고, 값을 바꾸면 바로 다시 그려진다.
 
-enum Shape { BOX, TREE, CROSS, GRAVE, PILLAR, BUCKET, POT }
+enum Shape { BOX, TREE, CROSS, GRAVE, PILLAR, BUCKET, POT, TENT }
 
 @export var shape: Shape = Shape.BOX:
 	set(v): shape = v; queue_redraw()
@@ -57,6 +57,12 @@ func _draw() -> void:
 			draw_circle(Vector2(0, -h * 0.42), w / 2, body_color)
 			_rect(Rect2(-w * 0.22, -h, w * 0.44, h * 0.3), body_color)
 			_rect(Rect2(-w * 0.28, -h, w * 0.56, 3), top_color)
+		Shape.TENT:  # 천막: 삼각 천 + 어두운 입구
+			var tent := PackedVector2Array([Vector2(-w / 2, 0), Vector2(0, -h), Vector2(w / 2, 0)])
+			draw_colored_polygon(tent, body_color)
+			draw_colored_polygon(PackedVector2Array([Vector2(-w * 0.14, 0), Vector2(0, -h * 0.65), Vector2(w * 0.14, 0)]), body_color.darkened(0.6))
+			tent.append(tent[0])
+			draw_polyline(tent, OUTLINE, 1.0)
 		Shape.PILLAR:  # 돌기둥 (서 있어도 가려지는 큰 물건): 기둥 + 머리돌
 			_rect(Rect2(-w / 2 + 3, -h + 10, w - 6, h - 10), body_color)
 			_rect(Rect2(-w / 2, -h, w, 12), top_color)

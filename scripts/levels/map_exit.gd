@@ -31,14 +31,21 @@ func _physics_process(_delta: float) -> void:
 			or not Rect2(global_position - size / 2.0, size).has_point(p.global_position):
 		return
 	_leaving = true
-	p.pose = "climb"  # 어두워지는 동안 못 움직이고 맞지도 않게 세상을 멈춘다
-	get_tree().paused = true
-	process_mode = Node.PROCESS_MODE_ALWAYS
+	leave(self, to_scene, entrance)
+
+
+## 맵을 떠난다: 어두워지는 동안 세상을 멈춰 움직이지도 맞지도 않게 하고, 다음 맵을 연다 (문을 G로 여는 곳에서도 쓴다)
+static func leave(from: Node, scene: String, to_entrance: String) -> void:
+	var tree := from.get_tree()
+	if tree.paused:
+		return
+	tree.paused = true
 	var fade := ScreenFade.new()
-	add_child(fade)
+	fade.process_mode = Node.PROCESS_MODE_ALWAYS
+	from.add_child(fade)
 	await fade.to(1.0)
-	get_tree().paused = false
-	SceneRouter.go_to(to_scene, entrance)
+	tree.paused = false
+	SceneRouter.go_to(scene, to_entrance)
 
 
 func _draw() -> void:

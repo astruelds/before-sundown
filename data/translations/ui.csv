@@ -180,6 +180,6 @@ GOAL_CAVE_MOTHER,숲길을 지나 동굴 입구의 아이 엄마와 이야기하
 NAME_MOTHER,아이 엄마,Mother
 PROMPT_ENTER_CAVE,들어가기,Enter
 TOAST_BORROWED,{name} — 빌린 목걸이를 찼다,{name} — put on the borrowed necklace
-TOAST_CAVE_TODO,동굴 안은 아직 만들지 않았다,The cave interior isn't built yet
+TOAST_CAVE_NEXT_TODO,이 앞(벽화의 방)은 아직 만들지 않았다,The mural chamber ahead isn't built yet
 BAG_NECK,목걸이,Necklace
 BAG_BORROWED, (빌린 물건), (borrowed)
