@@ -5,8 +5,8 @@ extends Undead
 ## 맞는 몸·방패·동전은 망자(Undead)의 것을 쓰고, 싸우는 방법만 바꾼다:
 ##   DORMANT(석상처럼 서 있음) → WAKE → CHASE(다가감)에서 하나를 고른다
 ##     · 창 세 번 찌르기: AIM(바닥에 길 표시) → THRUST(곧게) × 3 → REST(때릴 틈)
-##     · 방패 돌진 (방패가 있을 때만): CHARGE_AIM → CHARGE(직진) → 돌기둥이면 방패에 금 + STUCK 3초, 벽·테오면 REST
-##     · 바닥 문양: GLYPH(창을 바닥에 꽂음) → BossFloor가 순서를 보여 주고 같은 순서로 불길
+##     · 방패 돌진 (방패가 있을 때만): CHARGE_AIM → CHARGE(직진) → 돌기둥이면 방패에 금 + STUCK 3초 + 천장에서 작은 돌, 벽·테오면 REST
+##     · 바닥 문양: GLYPH(창을 바닥에 꽂음) → BossFloor가 순서를 보여 주고 같은 순서로 청동 창살
 ##   HP 절반: 방패를 버리고 빨라진다 (PHASE)
 ## 맞아도 하던 동작이 끊기지 않는다. 끊기는 것은 패링·돌기둥·방패 부서짐·2단계뿐.
 
@@ -278,6 +278,9 @@ func _charge(delta: float) -> void:
 func _hit_pillar(at: Vector2) -> void:
 	HitFeel.spawn_impact(get_parent(), at + Vector2(0, -20), "heavy", 3)
 	crack_shield(float(_rule.get("pattern", {}).get("shield_break", {}).get("pillar_crack", 0.34)))
+	if floor_fx:
+		var st := _move("falling_stones")
+		floor_fx.drop_stones(at, st, _damage_of("falling_stones") * float(st.get("damage_mult", 0.5)), self, get_parent() as Node2D)
 	_enter(B.STUCK, float(_move("charge").get("pillar_stun_s", 3.0)))
 	print("청동기 전사: 돌기둥에 박힘 (방패 금 %.2f)" % _shield_crack)
 
@@ -289,7 +292,7 @@ func _start_glyphs() -> void:
 	floor_fx.start(n, g, _damage_of("glyphs"), self)
 	var hold := float(g.get("show_each_s", 0.55)) * n + float(g.get("wait_s", 0.7))
 	if not phase2:
-		hold += float(g.get("burst_each_s", 0.9)) * n  # 1단계는 불길이 다 꺼질 때까지 창을 꽂고 있다 (때릴 틈). 2단계는 불길과 함께 덤빈다
+		hold += float(g.get("burst_each_s", 0.9)) * n  # 1단계는 창살이 다 들어갈 때까지 창을 꽂고 있다 (때릴 틈). 2단계는 창살과 함께 덤빈다
 	_enter(B.GLYPH, hold)
 
 

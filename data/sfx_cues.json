@@ -2,6 +2,18 @@
   "note_ko": "효과음 사용법 (2026-12-06). 경로는 assets/audio/before_sundown_sfx_plinkfx/ 기준. 시간 단위 초. Godot에서는 이 표대로 AudioStreamPlayer를 켜고 끈다. 미리듣기: pack_tools/sfx_cue_preview.py <cue>",
   "base_dir": "assets/audio/before_sundown_sfx_plinkfx",
   "cues": {
+    "boss_bronze_glyphs": {
+      "ko": "5장 보스: 창을 꽂으면 바닥 아래 장치가 덜컥 (문양이 빛나기 시작할 때)",
+      "steps": [{"sfx": "object/sfx_lever.wav", "at": 0.0}]
+    },
+    "boss_bronze_pillar": {
+      "ko": "5장 보스: 돌기둥에 박혀 방이 흔들리고 천장이 우르르",
+      "steps": [{"sfx": "object/sfx_rock_crumble.wav", "at": 0.0}]
+    },
+    "boss_bronze_stone_land": {
+      "ko": "5장 보스: 떨어진 작은 돌이 바닥에 부서짐 (같은 파일을 작고 높게)",
+      "steps": [{"sfx": "object/sfx_rock_crumble.wav", "at": 0.0, "volume_db": -8, "pitch": 1.4}]
+    },
     "coach_depart": {
       "ko": "역마차 출발 (탈 때). 말이 먼저 당기고 마차가 따라온다",
       "trigger": "테오가 사다리를 다 올라 차체가 1px 출렁인 뒤",
