@@ -486,13 +486,15 @@
       }
     },
     "bronze_armory": {
-      "ko": "청동기 부족 유적의 고대 무기고",
-      "weapons": [
-        "bronze_*"
-      ],
-      "shield": [
-        "shield_wood_leather"
-      ]
+      "ko": "청동기 부족 유적의 고대 무기고 (5장)",
+      "rule_ko": "2026-12-27 사용자: 테오가 든 무기와 같은 종류 하나만 놓여 있다. 무기고에 처음 들어선 순간의 손 무기로 정하고 바뀌지 않는다. 몽둥이는 둔기로 친다",
+      "match_hand": {
+        "sword": "bronze_sword_1h",
+        "axe": "bronze_axe_1h",
+        "blunt": "bronze_mace",
+        "shield": "shield_bronze",
+        "starter": "bronze_mace"
+      }
     },
     "monk_cell": {
       "ko": "버려진 수도사 거처의 궤짝",
@@ -557,6 +559,17 @@
       ],
       "keep_progress": false,
       "ko": "2026-12-16 사용자: 여는 중에 움직이거나 자리를 뜨거나 공격·막기·구르기·맞으면 진행이 처음(0)으로 돌아간다. 다른 곳에 갔다 와서 이어 열 수 없다 (많은 게임의 공통 규칙). 묻힌 보따리 파내기도 같음"
+    },
+    "ch5_seal_chamber": {
+      "ko": "봉인의 방, 수도사의 유골이 안은 첫 성물 (5장)",
+      "rule_ko": "2026-12-27 사용자: 든 무기 종류에 맞춰 하나만 나온다. 얻는 순간의 손 무기로 정한다. 몽둥이는 둔기로 친다",
+      "match_hand": {
+        "sword": "faded_holy_steel_sword",
+        "axe": "faded_holy_steel_axe",
+        "blunt": "faded_holy_steel_mace",
+        "shield": "shield_faded_holy_steel",
+        "starter": "faded_holy_steel_mace"
+      }
     }
   }
 }

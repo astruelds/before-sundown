@@ -189,5 +189,5 @@ TOAST_BOSS_TODO,이 방의 주인(보스)은 아직 만들지 않았다,The mast
 PROMPT_GRAB,누르고 있기: 잡기,Hold: Grab
 PROMPT_PUZZLE_RESET,되돌리기,Reset
 PROMPT_ROPE_UP,위로 올라가기 (임시),Climb back up (temporary)
-TOAST_SHIELD_FRONT,앞은 방패에 막힌다. 뒤로 돌거나 도끼로 부수자,The shield blocks the front. Get behind it or break it with an axe
+TOAST_SHIELD_FRONT,앞은 방패에 막힌다. 뒤로 돌거나 3타·기술로 방패를 부수자,The shield blocks the front. Get behind it or break it with your third strike or a skill
 TOAST_SHIELD_BROKEN,방패를 부쉈다!,Shield broken!

@@ -530,7 +530,9 @@ func _check_hits() -> void:
 			"hit_point": HitFeel.hit_point(hb.get_center(), hb.radius, dir),
 			"attacker": _player,
 		}
-		info["break_shield"] = "break_shield" in weapon_type.get("special", [])  # 도끼: 적의 방패를 부순다
+		info["ignore_shield"] = "break_shield" in weapon_type.get("special", [])  # 도끼: 적의 정면 막기 무시
+		info["strong"] = _skill_strike or (step == 3 and _window_index == _hit_windows.size() - 1)  # 방패에 금을 내는 강한 공격
+		info["line"] = str(weapon.get("type", "starter")).get_slice("_", 0)
 		info.merge(holy_state())  # 신성 (1-12): 성물인가·신성 옵션·넘어진 망자를 끝낼 수 있나
 		# ① 축소 효과를 먼저 보여 주고, implode_ms 뒤에 실제로 맞힌다
 		var g := HitFeel.grade(grade_name)

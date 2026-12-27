@@ -43,6 +43,25 @@
       "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손"
     },
     {
+      "id": "shield_bronze",
+      "name_ko": "청동 방패",
+      "tier": 1,
+      "block": 0.5,
+      "weight": 3.5,
+      "holy": false,
+      "sources": [
+        "dungeon"
+      ],
+      "price": 0,
+      "value": 40,
+      "durability": 45,
+      "size": "mid",
+      "throw_return": false,
+      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손",
+      "name_en": "Bronze Shield",
+      "trial_ko": "시험값 (2026-12-27): 5장 고대 무기고의 방패. 막기·내구도·값은 같은 등급(1)의 나무+가죽 방패와 같다"
+    },
+    {
       "id": "shield_wood_iron",
       "name_ko": "나무+철판 방패",
       "tier": 2,
@@ -79,6 +98,49 @@
       "throw_return": false,
       "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손",
       "reward_ko": "4장 별 보상의 강철 방패"
+    },
+    {
+      "id": "shield_faded_holy_steel",
+      "name_ko": "빛바랜 성수 강철 방패",
+      "tier": 3,
+      "block": 0.7,
+      "weight": 6.0,
+      "holy": true,
+      "sources": [
+        "dungeon"
+      ],
+      "price": 0,
+      "value": 350,
+      "durability": 120,
+      "size": "mid",
+      "throw_return": false,
+      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손",
+      "name_en": "Faded Holy Steel Shield",
+      "holy_power": 0.4,
+      "unique": true,
+      "guaranteed": true,
+      "found_at": "ch5_seal_chamber",
+      "trial_ko": "시험값 (2026-12-27): 첫 성물의 방패 종류. 막기·내구도는 철판 방패와 같고 신성력 0.4"
+    },
+    {
+      "id": "shield_holy_steel",
+      "name_ko": "성수 강철 방패",
+      "tier": 3,
+      "block": 0.7,
+      "weight": 6.0,
+      "holy": true,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 300,
+      "durability": 120,
+      "size": "mid",
+      "throw_return": false,
+      "throw_ko": "던지면 맞은 자리 바닥에 떨어짐(빗나가면 최대 거리 바닥). 다가가 줍기 전까지 맨손",
+      "name_en": "Holy-Quenched Steel Shield",
+      "holy_power": 0.6,
+      "trial_ko": "시험값 (2026-12-27): 막기·내구도는 철판 방패와 같고 신성력만 더함. 첫 성물 방패를 다시 담금질하면 나온다"
     },
     {
       "id": "shield_silver",

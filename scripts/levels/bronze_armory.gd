@@ -1,7 +1,7 @@
 class_name BronzeArmory
 extends Node2D
 ## 5장 — 십자가 동굴 아래 고대 무기고 (docs/script_review.md 5장, docs/game_data.md 13-9).
-## 떨어진 곳 → 무기 받침 네 개 → 방패 든 청동기 전사 망자들 → 해의 자물쇠 → 돌문 너머 큰 방 (보스 자리).
+## 떨어진 곳 → 무기 받침 하나 (든 무기와 같은 종류) → 방패 든 청동기 전사 망자들 → 해의 자물쇠 → 돌문 너머 큰 방 (보스 자리).
 ## 아직 없는 것: 보스 청동기 전사, 봉인의 방. 그래서 떨어진 곳에 위로 돌아가는 임시 밧줄을 둔다.
 
 const CAVE := "res://scenes/levels/cross_cave.tscn"

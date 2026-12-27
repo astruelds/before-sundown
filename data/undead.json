@@ -1540,7 +1540,18 @@
           "floor_glyphs_light_in_order"
         ],
         "phase2": "drops_shield_faster",
-        "weakness_ko": "도끼로 방패를 부순다. 문양 순서를 외운다"
+        "weakness_ko": "무기 종류와 상관없이: ① 강한 공격(3타 마지막 타·기술)으로 방패를 부순다 (도끼·망치는 빨리, 검·방패는 조금 느리게) ② 방패 돌진을 피해 돌기둥에 박히게 하면 방패에 금이 간다 ③ 바닥 문양 순서를 외운다",
+        "shield_break": {
+          "strong_hits": {
+            "axe": 3,
+            "blunt": 3,
+            "sword": 4,
+            "shield": 4,
+            "starter": 4
+          },
+          "pillar_crack": 0.34,
+          "trial_ko": "시험값 (2026-12-27). pillar_crack = 돌기둥에 한 번 박힐 때 금이 가는 정도 (1이면 부서짐)"
+        }
       },
       "stats": {
         "level": 7,
@@ -1550,7 +1561,7 @@
         "attack_normal": 17,
         "attack_grab": 38,
         "xp": 160,
-        "note_ko": "data/progression.json bosses. 공격력은 갑옷으로 줄기 전 값. 2단계 체력 기준은 boss_rules"
+        "note_ko": "2026-12-27 사용자: HP 490. data/progression.json bosses와 같게 맞춤. 공격력은 갑옷으로 줄기 전 값. 2단계 체력 기준은 boss_rules"
       }
     },
     "boss_bloated": {
@@ -1848,6 +1859,17 @@
         "roof"
       ],
       "ko": "망자는 사다리와 지붕을 오르지 못한다"
+    },
+    "shield_break": {
+      "ko": "2026-12-27 사용자: 어떤 무기든 강한 공격(3타 마지막 타·기술)으로 앞을 치면 적의 방패에 금이 가고, 아래 횟수만큼 맞으면 부서진다. 도끼·망치는 빨리, 검·방패는 조금 느리게",
+      "strong_hits": {
+        "axe": 1,
+        "blunt": 1,
+        "sword": 2,
+        "shield": 2,
+        "starter": 2
+      },
+      "trial_ko": "횟수는 시험값. 도끼의 '정면 막기 무시' 특성(weapons.json break_shield)은 피해가 그대로 들어간다는 뜻이고, 방패를 부수는 것은 강한 공격만"
     }
   },
   "stat_system": {

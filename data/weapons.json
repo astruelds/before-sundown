@@ -983,6 +983,67 @@
       "crit_chance": 0.17
     },
     {
+      "id": "holy_steel_mace",
+      "name_ko": "성수 강철 워해머",
+      "name_en": "Holy-Quenched Steel War Hammer",
+      "type": "blunt_mid",
+      "material": "holy_steel",
+      "tier": 3,
+      "damage": 18,
+      "cooldown": 0.55,
+      "range_m": 1.4,
+      "arc_deg": 90,
+      "knockdown": 0.25,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 2.1,
+      "holy": true,
+      "holy_power": 0.6,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 370,
+      "unique": false,
+      "line": "blunt",
+      "size": "mid",
+      "_line_mult_applied": 1.0,
+      "crit_chance": 0.08,
+      "trial_ko": "시험값 (2026-12-27): 첫 성물을 다시 담금질했을 때 나온다 (forge.json). 공격력 = 성수 강철 18 × 종류 배율. 상점에서는 아직 팔지 않는다"
+    },
+    {
+      "id": "holy_steel_axe_1h",
+      "name_ko": "성수 강철 도끼",
+      "name_en": "Holy-Quenched Steel Axe",
+      "type": "axe_mid",
+      "material": "holy_steel",
+      "tier": 3,
+      "damage": 22,
+      "cooldown": 0.55,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.15,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 1.9,
+      "holy": true,
+      "holy_power": 0.6,
+      "sources": [
+        "craft"
+      ],
+      "price": 0,
+      "value": 330,
+      "unique": false,
+      "line": "axe",
+      "size": "mid",
+      "_line_mult_applied": 1.2,
+      "crit_chance": 0.14,
+      "trial_ko": "시험값 (2026-12-27): 첫 성물을 다시 담금질했을 때 나온다 (forge.json). 공격력 = 성수 강철 18 × 종류 배율. 상점에서는 아직 팔지 않는다"
+    },
+    {
       "id": "silver_sword_1h",
       "name_ko": "은합금검",
       "name_en": "Silver-Alloy Sword",
@@ -1655,12 +1716,81 @@
       "unique": true,
       "found_at": "ch5_seal_chamber",
       "guaranteed": true,
-      "note_ko": "5장 십자가 동굴, 봉인을 지키던 수도사의 유골 곁에서 반드시 얻는 첫 성물. 오래전 성수로 담금질했지만 세월이 지나 힘이 다소 미약해졌다. 성수로 다시 담금질하면 성수 강철검",
+      "note_ko": "5장 봉인의 방, 수도사의 유골이 안고 있던 첫 성물. 테오가 든 무기 종류에 맞춰 검·도끼·워해머·방패 중 하나만 나온다 (loot.json caches.ch5_seal_chamber). 오래전 성수로 담금질했지만 세월이 지나 힘이 다소 미약해졌다. 성수로 다시 담금질하면 성수 강철검",
       "line": "sword",
       "size": "mid",
       "_line_mult_applied": 0.9,
       "crit_chance": 0.17,
       "crit_unique_add": 0.02
+    },
+    {
+      "id": "faded_holy_steel_axe",
+      "name_ko": "빛바랜 성수 강철 도끼",
+      "name_en": "Faded Holy Steel Axe",
+      "type": "axe_mid",
+      "material": "holy_steel",
+      "tier": 3,
+      "damage": 17,
+      "cooldown": 0.55,
+      "range_m": 1.2,
+      "arc_deg": 90,
+      "knockdown": 0.15,
+      "special": [
+        "break_shield",
+        "break_door"
+      ],
+      "weight": 1.9,
+      "holy": true,
+      "holy_power": 0.4,
+      "sources": [
+        "dungeon"
+      ],
+      "price": 0,
+      "value": 350,
+      "unique": true,
+      "line": "axe",
+      "size": "mid",
+      "_line_mult_applied": 1.2,
+      "crit_chance": 0.14,
+      "found_at": "ch5_seal_chamber",
+      "guaranteed": true,
+      "note_ko": "첫 성물의 다른 종류 (faded_holy_steel_sword와 같은 자리에서 하나만). 성수로 다시 담금질하면 성수 강철 도끼",
+      "crit_unique_add": 0.02,
+      "trial_ko": "시험값 (2026-12-27): 공격력 = 빛바랜 성수 강철검의 재료 힘 14 × 종류 배율(도끼 1.2, 둔기 1.0)"
+    },
+    {
+      "id": "faded_holy_steel_mace",
+      "name_ko": "빛바랜 성수 강철 워해머",
+      "name_en": "Faded Holy Steel War Hammer",
+      "type": "blunt_mid",
+      "material": "holy_steel",
+      "tier": 3,
+      "damage": 14,
+      "cooldown": 0.55,
+      "range_m": 1.4,
+      "arc_deg": 90,
+      "knockdown": 0.25,
+      "special": [
+        "armor_pierce"
+      ],
+      "weight": 2.1,
+      "holy": true,
+      "holy_power": 0.4,
+      "sources": [
+        "dungeon"
+      ],
+      "price": 0,
+      "value": 350,
+      "unique": true,
+      "line": "blunt",
+      "size": "mid",
+      "_line_mult_applied": 1.0,
+      "crit_chance": 0.08,
+      "found_at": "ch5_seal_chamber",
+      "guaranteed": true,
+      "note_ko": "첫 성물의 다른 종류 (faded_holy_steel_sword와 같은 자리에서 하나만). 성수로 다시 담금질하면 성수 강철 워해머",
+      "crit_unique_add": 0.02,
+      "trial_ko": "시험값 (2026-12-27): 공격력 = 빛바랜 성수 강철검의 재료 힘 14 × 종류 배율(도끼 1.2, 둔기 1.0)"
     },
     {
       "id": "unique_cross_engraved_sword",
@@ -2416,7 +2546,7 @@
     "weapon_ko": "신성 무기: 망자·망령에게 공격력 × (1 + 신성 옵션 × 밤 1.0 / 낮 0.3). 밤에 HP 0이면 그대로 죽는다(다시 안 일어남)",
     "armor_ko": "신성 갑옷·방패: 망자·망령의 공격에 방어 × (1 + 신성 옵션 × 밤 1.0 / 낮 0.3). 밤 방어 절반 규칙에서 빠진다",
     "normal_weapon_night_ko": "보통 무기: 밤에도 공격력 그대로. HP 0이면 넘어졌다가 4초 뒤 HP 가득 차서 다시 일어나 쫓아온다. 넘어진 4초 동안 신성 무기(또는 성수·성유를 켠 무기, 십자가 목걸이)로 한 대 치면 그 자리에서 끝난다",
-    "examples_ko": "첫 성물(★, 공격력 14): 밤 14 × 1.10 = 15.4 / 낮 14 × 1.03 = 14.4 · 은합금검(★★★, 16): 밤 20 / 낮 17.2 · 성수 미스릴 검(★★★★★, 23): 밤 32.2 / 낮 25.8",
+    "examples_ko": "첫 성물(★, 검이면 공격력 13): 밤 13 × 1.10 = 14.3 / 낮 13 × 1.03 = 13.4 · 은합금검(★★★, 16): 밤 20 / 낮 17.2 · 성수 미스릴 검(★★★★★, 23): 밤 32.2 / 낮 25.8",
     "show_ko": "화면에는 ★ 다섯 칸 + 마우스를 올리면 '신성 +25% (낮 +7.5%)'",
     "accessory_holy_ko": "십자가 목걸이: 보통 무기로도 넘어진 망자를 마무리할 수 있고, 망령에게 공격력의 30%로 닿는다. 신성 반지(은·미스릴)는 망자·망령에게 주는 피해 +% (낮·밤 모두)",
     "replaced_ko": "2026-12-15 사용자: '밤에는 무기 공격력이 안 통하고 신성력 × 15만' 규칙(night_mult)은 버림"

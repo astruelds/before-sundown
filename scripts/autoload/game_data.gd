@@ -83,6 +83,12 @@ func get_puzzle(id: String) -> Dictionary:
 	return {}
 
 
+## 든 무기 종류에 맞춰 하나만 나오는 자리 (loot.json caches.{자리}.match_hand): 종류 = sword·axe·blunt·shield·starter
+func matched_gear(cache: String, hand_id: String) -> String:
+	var table: Dictionary = loot.get("caches", {}).get(cache, {}).get("match_hand", {})
+	return str(table.get(weapon_type_id(hand_id).get_slice("_", 0), table.get("starter", "")))
+
+
 func puzzle_rules() -> Dictionary:
 	return puzzles_all.get("rules", {})
 

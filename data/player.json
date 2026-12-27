@@ -2593,7 +2593,7 @@
     "fire_out_effect": "night_vision_only_and_party_in_danger",
     "xp": "per_kill_plus_dawn_bonus",
     "dawn_bonus_xp": 50,
-    "tip_ko": "밤에 쓰러뜨린 망자는 성물이 아니면 다시 일어나니, 5장에서 얻은 빛바랜 성수 강철검으로 마무리한다",
+    "tip_ko": "밤에 쓰러뜨린 망자는 성물이 아니면 다시 일어나니, 5장에서 얻은 첫 성물로 마무리한다",
     "ends_at": "dawn",
     "campfire_vs_beasts_ko": "2026-12-16: 망자가 없는 곳의 모닥불은 짐승을 쫓는 데 쓴다 — 보통 짐승은 밤에 불 6m 안으로 들어오지 못한다. 망자가 있는 곳에서는 불이 망자를 부르니 조심 (벽에 가려진 곳이면 괜찮다)",
     "barricade_chapters": [

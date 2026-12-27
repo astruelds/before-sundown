@@ -560,13 +560,13 @@
       "name_ko": "청동기 전사",
       "chapter": 5,
       "level": 7,
-      "hp": 530,
+      "hp": 490,
       "defense": 0.25,
-      "attack_big": 37,
-      "attack_normal": 20,
-      "attack_grab": 44,
+      "attack_big": 32,
+      "attack_normal": 17,
+      "attack_grab": 38,
       "xp": 160,
-      "hits_to_kill_at_rec": 22
+      "hits_to_kill_at_rec": 20
     },
     {
       "id": "boss_bloated",

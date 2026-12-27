@@ -352,7 +352,46 @@
         "holy_steel_sword_1h": 1
       },
       "fee": 20,
-      "note_ko": "빛바랜 성수 강철검을 다시 담금질하면 온전한 성수 강철검이 된다 (9장 리벤 이후 성수를 구하면)"
+      "note_ko": "첫 성물(빛바랜 성수 강철 무기·방패)을 다시 담금질하면 온전한 성수 강철이 된다 (9장 리벤 이후 성수를 구하면). 종류마다 한 줄"
+    },
+    {
+      "id": "requench_faded_axe",
+      "by": "bram",
+      "level": 2,
+      "in": {
+        "faded_holy_steel_axe": 1,
+        "holy_water": 1
+      },
+      "out": {
+        "holy_steel_axe_1h": 1
+      },
+      "fee": 20
+    },
+    {
+      "id": "requench_faded_mace",
+      "by": "bram",
+      "level": 2,
+      "in": {
+        "faded_holy_steel_mace": 1,
+        "holy_water": 1
+      },
+      "out": {
+        "holy_steel_mace": 1
+      },
+      "fee": 20
+    },
+    {
+      "id": "requench_faded_shield",
+      "by": "bram",
+      "level": 2,
+      "in": {
+        "shield_faded_holy_steel": 1,
+        "holy_water": 1
+      },
+      "out": {
+        "shield_holy_steel": 1
+      },
+      "fee": 20
     },
     {
       "id": "holy_quench",

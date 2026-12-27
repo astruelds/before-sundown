@@ -1,9 +1,13 @@
 @tool
 class_name GearStand
 extends Interactable
-## 고대 무기고의 돌 받침 (임시 그림): 위에 놓인 무기나 방패를 G로 챙긴다. 한 번 챙기면 다시 생기지 않는다.
+## 고대 무기고의 돌 받침 (임시 그림): 테오가 든 무기와 같은 종류의 청동 무기 하나가 놓여 있다 (loot.json caches.bronze_armory).
+## 처음 들어선 순간의 손 무기로 정하고, 한 번 챙기면 다시 생기지 않는다.
 
-## data/weapons.json 또는 shields.json의 id
+const PICK_FLAG := "ch5_armory_gear"    # 정해진 무기 id
+const TOOK_FLAG := "ch5_armory_taken"
+
+## 놓인 것의 id (게임에서는 저절로 정해진다)
 @export var item_id: String = "bronze_sword_1h":
 	set(v): item_id = v; queue_redraw()
 
@@ -14,14 +18,13 @@ func _init() -> void:
 	prompt_offset = Vector2(0, -70)
 
 
-func _flag() -> String:
-	return "took_armory_" + item_id
-
-
 func _ready() -> void:
 	super._ready()
 	if not Engine.is_editor_hint():
-		enabled = not GameState.flags.get(_flag(), false)
+		if not GameState.flags.has(PICK_FLAG):
+			GameState.flags[PICK_FLAG] = GameData.matched_gear("bronze_armory", str(GameState.hand_gear().get("id", "")))
+		item_id = str(GameState.flags[PICK_FLAG])
+		enabled = not GameState.flags.get(TOOK_FLAG, false)
 
 
 func _on_interact(_player: Player) -> void:
@@ -29,7 +32,7 @@ func _on_interact(_player: Player) -> void:
 		Toast.say(get_tree(), tr("TOAST_BAG_FULL"))
 		return
 	GameState.bag_add(item_id)
-	GameState.flags[_flag()] = true
+	GameState.flags[TOOK_FLAG] = true
 	enabled = false
 	Toast.say(get_tree(), "%s +1" % GameData.item_name(item_id))
 	queue_redraw()
@@ -46,8 +49,8 @@ func _draw() -> void:
 	var c := Vector2(0, -38)
 	if item_id.begins_with("shield"):
 		draw_circle(c, 17, Color(0.13, 0.11, 0.1))
-		draw_circle(c, 15, wood)
-		draw_circle(c, 5, Color(0.72, 0.6, 0.45))
+		draw_circle(c, 15, bronze)
+		draw_circle(c, 5, bronze.lightened(0.35))
 	elif "sword" in item_id:
 		draw_line(c + Vector2(-20, 6), c + Vector2(-10, 3), wood, 5.0)
 		draw_line(c + Vector2(-10, 3), c + Vector2(22, -7), bronze, 6.0)

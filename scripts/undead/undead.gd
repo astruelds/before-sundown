@@ -106,6 +106,7 @@ var _fire_scared_s: float = 0.0   # 보통 짐승: 불빛 가장자리에서 서
 var _fleeing_fire: bool = false   # 보통 짐승: 불을 무서워해 물러나는 중
 var _dust: float = 0.0            # 먼지가 되는 중 (0 → 1)
 var _shield_up: bool = false      # 앞을 막는 방패를 들고 있다 (undead.json shield_front)
+var _shield_crack: float = 0.0    # 방패에 간 금 (1 = 부서짐)
 var _shield_flash: float = 0.0    # 방패가 막은 순간 하얗게
 var _coins_dropped: bool = false  # 진짜 쓰러져 동전을 떨어뜨렸다 (한 번만)
 
@@ -814,22 +815,37 @@ func _adjust_damage(info: Dictionary) -> float:
 	return dmg * (1.0 - get_defense()) * _shield_mult(info)
 
 
-## 정면 방패 (undead.json shield_front_block): 앞에서 맞으면 피해를 막는다. 도끼(break_shield)는 방패를 부순다.
-## 뒤나 옆에서 때리면 그대로 들어간다. 공격을 예고한 뒤에는 돌아서지 못하니 그때 돌아가면 된다
+## 정면 방패 (undead.json shield_front_block): 앞에서 맞으면 피해를 막는다. 뒤나 옆에서 때리면 그대로 들어간다.
+## 강한 공격(3타 마지막 타·기술)은 방패에 금을 내고, 무기 종류마다 정한 횟수(rules.shield_break)면 부서진다.
+## 도끼(ignore_shield)는 막기를 무시한다. 공격을 예고한 뒤에는 돌아서지 못하니 그때 뒤로 돌아가도 된다
 func _shield_mult(info: Dictionary) -> float:
 	var dir: Vector2 = info.get("dir", Vector2.ZERO)
 	if not _shield_up or state != State.STAND or dir == Vector2.ZERO \
 			or absf(_facing.angle_to(-dir)) > deg_to_rad(shield_arc_deg / 2.0):
 		return 1.0
-	if bool(info.get("break_shield", false)):
-		_shield_up = false
-		Toast.say(get_tree(), tr("TOAST_SHIELD_BROKEN"))
-		return 1.0
+	if bool(info.get("strong", false)):
+		var hits: Dictionary = GameData.undead_all.get("rules", {}).get("shield_break", {}).get("strong_hits", {})
+		crack_shield(1.0 / maxf(1.0, float(hits.get(str(info.get("line", "starter")), 2))))
+		if not _shield_up:
+			return 1.0
 	_shield_flash = 0.2
 	if not GameState.flags.get("told_shield_front", false):
 		GameState.flags["told_shield_front"] = true
 		Toast.say(get_tree(), tr("TOAST_SHIELD_FRONT"))
+	if bool(info.get("ignore_shield", false)):
+		return 1.0
 	return 1.0 - float(_data.get("shield_front_block", 0.6))
+
+
+## 방패에 금이 간다. 다 갈라지면(1) 부서져 다시 막지 못한다
+func crack_shield(amount: float) -> void:
+	if not _shield_up:
+		return
+	_shield_crack += amount
+	if _shield_crack >= 0.99:
+		_shield_up = false
+		Toast.say(get_tree(), tr("TOAST_SHIELD_BROKEN"))
+	queue_redraw()
 
 
 ## 밤에 넘어져 다시 일어나려는 몸은 맞을 수 있다 (성물로 마무리)
@@ -1007,6 +1023,9 @@ func _draw_shield(dark: float) -> void:
 	draw_circle(at, 14, Color(0.12, 0.1, 0.08))
 	draw_circle(at, 12, col)
 	draw_circle(at, 4, col.lightened(0.35))
+	if _shield_crack > 0.0:  # 금
+		draw_polyline(PackedVector2Array([at + Vector2(-9, -8), at + Vector2(-2, -3), at + Vector2(-4, 3), at + Vector2(6, 10)]), Color(0.1, 0.06, 0.04), 2.0)
+		draw_line(at + Vector2(-2, -3), at + Vector2(8, -7), Color(0.1, 0.06, 0.04), 2.0)
 
 
 ## 먼지 (임시 그림): 몸 네모를 작은 칸으로 쪼개, 머리 쪽부터 한 칸씩 회색이 되어 바람에 떠오르며 사라진다

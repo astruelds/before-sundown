@@ -198,8 +198,9 @@
 - **천장 틈의 햇빛** (`scripts/props/skylight.gd`): 낮에만 둘레가 보인다. 망자를 부르지 않고 박쥐도 깨우지 않는다.
 - **② 구역** (같은 장면 `cross_cave.tscn`의 동쪽): 벽화의 방에 처음 들어서면 `scripts/levels/mural_scene.gd`가 한 번 나온다. 뒤따라온 브람이 곁에 서고 → 벽화 네 폭(`scripts/props/mural_wall.gd`)이 하나씩 빛나고 → 셋째 폭의 팔 무늬와 테오의 팔이 함께 빛나고 → 극본 대사 두 줄. 쫓기는 중이면 미룬다. `flags.ch5_mural`, 단서 2는 가방의 읽을거리(`mural_cross_cave`).
 - **꺼지는 바닥** (`scripts/props/crumble_floor.gd`): 벽화를 본 뒤 남쪽 굴의 금 간 바닥에 들어서면 무너져 아래 무기고로 떨어진다. 브람은 위에 남는다.
-- **③-1 고대 무기고**: `scenes/levels/bronze_armory.tscn` + `scripts/levels/bronze_armory.gd`. 떨어진 곳 → 돌 받침 넷(청동검·청동 도끼·청동 전투 망치·나무+가죽 방패, `gear_stand.gd`, 하나씩 모두 챙김) → 청동기 전사 망자 4 → 해의 자물쇠 → 돌문 너머 큰 방(보스 자리, 지금은 빈 방). 시험 맵 "무기고" 이정표. 떨어진 곳의 밧줄은 **임시**(위로 돌아가기).
+- **③-1 고대 무기고**: `scenes/levels/bronze_armory.tscn` + `scripts/levels/bronze_armory.gd`. 떨어진 곳 → 돌 받침 하나(처음 들어선 순간 든 무기와 같은 종류의 청동 무기, 몽둥이는 망치, `gear_stand.gd`, `loot.json` match_hand) → 청동기 전사 망자 4 → 해의 자물쇠 → 돌문 너머 큰 방(보스 자리, 지금은 빈 방). 시험 맵 "무기고" 이정표. 떨어진 곳의 밧줄은 **임시**(위로 돌아가기).
 - **해의 자물쇠** (`scripts/props/sun_lock.gd`, `push_stone.gd`, `sun_door.gd`, 데이터 `data/puzzles.json`): 바위 옆에서 G를 누른 채 이동 = 밀기·당기기 한 칸 1.2초. 제 홈이면 가라앉아 빛난다. 잡은 채 2초 가만히 = 되돌리기, 방을 나가면 처음 자리, 세 번 되돌리면 귀띔(`bark_sun_lock_hint`, 임시 대사). 단서 그림은 벽화 첫째 폭과 읽을거리 창(`readables.json` picture)에 같은 데이터로 그린다. **세 해의 자리는 시험값.** 21장(순서까지, 바위 5개)은 `ordered`를 아직 처리하지 않는다.
-- **정면 방패** (`undead.gd` `_shield_mult`, `undead.json` shield_front): 앞 120도(시험값)는 피해 60% 막음, 도끼로 앞을 치면 한 번에 부서짐, 뒤·옆은 그대로. shield_front가 켜진 다른 적(병사·경비병 등)에게도 같이 적용된다.
-- **보스에서 정할 것**: 청동기 전사 HP가 `undead.json` 490·공격 32/17/38, `progression.json` 530·37/20/44로 다르다. 어느 쪽인지 물어보기.
+- **정면 방패** (`undead.gd` `_shield_mult`, `undead.json` shield_front): 앞 120도(시험값)는 피해 60% 막음, 뒤·옆은 그대로. 강한 공격(3타 마지막 타·기술)이면 금이 가고 도끼·망치 1번, 검·방패·몽둥이 2번(시험값, rules.shield_break)에 부서짐. 도끼는 막기를 무시. shield_front가 켜진 다른 적(병사·경비병 등)에게도 같이 적용된다.
+- **보스 (다음 단계, 정함 2026-12-27)**: HP 490·공격 32/17/38 (두 파일 맞춤). 방패는 강한 공격으로 부수고(`undead.json` pattern.shield_break 시험값), 돌진을 피해 돌기둥에 박히게 하면 금이 간다(`Undead.crack_shield`). **물어볼 것**: 2단계가 script_review.md는 "방패를 더 빨리 든다", story.md·character_motion_list.md는 "방패를 버리고 빨라진다".
+- **첫 성물 (④에서 쓸 것, 데이터만 준비됨)**: `GameData.matched_gear("ch5_seal_chamber", 든 무기 id)`가 넷 중 하나를 준다. 다시 담금질 결과(성수 강철 도끼·워해머·방패)도 더해 둠.
 - **남음**: ③-2 보스, ④ 구역, 동굴 음악(`bgm.json` dungeon, 음악 플레이어가 아직 없음), 박쥐가 남기는 것(표에는 가죽, 확률 미정), 장신구 3칸, 5장 끝 다리 끊김.
