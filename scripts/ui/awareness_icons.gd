@@ -95,6 +95,8 @@ func _on_draw() -> void:
 			"closed":
 				if player == null:
 					continue
+				if CropField.hides(get_tree(), player.global_position, u.global_position):
+					continue  # 밭 속은 발리의 코로만 안다
 				var near := u.global_position.distance_to(player.global_position) <= unaware_show_m * NoiseBus.METER
 				if near or player.is_hidden():
 					_draw_closed_eye(c)

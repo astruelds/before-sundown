@@ -60,6 +60,7 @@ var throwing: PlayerThrow  # T 던지기 (돌 꾀어내기)
 var click_move: PlayerClickMove
 var skills: PlayerSkills
 var rush: PlayerRush
+var leap: PlayerLeap
 
 
 func _ready() -> void:
@@ -95,6 +96,9 @@ func _ready() -> void:
 	rush = PlayerRush.new()
 	rush.name = "Rush"
 	add_child(rush)
+	leap = PlayerLeap.new()
+	leap.name = "Leap"
+	add_child(leap)
 	skills = PlayerSkills.new()
 	skills.name = "Skills"
 	add_child(skills)
@@ -118,6 +122,10 @@ func make_noise(kind: String) -> void:
 	if kind == "sneak":
 		entry = GameData.player.get("sneak", {}).get("noise_m", {})  # 살금 걸음: 낮 0.5m·밤 2m
 	var meters := float(entry.get("night" if GameState.is_night else "day", 0.0))
+	if kind in ["walk", "sneak", "sprint"]:
+		var rustle := CropField.rustle_m(get_tree(), global_position, kind)  # 키 큰 밭을 헤치는 소리
+		if rustle >= 0.0:
+			meters = rustle
 	var armor_id: String = GameState.equipment.get("armor", {}).get("id", "")
 	meters *= float(table.get("armor_mult", {}).get(armor_id, 1.0))
 	if meters > 0.0:
@@ -160,7 +168,7 @@ func _physics_process(delta: float) -> void:
 	#    대각선이 더 빠르지 않다. 방향키·게임패드 스틱도 같은 액션이라 그대로 된다.
 	#    WASD를 안 누르면 클릭 이동의 방향을 쓴다
 	var input_dir := move_input()
-	velocity = input_dir * walk_speed * (steps.speed_mult() if steps else 1.0)  # Shift 달리기 1.6배
+	velocity = input_dir * walk_speed * (steps.speed_mult() if steps else 1.0) * CropField.speed_mult(get_tree(), global_position)  # Shift 달리기 1.6배
 	if (health and health.is_down()) or pose != "" or is_hidden() or (quick and quick.is_using()):
 		velocity = Vector2.ZERO  # 쓰러져 있는 동안·기도하는 동안·숨어 있는 동안·먹고 마시는 동안(퀵슬롯)은 못 움직인다
 	elif health and health.is_pushed() and not (rush and rush.is_rushing()):  # 대쉬 차징 중에는 맞아도 안 밀린다
@@ -348,7 +356,7 @@ func _draw() -> void:
 		h *= sneak_height  # 살금 걷기 (임시 그림): 몸을 낮춤
 	elif not Engine.is_editor_hint() and (is_hidden() or (steps and steps.is_crouched)):
 		h *= hiding.crouch_height  # 앉기·숨기 (임시 그림): 웅크려 키가 반쯤
-	if not Engine.is_editor_hint() and dodge and dodge.is_rolling() and not rush.is_rushing():
+	if not Engine.is_editor_hint() and dodge and dodge.is_rolling() and not rush.is_rushing() and not leap.is_on():
 		# 구르는 동안 납작하게 (임시 표시). 무적 동안은 반투명
 		w *= dodge.squash.x
 		h *= dodge.squash.y

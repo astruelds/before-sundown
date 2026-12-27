@@ -1471,6 +1471,18 @@ script = ExtResource("41_travel")
 to_scene = "res://scenes/levels/dark_forest.tscn"
 text = "어둠숲"
 
+[node name="TravelCorn" type="Node2D" parent="World"]
+position = Vector2(2200, 1066)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/cornfield.tscn"
+text = "옥수수밭"
+
+[node name="TravelFerry" type="Node2D" parent="World"]
+position = Vector2(2270, 1066)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/river_ferry.tscn"
+text = "나루"
+
 [node name="NightCampFire" type="Node2D" parent="World"]
 position = Vector2(980, 1480)
 script = ExtResource("35_camp")

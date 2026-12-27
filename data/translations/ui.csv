@@ -248,3 +248,13 @@ GOAL_WATCH,새벽까지 불이 꺼지지 않게 지키시오 (장작 R · 짐승
 GOAL_HARRY,해리를 성물로 편히 보내 주시오,Give Harry rest with your holy weapon
 GOAL_TO_FERRY,숲 북쪽 끝을 지나 강가 나루로 가시오,Pass the north edge of the forest to the river ferry
 TOAST_WAKE_HINT,자는 일행에게 다가가 G: 깨우기,Go to a sleeping companion and press G to wake them
+GOAL_CORN,발리의 신호를 따라 옥수수밭을 조용히 지나 나루로 가시오,Follow Bali's signs quietly through the cornfield to the ferry
+GOAL_CAPTAIN,나루의 선장에게 말을 거시오,Talk to the captain at the ferry
+GOAL_WAREHOUSE,둑길 가운데로 건너가 창고의 선원들을 찾으시오 (갈대밭의 항아리 G · 던지기 T),Cross the middle of the causeway and find the sailors (jars in the reeds: G; throw: T)
+GOAL_TANGLE,강도와 물속 망자가 엉킨 틈에 뒤에서 쳐서 모두 물리치시오,While thieves and the drowned fight strike from behind and defeat them all
+GOAL_THIEVES,들켰다! 강도들을 모두 물리치시오,Spotted! Defeat all the thieves
+GOAL_CALL_SAILORS,창고 문으로 가서 선원들을 부르시오,Go to the warehouse door and call the sailors
+PROMPT_CALL_SAILORS,선원 부르기,Call the sailors
+TOAST_GOT_JAR,항아리를 들었다 (T: 던지기),Picked up a jar (T: throw)
+TOAST_JAR_DRY,물가가 아니라 아무도 오지 않는다,Too far from the water; no one comes
+TOAST_STORY_SO_FAR,여기까지 만들었어요. 9장 리벤은 준비 중입니다,That's all for now. Chapter 9: Riven is in the works

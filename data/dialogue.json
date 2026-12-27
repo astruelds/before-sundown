@@ -940,5 +940,57 @@
       {"who": "captain", "ko": "(사냥꾼들을 부축하며) …둘 다 살아 있구려.", "en": "(holding up the hunters) …Both of you, alive."},
       {"who": "hunter", "ko": "(허리의 활을 만지며) 해리는… 이 아이가 편히 보내 줬어요.", "en": "(touching the bow at his waist) Harry… this child gave him rest."},
       {"who": "captain", "ko": "(은화 주머니를 쥐여 주며) 또 신세를 졌소. 마을에서 모은 거요. 나루 쪽 길은 안개가 짙으니 강을 따라가시오.", "en": "(pressing a purse of silver into your hand) We owe you again. The village gathered this. The road to the ferry is thick with fog, so follow the river."}
+  ]},
+  "ch8_corn": {"who": "pip", "lines": [
+      {"who": "pip", "ko": "(밭 안을 기웃거리다 물러서며) …싫다. 이런 데서 망자랑 마주치면 코앞에 올 때까지 모를 거야.", "en": "(peering into the field, then backing off) …I hate this. If we run into the dead in there, we won't know until they're in our faces."},
+      {"who": "teo", "ko": "돌아가는 길은 없어요?", "en": "Is there no way around?"},
+      {"who": "bram", "ko": "강을 따라 돌면 하루가 더 걸린다. (발리의 머리를 쓰다듬으며) 눈 대신 이 녀석 코를 믿자. 발리, 앞장서라.", "en": "Following the river takes another day. (stroking Bali's head) Let us trust this one's nose instead of our eyes. Bali, lead the way."}
+  ]},
+  "bark_bali_sniff": {"note_ko": "근처에 망자 (귀를 세우고)", "who": "bali", "lines": [
+      {"who": "bali", "ko": "킁, 킁.", "en": "Sniff, sniff."}
+  ]},
+  "bark_bali_growl": {"note_ko": "바로 앞에 망자 (몸을 낮추고)", "who": "bali", "lines": [
+      {"who": "bali", "ko": "으르르…", "en": "Grrr…"}
+  ]},
+  "bark_rustle": {"note_ko": "앉거나 누운 망자가 일어난다 (terrain.json rise_ko)", "who": "undead", "lines": [
+      {"who": "undead", "ko": "부스럭", "en": "*rustle*"}
+  ]},
+  "ch8_captain": {"who": "teo", "lines": [
+      {"who": "teo", "ko": "저기요, 다들 왜 배에 안 타고 기다리고 있어요? 저희도 강을 건너야 하는데, 탈 수 있을까요?", "en": "Excuse me, why is everyone waiting instead of boarding? We need to cross too. Can we get on?"},
+      {"who": "ferryman", "ko": "(갈대숲에서 눈을 떼지 않은 채) 태워 줄 수는 있지. 벌써 떴어야 할 배야. 근데 지금은 못 떠.", "en": "(eyes still on the reeds) I could take you. This boat should've left already. But it can't, not now."},
+      {"who": "teo", "ko": "왜요?", "en": "Why not?"},
+      {"who": "ferryman", "ko": "노 저을 선원이 없어서다. 이 배는 선원 둘이 노를 저어야 건넌다. 그 둘이 아침에 둑길 끝 창고로 배에 실을 짐을 가지러 갔는데, 해가 중천인데도 안 돌아와.", "en": "No sailors to row. It takes two at the oars to cross. Those two went to the warehouse at the end of the causeway this morning to fetch cargo. It's noon and they're still not back."},
+      {"who": "pip", "ko": "그럼 아저씨가 가 보면 되잖아요?", "en": "Then why don't you go look?"},
+      {"who": "ferryman", "ko": "(그제야 핍을 보며, 갈대숲을 턱으로 가리킨다) 저기 갈대숲 보이냐. 며칠째 나루 강도 놈들이 숨어서 이 배를 노린다. 내가 한 발짝만 비켜도 배부터 끌고 갈 놈들이야. 배가 없으면 저 사람들은 강을 못 건넌다.", "en": "(finally looks at Pip, jerking his chin at the reeds) See those reeds? River thieves have been hiding there for days, eyeing this boat. One step away and they'd drag it off. Without it, those people can't cross."},
+      {"who": "bram", "ko": "(피난민들을 돌아보며) …그 선원들, 우리가 찾아오겠소.", "en": "(looking back at the refugees) …We will find your sailors."},
+      {"who": "ferryman", "ko": "(브람을 훑어보다가 모자를 고쳐 쓰며) 고맙소, 어르신. 둑길 양옆 물속에서 망자를 본 사람들이 있다고 하니 조심하시오. 선원들만 데려오면 배를 바로 띄우겠소. 일행은 그냥 태워 드리리다.", "en": "(sizing Bram up, then straightening his cap) Thank you, sir. Folk say they've seen the dead in the water on both sides of the causeway, so take care. Bring my sailors and we leave at once. Your party rides free."}
+  ]},
+  "ch8_captain_wait": {"note_ko": "선원을 데려오기 전 다시 말 걸기 (임시 대사)", "who": "ferryman", "lines": [
+      {"who": "ferryman", "ko": "둑길은 가운데로만 걸으시오. 물가는 위험해.", "en": "Keep to the middle of the causeway. The edges are dangerous."}
+  ]},
+  "ch8_captain_later": {"note_ko": "강을 건넌 뒤 (임시 대사)", "who": "ferryman", "lines": [
+      {"who": "ferryman", "ko": "덕분에 다들 건넜소. 리벤은 저 길 끝이오.", "en": "Everyone got across, thanks to you. Riven is at the end of that road."}
+  ]},
+  "ch8_refugee": {"note_ko": "기다리는 피난민 (임시 대사)", "who": "villager", "lines": [
+      {"who": "villager", "ko": "다리만 안 끊겼어도 벌써 리벤에 닿았을 텐데…", "en": "If the bridge hadn't fallen, we'd be in Riven by now…"}
+  ]},
+  "bark_thief_alarm": {"note_ko": "들켰을 때 (임시 대사)", "who": "thief", "lines": [
+      {"who": "thief", "ko": "누구냐! 잡아라!", "en": "Who's there! Get them!"}
+  ]},
+  "bark_thief_what": {"note_ko": "항아리 소리 (임시 대사)", "who": "thief", "lines": [
+      {"who": "thief", "ko": "뭐야, 누가 왔나?", "en": "What's that? Someone there?"}
+  ]},
+  "ch8_sailors": {"who": "sailor", "lines": [
+      {"who": "sailor", "ko": "강도 놈들인 줄 알았어… 둑길로 나가자니 물속 망자가 있고, 문을 열자니 강도가 있고. 꼼짝도 못 했다고.", "en": "Thought you were the thieves… The dead in the water by the causeway, thieves at the door. We couldn't move an inch."},
+      {"who": "teo", "ko": "선장님이 기다리세요. 같이 가요.", "en": "The captain's waiting. Let's go."}
+  ]},
+  "ch8_board": {"who": "ferryman", "lines": [
+      {"who": "ferryman", "ko": "(뱃전에서 뛰어내려 선원들의 어깨를 붙잡으며) 이 녀석들, 살아 있었구나! (피난민들에게) 다들 타라! 지금 띄운다! (브람에게 고개를 숙이며) 어서들 타시오. 약속한 자리요.", "en": "(jumping off the boat and gripping the sailors' shoulders) You rascals, you're alive! (to the refugees) All aboard! We leave now! (bowing to Bram) Come, get on. Your seats, as promised."}
+  ]},
+  "bark_dock_undead": {"note_ko": "건너편 선착장의 망자를 보고 (임시 대사)", "who": "teo", "lines": [
+      {"who": "teo", "ko": "선착장에 망자가 있어!", "en": "There's a dead one on the dock!"}
+  ]},
+  "ch8_meteor": {"note_ko": "기술이 태어나는 순간 (player.json sk_leap_strike.invent)", "who": "teo", "lines": [
+      {"who": "teo", "ko": "위에서 떨어지면 훨씬 세잖아? …플라잉 메테오!", "en": "Falling from above hits way harder! …Flying Meteor!"}
   ]}
 }

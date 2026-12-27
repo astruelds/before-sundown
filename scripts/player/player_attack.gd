@@ -56,6 +56,7 @@ var _chain_left: float = 0.0      # 다음 타로 이어 칠 수 있는 남은 �
 var _rest_left: float = 0.0       # 4타 뒤 쉬는 시간
 var _cooldown_left: float = 0.0   # 1타를 새로 시작할 수 있을 때까지 (무기 cooldown)
 var _skill_strike: bool = false   # 지금 타가 기술의 내려치기인가 (PlayerSkills)
+var _ring_mult: float = 1.0
 var _ring_px: float = 0.0         # 기술: 테오 둘레 이 안은 방향과 상관없이 맞는다
 var _kick_target: Hurtbox = null  # 3타에 맞은 적 → 4타가 달려갈 곳
 var _dash_velocity: Vector2 = Vector2.ZERO
@@ -394,8 +395,10 @@ func _start_counter() -> void:
 
 ## 기술의 내려치기 (롤링 썬더): 1타 내려치기를 맞는 장부터 재생한다. 준비 동작·타격 멈칫 없음 (sk_rolling_thunder.anim).
 ## 4타처럼 맞은 적이 넘어진다. 바로 앞까지 파고들었으니 띠의 안쪽(가까운 적)도 맞는다. mult = 피해 배율, ring_m = 둘레 범위
-func start_skill_strike(dir: Vector2, mult: float, ring_m: float) -> void:
+## ring_mult = 부채꼴 밖, 둘레(ring_m)에서만 맞은 적의 피해 배율
+func start_skill_strike(dir: Vector2, mult: float, ring_m: float, ring_mult: float = 1.0) -> void:
 	reset_combo()
+	_ring_mult = ring_mult
 	var zone: Dictionary = weapon_type.get("hit_zone", {})
 	_arc_deg = float(weapon_type.get("arc_deg_by_step", {}).get("1", 70))
 	_outer_px = float(zone.get("outer_m", weapon.get("range_m", 1.5))) * NoiseBus.METER
@@ -514,6 +517,8 @@ func _check_hits() -> void:
 		var crit := _is_counter or randf() < float(weapon_type.get("crit_chance", 0.0))
 		var at_tip := angle > half_arc * float(weapon_type.get("hit_zone", {}).get("falloff", {}).get("center_part", 0.5))
 		var dmg := _damage(angle, half_arc)
+		if in_ring and (angle - edge > half_arc or dist - hb.radius > _outer_px):
+			dmg *= _ring_mult
 		if crit:
 			dmg *= 1.0 + float(GameData.weapons_all.get("crit", {}).get("bonus_damage", 0.5))
 		var dir := to_target.normalized() if dist > 0.01 else _dir

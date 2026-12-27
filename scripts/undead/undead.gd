@@ -63,6 +63,10 @@ enum AI { WANDER, CHASE, SEARCH, WINDUP, SWING, RECOVER }
 
 ## 쓰러진 뒤 먼지가 되기 시작할 때까지 (초)
 @export var dust_wait_s: float = 0.5
+## 알아채기 전에 뒤에서 치면 한 번에 쓰러진다 (8장 기습, quests.json M08)
+@export var ambush_kill: bool = false
+var _ambush_left: float = 0.0
+var _ambush_facing: Vector2 = Vector2.RIGHT
 
 @export_group("그림 (임시 네모)")
 @export var body_size: Vector2 = Vector2(26, 52):
@@ -175,6 +179,9 @@ func _find_player() -> void:
 func _on_noise(at: Vector2, radius_px: float) -> void:
 	if state != State.STAND or ai not in [AI.WANDER, AI.SEARCH]:
 		return
+	if ambush_kill and _ambush_left <= 0.0 and global_position.distance_to(at) <= 3.0 * NoiseBus.METER:
+		_ambush_facing = _facing  # 휘두르는 소리에 돌아보기 직전의 방향 (바로 맞으면 그래도 기습)
+		_ambush_left = 0.5
 	if is_cautious():
 		radius_px *= float(_caution().get("hearing_mult", 1.5))  # 경계 중엔 더 잘 듣는다 (살금 밤 2m → 3m)
 	var d := global_position.distance_to(at)
@@ -538,6 +545,7 @@ func _set_ai(a: AI) -> void:
 func _act(delta: float) -> void:
 	_find_player()
 	_ai_time += delta
+	_ambush_left -= delta
 	_shield_flash = maxf(0.0, _shield_flash - delta)
 	_caution_left = maxf(0.0, _caution_left - delta)
 	_torch_scare()
@@ -713,6 +721,8 @@ func _can_see_player() -> bool:
 	if dist > sight_px + (float(_caution().get("vision_add_m", 1.0)) * NoiseBus.METER if cautious else 0.0):
 		return false  # 경계 중엔 +1m
 	# 쫓는 중이고 아주 가까우면(1.5m) 돌아서 본다. 아니면 앞쪽 부채꼴 밖(뒤쪽)은 가까워도 안 보인다
+	if CropField.hides(get_tree(), from, to):
+		return false  # 키 큰 밭: 2m 안에서만 서로 보인다
 	var chasing := ai in [AI.CHASE, AI.WINDUP, AI.SWING, AI.RECOVER]
 	if not (chasing and dist <= 1.5 * NoiseBus.METER) and dist > 1.0:
 		var cone := float(_caution().get("vision_cone_deg", 120)) if cautious else detect_cone_deg()
@@ -803,6 +813,11 @@ func _holy_works() -> bool:
 ## 테오의 공격이 아니면(holy 칸 없음) 방어만 적용
 func _adjust_damage(info: Dictionary) -> float:
 	var dmg := float(info.get("damage", 0.0))
+	if ambush_kill and is_unaware() and info.get("attacker") is Player \
+			and (_ambush_facing if _ambush_left > 0.0 else _facing).dot(info.get("dir", Vector2.ZERO)) > 0.2:
+		HitFeel.spawn_alert(get_parent(), global_position + Vector2(0, hp_bar_y))
+		print("%s: 뒤에서 기습" % name)
+		return maxf(dmg, hp + 1.0)
 	var holy := bool(info.get("holy", false)) and _holy_works()
 	_last_holy = holy
 	_last_finish = bool(info.get("holy_finish", false)) and _holy_works()
@@ -1049,6 +1064,11 @@ func _draw_dust() -> void:
 
 ## 알아챔 정도 (머리 위 눈 표시, player.json hiding.awareness_icons): "" / "suspicious"(노란 반쯤 뜬 눈) / "alerted"(붉은 눈)
 ## 눈 표시는 밤 시야 셰이더보다 위에서 그려야 밤에도 색이 보여서 AwarenessIcons(화면 층 6)가 그린다
+## 아직 테오를 모르나 (배회하거나 소리만 듣고 두리번)
+func is_unaware() -> bool:
+	return state == State.STAND and ai in [AI.WANDER, AI.SEARCH]
+
+
 func awareness() -> String:
 	if Engine.is_editor_hint() or state != State.STAND:
 		return ""

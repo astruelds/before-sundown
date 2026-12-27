@@ -30,6 +30,7 @@
       },
       "effect_ko": "공짜(길에서 주움). 빈 곳에 던지면 그 자리에서 소리가 나 망자를 꾀어낸다 (밤 12m). 숨어 있는 채로도 던질 수 있다. 밤의 망자도 잠깐 비틀거린다"
     },
+    {"id": "throw_jar", "name_ko": "항아리", "name_en": "Jar", "damage": 4, "range_m": 10, "stack": 3, "price": 0, "noise_m": 20, "first_chapter": 8, "lure": {"noise_m": {"day": 20.0, "night": 28.0}, "undead_go_and_search_s": 5, "throw_range_m": 10}, "note_ko": "8장 갈대밭의 항아리. 큰 소리로 강도와 물속 망자를 꾀어낸다", "trial_ko": "소리 거리는 시험값"},
     {
       "id": "throw_knife",
       "name_ko": "작은 칼",

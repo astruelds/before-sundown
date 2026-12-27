@@ -1211,6 +1211,16 @@
       },
       {
         "id": "sk_leap_strike",
+        "title_ko": "플라잉 메테오",
+        "title_en": "Flying Meteor",
+        "shout_line_ko": "플라잉 메테오~!",
+        "shout_line_en": "FLYING METEOR~!",
+        "tip_ko": "앞의 적에게 달려가 뛰어올라 내려찍는다",
+        "tip_en": "Run at the enemy ahead, leap, and slam down",
+        "stages": [
+          {"n": 1, "search_m": 6.0, "cone_deg": 60, "reach_m": 4.0, "leap_m": 1.5, "run_mps": 9.0, "jump_s": 0.35, "jump_px": 12, "dmg": 2.2, "ring_m": 1.2, "ring_mult": 0.8}
+        ],
+        "stages_trial_ko": "run_mps는 시험값. 나머지는 desc_ko·sequence_ko의 값. 방패는 shield_variant.stages",
         "ko": "플라잉 메테오",
         "needs": [
           "blunt",

@@ -217,6 +217,12 @@
 - **7장 어둠숲** (`scenes/levels/dark_forest.tscn`, 2026-12-28): `GameState.quests["M07"]["stage"]` = find → wood → fire → night → return → done.
   - 덫에 걸린 사냥꾼 둘 → 야영지 → 장작 10개 → 굽고 함께 먹기 → 불침번(`NightWatch`, 시간표는 quests.json M07 night.watch, 330초 시험값) → 사냥꾼 망자 해리(`HunterUndead` + `Arrow`, 성물로만) → 아침 버들목(`HuntersHome`) → 야영지로 돌아와 동쪽 길 열림
   - 남은 것: 은화 주머니 액수(지금 5은화, 시험값), 멧돼지 사냥터·약초 공터 등은 자리만
+- **8장 강가 나루** (`cornfield.tscn` 옥수수밭 → `river_ferry.tscn` 나루, 2026-12-28): `GameState.quests["M08"]["stage"]` = corn → go → free → done. **지금 만든 이야기는 여기까지** (9장 리벤은 아직)
+  - 옥수수밭: 바닥에 밭흙(SOIL)으로 칠한 칸이 모두 밭(`CropField`, look 1 = 갈대), 밭 망자 `FieldUndead`(서기·앉기·눕기), 발리 신호 `BaliScout`, 뒤에서 기습하면 한 번에(`Undead.ambush_kill`)
+  - 나루: 선장 대화 → 둑길(물속 손 `WaterHand`, 까마귀 `Crow`: 막으면 떨어짐) → 강도 다섯(`Thief`) → 갈대밭 항아리 G → T로 서쪽 물가에 던지기 → 강도와 물속 망자가 엉킴 → 선원 → 강 건너기(`FerryCrossing`) → 기술 플라잉 메테오(`PlayerLeap`)
+  - 들키거나 너무 가까이(5m) 던지면 정면 싸움. 쓰러지면 예배당 앞에서 강도 다섯부터 다시
+  - 물(`WaterArea`)은 10번 충돌 층: 걸어서는 못 가고 눈과 던진 것은 지나간다
+  - 미정: 별 조건과 경험치(지금 별 없음·120 시험값), 부 퀘스트 "잠든 아이", 다리 끊긴 때, 예배당(정리 표에 있어 십자가 반경만 넣음), 기술 2·3단계(방패는 표에 있음)
 - **5장에서 미정**: M05 별 평가 조건과 경험치, 틈에서의 아이들 대사(임시).
 - **첫 성물 고르기**: `GameData.matched_gear("ch5_seal_chamber", 든 무기 id)`가 넷 중 하나를 준다. 다시 담금질 결과(성수 강철 도끼·워해머·방패)도 더해 둠.
 - **남음**: 동굴 음악(`bgm.json` dungeon, 음악 플레이어가 아직 없음), 박쥐가 남기는 것(표에는 가죽, 확률 미정), 장신구 3칸, 1부의 서브 퀘스트(확인 창의 "남은 수"에는 아직 안 만든 것도 세어진다).

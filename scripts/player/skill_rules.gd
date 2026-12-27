@@ -33,7 +33,7 @@ static func wrong_gear_text(id: String) -> String:
 ## 지금 단계의 값 (stages). 1단계는 배우면 바로, 2단계부터는 능력치 포인트와 장이 조건에 닿으면 저절로
 static func stage(id: String) -> Dictionary:
 	var best: Dictionary = {}
-	for s: Dictionary in info(id).get("stages", []):
+	for s: Dictionary in _by_hand(id).get("stages", []):
 		var u: Dictionary = s.get("unlock", {})
 		if best.is_empty() or (int(GameState.own_stats.get(str(u.get("stat", "")), 0)) >= int(u.get("points", 0)) \
 				and GameState.chapter >= int(u.get("chapter", 0))):
@@ -42,4 +42,12 @@ static func stage(id: String) -> Dictionary:
 
 
 static func cooldown(id: String) -> float:
-	return float(info(id).get("cooldown", 0.0))
+	return float(_by_hand(id).get("cooldown", 0.0))
+
+
+## 방패를 들면 값이 다른 기술 (shield_variant, 플라잉 메테오)
+static func _by_hand(id: String) -> Dictionary:
+	var s := info(id)
+	if s.has("shield_variant") and str(GameState.hand_gear().get("id", "")) in GameData.shields:
+		return s["shield_variant"]
+	return s

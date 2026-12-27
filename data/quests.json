@@ -519,6 +519,9 @@
       "chapter": 8,
       "giver_ko": "선장",
       "title_ko": "둑길 끝 창고에 갇힌 선원 둘을 데려와라",
+      "title_en": "Bring back the two sailors trapped in the warehouse at the end of the causeway",
+      "reward": {"xp": 120, "trial_ko": "경험치 120은 시험값. 별 조건도 미정이라 지금은 별 없이 '미션 완료'"},
+      "reward_en": "Passage to Riven for the whole party",
       "type": "rescue",
       "reward_ko": "배 (리벤, 일행 공짜. 데려오면 바로 출발)",
       "unlock_by": "구출",
@@ -538,6 +541,7 @@
           "망자 뒤를 따라가 등을 보인 강도들을 친다 → 남은 망자도 처치",
           "창고 문으로 가 선원들을 부른다"
         ],
+        "jar": {"too_close_m": 5, "shore_m": 2, "undead": 4, "undead_after_s": 3.0, "trial_ko": "시험값"},
         "caught_ko": "항아리를 던질 때 들키거나 너무 가까이 던지면 강도들이 달려들어 정면 싸움"
       },
       "todo_ko": "미정: 다리가 첫날 밤에 끊긴 것이 9장과 맞는지, 쉼터 나루터 예배당을 남길지"

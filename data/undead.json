@@ -587,7 +587,9 @@
     "speed_day_mps": 3.0,
     "speed_night_mps": 4.5,
     "day_weakness": 0.8,
+    "swarm": {"note_ko": "말뚝에 앉아 있다가 다가오면 떼로 날아올라 내리꽂는다 (움직임은 박쥐와 같은 코드)", "trial_ko": "모두 시험값", "hearing_mult": 1.0, "scatter_s": 0.6, "circle_m": 2.8, "aim_s": 0.55, "dive_mps": 7.0, "dive_m": 4.0, "dive_gap_min_s": 1.4, "dive_gap_max_s": 2.8, "max_divers": 1, "lose_m": 9.0, "lose_s": 4.0},
     "places": [
+      8,
       3,
       10,
       19
