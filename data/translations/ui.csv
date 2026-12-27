@@ -185,7 +185,10 @@ BAG_BORROWED, (빌린 물건), (borrowed)
 PROMPT_LOOK,살펴보기,Look
 TOAST_CLUE,단서: {name},Clue: {name}
 CLUE_MURAL,동굴 벽화,Cave murals
-TOAST_SEAL_TODO,봉인의 방은 아직 만들지 않았다,The sealed chamber isn't built yet
+TOAST_SEAL_OPEN,안쪽 돌문이 열렸다,The inner stone door has opened
+TOAST_FIRST_RELIC,첫 성물: {name},First relic: {name}
+TOAST_RELIC_RULE,이 성물로 쓰러뜨린 망자는 밤에도 다시 일어나지 않는다,"Undead felled by this relic never rise again, even at night"
+TOAST_CHILDREN_TODO,아이 셋을 찾는 장면은 아직 만들지 않았다,The scene with the three children isn't built yet
 PROMPT_GRAB,누르고 있기: 잡기,Hold: Grab
 PROMPT_PUZZLE_RESET,되돌리기,Reset
 PROMPT_ROPE_UP,위로 올라가기 (임시),Climb back up (temporary)

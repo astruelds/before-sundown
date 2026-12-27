@@ -1426,6 +1426,13 @@ to_scene = "res://scenes/levels/bronze_armory.tscn"
 entrance = "boss"
 text = "보스"
 
+[node name="TravelSeal" type="Node2D" parent="World"]
+position = Vector2(2080, 1066)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/bronze_armory.tscn"
+entrance = "seal"
+text = "봉인의 방"
+
 [node name="NightCampFire" type="Node2D" parent="World"]
 position = Vector2(980, 1480)
 script = ExtResource("35_camp")

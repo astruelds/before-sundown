@@ -52,6 +52,17 @@
       "body_ko": "십자가 동굴의 벽화 네 폭.\n\n해를 섬기던 부족. 네모 칸 사이에 해 셋을 그려 놓았다. (아래)\n거울.\n피 흘리는 사람. 팔에 무늬가 있다.\n일어나는 망자들.",
       "body_en": "Four murals in the Cross Cave.\n\nA tribe that worshipped the sun. Three suns are drawn among square cells. (below)\nA mirror.\nA bleeding figure, with a pattern on the arm.\nThe dead, rising.",
       "picture": "sun_lock_ch5"
+    },
+    {
+      "id": "monk_diary_cave",
+      "kind": "diary",
+      "chapter": 5,
+      "title_ko": "수도사의 일지",
+      "title_en": "The Monk's Journal",
+      "where_ko": "십자가 동굴 봉인의 방, 수도사의 유골 곁",
+      "note_ko": "docs/story.md '왕국과 신앙'의 문장. 첫 성물이 네 종류가 되어 '이 검은'을 '이 성물은'으로 바꿈 (2026-12-28)",
+      "body_ko": "빛은 어둠이 있어야 빛난다.\n밤이 깊을수록 이 성물은 더 맑게 운다.",
+      "body_en": "Light needs the dark to shine.\nThe deeper the night, the clearer this relic sings."
     }
   ]
 }

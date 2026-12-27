@@ -2,6 +2,10 @@
   "note_ko": "효과음 사용법 (2026-12-06). 경로는 assets/audio/before_sundown_sfx_plinkfx/ 기준. 시간 단위 초. Godot에서는 이 표대로 AudioStreamPlayer를 켜고 끈다. 미리듣기: pack_tools/sfx_cue_preview.py <cue>",
   "base_dir": "assets/audio/before_sundown_sfx_plinkfx",
   "cues": {
+    "first_relic": {
+      "ko": "5장 봉인의 방: 수도사의 유골이 안은 첫 성물을 얻는 순간",
+      "steps": [{"sfx": "pickup/sfx_loot_rare.wav", "at": 0.0}]
+    },
     "boss_bronze_glyphs": {
       "ko": "5장 보스: 창을 꽂으면 바닥 아래 장치가 덜컥 (문양이 빛나기 시작할 때)",
       "steps": [{"sfx": "object/sfx_lever.wav", "at": 0.0}]

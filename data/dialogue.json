@@ -663,5 +663,25 @@
         "en": "If I stand by a pillar and dodge... he'll ram it, shield and all."
       }
     ]
+  },
+  "ch5_seal_remains": {
+    "note_ko": "docs/story.md 5장의 설명을 풀어 씀. 봉인의 방, 수도사의 유골을 살필 때",
+    "who": "",
+    "lines": [
+      {
+        "ko": "(오래전 이 동굴을 지키던 수도사의 유골이다. 무언가를 품에 꼭 안고 있다.)",
+        "en": "(The remains of a monk who guarded this cave long ago, something still held tightly in its arms.)"
+      }
+    ]
+  },
+  "ch5_seal_relic": {
+    "note_ko": "docs/story.md 5장의 설명을 풀어 씀. 첫 성물을 얻은 뒤",
+    "who": "",
+    "lines": [
+      {
+        "ko": "(성수로 담금질한 강철이다. 세월이 흘러 그 힘이 많이 약해졌다.)",
+        "en": "(Steel tempered in holy water. The years have worn its power thin.)"
+      }
+    ]
   }
 }

@@ -1,14 +1,16 @@
 class_name BronzeArmory
 extends Node2D
 ## 5장 — 십자가 동굴 아래 고대 무기고 (docs/script_review.md 5장, docs/game_data.md 13-9).
-## 떨어진 곳 → 삭은 청동 무기 받침 셋 (장식) → 방패 든 청동기 전사 망자들 → 해의 자물쇠 → 돌문 너머 큰 방 (보스 청동기 전사).
+## 떨어진 곳 → 삭은 청동 무기 받침 셋 (장식) → 방패 든 청동기 전사 망자들 → 해의 자물쇠 → 돌문 너머 큰 방 (보스 청동기 전사) → 안쪽 돌문 너머 봉인의 방 (수도사의 유골과 첫 성물, MonkRemains).
 ## 보스: 방 깊이 들어서면 문이 닫히고 깨어난다. 쓰러지면 문 앞에서 다시 시작하고 보스는 HP 가득.
-## 아직 없는 것: 봉인의 방. 그래서 떨어진 곳에 위로 돌아가는 임시 밧줄을 둔다.
+## 아직 없는 것: 틈에 숨은 아이 셋과 나가는 길. 그래서 떨어진 곳에 위로 돌아가는 임시 밧줄을 둔다.
 
 ## 보스를 쓰러뜨렸다 (다시 나오지 않는다)
 const BOSS_FLAG := "ch5_bronze_boss_done"
 ## 보스 문 앞 체크포인트
 const DOOR_SPOT := Vector2(1584, 980)
+## 봉인의 방 문 앞 (시험 팻말 "봉인의 방")
+const SEAL_SPOT := Vector2(1860, 640)
 const CAVE := "res://scenes/levels/cross_cave.tscn"
 
 ## 돌문 너머 큰 방 (여기 들어서면 보스가 깨어난다)
@@ -19,6 +21,7 @@ const CAVE := "res://scenes/levels/cross_cave.tscn"
 @onready var _boss: BronzeBoss = $World/Boss
 @onready var _floor: BossFloor = $BossFloor
 @onready var _gate: SunDoor = $World/BossGate
+@onready var _seal_door: SunDoor = $World/SealDoor
 
 var _fighting: bool = false
 var _losses: int = 0
@@ -26,8 +29,10 @@ var _losses: int = 0
 
 func _enter_tree() -> void:
 	GameState.chapter = maxi(GameState.chapter, 5)
-	if SceneRouter.last_entrance == "boss":
-		GameState.flags["puzzle_sun_lock_ch5"] = true  # 시험 팻말 "보스": 해의 자물쇠를 푼 셈 친다
+	if SceneRouter.last_entrance in ["boss", "seal"]:
+		GameState.flags["puzzle_sun_lock_ch5"] = true  # 시험 팻말 "보스"·"봉인의 방": 해의 자물쇠를 푼 셈 친다
+		GameState.flags[BOSS_FLAG] = SceneRouter.last_entrance == "seal"
+		GameState.flags.erase(MonkRemains.FLAG)  # 다시 시험해 볼 수 있게
 	if not GameState.quests.has(CrossCave.QUEST):
 		GameState.quests[CrossCave.QUEST] = {"goal": 0}
 	GameState.add_readable(MuralScene.CLUE)  # 시험 맵에서 바로 들어왔을 때도 단서를 볼 수 있게 (이미 있으면 그대로)
@@ -43,13 +48,14 @@ func _ready() -> void:
 	if GameState.flags.get(BOSS_FLAG, false):
 		_boss.queue_free()
 		_boss = null
+		_seal_door.open_now()
 	else:
 		_boss.floor_fx = _floor
 		_boss.defeated.connect(_on_boss_down)
 		_player.health.respawned.connect(_on_respawned)
-	if SceneRouter.last_entrance == "boss":
-		_player.global_position = DOOR_SPOT
-		_player.health.respawn_point = DOOR_SPOT
+	if SceneRouter.last_entrance in ["boss", "seal"]:
+		_player.global_position = DOOR_SPOT if SceneRouter.last_entrance == "boss" else SEAL_SPOT
+		_player.health.respawn_point = _player.global_position
 	if SceneRouter.last_entrance == "fell":
 		_player.pose = "climb"  # 떨어진 충격: 잠깐 못 움직인다
 	await MapExit.arrive(self)
@@ -102,5 +108,5 @@ func _on_boss_down() -> void:
 	await get_tree().create_timer(1.6, false).timeout
 	HudBoss.find(get_tree()).close()
 	_gate.open()
-	await get_tree().create_timer(2.5, false).timeout
-	Toast.say(get_tree(), tr("TOAST_SEAL_TODO"))
+	_seal_door.open()  # 안쪽 돌문: 봉인의 방
+	Toast.say(get_tree(), tr("TOAST_SEAL_OPEN"))
