@@ -1465,6 +1465,12 @@ script = ExtResource("41_travel")
 to_scene = "res://scenes/levels/buddlemok.tscn"
 text = "버들목"
 
+[node name="TravelForest" type="Node2D" parent="World"]
+position = Vector2(2130, 1066)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/dark_forest.tscn"
+text = "어둠숲"
+
 [node name="NightCampFire" type="Node2D" parent="World"]
 position = Vector2(980, 1480)
 script = ExtResource("35_camp")

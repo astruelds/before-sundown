@@ -41,6 +41,13 @@ func _ready() -> void:
 		player.global_position = ($ToForest as Node2D).global_position + Vector2(-90, 0)
 		_party_beside(player.global_position + Vector2(-60, 0))
 	player.health.respawn_point = player.global_position
+	if str(GameState.quests.get("M07", {}).get("stage", "")) == "return":
+		gate.passable = true
+		var s := HuntersHome.new()
+		s.level = self
+		add_child(s)
+		MapExit.arrive(self)
+		return
 	match str(state()["stage"]):
 		"trail", "village", "boar":
 			_begin_day()

@@ -214,6 +214,9 @@
   - 뚫리면 `SiegeRetake`(다음 날 낮) → `SiegeMorning`(등불·보상·기술 지옥의 올가미 `Snare`, 판자 1개 소모)
   - 남은 것: 버들목 상점과 가죽 장인(10% 할인 표시 `flags.buddlemok_discount`만 있음), S08·S09, 판자 덧대기, 히든 미션("한 번도 안 뚫림"은 `M06A.unbroken`에 기록만)
   - 지도 그림(map_ch06)에는 살아 있는 예배당이 있지만, 극본대로 폐교회(돌담)만 두었다
+- **7장 어둠숲** (`scenes/levels/dark_forest.tscn`, 2026-12-28): `GameState.quests["M07"]["stage"]` = find → wood → fire → night → return → done.
+  - 덫에 걸린 사냥꾼 둘 → 야영지 → 장작 10개 → 굽고 함께 먹기 → 불침번(`NightWatch`, 시간표는 quests.json M07 night.watch, 330초 시험값) → 사냥꾼 망자 해리(`HunterUndead` + `Arrow`, 성물로만) → 아침 버들목(`HuntersHome`) → 야영지로 돌아와 동쪽 길 열림
+  - 남은 것: 은화 주머니 액수(지금 5은화, 시험값), 멧돼지 사냥터·약초 공터 등은 자리만
 - **5장에서 미정**: M05 별 평가 조건과 경험치, 틈에서의 아이들 대사(임시).
 - **첫 성물 고르기**: `GameData.matched_gear("ch5_seal_chamber", 든 무기 id)`가 넷 중 하나를 준다. 다시 담금질 결과(성수 강철 도끼·워해머·방패)도 더해 둠.
 - **남음**: 동굴 음악(`bgm.json` dungeon, 음악 플레이어가 아직 없음), 박쥐가 남기는 것(표에는 가죽, 확률 미정), 장신구 3칸, 1부의 서브 퀘스트(확인 창의 "남은 수"에는 아직 안 만든 것도 세어진다).

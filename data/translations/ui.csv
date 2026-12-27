@@ -240,3 +240,11 @@ GOAL_SIEGE_REST,틈을 다시 막고 숨을 고르시오 ({n}초),Shore up the g
 GOAL_RETAKE,마을에 남은 망자를 치우시오 (남은 수 {n}),Clear the dead from the village ({n} left)
 GOAL_RETAKE_HOUSES,집에 갇힌 마을 사람을 꺼내 주시오 (남은 집 {n}),Free the villagers trapped in their houses ({n} left)
 TOAST_SKILL_NEEDS_ITEM,필요한 물건: {name},You need: {name}
+GOAL_FIND_HUNTERS,어둠숲 깊은 곳에서 사냥꾼 둘을 찾으시오,Find the two hunters deep in the Dark Forest
+GOAL_FIREWOOD,해 지기 전에 장작을 모으시오 ({n}/10),Gather firewood before sundown ({n}/10)
+GOAL_LIGHT_FIRE,야영지 모닥불을 피우시오,Light the campfire
+GOAL_SUPPER,날고기를 굽고 일행과 함께 먹으시오,Roast raw meat and eat with the others
+GOAL_WATCH,새벽까지 불이 꺼지지 않게 지키시오 (장작 R · 짐승은 횃불로 쫓기),Keep the fire alive until dawn (R adds wood; drive beasts off with a torch)
+GOAL_HARRY,해리를 성물로 편히 보내 주시오,Give Harry rest with your holy weapon
+GOAL_TO_FERRY,숲 북쪽 끝을 지나 강가 나루로 가시오,Pass the north edge of the forest to the river ferry
+TOAST_WAKE_HINT,자는 일행에게 다가가 G: 깨우기,Go to a sleeping companion and press G to wake them

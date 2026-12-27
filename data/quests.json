@@ -451,6 +451,22 @@
       "kind": "main",
       "chapter": 7,
       "giver_ko": "버들목 자경단장",
+      "title_en": "Survive the night in the forest",
+      "wood_before_dark_s": 420,
+      "supper_s": 90,
+      "reward": {"silver": 5, "xp": 50, "items": ["leather_strap", "armor_boar"], "trial_ko": "은화 5는 시험값(액수 미정), 경험치 50 = player.json camp.dawn_bonus_xp"},
+      "reward_en": "A purse of silver, a leather strap, boar-hide armor",
+      "night": {
+        "length_s": 330,
+        "watch": [
+          {"at_s": 15, "type": "beasts", "kinds": ["beast_wolf_plain", "beast_wolf_plain"]},
+          {"at_s": 75, "type": "ambush", "kinds": ["beast_wolf", "beast_wolf"]},
+          {"at_s": 140, "type": "beasts", "kinds": ["beast_wolf_plain", "beast_wolf_plain", "beast_wolf_plain"]},
+          {"at_s": 195, "type": "ambush", "kinds": ["beast_boar", "beast_wolf", "veil_hunter"]},
+          {"at_s": 270, "type": "harry", "kinds": ["harry", "veil_hunter"]}
+        ],
+        "trial_ko": "시간표와 수, wood_before_dark_s·supper_s는 시험값"
+      },
       "title_ko": "숲 속에서 밤을 버텨라",
       "type": "hold_the_night",
       "reward_ko": "은화 주머니, 가죽끈, 멧돼지 가죽 갑옷, 나루로 가는 길",

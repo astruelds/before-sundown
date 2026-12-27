@@ -907,5 +907,38 @@
   ]},
   "ch6_captain_after": {"note_ko": "마을을 지킨 뒤 (임시 대사)", "who": "captain", "lines": [
       {"who": "captain", "ko": "울타리는 우리가 새로 세우겠소. 숲에서는 해 지기 전에 꼭 불부터 피우시오.", "en": "We will raise a new fence. In the forest, light a fire before the sun goes down."}
+  ]},
+  "ch7_hunters": {"who": "hunter", "lines": [
+      {"who": "hunter", "ko": "이 다리로는 해 지기 전에 못 나가. 너희라도 가.", "en": "On this leg I can't get out before dark. You go, at least."},
+      {"who": "bram", "ko": "(자기 다리를 톡 치며) 그 심정이라면 나도 잘 아오. 나도 얼마 전에 이 다리로 손자한테 \"나는 두고 가라\" 소리만 했으니까. 근데 이 녀석이 말을 듣질 않더군.", "en": "(taps his own leg) I know how that feels. Not long ago, with this leg, all I said to my grandson was \"leave me behind.\" But this one never listens."},
+      {"who": "teo", "ko": "같이 가요. 버들목 사람들은 처음 본 저희를 맞아 줬어요. 이번엔 저희가 도울 차례예요.", "en": "Come with us. The people of Buddlemok took us in when we were strangers. Now it's our turn to help."},
+      {"who": "pip", "ko": "(한숨) 그럼 오늘 밤은 여기서 지내야 할 것 같다. 저기 버려진 사냥터 야영지가 있잖아. 사냥터라 망자는 거의 없을 거야. 대신 늑대굴이 코앞이니까, 불부터 피우자.", "en": "(sighs) Then we'll have to spend the night here. There's an abandoned hunting camp over there. It's hunting ground, so there should be few dead. But a wolf den is right next door, so fire first."}
+  ]},
+  "ch7_fire_lit": {"note_ko": "모닥불을 피운 뒤 (임시 대사)", "who": "pip", "lines": [
+      {"who": "pip", "ko": "불 붙었다! 고기 있으면 굽자. 다 같이 먹고 자야지.", "en": "It's lit! If you have meat, let's roast it. We all eat, then sleep."}
+  ]},
+  "ch7_night_watch": {"note_ko": "불침번을 정하는 대화 (임시 대사)", "who": "bram", "lines": [
+      {"who": "bram", "ko": "돌아가며 불침번을 서자. 처음은 {name}, 네가 맡아라. 불을 꺼뜨리지 말고, 짐승이 보이면 횃불을 들고 다가가거라.", "en": "We will take turns on watch. You first, {name}. Do not let the fire die, and if you see beasts, walk at them with a torch."}
+  ]},
+  "bark_wake_them": {"note_ko": "횃불에도 물러나지 않는 눈들 (임시 대사)", "who": "teo", "lines": [
+      {"who": "teo", "ko": "불을 안 무서워해… 다들 깨워야 해!", "en": "They aren't afraid of fire… I have to wake everyone!"}
+  ]},
+  "ch7_harry": {"who": "hunter", "lines": [
+      {"who": "hunter", "ko": "(활을 쥐며) 저 화살… 며칠 전 실종된 해리의 것이다. 우리 동료였어.", "en": "(gripping his bow) That arrow… it belongs to Harry, who went missing days ago. He was one of us."},
+      {"who": "bram", "ko": "{name}. 네 성물이라면 저 사람을 편히 보내 줄 수 있다.", "en": "{name}. With that holy weapon you can give him rest."}
+  ]},
+  "ch7_harry_rest": {"who": "hunter", "lines": [
+      {"who": "hunter", "ko": "…고맙다. 이제야 쉬겠구나, 해리.", "en": "…Thank you. Now you can rest, Harry."}
+  ]},
+  "ch7_dawn": {"note_ko": "새벽 (임시 대사)", "who": "pip", "lines": [
+      {"who": "pip", "ko": "날이 밝았어. 다리에 부목을 댔으니까, 부축해서 버들목까지 가자.", "en": "It's light. I've splinted their legs, so let's help them back to Buddlemok."}
+  ]},
+  "bark_hunters_back": {"note_ko": "망루에서 알아봄 (임시 대사)", "who": "captain", "lines": [
+      {"who": "captain", "ko": "돌아왔다! 사냥꾼들이 돌아왔다!", "en": "They are back! The hunters are back!"}
+  ]},
+  "ch7_home": {"who": "captain", "lines": [
+      {"who": "captain", "ko": "(사냥꾼들을 부축하며) …둘 다 살아 있구려.", "en": "(holding up the hunters) …Both of you, alive."},
+      {"who": "hunter", "ko": "(허리의 활을 만지며) 해리는… 이 아이가 편히 보내 줬어요.", "en": "(touching the bow at his waist) Harry… this child gave him rest."},
+      {"who": "captain", "ko": "(은화 주머니를 쥐여 주며) 또 신세를 졌소. 마을에서 모은 거요. 나루 쪽 길은 안개가 짙으니 강을 따라가시오.", "en": "(pressing a purse of silver into your hand) We owe you again. The village gathered this. The road to the ferry is thick with fog, so follow the river."}
   ]}
 }

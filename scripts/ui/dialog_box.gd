@@ -154,11 +154,12 @@ func _process(delta: float) -> void:
 
 func _close() -> void:
 	visible = false
+	var tree := get_tree()  # 뒷일이 다른 맵으로 옮기면 이 창은 나무에서 빠지므로 먼저 잡아 둔다
 	var cb := _on_done
 	_on_done = Callable()
 	if cb.is_valid():
 		cb.call()  # 다음 창(알림 등)을 바로 열 수도 있다
-	resume_when_released(get_tree())
+	resume_when_released(tree)
 
 
 ## 창을 닫은 키(G·Space·클릭·Esc)를 손에서 뗀 뒤에 게임을 다시 움직인다.
