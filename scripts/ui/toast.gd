@@ -1,11 +1,11 @@
 class_name Toast
 extends CanvasLayer
 ## 화면 오른쪽 아래 짧은 알림 (1-13 2단계): "은화 +2", "동화 +5". player.json pickup.toast_seconds (1.5초).
-## 메뉴 버튼 줄(오른쪽 아래) 바로 위에 뜨고, 새 알림은 아래에 쌓인다. 같은 돈이 1.5초 안에 또 들어오면 숫자를 합친다.
+## 장비 퀵슬롯(오른쪽 아래, HudGearBar) 바로 위에 뜨고, 새 알림은 아래에 쌓인다. 같은 돈이 1.5초 안에 또 들어오면 숫자를 합친다.
 ## 쓰는 법: Toast.coins(get_tree(), true, 2) / Toast.say(get_tree(), "글자")
 
-## 화면 오른쪽·아래에서 띄우는 거리 (픽셀, 메뉴 버튼 줄 위)
-@export var margin: Vector2 = Vector2(24, 96)
+## 화면 오른쪽·아래에서 띄우는 거리 (픽셀, 장비 퀵슬롯 위)
+@export var margin: Vector2 = Vector2(24, 130)
 @export var font_size: int = 26
 ## 사라질 때 흐려지는 시간 (초)
 @export var fade_s: float = 0.3

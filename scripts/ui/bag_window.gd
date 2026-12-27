@@ -2,7 +2,7 @@ class_name BagWindow
 extends Control
 ## 가방 창 (Tab). 지금은 탭 두 개: "물건" · "읽을거리"(편지·일지, 누르면 다시 읽는다).
 ## 물건 탭: 위 = 손에 든 것·등에 멘 것·입은 것·퀵슬롯 1~4(누르면 가방으로 뺌), 아래 = 가방에 든 것.
-##   장비 줄의 [들기]·[등에]·[입기] = 갈아 걸치기 (지금 것과 견준 ▲▼), 음식·약 줄의 [1]~[4] = 그 퀵슬롯에 넣기.
+##   장비 줄의 [들기]·[등에]·[입기] = 갈아 걸치기 (지금 것과 견준 ▲▼), [7]~[9] = 장비 퀵슬롯에 등록(다시 누르면 풀림), 음식·약 줄의 [1]~[4] = 그 퀵슬롯에 넣기.
 ##   규칙은 GameState.equip_from_bag · quick_put · quick_take_out에 있다. 이 창은 보여 주고 누르기만 한다.
 ## 칸 그림·끌어다 놓기·무거움은 가방 단계(roadmap 2-4)에서 이 창에 붙인다.
 ## 열려 있는 동안 게임은 멈춘다. [Tab·Esc] = 닫기, [A·D] = 탭 바꾸기.
@@ -14,9 +14,9 @@ const GOLD := Color(0.95, 0.82, 0.5)
 const SOFT := Color(0.78, 0.82, 0.92)
 const BETTER := Color(0.55, 0.92, 0.55)
 const WORSE := Color(0.95, 0.5, 0.45)
-const NAME_W := 240.0             # 이름 칸 너비 (줄을 맞춘다)
+const NAME_W := 300.0             # 이름 칸 너비 (줄을 맞춘다)
 
-@export var window_size: Vector2 = Vector2(1100, 880)
+@export var window_size: Vector2 = Vector2(1240, 880)
 @export var font_size: int = 28
 
 var tab: String = "items"
@@ -163,7 +163,7 @@ func _fill_head() -> void:
 		var b := _button(quick, "%s  %s" % [slot, "%s ×%d" % [GameData.item_name(str(q["id"])), int(q["count"])] if has else "—"],
 			func(): _do(func(): GameState.quick_take_out(slot)))
 		b.name = "Quick_" + slot
-		b.custom_minimum_size.x = 218
+		b.custom_minimum_size.x = 252
 		b.clip_text = true
 		b.add_theme_font_size_override("font_size", 20)
 		b.tooltip_text = tr("BAG_QUICK_OUT") if has else ""
@@ -177,7 +177,7 @@ func _item_row(e: Dictionary) -> void:
 	var row := _row(_list)
 	var slot := GameData.gear_slot_of(id)
 	var n := int(e.get("count", 0))
-	_text(row, GameData.item_name(id) + ("" if slot != "" else "  ×%d" % n), NAME_W + 98)
+	_text(row, GameData.item_name(id) + ("" if slot != "" else "  ×%d" % n), NAME_W)
 	if slot != "":
 		_text(row, _stat_text(e), 0, SOFT)
 		var diff := _compare(id, slot)
@@ -192,6 +192,17 @@ func _item_row(e: Dictionary) -> void:
 		if slot != "armor" and not heavy:
 			var back := _button(row, tr("BAG_ON_BACK"), func(): _do(func(): GameState.equip_from_bag(e, true)))
 			back.name = "Back_" + id
+			for one: Button in [b, back]:
+				one.custom_minimum_size.x = 76
+			for key: String in PlayerSwap.GEAR_KEYS:
+				var set_here := str(e.get("gear_key", "")) == key
+				var k := _button(row, key, func(): _do(func(): GameState.toggle_gear_key(e, key)))
+				k.name = "Key_%s_%s" % [id, key]
+				k.custom_minimum_size.x = 44
+				k.tooltip_text = tr("BAG_KEY_OFF" if set_here else "BAG_QUICK_PUT").replace("{n}", key)
+				if set_here:  # 등록된 칸은 금빛으로
+					k.add_theme_stylebox_override("normal", k.get_theme_stylebox("hover"))
+					k.add_theme_color_override("font_color", GOLD)
 	elif GameData.is_quick_item(id):
 		_spacer(row)
 		for q: String in PlayerQuickItems.SLOTS:

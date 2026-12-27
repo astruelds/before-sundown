@@ -138,3 +138,4 @@ BAG_BACK,등,Back
 BAG_ON_BACK,등에,On back
 BAG_TO_BAG,가방으로,To bag
 BAG_SWAP_HINT,[{key}·휠] 바꿔 들기,[{key}/Wheel] Swap
+BAG_KEY_OFF,{n}번 칸에서 빼기,Remove from slot {n}

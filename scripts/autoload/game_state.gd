@@ -220,6 +220,7 @@ func equip_from_bag(entry: Dictionary, to_back: bool = false) -> bool:
 	bag.remove_at(at)
 	var worn := entry.duplicate(true)
 	worn.erase("count")
+	worn.erase("gear_key")  # 7~9에 등록해 둔 것이면 그 칸은 빈다
 	if slot == "armor":
 		_to_bag(equipment["armor"])
 		equipment["armor"] = worn
@@ -249,6 +250,48 @@ func swap_hand_and_back() -> void:
 	var hand := hand_gear()
 	_set_hand(equipment["back_weapon"])
 	equipment["back_weapon"] = hand
+	equipment_changed.emit()
+
+
+# 장비 퀵슬롯 7~9: 가방 칸에 "gear_key" 이름표를 붙이는 방식이라 물건은 가방에 그대로 있다.
+# 되돌리기(다시 시작)와 저장에도 가방과 함께 저절로 따라간다.
+
+## 이 숫자 칸("7"~"9")에 등록한 가방 물건. 없으면 {}
+func gear_at_key(key: String) -> Dictionary:
+	for e: Dictionary in bag:
+		if str(e.get("gear_key", "")) == key:
+			return e
+	return {}
+
+
+## 가방의 무기·방패를 숫자 칸에 등록한다. 이미 그 칸에 등록돼 있으면 등록을 푼다. 한 칸에 하나만
+func toggle_gear_key(entry: Dictionary, key: String) -> void:
+	var slot := GameData.gear_slot_of(str(entry.get("id", "")))
+	if not slot in ["hand_weapon", "shield"] or gear_too_heavy(str(entry["id"])):
+		return
+	if str(entry.get("gear_key", "")) == key:
+		entry.erase("gear_key")
+		return
+	gear_at_key(key).erase("gear_key")
+	entry["gear_key"] = key
+
+
+## 손에 든 것 ↔ 숫자 칸의 것. 손에 있던 것이 그 가방 자리와 그 숫자를 물려받는다
+func swap_with_key(key: String) -> void:
+	var entry := gear_at_key(key)
+	if entry.is_empty():
+		return
+	var at := bag.find(entry)
+	var old := hand_gear()
+	bag.remove_at(at)
+	if not old.is_empty():
+		_to_bag(old)
+		var back: Dictionary = bag.pop_back()
+		back["gear_key"] = key
+		bag.insert(at, back)
+	entry.erase("count")
+	entry.erase("gear_key")
+	_set_hand(entry)
 	equipment_changed.emit()
 
 
