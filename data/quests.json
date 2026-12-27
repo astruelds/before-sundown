@@ -421,7 +421,15 @@
         "item": "neck_ancient_cross",
         "from_ko": "아이 엄마",
         "return_ko": "동굴에서 나와 아이 목에 걸어 돌려준다"
-      }
+      },
+      "title_en": "Bring back the three children from the treasure cave",
+      "goals_note_ko": "동굴 안을 만들 때 목표를 이어서 더한다",
+      "goals_ko": [
+        "십자가 동굴로 들어가 아이 셋을 찾으시오"
+      ],
+      "goals_en": [
+        "Enter the Cross Cave and find the three children"
+      ]
     },
     {
       "id": "M06",

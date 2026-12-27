@@ -8,7 +8,7 @@ extends Node2D
 ##   - 두 번째 지붕에서: 지붕 위에서 정면 승부 → 별 2개까지, 가죽옷 없음
 ## 두목이 자유로울 때 (_chase_by_chief·_thrown_by_chief): 교회로 도망쳐도 실패 → 다시 시작하기 / 계속하기(새벽 난전, OakringDawn)
 ## 다 끝난 아침: 음식 상인이 좌판을 열고, 개울 둑에서 기술 "롤링 썬더"를 만든다 (CreekTumble)
-## 아직 없는 것: 5장 동굴로 가는 길.
+## 그 뒤 동쪽 울타리가 열려 5장 숲길(cave_road)로 갈 수 있다. 다시 오면 싸움 없는 마을 (flags ch4_done)
 
 const QUEST := "M04"
 
@@ -30,6 +30,9 @@ const QUEST := "M04"
 ## 개울 둑의 망자가 서 있는 자리 (장이 끝난 아침)
 @export var creek_at: Vector2 = Vector2(735, 760)
 
+## 동쪽 숲길 울타리와 그 너머 (맵 좌표)
+@export var east_road: Rect2 = Rect2(3008, 960, 64, 96)
+
 ## 도착 장면의 노을: 해가 지기까지 남은 시간 (초. 60 = 낮빛, 30 = 가장 붉음)
 @export var evening_left_s: float = 46.0
 
@@ -50,11 +53,14 @@ var _no_leather: bool = false # 지붕 2에서 들켰다: 가죽옷 없음
 var _escape_reason: String = ""
 var _check_left: float = 0.0
 var _got_leather: bool = false
+var _told_gate: bool = false
 
 static var _start_items: Dictionary = {}  # 다시 시작할 때 되돌릴 가방·퀵슬롯·장비
 
 
 func _enter_tree() -> void:
+	if GameState.flags.get("ch4_done", false):
+		return  # 되찾은 마을에 다시 왔다: 장도 시간도 그대로
 	# 자식(망자)이 깨어나기 전에 장과 밤을 맞춘다: 망자의 HP·공격력이 4장 값이 되게
 	GameState.chapter = 4
 	var arrive: bool = not GameState.flags.get("ch4_arrived", false)
@@ -64,6 +70,9 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	if GameState.flags.get("ch4_done", false):
+		_come_back()
+		return
 	if _start_items.is_empty():
 		_start_items = {"bag": GameState.bag.duplicate(true), "quick": GameState.quick_items.duplicate(true),
 			"equipment": GameState.equipment.duplicate(true)}
@@ -174,6 +183,8 @@ func _jars_to_chief() -> bool:
 
 func _physics_process(delta: float) -> void:
 	_check_left -= delta
+	if _check_left <= 0.0 and _state not in ["over", "arrive"]:
+		_check_east_gate()
 	if _check_left > 0.0 or _state not in ["night", "escape"]:
 		return
 	_check_left = 0.2
@@ -482,11 +493,70 @@ func _finish(stars: int, opts: Dictionary) -> void:
 	GameState.quests[QUEST]["done"] = true
 	MissionResult.find(get_tree()).show_result(QUEST, stars, opts, func(_choice: String):
 		DialogBox.play(get_tree(), "ch4_ringer_reward", func():
-			for n in [$World/WallLadderIn, $World/WallLadderOut, _ringer]:
-				n.enabled = true
-			($World/FoodMerchant as FoodMerchant).open_stall()
+			GameState.flags["ch4_done"] = true
 			Toast.say(get_tree(), tr("TOAST_MERCHANT_OPEN"))
-			_open_creek()))
+			_open_village()))
+
+
+## 되찾은 마을: 음식 상인, 개울 둑의 장면, 동굴로 가는 동쪽 숲길
+func _open_village() -> void:
+	_state = "over"
+	for n in [$World/WallLadderIn, $World/WallLadderOut, _ringer]:
+		n.enabled = true
+	($World/FoodMerchant as FoodMerchant).open_stall()
+	_open_east_road()
+	_open_creek()
+
+
+## 5장 맵에서 돌아왔다: 싸움은 끝났고 망자도 약탈자도 없다. 브람과 핍은 동굴 입구에 있다
+func _come_back() -> void:
+	_clear_night()
+	for r in _raiders(""):
+		r.queue_free()
+	for who: Node2D in [_pip, $World/Bram]:
+		who.queue_free()
+	_ringer.interacted.connect(func(_p: Player): DialogBox.play(get_tree(), "ch4_ringer_reward"))
+	var p := _player()
+	p.global_position = east_road.get_center() - Vector2(130, 0)
+	p.health.respawn_point = p.global_position
+	_open_village()
+	MapExit.arrive(self)
+
+
+## 동쪽 숲길의 울타리를 연다 (game_data.md 13-1: 교회를 지키면 자경단이 길을 알려 준다)
+func _open_east_road() -> void:
+	var walls := $World/Walls as TileMapLayer
+	for cell in walls.get_used_cells():
+		if east_road.has_point(walls.map_to_local(cell)):
+			walls.erase_cell(cell)
+	var guard := TownPerson.new()
+	guard.name = "RoadGuard"
+	guard.armed = true
+	guard.body_color = Color(0.5, 0.45, 0.35)
+	guard.dialogue_id = "ch4_road_guard"
+	guard.position = east_road.position + Vector2(-90, -14)
+	$World.add_child(guard)
+	var exit := MapExit.new()
+	exit.name = "ToCave"
+	exit.to_scene = "res://scenes/levels/cave_road.tscn"
+	exit.entrance = "west"
+	exit.position = east_road.get_center() + Vector2(20, 0)
+	add_child(exit)
+	_goal_cave()
+
+
+func _goal_cave() -> void:
+	var tracker := QuestTracker.find(get_tree())
+	tracker.track(QUEST)
+	tracker.set_special("GOAL_GO_CAVE")
+
+
+## 울타리가 닫혀 있을 때 다가가면 까닭을 말한다 (한 번 벗어나야 다시)
+func _check_east_gate() -> void:
+	var near: bool = _player().global_position.distance_to(Vector2(east_road.position.x, east_road.get_center().y)) < 2.5 * NoiseBus.METER
+	if near and not _told_gate:
+		SpeechBubble.say(_player(), "bark_east_gate")
+	_told_gate = near
 
 
 ## 개울 둑의 망자: 다가가면 테오가 굴러떨어지며 "롤링 썬더"를 만든다. 이미 배웠으면 없다
@@ -501,7 +571,7 @@ func _open_creek() -> void:
 	c.world = $World
 	c.player = _player()
 	c.position = creek_at
-	c.finished.connect(tracker.untrack)
+	c.finished.connect(_goal_cave)
 	add_child(c)
 
 

@@ -97,6 +97,7 @@ var _see_time: float = 0.0        # 테오를 본 시간 (1초 넘으면 추격)
 var _patrol_i: int = 0            # 지금 가는 순찰 점 번호
 var _heard_only: bool = false     # 소리만 듣고 찾으러 가는 중 (노란 귀). 테오를 보면 false
 var _go_first: bool = false       # 수색 자리까지 먼저 걸어간다 (닿은 뒤부터 두리번 시간이 준다)    # 마지막 공격이 넘어진 망자를 끝낼 수 있나 (성물·십자가 목걸이)
+var _revive_s: float = 4.0     # 넘어진 뒤 다시 일어나기까지 (고대 십자가를 차고 때리면 6초)
 var _will_revive: bool = false    # 밤에 보통 무기로 넘어졌다: 다시 일어난다
 var _fire_scared_s: float = 0.0   # 보통 짐승: 불빛 가장자리에서 서성인 시간
 var _fleeing_fire: bool = false   # 보통 짐승: 불을 무서워해 물러나는 중
@@ -801,6 +802,8 @@ func _adjust_damage(info: Dictionary) -> float:
 		return 0.0  # 넘어진 몸: HP는 이미 0, 끝낼 수 있는 공격인지만 본다
 	if holy:
 		dmg *= 1.0 + float(info.get("holy_pct", 0.0)) * GameData.holy_time_ratio()
+	if _holy_works():
+		dmg *= float(info.get("undead_mult", 1.0))  # 고대 십자가 (목걸이)
 	return dmg * (1.0 - get_defense())
 
 
@@ -813,12 +816,14 @@ func _can_hit_while_down() -> bool:
 func _on_hit(info: Dictionary) -> void:
 	if hp <= 0.0:
 		var was_down := state == State.DEAD
+		if not was_down:
+			_revive_s = maxf(float(_night_rules().get("revive_seconds", 4.0)), float(info.get("revive_s", 0.0)))
 		_will_revive = _night_rule_applies() and not (_last_finish if was_down else _last_holy)
 		if was_down and not _will_revive:
 			_state_time = 0.0  # 성물로 마무리: 지금부터 2초 뒤 흐려진다
 			print("망자: 성물로 마무리 — 다시 일어나지 않는다")
 		elif not was_down:
-			print("망자: %s" % ("넘어짐 — %.0f초 뒤 다시 일어남 (성물이 아닌 무기)" % float(_night_rules().get("revive_seconds", 4.0)) if _will_revive else "쓰러짐"))
+			print("망자: %s" % ("넘어짐 — %.0f초 뒤 다시 일어남 (성물이 아닌 무기)" % _revive_s if _will_revive else "쓰러짐"))
 		if was_down:
 			return
 	var attacker := info.get("attacker") as Node2D
@@ -840,7 +845,7 @@ func _on_staggered() -> void:
 func _on_dead_process(delta: float) -> void:
 	# 밤 규칙: 보통 무기로 넘어졌으면 revive_seconds 뒤 HP 가득 일어나 다시 쫓는다
 	if _will_revive:
-		if _state_time >= float(_night_rules().get("revive_seconds", 4.0)):
+		if _state_time >= _revive_s:
 			_will_revive = false
 			hp = max_hp
 			_set_state(State.GET_UP)

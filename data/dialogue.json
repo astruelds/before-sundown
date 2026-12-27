@@ -510,5 +510,58 @@
         "en": "If I roll and swing, I hit them and they can't hit me! ROLLING THUNDER!"
       }
     ]
+  },
+  "bark_east_gate": {
+    "note_ko": "4장: 동쪽 숲길 울타리가 닫혀 있을 때 (game_data.md 13-1 표의 까닭, 임시 대사)",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "자경단이 막아 둔 길이다. 교회를 지켜 주면 길을 알려 준댔지.",
+        "en": "The militia blocked this road. They said they'd show us the way if we protect the church."
+      }
+    ]
+  },
+  "ch4_road_guard": {
+    "note_ko": "4장이 끝난 뒤 동쪽 숲길을 연 자경단원 (임시 대사, 극본에 없음)",
+    "who": "villager",
+    "lines": [
+      {
+        "ko": "교회를 지켜 줬으니 약속대로 길을 열었네. 이 숲길을 따라 곧장 가면 십자가 동굴이야.",
+        "en": "You protected the church, so the road's open, as promised. Follow it through the woods to the Cross Cave."
+      }
+    ]
+  },
+  "ch5_mother": {
+    "note_ko": "docs/script_review.md 5장 상황",
+    "who": "mother",
+    "lines": [
+      {
+        "ko": "제발… 그 애들 데려와 줘요. 어젯밤 교회를 지켜 준 분들이니까 부탁드려요.",
+        "en": "Please... bring those children back. You protected the church last night, so I'm asking you."
+      },
+      {
+        "who": "",
+        "ko": "(엄마가 자기 목에서 작은 은 십자가 목걸이를 풀어 {name}의 손에 쥐여 준다. 동굴 입구의 십자가와 같은 무늬가 새겨져 있다.)",
+        "en": "(She unclasps a small silver cross from her neck and presses it into {name}'s hand. It bears the same pattern as the cross at the cave.)"
+      },
+      {
+        "ko": "우리 집에 대대로 내려오던 거예요. 옛날 동굴 수도사들이 지니던 거래요.",
+        "en": "It's been in my family for generations. They say the old cave monks wore it."
+      },
+      {
+        "ko": "조금이라도 도움이 되길 바라요. 이걸 가져가세요.",
+        "en": "I hope it helps, even a little. Please, take it."
+      }
+    ]
+  },
+  "ch5_mother_wait": {
+    "note_ko": "목걸이를 빌린 뒤 다시 말을 걸었을 때 (임시 대사, 극본에 없음)",
+    "who": "mother",
+    "lines": [
+      {
+        "ko": "아이들이 저 안에 있어요. 부디 조심하세요.",
+        "en": "The children are in there. Please be careful."
+      }
+    ]
   }
 }

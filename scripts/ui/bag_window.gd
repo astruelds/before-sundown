@@ -161,6 +161,11 @@ func _fill_head() -> void:
 		_text(row, GameData.item_name(id) if id != "" else tr("BAG_NONE"), NAME_W)
 		if id != "":
 			_text(row, _stat_text(e), 0, SOFT)
+		var neck := str(GameState.equipment["accessory"].get("id", ""))
+		if pair[0] == "BAG_BODY" and neck != "":  # 장신구 3칸은 나중에. 지금은 빌린 목걸이만 보여 준다
+			_spacer(row)
+			_text(row, tr("BAG_NECK"), 0, GOLD)
+			_text(row, GameData.item_name(neck) + (tr("BAG_BORROWED") if GameState.equipment["accessory"].get("borrowed", false) else ""), 0)
 		if pair[0] == "BAG_BACK":
 			_text(row, "" if id == "" else tr("BAG_SWAP_HINT").replace("{key}", PlayerInteract.key_text("swap_weapon")), 0, Color(SOFT, 0.6))
 			_spacer(row)

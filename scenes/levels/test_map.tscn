@@ -1401,6 +1401,12 @@ position = Vector2(1920, 1040)
 script = ExtResource("41_travel")
 to_scene = "res://scenes/levels/oakring.tscn"
 
+[node name="TravelCave" type="Node2D" parent="World"]
+position = Vector2(1920, 980)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/cave_road.tscn"
+text = "동굴"
+
 [node name="NightCampFire" type="Node2D" parent="World"]
 position = Vector2(980, 1480)
 script = ExtResource("35_camp")

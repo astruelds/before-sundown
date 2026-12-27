@@ -87,3 +87,7 @@ func _process(_delta: float) -> void:
 func _follow() -> void:
 	if is_instance_valid(_who):
 		position = _who.global_position + Vector2(-size.x / 2.0, -height_px - size.y)
+		# 맵 끝에서도 글자가 잘리지 않게 화면 안으로 (말하는 사람이 화면에 있을 때만)
+		var view: Rect2 = get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()
+		if view.has_point(_who.global_position):
+			position.x = clampf(position.x, view.position.x + 8.0, maxf(view.position.x + 8.0, view.end.x - size.x - 8.0))
