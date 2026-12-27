@@ -683,5 +683,102 @@
         "en": "(Steel tempered in holy water. The years have worn its power thin.)"
       }
     ]
+  },
+  "bark_children_call": {
+    "note_ko": "임시 대사 (극본에 없음). 틈에 숨은 아이가 테오를 보고 부른다",
+    "who": "child",
+    "lines": [
+      {
+        "ko": "거기… 누구 있어요?",
+        "en": "Is... is someone there?"
+      }
+    ]
+  },
+  "ch5_children_found": {
+    "note_ko": "임시 대사 (극본에 없음). 무기고 위쪽 틈에서 아이 셋을 찾는다",
+    "who": "child",
+    "lines": [
+      {
+        "ko": "쉿! …어, 사람이다. 망자가 아니야!",
+        "en": "Shh! ...Oh, it's a person. Not one of the dead!"
+      },
+      {
+        "who": "teo",
+        "ko": "엄마들이 밖에서 기다려. 다친 데는 없어?",
+        "en": "Your mothers are waiting outside. Is anyone hurt?"
+      },
+      {
+        "ko": "없어요. 저 청동 아저씨들이 무서워서 못 나갔어요.",
+        "en": "No. We were too scared of those bronze men to come out."
+      },
+      {
+        "ko": "…근데 보물은요?",
+        "en": "...But what about the treasure?"
+      },
+      {
+        "who": "teo",
+        "ko": "보물은 엄마한테 혼나고 나서 생각하자. 내 뒤에 꼭 붙어 와.",
+        "en": "Think about treasure after your mothers are done scolding you. Stay right behind me."
+      }
+    ]
+  },
+  "ch5_rescue_hug": {
+    "note_ko": "docs/script_review.md 5장",
+    "who": "",
+    "lines": [
+      {
+        "ko": "(엄마들이 아이를 끌어안는다.)",
+        "en": "(The mothers pull their children into their arms.)"
+      }
+    ]
+  },
+  "ch5_rescue_necklace": {
+    "note_ko": "docs/script_review.md 5장",
+    "who": "",
+    "lines": [
+      {
+        "ko": "({name:이/가} 목걸이를 풀어, 목걸이를 준 엄마의 아이 목에 걸어 준다.)",
+        "en": "({name} unclasps the necklace and hangs it around the neck of the child whose mother lent it.)"
+      }
+    ]
+  },
+  "ch5_rescue_thanks": {
+    "note_ko": "docs/script_review.md 5장",
+    "who": "mother",
+    "lines": [
+      {
+        "who": "teo",
+        "ko": "대대로 내려온 거라면서요. 이제 이 아이가 지니고 있어야죠.",
+        "en": "You said it's been handed down for generations. Now this child should carry it."
+      },
+      {
+        "who": "",
+        "ko": "(아이 엄마가 눈시울을 붉히며 아이를 꼭 끌어안는다.)",
+        "en": "(Her eyes redden, and she holds her child tight.)"
+      },
+      {
+        "ko": "…고마워요. 정말로.",
+        "en": "...Thank you. Truly."
+      }
+    ]
+  },
+  "ch5_bram_holy": {
+    "note_ko": "docs/story.md '왕국과 신앙' 5장 첫 성물. 성물이 네 종류라 '검 얘기다'를 '성물 얘기다'로 바꿈 (2026-12-28)",
+    "who": "bram",
+    "lines": [
+      {
+        "ko": "신성력이란 건 어둠을 밀어내는 힘이다. 어둠이 짙을수록 세게 밀어내지. 그래서 밤에 더 강해지는 거다.",
+        "en": "Holy power pushes back the dark. The deeper the dark, the harder it pushes. That is why it grows stronger at night."
+      },
+      {
+        "who": "teo",
+        "ko": "그러니까… 어둠이 강할수록 나도 강해진다는 거네. 크으, 완전 내 얘기잖아.",
+        "en": "So... the stronger the dark, the stronger I get. Ooh, that's totally me."
+      },
+      {
+        "ko": "성물 얘기다, {name}.",
+        "en": "I meant the relic, {name}."
+      }
+    ]
   }
 }

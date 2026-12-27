@@ -6,6 +6,8 @@ extends Interactable
 ## 순서: 설명 한 줄 → 성물이 빛남 → 손에 든다 (들고 있던 것은 등이 비었으면 등, 아니면 가방) → 수도사의 일지.
 ## 위치 = 유골 발밑 가운데.
 
+signal finished
+
 const FLAG := "ch5_first_relic"
 const CACHE := "ch5_seal_chamber"
 const DIARY := "monk_diary_cave"
@@ -84,8 +86,7 @@ func _finish(player: Player) -> void:
 	player.pose = ""
 	player.queue_redraw()
 	Toast.say(get_tree(), tr("TOAST_RELIC_RULE"))
-	await get_tree().create_timer(3.0, false).timeout
-	Toast.say(get_tree(), tr("TOAST_CHILDREN_TODO"))
+	finished.emit()
 
 
 func _draw() -> void:

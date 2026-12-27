@@ -112,7 +112,10 @@ func show_result(quest_id: String, stars: int, opts: Dictionary = {}, on_done: C
 	var bonus := int((quest.get("bonus", {}) as Dictionary).get("xp", 0)) if bool(opts.get("bonus", false)) and quest.get("bonus") is Dictionary else 0
 	_box.add_child(HSeparator.new())
 	_text(tr("MISSION_REWARD"), GOLD, 24)
-	_text(tr("MISSION_XP").replace("{n}", str(xp)), Color.WHITE)
+	if rating.is_empty() and quest.has("reward_en"):
+		_text(GameData.localized(quest, "reward"), Color.WHITE)
+	if xp > 0 or not rating.is_empty():
+		_text(tr("MISSION_XP").replace("{n}", str(xp)), Color.WHITE)
 	if bonus > 0:
 		_text(tr("MISSION_BONUS").replace("{n}", str(bonus)), Color(0.75, 0.85, 1.0))
 	if silver > 0:

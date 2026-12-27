@@ -423,12 +423,15 @@
         "return_ko": "동굴에서 나와 아이 목에 걸어 돌려준다"
       },
       "title_en": "Bring back the three children from the treasure cave",
-      "goals_note_ko": "동굴 안을 만들 때 목표를 이어서 더한다",
+      "todo_ko": "별 평가 조건과 경험치 미정 (지금은 별 없이 '미션 완료'만). 기술 '대쉬 차징' 배우는 장면과 6장으로 가는 숲길은 아직 없음",
+      "reward_en": "One first relic (Faded Holy Steel, matching the weapon in hand), Clue 2, the forest road",
       "goals_ko": [
-        "십자가 동굴로 들어가 아이 셋을 찾으시오"
+        "십자가 동굴로 들어가 아이 셋을 찾으시오",
+        "아이 셋을 데리고 떨어진 곳의 밧줄로 올라가 동굴 밖으로 나가시오"
       ],
       "goals_en": [
-        "Enter the Cross Cave and find the three children"
+        "Enter the Cross Cave and find the three children",
+        "Lead the three children to the rope where you fell and leave the cave"
       ]
     },
     {

@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scripts/props/boss_floor.gd" id="bfloor"]
 [ext_resource type="Script" path="res://scripts/props/stone_pillar.gd" id="pillar"]
 [ext_resource type="Script" path="res://scripts/props/monk_remains.gd" id="monk"]
+[ext_resource type="Script" path="res://scripts/companions/lost_children.gd" id="kids"]
 [ext_resource type="PackedScene" path="res://scenes/undead/bronze_boss.tscn" id="boss"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/undead/undead.tscn" id="undead"]
@@ -137,6 +138,10 @@ size = Vector2(64, 96)
 [node name="Monk" type="Node2D" parent="World"]
 position = Vector2(2288, 540)
 script = ExtResource("monk")
+
+[node name="Children" type="Node2D" parent="World"]
+position = Vector2(1248, 514)
+script = ExtResource("kids")
 
 [node name="Boss" parent="World" instance=ExtResource("boss")]
 position = Vector2(1648, 548)
