@@ -22,6 +22,8 @@ func _ready() -> void:
 	_mouth.interacted.connect(func(_p: Player): _on_mouth())
 	_mouth.enabled = GameState.quests.has(QUEST)
 	_track()
+	if GameState.flags.get(MuralScene.FLAG, false):
+		$World/Bram.queue_free()  # 테오를 따라 동굴에 들어갔다
 	if SceneRouter.last_entrance == "cave":
 		_player.global_position = _mouth.global_position + Vector2(0, 60)
 		_player.health.respawn_point = _player.global_position

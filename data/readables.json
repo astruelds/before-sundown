@@ -40,6 +40,17 @@
       "look_ko": "젖고 찢겨 군데군데만 읽힌다",
       "body_ko": "…동굴 안쪽 제단에 거울이 있었다. 하몬 이장이 알려 준 대로…\n\n…말콤이 칼렙과 몫을 두고 다퉜다. 말콤이 칼을…\n\n…칼렙이 거울 앞에 쓰러졌… 피가 거울로 스며…\n\n…칼렙이 일어났다. 눈이 보랏…\n\n…우리는 흩어졌다. 말콤은 리벤으로 간다고…",
       "body_en": "…the mirror was on the altar deep in the cave. Just as headman Harmon told us…\n\n…Malcolm quarreled with Kaleb over the shares. Malcolm drew his kn…\n\n…Kaleb fell before the mirr… his blood seeping into it…\n\n…Kaleb stood up. His eyes were viol…\n\n…we scattered. Malcolm said he was going to Riven…"
+    },
+    {
+      "id": "mural_cross_cave",
+      "kind": "mural",
+      "chapter": 5,
+      "title_ko": "동굴 벽화에서 본 것",
+      "title_en": "What the cave murals showed",
+      "where_ko": "십자가 동굴, 벽화의 방 (줍는 것이 아니라 장면을 보면 적힌다)",
+      "clue": 2,
+      "body_ko": "십자가 동굴의 벽화 네 폭.\n\n해를 섬기던 부족.\n거울.\n피 흘리는 사람. 팔에 무늬가 있다.\n일어나는 망자들.",
+      "body_en": "Four murals in the Cross Cave.\n\nA tribe that worshipped the sun.\nA mirror.\nA bleeding figure, with a pattern on the arm.\nThe dead, rising."
     }
   ]
 }

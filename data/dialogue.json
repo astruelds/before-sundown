@@ -563,5 +563,75 @@
         "en": "The children are in there. Please be careful."
       }
     ]
+  },
+  "ch5_mural_1": {
+    "note_ko": "docs/script_review.md 5장 벽화 설명을 폭마다 나눔",
+    "who": "",
+    "lines": [
+      {
+        "ko": "(벽화가 희미하게 빛난다. 해를 섬기던 부족.)",
+        "en": "(The mural glows faintly. A tribe that worshipped the sun.)"
+      }
+    ]
+  },
+  "ch5_mural_2": {
+    "note_ko": "docs/script_review.md 5장 벽화 설명을 폭마다 나눔",
+    "who": "",
+    "lines": [
+      {
+        "ko": "(거울.)",
+        "en": "(A mirror.)"
+      }
+    ]
+  },
+  "ch5_mural_3": {
+    "note_ko": "docs/script_review.md 5장 벽화 설명을 폭마다 나눔",
+    "who": "",
+    "lines": [
+      {
+        "ko": "(피 흘리는 사람.)",
+        "en": "(A bleeding figure.)"
+      }
+    ]
+  },
+  "ch5_mural_4": {
+    "note_ko": "docs/script_review.md 5장 벽화 설명을 폭마다 나눔",
+    "who": "",
+    "lines": [
+      {
+        "ko": "(일어나는 망자들.)",
+        "en": "(The dead, rising.)"
+      }
+    ]
+  },
+  "ch5_mural_teo": {
+    "note_ko": "docs/script_review.md 5장",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "할아버지, 이 사람… 팔에 저 무늬.",
+        "en": "Grandpa, this person... that pattern on the arm."
+      }
+    ]
+  },
+  "ch5_mural_bram": {
+    "note_ko": "docs/script_review.md 5장. 오래 보다가 말한다 (20장 복선)",
+    "who": "bram",
+    "lines": [
+      {
+        "ko": "…가자. 애들부터.",
+        "en": "...Let's go. The children first."
+      }
+    ]
+  },
+  "ch5_mural_again": {
+    "note_ko": "벽화를 다시 살필 때",
+    "who": "",
+    "lines": [
+      {
+        "ko": "(해를 섬기던 부족. 거울. 피 흘리는 사람. 일어나는 망자들.)",
+        "en": "(A tribe that worshipped the sun. A mirror. A bleeding figure. The dead, rising.)"
+      }
+    ]
   }
 }
