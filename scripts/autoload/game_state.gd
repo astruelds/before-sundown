@@ -208,27 +208,68 @@ func bag_take(id: String, n: int = 1) -> bool:
 
 # ---------------------------------------------------------------- 가방에서 장비 갈아 들기
 
-## 가방의 장비 하나(bag 안의 칸)를 몸에 걸친다. 걸치고 있던 것은 가방으로. 못 걸치면 false
-## 테오는 하나만 든다: 무기를 들면 방패가, 방패를 들면 무기가 가방으로 간다 (game_data.md "테오는 하나만 든다")
-func equip_from_bag(entry: Dictionary) -> bool:
+## 가방의 장비 하나(bag 안의 칸)를 몸에 걸친다. 못 걸치면 false
+## 테오는 하나만 든다: 무기든 방패든 손에 하나, 등에 하나 (game_data.md "테오는 하나만 든다", 11절)
+## - 손에 들기: 들고 있던 것은 등이 비었으면 등으로, 아니면 가방으로
+## - to_back = 등에 메기: 등에 있던 것은 가방으로
+func equip_from_bag(entry: Dictionary, to_back: bool = false) -> bool:
 	var slot := GameData.gear_slot_of(str(entry.get("id", "")))
 	var at := bag.find(entry)
 	if slot == "" or at < 0 or gear_too_heavy(str(entry["id"])):
 		return false
 	bag.remove_at(at)
-	var off: Array = ["hand_weapon", "shield"] if slot in ["hand_weapon", "shield"] else [slot]
-	for s: String in off:
-		var old: Dictionary = equipment[s]
-		if not old.is_empty():
-			var back := old.duplicate(true)  # 내구도·품질을 그대로 가지고 돌아간다
-			back["count"] = 1
-			bag.append(back)
-		equipment[s] = {}
 	var worn := entry.duplicate(true)
 	worn.erase("count")
-	equipment[slot] = worn
+	if slot == "armor":
+		_to_bag(equipment["armor"])
+		equipment["armor"] = worn
+	elif to_back:
+		_to_bag(equipment["back_weapon"])
+		equipment["back_weapon"] = worn
+	else:
+		var old := hand_gear()
+		if equipment["back_weapon"].is_empty():
+			equipment["back_weapon"] = old
+		else:
+			_to_bag(old)
+		_set_hand(worn)
 	equipment_changed.emit()
 	return true
+
+
+## 등에 멘 것을 가방으로
+func back_to_bag() -> void:
+	_to_bag(equipment["back_weapon"])
+	equipment["back_weapon"] = {}
+	equipment_changed.emit()
+
+
+## 손에 든 것 ↔ 등에 멘 것 (PlayerSwap)
+func swap_hand_and_back() -> void:
+	var hand := hand_gear()
+	_set_hand(equipment["back_weapon"])
+	equipment["back_weapon"] = hand
+	equipment_changed.emit()
+
+
+## 지금 손에 든 것 (무기 또는 방패). 빈손이면 {}
+func hand_gear() -> Dictionary:
+	return equipment["shield"] if equipment["hand_weapon"].is_empty() else equipment["hand_weapon"]
+
+
+func _set_hand(e: Dictionary) -> void:
+	equipment["hand_weapon"] = {}
+	equipment["shield"] = {}
+	if not e.is_empty():
+		equipment[GameData.gear_slot_of(str(e["id"]))] = e
+
+
+func _to_bag(e: Dictionary) -> void:
+	if e.is_empty():
+		return
+	var back := e.duplicate(true)  # 내구도·품질을 그대로 가지고 돌아간다
+	back["count"] = 1
+	bag.append(back)
 
 
 ## 아직 무거워 못 드는가: 긴 무기·큰 방패는 9장부터 (weapons.json types.{종류}.from_chapter)

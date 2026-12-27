@@ -43,7 +43,7 @@ func throw_at(at: Vector2) -> bool:
 		if count() <= 0:
 			print("던질 것이 없다")
 		return false
-	if p.is_locked_pose() or (p.health and (p.health.is_down() or p.health.is_pushed())) or (p.dodge and p.dodge.is_rolling()) \
+	if p.is_locked_pose() or p.swap.is_swapping() or (p.health and (p.health.is_down() or p.health.is_pushed())) or (p.dodge and p.dodge.is_rolling()) \
 			or (p.attack and p.attack.is_attacking()) or (p.block and p.block.is_blocking()):
 		return false
 	if p.stamina and not p.stamina.try_spend("throw"):

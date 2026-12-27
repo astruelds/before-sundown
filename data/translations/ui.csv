@@ -134,3 +134,7 @@ BAG_STAT_REACH,거리 {n}m,Reach {n}m
 BAG_STAT_BLOCK,막기 {n},Block {n}
 BAG_STAT_DEFENSE,방어 {n}%,Defense {n}%
 BAG_STAT_DURABILITY,내구도 {n}/{m},Durability {n}/{m}
+BAG_BACK,등,Back
+BAG_ON_BACK,등에,On back
+BAG_TO_BAG,가방으로,To bag
+BAG_SWAP_HINT,[{key}·휠] 바꿔 들기,[{key}/Wheel] Swap

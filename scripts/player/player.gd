@@ -54,6 +54,7 @@ var quick: PlayerQuickItems
 var steps: PlayerSteps
 ## 숨기 (1-12-1, 숨을 곳 옆에서 Ctrl). _ready에서 만든다
 var hiding: PlayerHide
+var swap: PlayerSwap  # 손·등 무기 바꾸기 (휠·X)
 var throwing: PlayerThrow  # T 던지기 (돌 꾀어내기)
 ## 클릭으로 이동·공격 (2026-12-26). _ready에서 만든다
 var click_move: PlayerClickMove
@@ -82,6 +83,10 @@ func _ready() -> void:
 	throwing = PlayerThrow.new()
 	throwing.name = "Throw"
 	add_child(throwing)
+	swap = PlayerSwap.new()
+	swap.name = "Swap"
+	add_child(swap)
+	GameState.equipment_changed.connect(queue_redraw)  # 등에 멘 것이 바뀌면 다시 그린다
 	click_move = PlayerClickMove.new()
 	click_move.name = "ClickMove"
 	add_child(click_move)
@@ -246,8 +251,9 @@ func is_low() -> bool:
 
 
 ## 앉아 있거나(살금 걷기 포함) 일어서는 중: 공격·막기·패링·구르기 못 함 (누르면 일어선 뒤 한다)
+## 무기를 바꿔 드는 0.4초 동안도 못 한다
 func combat_locked_by_sneak() -> bool:
-	return is_locked_pose() or (steps != null and steps.blocks_combat())
+	return is_locked_pose() or (swap != null and swap.is_swapping()) or (steps != null and steps.blocks_combat())
 
 
 ## 바라보는 방향(길이 1). **방향은 여기 한 곳에서만 정한다** (CLAUDE.md 5절 "플랫폼").
@@ -345,12 +351,35 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 1.0 / 3.0))
 	draw_circle(Vector2.ZERO, sw / 2.0, Color(0, 0, 0, 130.0 / 255.0))
 	draw_set_transform(Vector2.ZERO)
+	# 등에 멘 것 (임시 그림): 무기 = 비스듬한 막대, 방패 = 둥근 판. 바꾸는 동안은 손을 등으로
+	var on_back := "" if Engine.is_editor_hint() else str(GameState.equipment["back_weapon"].get("id", ""))
+	var back_seen := facing.begins_with("up")  # 뒤돌아 있으면 등이 보이니 몸보다 나중에 그린다
+	if not back_seen:
+		_draw_back_gear(on_back, w, h)
 	# 몸 + 머리 (3등신 느낌)
 	draw_rect(Rect2(-w / 2, -h * 0.66, w, h * 0.66), color)
 	draw_circle(Vector2(0, -h * 0.78), w * 0.45, Color(0.93, 0.8, 0.66))
+	if back_seen:
+		_draw_back_gear(on_back, w, h)
+	if swap and swap.is_swapping():
+		draw_circle(Vector2(w * 0.5, -h * 0.68), w * 0.16, Color(0.93, 0.8, 0.66))
 	# 바라보는 방향 화살표 (몸 가운데에서)
 	var center := Vector2(0, -h * 0.4)
 	var d := Vector2.RIGHT.rotated(DIRS.find(facing) * PI / 4.0)
 	var tip := center + d * 30.0
 	draw_line(center, tip, Color.YELLOW, 3.0)
 	draw_colored_polygon(PackedVector2Array([tip + d * 8, tip + d.orthogonal() * 6, tip - d.orthogonal() * 6]), Color.YELLOW)
+
+
+func _draw_back_gear(id: String, w: float, h: float) -> void:
+	if id == "":
+		return
+	if GameData.shields.has(id):
+		draw_circle(Vector2(0, -h * 0.42), w * 0.62, Color(0.15, 0.1, 0.06))
+		draw_circle(Vector2(0, -h * 0.42), w * 0.56, Color(0.55, 0.38, 0.22))
+		return
+	var from := Vector2(-w * 0.7, -h * 0.15)
+	var to := Vector2(w * 0.7, -h * 0.85)
+	var wooden := id.begins_with("club")  # 몽둥이는 나무색, 나머지는 쇠색
+	draw_line(from, to, Color(0.12, 0.1, 0.08), 7.0)
+	draw_line(from, to, Color(0.5, 0.35, 0.2) if wooden else Color(0.68, 0.7, 0.74), 4.0)

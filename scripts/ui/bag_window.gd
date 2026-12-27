@@ -1,8 +1,8 @@
 class_name BagWindow
 extends Control
 ## 가방 창 (Tab). 지금은 탭 두 개: "물건" · "읽을거리"(편지·일지, 누르면 다시 읽는다).
-## 물건 탭: 위 = 손에 든 것·입은 것·퀵슬롯 1~4(누르면 가방으로 뺌), 아래 = 가방에 든 것.
-##   장비 줄의 [들기]·[입기] = 갈아 걸치기 (지금 것과 견준 ▲▼), 음식·약 줄의 [1]~[4] = 그 퀵슬롯에 넣기.
+## 물건 탭: 위 = 손에 든 것·등에 멘 것·입은 것·퀵슬롯 1~4(누르면 가방으로 뺌), 아래 = 가방에 든 것.
+##   장비 줄의 [들기]·[등에]·[입기] = 갈아 걸치기 (지금 것과 견준 ▲▼), 음식·약 줄의 [1]~[4] = 그 퀵슬롯에 넣기.
 ##   규칙은 GameState.equip_from_bag · quick_put · quick_take_out에 있다. 이 창은 보여 주고 누르기만 한다.
 ## 칸 그림·끌어다 놓기·무거움은 가방 단계(roadmap 2-4)에서 이 창에 붙인다.
 ## 열려 있는 동안 게임은 멈춘다. [Tab·Esc] = 닫기, [A·D] = 탭 바꾸기.
@@ -16,7 +16,7 @@ const BETTER := Color(0.55, 0.92, 0.55)
 const WORSE := Color(0.95, 0.5, 0.45)
 const NAME_W := 240.0             # 이름 칸 너비 (줄을 맞춘다)
 
-@export var window_size: Vector2 = Vector2(1100, 800)
+@export var window_size: Vector2 = Vector2(1100, 880)
 @export var font_size: int = 28
 
 var tab: String = "items"
@@ -112,7 +112,7 @@ func show_tab(which: String) -> void:
 			box.remove_child(c)
 			c.queue_free()
 	_head.visible = tab == "items"
-	var top := 160.0 if tab == "read" else 346.0
+	var top := 160.0 if tab == "read" else 400.0
 	_scroll.position = Vector2(40, top)
 	_scroll.size = Vector2(window_size.x - 80, window_size.y - top - 70)
 	if tab == "read":
@@ -140,10 +140,8 @@ func show_tab(which: String) -> void:
 # ---------------------------------------------------------------- 물건 탭
 
 func _fill_head() -> void:
-	var hand: Dictionary = GameState.equipment["hand_weapon"]
-	if hand.is_empty():
-		hand = GameState.equipment["shield"]
-	for pair: Array in [["BAG_HAND", hand], ["BAG_BODY", GameState.equipment["armor"]]]:
+	for pair: Array in [["BAG_HAND", GameState.hand_gear()], ["BAG_BACK", GameState.equipment["back_weapon"]],
+			["BAG_BODY", GameState.equipment["armor"]]]:
 		var e: Dictionary = pair[1]
 		var id := str(e.get("id", ""))
 		var row := _row(_head)
@@ -151,6 +149,12 @@ func _fill_head() -> void:
 		_text(row, GameData.item_name(id) if id != "" else tr("BAG_NONE"), NAME_W)
 		if id != "":
 			_text(row, _stat_text(e), 0, SOFT)
+		if pair[0] == "BAG_BACK":
+			_text(row, "" if id == "" else tr("BAG_SWAP_HINT").replace("{key}", PlayerInteract.key_text("swap_weapon")), 0, Color(SOFT, 0.6))
+			_spacer(row)
+			var off := _button(row, tr("BAG_TO_BAG"), func(): _do(GameState.back_to_bag))
+			off.name = "BackOff"
+			off.visible = id != ""
 	var quick := _row(_head)
 	_text(quick, tr("BAG_QUICK"), 90, GOLD)
 	for slot: String in PlayerQuickItems.SLOTS:
@@ -185,6 +189,9 @@ func _item_row(e: Dictionary) -> void:
 			func(): _do(func(): GameState.equip_from_bag(e)))
 		b.name = "Equip_" + id
 		b.disabled = heavy
+		if slot != "armor" and not heavy:
+			var back := _button(row, tr("BAG_ON_BACK"), func(): _do(func(): GameState.equip_from_bag(e, true)))
+			back.name = "Back_" + id
 	elif GameData.is_quick_item(id):
 		_spacer(row)
 		for q: String in PlayerQuickItems.SLOTS:
@@ -228,7 +235,7 @@ func _score(id: String) -> int:
 
 ## 지금 같은 칸에 걸친 것보다 얼마나 나은가 (같은 칸이 비어 있으면 0 = 견주지 않음)
 func _compare(id: String, slot: String) -> int:
-	var now := str(GameState.equipment[slot].get("id", ""))
+	var now := str(GameState.equipment[slot].get("id", ""))  # 손에 든 것과 견준다 (등에 멘 것은 견주지 않음)
 	return _score(id) - _score(now) if now != "" else 0
 
 

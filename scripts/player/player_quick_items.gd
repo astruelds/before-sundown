@@ -109,7 +109,7 @@ func _eat_rules() -> Dictionary:
 
 ## 빵·약 바로 쓰기: 쓸 수 있으면 쓰기 시작하고 true (효과는 다 쓴 순간 _finish_use에서)
 func use_now(slot: String) -> bool:
-	if is_using() or (_player and _player.health and _player.health.is_down()):
+	if is_using() or (_player and _player.swap and _player.swap.is_swapping()) or (_player and _player.health and _player.health.is_down()):
 		return false
 	var e := entry(slot)
 	var id := str(e.get("id", ""))
