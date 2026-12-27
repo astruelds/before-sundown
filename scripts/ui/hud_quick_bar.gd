@@ -157,7 +157,11 @@ func _get_tooltip(at: Vector2) -> String:
 	var e: Dictionary = GameState.quick_items.get(slot, {})
 	if slot == "" or e.is_empty():
 		return ""
-	return "%s [%s]" % [_name_of(str(e.get("id", ""))), PlayerInteract.key_text("item_" + slot)]
+	var tip := "%s [%s]" % [_name_of(str(e.get("id", ""))), PlayerInteract.key_text("item_" + slot)]
+	var p := _player()
+	if p and p.quick and not p.quick.is_toggle_item(slot):
+		tip += "\n" + tr("QUICK_AUTO_TIP_ON" if bool(e.get("auto", false)) else "QUICK_AUTO_TIP_OFF")
+	return tip
 
 
 func _name_of(id: String) -> String:
@@ -200,13 +204,22 @@ func _draw() -> void:
 			if p and p.quick and p.quick.wipe_ratio(slot) > 0.0:
 				RadialWipe.draw(self, r.grow(-6), p.quick.wipe_ratio(slot))  # 켠 것의 지나간 시간, 포션 대기시간
 			_outlined(font, "%d" % count, Vector2(r.end.x - 6, r.end.y - 6), 15, cream, true)
-			if bool(e.get("auto", false)) and not (p and p.quick and p.quick.is_toggle_item(slot)):
-				_outlined(font, "A", Vector2(r.end.x - 6, r.position.y + 17), 13, Color(0.6, 0.95, 0.6), true)
+			if p and p.quick and not p.quick.is_toggle_item(slot):
+				_draw_auto(font, r, bool(e.get("auto", false)))
 		_outlined(font, slot, r.position + Vector2(6, 17), 14, cream, false)
 		if paused:
 			draw_rect(r, Color(0, 0, 0, 0.45))
 		if p and p.quick and p.quick.is_refused(slot):
 			draw_rect(r.grow(-4), Color(0, 0, 0, 0.5))  # 못 먹음·약 대기 중: 잠깐 흐리게
+
+
+## 자동 사용 표시 (칸을 클릭할 때마다 켜짐 ↔ 꺼짐): 켜짐 = 초록 바탕의 A와 초록 테두리, 꺼짐 = 흐린 A
+func _draw_auto(font: Font, r: Rect2, on: bool) -> void:
+	var tag := Rect2(r.end.x - 21, r.position.y + 5, 16, 16)
+	if on:
+		draw_rect(r.grow(-3), Color(0.45, 0.9, 0.45), false, 2.0)
+		draw_rect(tag, Color(0.2, 0.55, 0.25))
+	_outlined(font, "A", Vector2(tag.end.x - 3, tag.end.y - 3), 13, Color(1, 1, 1) if on else Color(0.7, 0.7, 0.7, 0.5), true)
 
 
 ## 오른쪽 맞춤(right)이면 at의 x가 글자 끝

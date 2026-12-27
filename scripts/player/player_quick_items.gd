@@ -5,13 +5,16 @@ extends Node
 ## - 켜고 끄는 것(성수·성유·밤눈 포션, consumables.json): 숫자 키 또는 칸 클릭 = 켜기/끄기.
 ##   켜 있는 동안 실제 시간으로 seconds씩 줄고, 한 개를 다 쓰면 숫자 −1 후 다음 것이 이어서 탄다.
 ##   끄면 쓰던 것의 남은 시간은 남는다. 0개면 저절로 꺼진다.
-## - 빵·약: 칸 클릭 = 자동 사용 켜기/끄기(칸 모서리 A). 숫자 키 = 바로 쓰기 (2단계, 아래). 자동 사용 → 3단계
+## - 빵·약: 칸 클릭 = 자동 사용 켜기/끄기(칸 모서리 A). 숫자 키 = 바로 쓰기
 ## - 바로 쓰기 (2026-12-18 2단계, player.json vitals_2026_12_08.hp.eat, data/medicines.json):
 ##   음식: 공복률 100%면 못 먹음(말풍선, 칸 잠깐 흐리게). 공복률 += 배부름(넘치면 버림), HP += 배부름 × 0.25.
 ##         먹기 전 공복률 70% 이상이면 HP 없음, 싸우는 중(최근 5초)엔 HP 절반.
 ##   약·약초·붕대: HP 최대치의 heal_pct%를 over_seconds 동안 나눠 채움. 포션은 대기시간 8초를 함께 씀(칸에 원형 덮개).
 ##         포션을 마시면 빈 병이 가방에 남는다 (medicines.json bottle_return).
 ##   쓰는 동안(음식 0.5초, 약 use_seconds) 테오는 멈추고, 효과는 다 쓴 순간 들어간다.
+## - 자동 사용 (2026-12-27, quickslots.items.auto_use): A를 켠 칸만. 약 = HP, 빵 = 공복률이 기준(기본 20%) 이하면 하나를 저절로 쓴다.
+##   왼쪽 칸부터 보고, 한 번 쓰면 같은 종류는 3초 쉰다. 약은 이미 쓴 것이 마저 채울 HP까지 셈해서 넉넉하면 더 쓰지 않는다.
+##   공격·구르기·막기·무기 바꾸기 중에는 끝날 때까지 기다린다 (쓰는 동안 멈추니까)
 ## - 숨어 있는 동안은 모두 멈춘다 (숫자 키·클릭 안 되고, 켜 둔 것의 시간도 흐르지 않음, quickslots.items.hiding_ko)
 
 const SLOTS := ["1", "2", "3", "4"]
@@ -20,6 +23,7 @@ var _player: Player
 var _med_cd_left: float = 0.0      # 포션들이 함께 쓰는 대기시간 남은 초 (medicines.json shared_cooldown_seconds)
 var _using: Dictionary = {}        # 지금 먹는·마시는 중: {"slot", "id", "left"}
 var _heals: Array = []             # 나눠 차는 회복: [{"per_s", "left"}]
+var _auto_wait: Dictionary = {"food": 0.0, "medicine": 0.0}  # 자동 사용을 쉬는 남은 초
 var _refused: Dictionary = {}      # 칸 → 흐리게 보일 남은 초 (못 먹을 때)
 
 
@@ -202,7 +206,61 @@ func click(slot: String) -> void:
 		toggle(slot)
 	else:
 		e["auto"] = not bool(e.get("auto", false))
-		print("퀵슬롯 %s: 자동 사용 %s" % [slot, "켬" if e["auto"] else "끔"])
+		Toast.say(get_tree(), tr("TOAST_AUTO_ON" if e["auto"] else "TOAST_AUTO_OFF").replace("{item}", GameData.item_name(str(e["id"]))))
+
+
+# ---------------------------------------------------------------- 자동 사용
+
+func _auto_rules() -> Dictionary:
+	return GameData.player.get("quickslots", {}).get("items", {}).get("auto_use", {})
+
+
+## 자동 사용 기준 (0.2 = 20%). 설정에서 고른 값이 있으면 그것을 (10~50%)
+func auto_threshold(kind: String) -> float:
+	var picked: float = Settings.auto_use_food if kind == "food" else Settings.auto_use_medicine
+	if picked <= 0.0:
+		return float(_auto_rules().get(kind, {}).get("threshold_default", 0.2))
+	var lim: Dictionary = _auto_rules().get("threshold_setting", {})
+	return clampf(picked, float(lim.get("min", 0.1)), float(lim.get("max", 0.5)))
+
+
+## 지금 얼마나 찼나 (0~1). 약은 아직 나눠 차는 중인 몫까지 더한다 (허브 8초를 기다리지 않고 또 쓰지 않게)
+func _gauge(kind: String) -> float:
+	if kind == "food":
+		return GameState.hunger / 100.0
+	var coming := 0.0
+	for h: Dictionary in _heals:
+		coming += float(h["per_s"]) * float(h["left"])
+	return (GameState.energy + coming) / GameState.energy_max
+
+
+func _auto_use(dt: float) -> void:
+	for kind: String in _auto_wait:
+		_auto_wait[kind] = maxf(0.0, float(_auto_wait[kind]) - dt)
+	var p := _player
+	if is_using() or p.pose != "" or p.health.is_down() or p.health.is_pushed() or p.dodge.is_rolling() \
+			or p.attack.is_attacking() or p.block.is_blocking() or p.parry.is_parrying() or p.swap.is_swapping():
+		return
+	for kind: String in ["medicine", "food"]:  # 목숨이 먼저
+		if float(_auto_wait[kind]) > 0.0 or _gauge(kind) > auto_threshold(kind):
+			continue
+		for slot: String in SLOTS:
+			if _auto_ready(slot, kind) and use_now(slot):
+				_auto_wait[kind] = float(_auto_rules().get("repeat_block_seconds", 3))
+				Toast.say(get_tree(), tr("TOAST_AUTO_USED").replace("{item}", GameData.item_name(str(entry(slot)["id"]))))
+				return
+
+
+## 이 칸을 지금 저절로 쓸 수 있나: A가 켜져 있고, 남아 있고, 그 종류이고, 약 대기시간이 아닐 때
+func _auto_ready(slot: String, kind: String) -> bool:
+	var e := entry(slot)
+	var id := str(e.get("id", ""))
+	if not bool(e.get("auto", false)) or int(e.get("count", 0)) <= 0:
+		return false
+	if kind == "food":
+		return GameData.foods.has(id)
+	var med: Dictionary = GameData.medicines.get(id, {})
+	return float(med.get("heal_pct", 0)) > 0.0 and not (bool(med.get("cooldown", false)) and _med_cd_left > 0.0)
 
 
 func toggle(slot: String) -> void:
@@ -240,6 +298,7 @@ func _process(delta: float) -> void:
 		_using["left"] = float(_using["left"]) - dt
 		if _using["left"] <= 0.0:
 			_finish_use()
+	_auto_use(dt)
 	for slot in SLOTS:
 		var e := entry(slot)
 		if e.is_empty() or not bool(e.get("on", false)):

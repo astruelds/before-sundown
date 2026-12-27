@@ -144,3 +144,8 @@ BAG_DROP_SURE,정말?,Sure?
 BAG_FULL_HINT,가득 차서 무겁다: 느려지고 달릴 수 없다,Full and heavy: slower and no sprinting
 TOAST_BAG_FULL,가방에 빈 칸이 없다,No room in the bag
 TOAST_BAG_HEAVY,가방이 가득 차 무거워졌다,The bag is full and heavy
+TOAST_AUTO_ON,{item}: 자동 사용 켬,{item}: auto-use on
+TOAST_AUTO_OFF,{item}: 자동 사용 끔,{item}: auto-use off
+TOAST_AUTO_USED,자동 사용: {item},Auto-used: {item}
+QUICK_AUTO_TIP_ON,자동 사용 켜짐 (클릭하면 끔),Auto-use is on (click to turn off)
+QUICK_AUTO_TIP_OFF,자동 사용 꺼짐 (클릭하면 켬),Auto-use is off (click to turn on)

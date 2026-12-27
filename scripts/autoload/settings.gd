@@ -22,6 +22,9 @@ var parry_timing_hint: bool = true
 var show_vision_cone: bool = true
 ## 소리 고리 보이기: 소리가 나면 그 자리에서 소리 거리만큼 옅은 고리가 퍼짐 (hiding.noise_ring.setting)
 var show_noise_ring: bool = true
+## 빵·약 자동 사용 기준 (0.1 ~ 0.5). 0 = 아직 안 고름 → player.json quickslots.items.auto_use의 기본값(20%)
+var auto_use_food: float = 0.0
+var auto_use_medicine: float = 0.0
 
 
 func _ready() -> void:
@@ -51,6 +54,8 @@ func save_settings() -> void:
 	cfg.set_value("game", "parry_timing_hint", parry_timing_hint)
 	cfg.set_value("game", "show_vision_cone", show_vision_cone)
 	cfg.set_value("game", "show_noise_ring", show_noise_ring)
+	cfg.set_value("game", "auto_use_food", auto_use_food)
+	cfg.set_value("game", "auto_use_medicine", auto_use_medicine)
 	var err := cfg.save(FILE_PATH)
 	if err != OK:
 		push_error("Settings: 저장 실패 (%d)" % err)
@@ -73,3 +78,5 @@ func load_settings() -> void:
 	parry_timing_hint = cfg.get_value("game", "parry_timing_hint", parry_timing_hint)
 	show_vision_cone = cfg.get_value("game", "show_vision_cone", show_vision_cone)
 	show_noise_ring = cfg.get_value("game", "show_noise_ring", show_noise_ring)
+	auto_use_food = cfg.get_value("game", "auto_use_food", auto_use_food)
+	auto_use_medicine = cfg.get_value("game", "auto_use_medicine", auto_use_medicine)
