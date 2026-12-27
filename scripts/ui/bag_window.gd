@@ -281,7 +281,8 @@ func _compare(id: String, slot: String) -> int:
 	return _score(id) - _score(now) if now != "" else 0
 
 
-func _row(box: VBoxContainer) -> HBoxContainer:
+## 아래 넷은 상점 창(ShopWindow)도 함께 쓴다
+static func _row(box: VBoxContainer) -> HBoxContainer:
 	var r := HBoxContainer.new()
 	r.custom_minimum_size.y = 48
 	r.add_theme_constant_override("separation", 12)
@@ -289,13 +290,13 @@ func _row(box: VBoxContainer) -> HBoxContainer:
 	return r
 
 
-func _spacer(row: HBoxContainer) -> void:
+static func _spacer(row: HBoxContainer) -> void:
 	var s := Control.new()
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(s)
 
 
-func _text(row: HBoxContainer, text: String, width: float, color: Color = Color.WHITE) -> void:
+static func _text(row: HBoxContainer, text: String, width: float, color: Color = Color.WHITE) -> void:
 	var l := Label.new()
 	l.text = text
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -306,7 +307,7 @@ func _text(row: HBoxContainer, text: String, width: float, color: Color = Color.
 	row.add_child(l)
 
 
-func _button(row: HBoxContainer, text: String, on_press: Callable) -> Button:
+static func _button(row: HBoxContainer, text: String, on_press: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

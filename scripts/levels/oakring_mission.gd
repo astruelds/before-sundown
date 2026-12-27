@@ -479,7 +479,9 @@ func _finish(stars: int, opts: Dictionary) -> void:
 	MissionResult.find(get_tree()).show_result(QUEST, stars, opts, func(_choice: String):
 		DialogBox.play(get_tree(), "ch4_ringer_reward", func():
 			for n in [$World/WallLadderIn, $World/WallLadderOut, _ringer]:
-				n.enabled = true))
+				n.enabled = true
+			($World/FoodMerchant as FoodMerchant).open_stall()
+			Toast.say(get_tree(), tr("TOAST_MERCHANT_OPEN"))))
 
 
 ## 실패: 잠시 뒤 실패 화면 → 다시 시작하기(작전 회의부터) / 계속하기(새벽 난전)

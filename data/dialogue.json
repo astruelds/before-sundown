@@ -476,5 +476,19 @@
         "en": "And... the inquisitors are hunting for the bitten. Hide that scar."
       }
     ]
+  },
+  "ch4_merchant_first": {
+    "note_ko": "4장 아침, 음식 상인을 처음 만났을 때 (임시 대사, 극본에 없음)",
+    "who": "merchant",
+    "lines": [
+      {
+        "ko": "네가 그 녀석들을 묶어 놓은 아이구나. 덕분에 내 수레도 무사했다.",
+        "en": "So you're the one who got those men tied up. My cart's still in one piece, thanks to you."
+      },
+      {
+        "ko": "그래도 값은 안 깎아 준다. 대신 상한 건 절대 안 팔아.",
+        "en": "Still, no discounts. But I never sell anything spoiled."
+      }
+    ]
   }
 }

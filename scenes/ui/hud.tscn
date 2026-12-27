@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://scripts/ui/quest_tracker.gd" id="15_quest"]
 [ext_resource type="Script" path="res://scripts/ui/hud_gear_bar.gd" id="16_gear"]
 [ext_resource type="Script" path="res://scripts/ui/hud_bag_button.gd" id="17_bagbtn"]
+[ext_resource type="Script" path="res://scripts/ui/shop_window.gd" id="18_shop"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -103,6 +104,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("10_bag")
+
+[node name="ShopWindow" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("18_shop")
 
 [node name="ReadablePopup" type="Control" parent="."]
 layout_mode = 3

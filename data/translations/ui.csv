@@ -152,3 +152,21 @@ QUICK_AUTO_TIP_OFF,자동 사용 꺼짐 (클릭하면 켬),Auto-use is off (clic
 NAME_BRAM,브람,Bram
 LADDER_CLIMB_HOLD,누르고 있기: 오르기,Hold to climb
 GOAL_TALK_PIP,교회 마당의 핍과 이야기하시오,Talk to Pip in the churchyard
+NAME_MERCHANT,음식 상인,Food merchant
+PROMPT_SHOP,물건 보기,Browse goods
+SHOP_PEDDLER,떠돌이 음식 상인,Traveling food merchant
+SHOP_TAB_BUY,사기,Buy
+SHOP_TAB_SELL,팔기,Sell
+SHOP_COUNT,{n}개,×{n}
+SHOP_ALL,모두,All
+SHOP_OWNED,가진 것 {n},Owned {n}
+SHOP_FULLNESS,배부름 +{n},Fullness +{n}
+SHOP_NO_MONEY,돈이 모자란다,Not enough money
+SHOP_NOTHING,여기서 사 줄 만한 물건이 없다,Nothing this shop would buy
+SHOP_SELL_JUNK,잡동사니 모두 팔기,Sell all junk
+SHOP_BUYBACK_TITLE,방금 판 것 (나가기 전까지 되살 수 있다),Just sold (buy back before you leave)
+SHOP_BUYBACK,되사기,Buy back
+SHOP_LEAVE,나가기,Leave
+MONEY_SILVER,{n}은화,{n} silver
+MONEY_COPPER,{n}동화,{n} copper
+TOAST_MERCHANT_OPEN,마을 북서쪽에 음식 상인이 좌판을 열었다,A food merchant has set up a stall in the northwest

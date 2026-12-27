@@ -22,6 +22,8 @@ var undead: Dictionary = {}  # 종류(kind) → 정보. 예: undead["veil_farmer
 var player: Dictionary = {}       # data/player.json (시작값, 키, 시간 …)
 var dialogue: Dictionary = {}     # data/dialogue.json (이야기 글자, 대사마다 ko·en)
 var currency: Dictionary = {}     # data/currency.json (은화·동화)
+var shops: Dictionary = {}        # data/shops.json (상점 종류·위치·팔기 규칙)
+var junk: Dictionary = {}         # 잡동사니 (loot.json junk_items, 팔기 전용) id → 정보
 var loot: Dictionary = {}         # data/loot.json (무덤·망자에게서 얻는 것)
 var undead_all: Dictionary = {}   # data/undead.json 전체 (bosses, rules, stat_system …)
 var weapons_all: Dictionary = {}  # data/weapons.json 전체 (combo, hit_feel …)
@@ -51,6 +53,8 @@ func _ready() -> void:
 	player = _load_json("player.json")
 	currency = _load_json("currency.json")
 	loot = _load_json("loot.json")
+	junk = _index_by_id(loot.get("junk_items", {}))
+	shops = _load_json("shops.json")
 	progression = _load_json("progression.json")
 	terrain = _load_json("terrain.json")
 	readables = _index_by_id(_load_json("readables.json"))
@@ -147,7 +151,7 @@ func localized(entry: Dictionary, field: String) -> String:
 
 ## 가방에 든 물건의 이름 (음식·약·소모품·재료·던질 것을 차례로 찾는다)
 func item_name(id: String) -> String:
-	for table: Dictionary in [foods, medicines, consumables, materials, throwables, weapons, shields, armors, accessories]:
+	for table: Dictionary in [foods, medicines, consumables, materials, throwables, weapons, shields, armors, accessories, junk]:
 		if table.has(id):
 			return localized(table[id], "name")
 	return id
@@ -197,6 +201,8 @@ func stack_max(id: String) -> int:
 			group = "herb"
 		elif throwables.has(id):
 			return int(throwables[id].get("stack", 10))
+		elif junk.has(id):
+			group = "junk"
 		else:
 			group = "material"
 	return maxi(1, int(rule.get("stack_max", {}).get(group, 20)))
