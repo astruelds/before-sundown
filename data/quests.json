@@ -1049,6 +1049,9 @@
     "kind": "main",
     "chapter": 6,
     "giver_ko": "버들목 자경단장",
+    "title_en": "Defend Buddlemok",
+    "reward_en": "The lantern, a boar hide, cowhide armor, 10% off at the shops of Buddlemok",
+    "reward_ko": "등불, 멧돼지 가죽, 소가죽 갑옷, 버들목 상점 10% 할인",
     "title_ko": "버들목을 지켜라",
     "note_ko": "낮의 멧돼지 싸움이 밤의 수성전으로 이어진다. 끝나면 M06(사라진 사냥꾼). 한 갈래 이야기라 별 없이 미션 완료",
     "setting_ko": "마을 사람들은 성물이 없어 밤의 망자를 끝낼 수 없다(넘어뜨려도 다시 일어남). 그래서 밤마다 울타리를 두른 촌장의 집에 모여 버텨 왔다. 망자는 밤이면 살던 마을로 돌아오려 한다",
@@ -1063,6 +1066,11 @@
       "ko": "촌장 집 문 앞에서 우두머리 멧돼지가 달려든다. 테오가 할아버지와 핍을 문 안으로 밀어 넣고, 돌을 던져 화나게 한 뒤 폐교회 돌담으로 유인한다 (돌진 서→동)",
       "allies": {
         "after_dodges": 2,
+        "hp": 60,
+        "damage": 6,
+        "range_m": 1.8,
+        "speed_mps": 3.0,
+        "trial_ko": "hp·damage·range_m·speed_mps는 시험값",
         "count": 4,
         "revive_hold_s": 2.0,
         "ko": "두 번째 돌진을 피하면 자경단원 넷이 합류. 기절 때 함께 공격, 쓰러진 단원은 G 2초로 일으킨다"
@@ -1076,12 +1084,22 @@
     },
     "evacuate_ko": "자경단장: '모두 촌장님 댁으로!' — 마을 사람은 모두 울타리 안으로. 테오와 자경단원이 틈을 지킨다",
     "prep": {
+      "seconds": 240,
+      "trial_ko": "seconds(해 지기까지)는 시험값",
       "ko": "짧은 준비(해 지기 전): G를 누른 채 이동해 상자·통·수레·마차를 밀어 틈을 막는다(바리케이드, player.json push). 마차는 튼튼하고 상자는 약하다. 판자 덧대기, 화톳불 놓기, 성수 챙기기"
     },
     "siege": {
       "length_min": 10,
       "waves": 3,
       "rest_between_s": 30,
+      "wave_sizes": [10, 16, 22],
+      "spawn_every_s": [15, 14, 13],
+      "spawn_group": 2,
+      "wave_max_s": 180,
+      "mend_ratio": 0.5,
+      "breach_grace_s": 12.0,
+      "kinds": ["veil_villager", "veil_farmer"],
+      "trial_ko": "wave_sizes·spawn_every_s·spawn_group·wave_max_s·mend_ratio·breach_grace_s·kinds는 시험값",
       "time_speedup": true,
       "ko": "수성전이 시작되면 시간이 빨리 흘러 약 10분 동안 망자 물결 3번으로 새벽이 온다. 1차 조금, 2차 많이·바리케이드 두 곳 동시, 3차 가장 많이(보름달이면 더 사나움). 물결 사이 30초에 바리케이드를 다시 밀어 고치고 쓰러진 자경단원을 일으킨다",
       "barricade": {
@@ -1102,6 +1120,9 @@
       "ko": "새벽까지 막아 냄 — 마을이 그대로 남는다"
     },
     "branch_b": {
+      "undead_min": 6,
+      "undead_max": 10,
+      "trial_ko": "undead_min·undead_max는 시험값",
       "ko": "바리케이드가 모두 뚫림 — 자경단장 '집 안으로 물러나라!' → 테오가 뒤를 막으며 자경단원과 미처 못 들어온 주민을 촌장의 집 안으로 → 문을 걸고 밤을 보냄",
       "next_day_ko": "다음 날 낮 '마을 되찾기': 낮이라 자경단원도 제대로 싸운다(보통 무기로 쓰러뜨리면 끝). 함께 마을의 남은 망자를 소탕(화면 위 남은 수), 집 안에 갇혀 숨어 있던 주민을 구한다"
     },

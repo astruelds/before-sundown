@@ -10,11 +10,18 @@ extends Undead
 ##   기절이 풀리면 melee_s 동안 가까이서 보통 공격(엄니·들이받기, 막기·패링 가능). far_m보다 멀어지면 다시 돌진
 ## 새끼 다섯 가운데 셋이 쓰러지면 남은 둘은 달아난다 (quests.json siege_buddlemok.day.piglets)
 
+## 돌진이 끝났다: player(테오를 받음) / ally(자경단원을 받음) / wall(돌담) / fence(울타리) / miss(그 밖)
+signal charge_over(what: String)
+
 enum B { NONE, SCRATCH, CHARGE, STUN, REST, FLEE }
 
 ## 새끼 무리 이름 (같은 이름끼리 쓰러진 수를 센다). 비면 무리 없음
 @export var herd: String = ""
 
+## 이야기 장면 동안 서 있기만 한다
+var hold: bool = false
+## 이번 돌진이 노리는 상대 (테오 또는 자경단원)
+var _mark: Node2D = null
 var boar: B = B.NONE
 var melee_left: float = 0.0     # 기절이 풀린 뒤 가까이서 싸우는 시간
 var _b_time: float = 0.0
@@ -30,6 +37,8 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	_big = rank == "elite"
+	if _big and can_target:
+		add_to_group("boar_boss")
 	attack_range_m = 1.4 if _big else 0.9
 	var k := float(_data.get("scale", 1.0))
 	if k != 1.0:
@@ -80,6 +89,9 @@ func _physics_process(delta: float) -> void:
 
 func _act(delta: float) -> void:
 	_find_player()
+	if hold and boar != B.FLEE:
+		velocity = Vector2.ZERO
+		return
 	melee_left = maxf(0.0, melee_left - delta)
 	match boar:
 		B.STUN:
@@ -99,6 +111,7 @@ func _act(delta: float) -> void:
 			_run(delta)
 		B.NONE:
 			if ai == AI.CHASE and _wants_charge():
+				_mark = _pick_mark()
 				_enter(B.SCRATCH, float(_rule().get("windup_s", 1.0)))
 			else:
 				super._act(delta)
@@ -114,11 +127,25 @@ func _wants_charge() -> bool:
 	return d > (attack_range_m + 0.8) * NoiseBus.METER and d <= float(_rule().get("max_m", 5.0)) * NoiseBus.METER
 
 
+## 가끔은 테오 대신 서 있는 자경단원을 노린다 (undead.json charge.ally_chance)
+func _pick_mark() -> Node2D:
+	if _big and randf() < float(_rule().get("ally_chance", 0.0)):
+		var near: Array[Node2D] = []
+		for n in get_tree().get_nodes_in_group("militia"):
+			var m := n as Militia
+			if m.state == State.STAND and m.global_position.distance_to(global_position) < 10.0 * NoiseBus.METER:
+				near.append(m)
+		if not near.is_empty():
+			return near.pick_random()
+	return _player
+
+
 ## 앞발로 땅 긁기: 테오를 노려보다가, 끝나기 직전 방향이 정해진다 (그 뒤로는 직진만)
 func _scratch(delta: float) -> void:
 	_b_time -= delta
 	if _b_time > 0.25:
-		_charge_dir = (_player.global_position - global_position).normalized()
+		var goal := _mark if is_instance_valid(_mark) else _player
+		_charge_dir = (goal.global_position - global_position).normalized()
 		_facing = _charge_dir
 	if _b_time <= 0.0:
 		_charged_px = 0.0
@@ -132,6 +159,13 @@ func _charge(delta: float) -> void:
 	if _touches_player():
 		_ram_player()
 		return
+	for n in get_tree().get_nodes_in_group("militia"):
+		var m := n as Militia
+		if _big and m.state == State.STAND and m.global_position.distance_to(global_position) < 34.0:
+			m.run_over(_charge_dir, self)
+			_enter(B.REST, float(_rule().get("rest_s", 1.0)))
+			charge_over.emit("ally")
+			return
 	if hit:
 		var body := hit.get_collider() as Node
 		if body is Player:
@@ -142,9 +176,11 @@ func _charge(delta: float) -> void:
 			if body is BoarFence:
 				(body as BoarFence).hit(int(_rule().get("fence_damage_per_hit", 1)))
 			_enter(B.REST, float(_rule().get("rest_s", 1.0)))
+			charge_over.emit("fence" if body is BoarFence else "miss")
 		return
 	if _charged_px >= float(_rule().get("max_m", 14.0)) * NoiseBus.METER:
 		_enter(B.REST, float(_rule().get("rest_s", 1.0)))
+		charge_over.emit("miss")
 
 
 func _touches_player() -> bool:
@@ -157,6 +193,7 @@ func _touches_player() -> bool:
 ## 테오를 들이받았다
 func _ram_player() -> void:
 	_enter(B.REST, float(_rule().get("rest_s", 1.0)))
+	charge_over.emit("player")
 	if not is_instance_valid(_player_hurtbox) or _too_high():
 		return
 	_player_hurtbox.take_hit({"damage": damage, "dir": _charge_dir, "from": _center(), "step": 1, "crit": false,
@@ -174,6 +211,7 @@ func _crash() -> void:
 	NoiseBus.make_noise(global_position, 8.0)
 	_set_ai(AI.CHASE)
 	_enter(B.STUN, s)
+	charge_over.emit("wall")
 	print("%s: 돌담에 박음 — %.0f초 기절" % [name, s])
 
 

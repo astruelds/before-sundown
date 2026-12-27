@@ -99,6 +99,13 @@ func _draw_icon(id: String, c: Vector2, ok: bool) -> void:
 		draw_polyline(sh, DARK, 2.5)
 		draw_circle(c + Vector2(7, -4), 4.0, DARK)
 		return
+	if id == "sk_snare":
+		var rope := Color(0.85, 0.7, 0.42) if ok else Color(0.5, 0.5, 0.5)
+		draw_arc(c + Vector2(-3, 4), 13, 0, TAU, 24, DARK, 8.0)
+		draw_arc(c + Vector2(-3, 4), 13, 0, TAU, 24, rope, 4.0)
+		draw_line(c + Vector2(6, -6), c + Vector2(19, -18), DARK, 8.0)
+		draw_line(c + Vector2(6, -6), c + Vector2(19, -18), rope, 4.0)
+		return
 	if id != "sk_rolling_thunder":
 		draw_circle(c, 14, Color.GRAY)
 		return

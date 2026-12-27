@@ -158,8 +158,8 @@
     "lines": [
       {
         "id": "evacuate",
-        "ko": "아이들과 노인은 교회로! 서둘러!",
-        "en": "Children and elders to the church! Hurry!"
+        "ko": "모두 촌장님 댁으로! 서둘러!",
+        "en": "Everyone to the chief’s house! Hurry!"
       },
       {
         "id": "fence_falls",
@@ -168,8 +168,8 @@
       },
       {
         "id": "retreat",
-        "ko": "교회로 물러나라!",
-        "en": "Fall back to the church!"
+        "ko": "집 안으로 물러나라!",
+        "en": "Fall back into the house!"
       },
       {
         "id": "day_retake",
@@ -814,5 +814,98 @@
         "en": "The bridge is gone. There's no going back. Onward."
       }
     ]
-  }
+  },
+  "ch6_piglets_pip": {"who": "pip", "lines": [
+      {"who": "pip", "ko": "새끼들이잖아? 어미가 근처에 있을 텐데…", "en": "Piglets? Their mother must be close by…"}
+  ]},
+  "ch6_piglets_bram": {"who": "bram", "lines": [
+      {"who": "bram", "ko": "…새끼가 있으면 어미도 가까이 있다. 서두르자. 해 지기 전에 마을에 닿아야 한다.", "en": "…Where there are young, the mother is near. Hurry. We must reach the village before dark."}
+  ]},
+  "ch6_knock": {"who": "teo", "lines": [
+      {"who": "teo", "ko": "안에 누구 없어요? 문 좀 열어 주세요!", "en": "Is anyone in there? Please open the gate!"},
+      {"who": "bram", "ko": "지나가는 사람들이오. 하룻밤만 머물게 해 주시오.", "en": "We are travelers. Let us stay for one night."}
+  ]},
+  "ch6_boars_come": {"who": "pip", "lines": [
+      {"who": "pip", "ko": "…아까 그 새끼들이야. 식구들을 전부 데려왔어.", "en": "…Those are the piglets from before. They brought the whole family."},
+      {"who": "captain", "ko": "안 돼! 멧돼지가 부딪히면 이 울타리가 무너질 거야!", "en": "No! If that boar hits it, this fence will come down!"},
+      {"who": "teo", "ko": "할아버지를 우선 문 안으로 들어가게 해 주세요! 할아버지, 어서 핍이랑 문 안으로 피하세요!", "en": "Please let my grandfather in first! Grandfather, get inside with Pip, quickly!"}
+  ]},
+  "ch6_brave": {"who": "teo", "lines": [
+      {"who": "teo", "ko": "제가 발이 빠르니까 저쪽 폐교회로 유인할게요!", "en": "I'm fast on my feet. I'll lure it to the ruined church!"},
+      {"who": "bram", "ko": "{name}, 안 돼—!", "en": "{name}, no—!"}
+  ]},
+  "ch6_captain_out": {"who": "captain", "lines": [
+      {"who": "captain", "ko": "애 혼자 보낼 셈이냐! 창 들어! 따라와!", "en": "Are we sending a child alone? Take up your spears! Follow me!"}
+  ]},
+  "bark_boar_stunned": {"note_ko": "멧돼지가 처음 돌담에 박았을 때 (임시 대사)", "who": "teo", "lines": [
+      {"who": "teo", "ko": "어지러워한다. 지금이야!", "en": "It's dazed. Now!"}
+  ]},
+  "ch6_after_boar": {"who": "captain", "lines": [
+      {"who": "captain", "ko": "어디서 오는 길이오?", "en": "Where have you come from?"},
+      {"who": "bram", "ko": "하슬에서 왔소. 망자들이 일어난 뒤로 죽 걸어왔지…", "en": "From Hasl. We have been walking ever since the dead rose…"},
+      {"who": "captain", "ko": "…담이 큰 아이구려. 덕분에 울타리를 지켰소. 들어오시오. 해 지면 이 문은 안 열린다. 예배당은 오래전에 무너졌고, 이 마을은 촌장 집 울타리 하나로 버티거든.", "en": "…A brave child. You saved our fence. Come in. After sunset this gate stays shut. The chapel fell long ago, and this village holds on by the fence around the chief’s house."},
+      {"who": "teo", "ko": "오는 길에 산길에서 새끼들이 덤비었어요. 몇 마리가 도망쳐서…", "en": "On the mountain path some piglets came at us. A few got away…"},
+      {"who": "captain", "ko": "그럼 그렇지. 멧돼지는 식구 단위로 다니오. 새끼가 당하면 온 식구가 몰려와.", "en": "That explains it. Boars move as a family. Hurt the young and they all come."},
+      {"who": "captain", "ko": "그래도 마을까지 떼로 내려온 건 처음 보오. 요즘 숲이 어수선해. 숲에 들어간 사냥꾼들도 자꾸 돌아오지 못하고…", "en": "Still, I have never seen a herd come down to the village. The forest is uneasy these days. Hunters go in and do not come back…"}
+  ]},
+  "ch6_fence_falls": {"who": "captain", "lines": [
+      {"who": "captain", "ko": "…밤이 오면 망자들은 제일 약한 데를 찾아온다. 해 지기 전에 막아야 해.", "en": "…At night the dead come for the weakest spot. We must close it before sundown."},
+      {"who": "captain", "ko": "놈들은 쓰러뜨려도 다시 일어나오. 그래서 이 울타리 하나에 기대 왔던 거요…", "en": "Knock them down and they rise again. That is why we have leaned on this one fence…"},
+      {"who": "captain", "ko": "모두 촌장님 댁으로!", "en": "Everyone, to the chief’s house!"}
+  ]},
+  "bark_siege_prep": {"note_ko": "준비 시작 (임시 대사)", "who": "teo", "lines": [
+      {"who": "teo", "ko": "수레랑 상자를 밀어서 막자.", "en": "Let's push the carts and crates in to block it."}
+  ]},
+  "ch6_siege_start": {"note_ko": "밤이 오는 순간 (임시 대사)", "who": "captain", "lines": [
+      {"who": "captain", "ko": "온다! 바리케이드에 붙은 놈부터 떼어 내라!", "en": "They come! Clear them off the barricade first!"}
+  ]},
+  "ch6_siege_militia": {"who": "militia", "lines": [
+      {"who": "militia", "ko": "쓰러뜨려도 4초면 일어나요! 끝이 없어!", "en": "They get up again in four seconds! There is no end to it!"}
+  ]},
+  "ch6_siege_teo": {"who": "teo", "lines": [
+      {"who": "teo", "ko": "(성물을 들고) 넘어뜨리기만 해 주세요. 끝내는 건 제가 할게요!", "en": "Just knock them down. I'll finish them!"}
+  ]},
+  "bark_siege_wave1": {"note_ko": "첫 물결 (임시 대사)", "who": "captain", "lines": [
+      {"who": "captain", "ko": "첫 무리다! 자리를 지켜라!", "en": "The first pack! Hold your places!"}
+  ]},
+  "bark_siege_wave2": {"note_ko": "둘째 물결 (임시 대사)", "who": "captain", "lines": [
+      {"who": "captain", "ko": "더 많이 온다!", "en": "More of them!"}
+  ]},
+  "bark_siege_wave3": {"note_ko": "마지막 물결 (임시 대사)", "who": "captain", "lines": [
+      {"who": "captain", "ko": "이번이 마지막이다! 버텨라!", "en": "This is the last of them! Hold!"}
+  ]},
+  "bark_siege_rest": {"note_ko": "물결 사이 (임시 대사)", "who": "captain", "lines": [
+      {"who": "captain", "ko": "물러갔다. 틈을 다시 막아라!", "en": "They fell back. Close the gap again!"}
+  ]},
+  "bark_siege_breach": {"note_ko": "틈이 뚫림 (임시 대사)", "who": "captain", "lines": [
+      {"who": "captain", "ko": "뚫렸다! 뭐든 밀어 넣어라!", "en": "They broke through! Push anything in!"}
+  ]},
+  "bark_siege_retreat": {"who": "captain", "lines": [
+      {"who": "captain", "ko": "집 안으로 물러나라!", "en": "Back into the house!"}
+  ]},
+  "ch6_siege_retreat": {"note_ko": "갈림길 B (임시 대사)", "who": "captain", "lines": [
+      {"who": "captain", "ko": "집 안으로 물러나라! 문을 걸어라!", "en": "Into the house! Bar the door!"},
+      {"who": "teo", "ko": "제가 뒤를 막을게요. 먼저 들어가세요!", "en": "I'll cover the rear. Go in first!"}
+  ]},
+  "ch6_retake": {"who": "captain", "lines": [
+      {"who": "captain", "ko": "낮이다. 이제 우리 차례다.", "en": "It's day. Now it's our turn."}
+  ]},
+  "bark_villager_freed": {"note_ko": "집에 갇혔던 주민 (임시 대사)", "who": "villager", "lines": [
+      {"who": "villager", "ko": "살았다… 고마워요!", "en": "We're saved… thank you!"}
+  ]},
+  "ch6_morning_lantern": {"who": "captain", "lines": [
+      {"who": "captain", "ko": "(망루에서 떼어 온 등불을 내밀며) 처음 본 사람들이 멧돼지에 망자까지… 이 마을을 두 번이나 지켜 주었소. 고맙소, 정말로. 숲 깊은 데로 간다면 이게 있어야 할 거요.", "en": "Strangers, and you faced boars and the dead… You saved this village twice. Thank you, truly. If you go deep into the forest, you will need this."},
+      {"who": "teo", "ko": "모두 저 때문에 생긴 일인 것 같은데… 오히려 제가 죄송합니다.", "en": "I think all of this happened because of me… I should be the one to say sorry."},
+      {"who": "captain", "ko": "새끼가 덤비는데 가만히 있을 사람이 어디 있소. 저렇게 사나워진 놈들이면 어차피 언젠가 마을로 내려왔을 거요.", "en": "Who would stand still when the young attack? Beasts gone that wild would have come down here sooner or later."}
+  ]},
+  "ch6_morning_hunters": {"who": "captain", "lines": [
+      {"who": "captain", "ko": "그리고… 부탁이 하나 있소. 요즘 들어 숲에 들어간 사냥꾼들이 하나둘 돌아오지 못하고 있소. 이틀 전에는 둘이 또 들어갔는데 아직 소식이 없소. 어둠숲을 지나간다면, 그 둘만이라도 데려와 주시오.", "en": "And… I have a favor to ask. Hunters who enter the forest have been failing to return. Two more went in two days ago and there is no word. If you pass through the Dark Forest, bring at least those two back."},
+      {"who": "teo", "ko": "꼭 찾아볼게요.", "en": "I'll find them."}
+  ]},
+  "ch6_snare_invent": {"note_ko": "기술 \"지옥의 올가미\"가 태어나는 장면 (player.json sk_snare.invent)", "who": "teo", "lines": [
+      {"who": "teo", "ko": "(사냥꾼의 덫을 보며) 이걸 망자한테 쓰면… 이름은 지옥의 올가미로 하자. 사냥꾼 아저씨는 그냥 덫이라는데.", "en": "If I used this on the dead… I will call it the Infernal Snare. The hunter says it is just a trap."}
+  ]},
+  "ch6_captain_after": {"note_ko": "마을을 지킨 뒤 (임시 대사)", "who": "captain", "lines": [
+      {"who": "captain", "ko": "울타리는 우리가 새로 세우겠소. 숲에서는 해 지기 전에 꼭 불부터 피우시오.", "en": "We will raise a new fence. In the forest, light a fire before the sun goes down."}
+  ]}
 }

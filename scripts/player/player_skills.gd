@@ -57,6 +57,11 @@ func use(slot: String, dir: Vector2) -> bool:
 	var id := slot_id(slot)
 	if id == "" or is_cooling(slot) or not SkillRules.fits_hand(id) or not _free(slot):
 		return false
+	var cost: Dictionary = SkillRules.info(id).get("cost", {})
+	for item: String in cost:
+		if GameState.bag_count(item) < int(cost[item]):
+			Toast.say(get_tree(), tr("TOAST_SKILL_NEEDS_ITEM").replace("{name}", GameData.item_name(item)))
+			return false
 	if not _player.stamina.try_spend("skill"):
 		return false
 	_cooldown_left[id] = SkillRules.cooldown(id)
@@ -84,6 +89,17 @@ func _perform(id: String, dir: Vector2, st: Dictionary, shout: bool) -> void:
 			roll_and_strike(id, dir, st, float(st.get("reach_m", 1.5)), shout)
 		"sk_shield_rush":
 			shield_rush(id, dir, st, shout)
+		"sk_snare":
+			lay_snare(id, shout)
+
+
+## 발밑에 덫을 놓는다. 판자 1개를 쓴다 (sk_snare.cost)
+func lay_snare(id: String, shout: bool) -> void:
+	for item: String in SkillRules.info(id).get("cost", {}):
+		GameState.bag_take(item, int(SkillRules.info(id)["cost"][item]))
+	Snare.lay(_player.get_parent(), _player.global_position)
+	if shout:
+		SpeechBubble.shout(_player, GameData.localized(SkillRules.info(id), "shout_line"), 0.8)
 
 
 ## 방패로 들이받기. 배우는 장면(BullMemory)도 이것을 쓴다

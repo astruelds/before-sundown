@@ -1478,6 +1478,10 @@
         "cost": {
           "plank": 1
         },
+        "title_ko": "지옥의 올가미",
+        "title_en": "Infernal Snare",
+        "shout_line_ko": "지옥의 올가미~!",
+        "shout_line_en": "INFERNAL SNARE~!",
         "desc_ko": "발밑에 덫. 밟은 적 3초 묶임",
         "teo_call_ko": [
           "지옥의 올가미!"

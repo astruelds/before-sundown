@@ -210,3 +210,33 @@ GOAL_FOREST_ROAD,숲길을 따라 버들목으로 가시오,Follow the forest ro
 GOAL_TO_BUDDLEMOK,버들목으로 가시오,Go on to Buddlemok
 GOAL_BACK_TRAIL,공터 동쪽으로 난 숲길로 나가시오,Leave by the forest road east of the clearing
 TOAST_NEXT_CHAPTER,여기부터 6장 버들목이다. 아직 만드는 중이다.,Chapter 6 begins here. It is still being made.
+NAME_CAPTAIN,자경단장,Watch captain
+NAME_MILITIA,자경단원,Watchman
+NAME_HUNTER,사냥꾼,Hunter
+NAME_FERRYMAN,선장,Ferryman
+NAME_SAILOR,선원,Sailor
+NAME_BALI,발리,Bali
+PROMPT_KNOCK,두드리기,Knock
+PROMPT_GATE,쪽문,Side door
+PROMPT_HELP_UP,일으키기 (누르고 있기),Help up (hold)
+GOAL_PIGLETS,새끼 멧돼지들을 막아 내시오,Hold off the piglets
+GOAL_KNOCK,울타리 문을 두드리시오,Knock on the fence gate
+GOAL_BOAR_LURE,멧돼지를 동쪽 폐교회 돌담으로 유인해 박게 하시오 (돌진은 피하기만),Lure the boar to the ruined church in the east and make it ram the stone wall (dodge the charge)
+GOAL_BOAR_ALLIES,돌담에 박게 해서 어지러울 때 함께 치시오,Make it ram the wall and strike together while it is dazed
+GOAL_DARK_FOREST,동쪽 어둠숲으로 가서 사냥꾼 둘을 찾으시오,Go east to the Dark Forest and find the two hunters
+PROMPT_READY,준비 끝,Ready
+PROMPT_FREE_VILLAGER,꺼내 주기,Free them
+SIEGE_READY_ASK,준비가 끝났는가? 해가 지면 망자가 몰려온다.,Are you ready? The dead come at sundown.
+SIEGE_OPEN_GAPS,아직 막지 않은 틈: {n}곳,Gaps still open: {n}
+SIEGE_READY_GO,끝났다,Ready
+TOAST_SIEGE_CRATES,자경단원들이 빈 틈에 상자를 밀어 넣었다,The watch pushed crates into the open gap
+TOAST_SIEGE_BREACH,틈이 뚫렸다! 다른 물건을 밀어 다시 막으시오,Breached! Push something else into the gap
+TOAST_GOT_LANTERN,등불을 받았다,You received the lantern
+GOAL_SIEGE_PREP,해 지기 전에 상자·통·수레·마차를 밀어 울타리 틈을 막으시오 (G를 누른 채 이동),Before sundown block the gap in the fence with crates and barrels and carts (hold G and move)
+GOAL_SIEGE_WAVE1,첫 번째 물결을 막으시오 (남은 망자 {n}),Hold the first wave ({n} left)
+GOAL_SIEGE_WAVE2,두 번째 물결을 막으시오 (남은 망자 {n}),Hold the second wave ({n} left)
+GOAL_SIEGE_WAVE3,마지막 물결을 막으시오 (남은 망자 {n}),Hold the last wave ({n} left)
+GOAL_SIEGE_REST,틈을 다시 막고 숨을 고르시오 ({n}초),Shore up the gap and catch your breath ({n}s)
+GOAL_RETAKE,마을에 남은 망자를 치우시오 (남은 수 {n}),Clear the dead from the village ({n} left)
+GOAL_RETAKE_HOUSES,집에 갇힌 마을 사람을 꺼내 주시오 (남은 집 {n}),Free the villagers trapped in their houses ({n} left)
+TOAST_SKILL_NEEDS_ITEM,필요한 물건: {name},You need: {name}

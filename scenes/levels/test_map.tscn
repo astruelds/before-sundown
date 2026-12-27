@@ -1453,6 +1453,18 @@ script = ExtResource("41_travel")
 to_scene = "res://scenes/levels/forest_road.tscn"
 text = "숲길"
 
+[node name="TravelBoars" type="Node2D" parent="World"]
+position = Vector2(1990, 1066)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/boar_trail.tscn"
+text = "산길"
+
+[node name="TravelBuddlemok" type="Node2D" parent="World"]
+position = Vector2(2060, 1066)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/buddlemok.tscn"
+text = "버들목"
+
 [node name="NightCampFire" type="Node2D" parent="World"]
 position = Vector2(980, 1480)
 script = ExtResource("35_camp")
