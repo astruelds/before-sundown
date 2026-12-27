@@ -653,5 +653,15 @@
         "en": "I barely touched it... and it crumbled."
       }
     ]
+  },
+  "bark_boss_bronze_hint": {
+    "note_ko": "임시 대사 (극본에 없음). 보스 청동기 전사에게 세 번 지면 힌트 한 줄",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "돌기둥 앞에 서 있다가 피하면… 방패째로 들이박겠지.",
+        "en": "If I stand by a pillar and dodge... he'll ram it, shield and all."
+      }
+    ]
   }
 }

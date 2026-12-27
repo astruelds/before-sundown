@@ -6,6 +6,8 @@ extends StaticBody2D
 @export var size: Vector2 = Vector2(96, 64):
 	set(v): size = v; queue_redraw()
 @export var open_s: float = 1.4
+## 처음부터 열려 있다 (보스 방 문: 싸움이 시작되면 닫힌다)
+@export var start_open: bool = false
 
 var _open: float = 0.0
 var _shape: CollisionShape2D
@@ -20,6 +22,9 @@ func _ready() -> void:
 	_shape.shape = rect
 	_shape.position = Vector2(0, -size.y / 2)
 	add_child(_shape)
+	if start_open:
+		_open = 1.0
+		_shape.disabled = true
 
 
 func is_open() -> bool:
@@ -34,6 +39,16 @@ func open() -> void:
 		queue_redraw(), 0.0, 1.0, open_s)
 	await t.finished
 	open_now()
+
+
+## 쿵 닫힌다 (바로 막고, 그림은 빠르게 내려온다)
+func close() -> void:
+	NoiseBus.make_noise(global_position, 6.0)
+	_shape.set_deferred("disabled", false)
+	var t := create_tween()
+	t.tween_method(func(v: float):
+		_open = v
+		queue_redraw(), 1.0, 0.0, 0.3)
 
 
 func open_now() -> void:

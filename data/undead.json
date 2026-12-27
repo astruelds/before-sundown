@@ -1556,7 +1556,61 @@
           "pillar_crack": 0.34,
           "trial_ko": "시험값 (2026-12-27). pillar_crack = 돌기둥에 한 번 박힐 때 금이 가는 정도 (1이면 부서짐)"
         },
-        "phase2_ko": "2026-12-27 사용자: HP 절반이 되면 방패를 버리고 빨라진다 (방패가 먼저 부서졌으면 그대로 빨라진다)"
+        "phase2_ko": "2026-12-27 사용자: HP 절반이 되면 방패를 버리고 빨라진다 (방패가 먼저 부서졌으면 그대로 빨라진다)",
+        "moves": {
+          "trial_ko": "시험값 (2026-12-27): 이 묶음의 숫자는 모두 극본에 없어 시험으로 정했다. 예고 시간은 boss_rules.telegraph_seconds(0.5~1초), 쉬는 시간은 punish_window_seconds(2~3초) 안. 난이도 쉬움은 예고 1.2배",
+          "speed_mps": 1.8,
+          "wake_s": 1.4,
+          "rest_s": 2.5,
+          "thrust": {
+            "count": 3,
+            "first_windup_s": 0.7,
+            "next_windup_s": 0.5,
+            "aim_lock_s": 0.35,
+            "swing_s": 0.15,
+            "reach_m": 2.6,
+            "half_width_m": 0.4,
+            "lunge_m": 0.5,
+            "damage": "attack_normal"
+          },
+          "charge": {
+            "windup_s": 1.0,
+            "aim_lock_s": 0.4,
+            "speed_mps": 7.5,
+            "max_m": 14,
+            "min_m": 4.0,
+            "after_thrusts": 2,
+            "pillar_stun_s": 3.0,
+            "damage": "attack_big",
+            "ko": "방패가 있을 때만. 찌르기 묶음 after_thrusts번 뒤에는 가까워도 돌진한다. 막기·패링은 보통 규칙대로 통한다"
+          },
+          "glyphs": {
+            "cols": 3,
+            "rows": 2,
+            "count": 4,
+            "show_each_s": 0.55,
+            "wait_s": 0.7,
+            "burst_each_s": 0.9,
+            "burst_s": 0.35,
+            "first_after_s": 9,
+            "every_s": 16,
+            "damage": "attack_normal",
+            "ko": "바닥 돌판 여섯. 차례로 빛나는 순서를 외우면, 꺼진 뒤 같은 순서로 불길이 솟는다. 막을 수 없고 구르기 무적은 통한다. 1단계에서는 불길이 다 꺼질 때까지 보스가 창을 꽂고 멈춰 있고(때릴 틈), 2단계에서는 불길과 함께 덤빈다"
+          },
+          "shield_front_block": 0.6,
+          "shield_broken_stun_s": 2.0,
+          "phase2": {
+            "pause_s": 1.2,
+            "speed_mult": 1.5,
+            "windup_mult": 0.8,
+            "rest_s": 2.0,
+            "lunge_m": 1.6,
+            "glyph_count": 6,
+            "glyph_every_s": 12
+          },
+          "light_m": 11,
+          "hint_ko": "boss_rules.hint_after_losses"
+        }
       },
       "stats": {
         "level": 7,

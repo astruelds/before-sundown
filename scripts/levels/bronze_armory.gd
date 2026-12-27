@@ -1,21 +1,33 @@
 class_name BronzeArmory
 extends Node2D
 ## 5장 — 십자가 동굴 아래 고대 무기고 (docs/script_review.md 5장, docs/game_data.md 13-9).
-## 떨어진 곳 → 삭은 청동 무기 받침 셋 (장식) → 방패 든 청동기 전사 망자들 → 해의 자물쇠 → 돌문 너머 큰 방 (보스 자리).
-## 아직 없는 것: 보스 청동기 전사, 봉인의 방. 그래서 떨어진 곳에 위로 돌아가는 임시 밧줄을 둔다.
+## 떨어진 곳 → 삭은 청동 무기 받침 셋 (장식) → 방패 든 청동기 전사 망자들 → 해의 자물쇠 → 돌문 너머 큰 방 (보스 청동기 전사).
+## 보스: 방 깊이 들어서면 문이 닫히고 깨어난다. 쓰러지면 문 앞에서 다시 시작하고 보스는 HP 가득.
+## 아직 없는 것: 봉인의 방. 그래서 떨어진 곳에 위로 돌아가는 임시 밧줄을 둔다.
 
+## 보스를 쓰러뜨렸다 (다시 나오지 않는다)
+const BOSS_FLAG := "ch5_bronze_boss_done"
+## 보스 문 앞 체크포인트
+const DOOR_SPOT := Vector2(1584, 980)
 const CAVE := "res://scenes/levels/cross_cave.tscn"
 
-## 돌문 너머 큰 방 (여기 들어서면 "아직" 안내)
+## 돌문 너머 큰 방 (여기 들어서면 보스가 깨어난다)
 @export var boss_room: Rect2 = Rect2()
 
 @onready var _player: Player = $World/Player
 
-var _told: bool = false
+@onready var _boss: BronzeBoss = $World/Boss
+@onready var _floor: BossFloor = $BossFloor
+@onready var _gate: SunDoor = $World/BossGate
+
+var _fighting: bool = false
+var _losses: int = 0
 
 
 func _enter_tree() -> void:
 	GameState.chapter = maxi(GameState.chapter, 5)
+	if SceneRouter.last_entrance == "boss":
+		GameState.flags["puzzle_sun_lock_ch5"] = true  # 시험 팻말 "보스": 해의 자물쇠를 푼 셈 친다
 	if not GameState.quests.has(CrossCave.QUEST):
 		GameState.quests[CrossCave.QUEST] = {"goal": 0}
 	GameState.add_readable(MuralScene.CLUE)  # 시험 맵에서 바로 들어왔을 때도 단서를 볼 수 있게 (이미 있으면 그대로)
@@ -28,6 +40,16 @@ func _ready() -> void:
 	look.interacted.connect(func(_p: Player): ReadablePopup.find(get_tree()).open("mural_cross_cave"))
 	look.enabled = not GameState.flags.get(($SunLock as SunLock).flag(), false) and "mural_cross_cave" in GameState.readables
 	($SunLock as SunLock).solved.connect(func(): look.enabled = false)
+	if GameState.flags.get(BOSS_FLAG, false):
+		_boss.queue_free()
+		_boss = null
+	else:
+		_boss.floor_fx = _floor
+		_boss.defeated.connect(_on_boss_down)
+		_player.health.respawned.connect(_on_respawned)
+	if SceneRouter.last_entrance == "boss":
+		_player.global_position = DOOR_SPOT
+		_player.health.respawn_point = DOOR_SPOT
 	if SceneRouter.last_entrance == "fell":
 		_player.pose = "climb"  # 떨어진 충격: 잠깐 못 움직인다
 	await MapExit.arrive(self)
@@ -38,6 +60,47 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if not _told and boss_room.has_point(_player.global_position):
-		_told = true
-		Toast.say(get_tree(), tr("TOAST_BOSS_TODO"))
+	# 문에 끼지 않게 방 안으로 한 걸음 더 들어왔을 때 시작한다
+	if not _fighting and _boss and not _boss.is_dead() and not _player.health.is_down() \
+			and boss_room.grow_side(SIDE_BOTTOM, -56.0).has_point(_player.global_position):
+		_start_fight()
+
+
+func _start_fight() -> void:
+	_fighting = true
+	_player.health.respawn_point = DOOR_SPOT  # 보스 문 앞 체크포인트
+	_gate.close()
+	_floor.lit = true
+	_boss.wake()
+	var bar := HudBoss.find(get_tree())
+	bar.open("BOSS_BRONZE_WARRIOR", float(GameData.undead_all.get("boss_rules", {}).get("phase2_at_hp", 0.5)))
+	if not _boss.hp_changed.is_connected(bar.set_hp):
+		_boss.hp_changed.connect(bar.set_hp)
+
+
+## 테오가 쓰러졌다 문 앞에서 다시 일어났다: 보스는 HP 가득, 문은 열려 있다
+func _on_respawned() -> void:
+	if not _fighting:
+		return
+	_fighting = false
+	_losses += 1
+	_floor.stop()
+	_floor.lit = false
+	_boss.reset()
+	_gate.open_now()
+	HudBoss.find(get_tree()).close()
+	if _losses >= int(GameData.undead_all.get("boss_rules", {}).get("hint_after_losses", 3)):
+		SpeechBubble.say(_player, "bark_boss_bronze_hint")
+
+
+func _on_boss_down() -> void:
+	GameState.flags[BOSS_FLAG] = true
+	_floor.stop()
+	var xp := int(GameData.undead_all.get("bosses", {}).get("boss_bronze_warrior", {}).get("stats", {}).get("xp", 0))
+	GameState.add_xp(xp)
+	Toast.say(get_tree(), tr("TOAST_XP").replace("{n}", str(xp)))
+	await get_tree().create_timer(1.6, false).timeout
+	HudBoss.find(get_tree()).close()
+	_gate.open()
+	await get_tree().create_timer(2.5, false).timeout
+	Toast.say(get_tree(), tr("TOAST_SEAL_TODO"))

@@ -25,6 +25,7 @@ var _shake_hz: float = 0.0
 var _shake_time: float = 0.0
 var _shake_left: float = 0.0
 var _shake_x_ratio: float = 0.5
+var _last_punch_ms: int = -100000
 
 
 func _ready() -> void:
@@ -61,6 +62,19 @@ func shake(amp_px: float, hz: float, time_s: float, x_ratio: float = 0.5) -> voi
 	_shake_time = time_s
 	_shake_left = time_s
 	_shake_x_ratio = x_ratio
+
+
+## 짧은 확대: 0.05초 다가갔다가 0.15초에 돌아온다. 2초 안에 다시 하지 않는다 (마지막 한 방 add는 늘 한다)
+func punch(rule: Dictionary, add: float = 0.0) -> void:
+	var now := Time.get_ticks_msec()
+	if add <= 0.0 and now - _last_punch_ms < int(float(rule.get("cooldown_s", 2.0)) * 1000.0):
+		return
+	_last_punch_ms = now
+	var k := 1.0 + (add if add > 0.0 else float(rule.get("zoom_add", 0.06)))
+	var t := create_tween()
+	t.tween_property(self, "zoom", Vector2.ONE * k, float(rule.get("in_s", 0.05)))
+	t.tween_interval(float(rule.get("hold_s", 0.05)))
+	t.tween_property(self, "zoom", Vector2.ONE, float(rule.get("out_s", 0.15)))
 
 
 func _update_shake(delta: float) -> void:

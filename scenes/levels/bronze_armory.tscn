@@ -10,6 +10,9 @@
 [ext_resource type="Script" path="res://scripts/props/sun_lock.gd" id="lock"]
 [ext_resource type="Script" path="res://scripts/props/sun_door.gd" id="door"]
 [ext_resource type="Script" path="res://scripts/interact/interactable.gd" id="look"]
+[ext_resource type="Script" path="res://scripts/props/boss_floor.gd" id="bfloor"]
+[ext_resource type="Script" path="res://scripts/props/stone_pillar.gd" id="pillar"]
+[ext_resource type="PackedScene" path="res://scenes/undead/bronze_boss.tscn" id="boss"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/undead/undead.tscn" id="undead"]
 [ext_resource type="PackedScene" path="res://scenes/camera/follow_camera.tscn" id="cam"]
@@ -35,6 +38,10 @@ position = Vector2(1504, 1120)
 script = ExtResource("lock")
 walls = NodePath("../World/Walls")
 door = NodePath("../World/SunDoor")
+
+[node name="BossFloor" type="Node2D" parent="."]
+script = ExtResource("bfloor")
+room = Rect2(1376, 384, 544, 480)
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -94,6 +101,30 @@ max_count = 1
 [node name="SunDoor" type="StaticBody2D" parent="World"]
 position = Vector2(1584, 1055)
 script = ExtResource("door")
+
+[node name="Pillar1" type="Node2D" parent="World"]
+position = Vector2(1488, 512)
+script = ExtResource("pillar")
+
+[node name="Pillar2" type="Node2D" parent="World"]
+position = Vector2(1808, 512)
+script = ExtResource("pillar")
+
+[node name="Pillar3" type="Node2D" parent="World"]
+position = Vector2(1488, 768)
+script = ExtResource("pillar")
+
+[node name="Pillar4" type="Node2D" parent="World"]
+position = Vector2(1808, 768)
+script = ExtResource("pillar")
+
+[node name="BossGate" type="StaticBody2D" parent="World"]
+position = Vector2(1584, 927)
+script = ExtResource("door")
+start_open = true
+
+[node name="Boss" parent="World" instance=ExtResource("boss")]
+position = Vector2(1648, 548)
 
 [node name="DoorLook" type="Node2D" parent="World"]
 position = Vector2(1584, 1066)

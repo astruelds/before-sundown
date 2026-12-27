@@ -824,7 +824,7 @@ func _shield_mult(info: Dictionary) -> float:
 			or absf(_facing.angle_to(-dir)) > deg_to_rad(shield_arc_deg / 2.0):
 		return 1.0
 	if bool(info.get("strong", false)):
-		var hits: Dictionary = GameData.undead_all.get("rules", {}).get("shield_break", {}).get("strong_hits", {})
+		var hits: Dictionary = _data.get("strong_hits", GameData.undead_all.get("rules", {}).get("shield_break", {}).get("strong_hits", {}))  # 보스는 자기 횟수
 		crack_shield(1.0 / maxf(1.0, float(hits.get(str(info.get("line", "starter")), 2))))
 		if not _shield_up:
 			return 1.0
@@ -935,8 +935,7 @@ func _drop_coins() -> void:
 		CoinPickup.drop(get_parent(), global_position, global_position + Vector2(0, 16), true, coins)
 		_drop_items()  # 따로 남기는 재료가 있으면 (청동기 전사: 청동 조각)
 		return
-	var data: Dictionary = GameData.undead.get(kind, {})
-	var grade: Dictionary = rules.get("grades", {}).get(str(data.get("rank", "normal")), {})
+	var grade: Dictionary = rules.get("grades", {}).get(str(_data.get("rank", "normal")), {})
 	var copper := int(grade.get("copper", 0)) * _part_mult(rules)
 	var silver := 0
 	if randf() < float(grade.get("silver_chance", 0.0)):
@@ -953,7 +952,7 @@ func _drop_coins() -> void:
 		CoinPickup.drop(get_parent(), at, at + Vector2(-10, 16), true, silver)
 
 
-## 물건 떨어뜨리기: 짐승은 동전 대신 고기·가죽, 청동기 전사는 청동 조각 (undead.json drops: 물건 id → 확률). 바닥에 떨어져 G로 줍는다
+## 물건 떨어뜨리기: 짐승은 동전 대신 고기·가죽, 청동기 전사는 청동 조각 (undead.json drops: 물건 id → 확률, 1보다 크면 개수). 바닥에 떨어져 G로 줍는다
 func _drop_items() -> void:
 	var drops: Dictionary = _data.get("drops", {})
 	var x := -14.0
@@ -962,8 +961,8 @@ func _drop_items() -> void:
 			continue
 		var it := ForagePickup.new()
 		it.item_id = id
-		it.min_count = 1
-		it.max_count = 1
+		it.min_count = maxi(1, int(drops[id]))
+		it.max_count = it.min_count
 		get_parent().add_child(it)
 		it.global_position = global_position + Vector2(x, 14)
 		x += 26.0

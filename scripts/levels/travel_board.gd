@@ -3,6 +3,8 @@ extends Interactable
 ## 시험용 팻말: G = 다른 맵으로 (SceneRouter). 본편의 길은 장마다 따로 만든다.
 
 @export_file("*.tscn") var to_scene: String = ""
+## 다음 맵의 입구 이름 (비우면 처음 자리)
+@export var entrance: String = ""
 @export var text: String = "오크링"
 
 
@@ -13,7 +15,7 @@ func _init() -> void:
 
 
 func _on_interact(_player: Player) -> void:
-	SceneRouter.go_to(to_scene)
+	SceneRouter.go_to(to_scene, entrance)
 
 
 func _draw() -> void:

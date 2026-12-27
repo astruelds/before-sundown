@@ -55,6 +55,13 @@ static func shake_camera(tree: SceneTree, grade_info: Dictionary, mult: float = 
 			float(s.get("x_ratio", 0.5)))
 
 
+## 타격 순간 짧은 확대 (weapons.json hit_feel.punch_zoom): 정예·보스에게만. add가 0이면 데이터 값(6%)
+static func punch_zoom(tree: SceneTree, add: float = 0.0) -> void:
+	var cam := tree.root.get_viewport().get_camera_2d() as FollowCamera
+	if cam:
+		cam.punch(data().get("punch_zoom", {}), add)
+
+
 ## 효과 만들기 (부모 = 보통 맞은 쪽이 서 있는 World)
 static func spawn_implode(parent: Node, at: Vector2, time_s: float, ring_px: float) -> void:
 	_spawn(parent, at, HitFx.Kind.IMPLODE, time_s, ring_px, 1.0, 1)
