@@ -5,20 +5,41 @@ extends RefCounted
 
 
 static func play(parent: Node2D, at: Vector2, cue: String) -> void:
-	var all := GameData.sfx_cues
-	for s: Dictionary in all.get("cues", {}).get(cue, {}).get("steps", []):
-		var path := "res://%s/%s" % [all.get("base_dir", ""), s.get("sfx", "")]
-		if s.get("loop", false) or not ResourceLoader.exists(path):
-			continue
+	for s in _steps(cue):
 		var p := AudioStreamPlayer2D.new()
-		p.stream = load(path)
-		p.volume_db = float(s.get("volume_db", 0.0))
-		p.pitch_scale = float(s.get("pitch", 1.0))
 		parent.add_child(p)
 		p.global_position = at
-		p.finished.connect(p.queue_free)
-		var wait := float(s.get("at", 0.0))
-		if wait > 0.0:
-			p.create_tween().tween_callback(p.play).set_delay(wait)
-		else:
-			p.play()
+		_start(p, s)
+
+
+## 자리가 없는 소리 (화면을 덮는 그림 장면·창). 게임이 멈춰 있어도 parent가 움직이면 소리가 난다
+static func play_flat(parent: Node, cue: String) -> void:
+	for s in _steps(cue):
+		var p := AudioStreamPlayer.new()
+		parent.add_child(p)
+		_start(p, s)
+
+
+static func _steps(cue: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for s: Dictionary in GameData.sfx_cues.get("cues", {}).get(cue, {}).get("steps", []):
+		if not s.get("loop", false) and ResourceLoader.exists(_path(s)):
+			out.append(s)
+	return out
+
+
+static func _path(s: Dictionary) -> String:
+	return "res://%s/%s" % [GameData.sfx_cues.get("base_dir", ""), s.get("sfx", "")]
+
+
+## p = AudioStreamPlayer 또는 AudioStreamPlayer2D
+static func _start(p: Node, s: Dictionary) -> void:
+	p.set("stream", load(_path(s)))
+	p.set("volume_db", float(s.get("volume_db", 0.0)))
+	p.set("pitch_scale", float(s.get("pitch", 1.0)))
+	p.connect("finished", p.queue_free)
+	var wait := float(s.get("at", 0.0))
+	if wait > 0.0:
+		p.create_tween().tween_callback(p.call.bind("play")).set_delay(wait)
+	else:
+		p.call("play")

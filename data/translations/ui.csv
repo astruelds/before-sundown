@@ -201,3 +201,12 @@ TOAST_XP,경험치 +{n},XP +{n}
 BOSS_BRONZE_WARRIOR,무기고를 지키는 청동기 전사,Bronze Warrior of the Armory
 SKILL_NEEDS_SHIELD,방패를 들어야 쓸 수 있다,Needs a shield in hand
 GOAL_LONE_UNDEAD,길가에 남은 망자에게 다가가시오,Approach the last undead by the road
+CONFIRM_CANCEL,취소,Cancel
+PART_CLOSE_ASK,이 길을 지나면 돌아올 수 없다. 남은 일은 없는가?,Once you take this road there is no coming back. Is anything left undone?
+PART_CLOSE_SUBS,아직 남은 서브 퀘스트: {n}개,Side quests still open: {n}
+PART_CLOSE_GO,지나간다,Go on
+PART1_BRIDGE,불어난 개울에 오크링 다리가 떠내려갔다.,The swollen creek has carried away the bridge at Oakring.
+GOAL_FOREST_ROAD,숲길을 따라 버들목으로 가시오,Follow the forest road to Buddlemok
+GOAL_TO_BUDDLEMOK,버들목으로 가시오,Go on to Buddlemok
+GOAL_BACK_TRAIL,공터 동쪽으로 난 숲길로 나가시오,Leave by the forest road east of the clearing
+TOAST_NEXT_CHAPTER,여기부터 6장 버들목이다. 아직 만드는 중이다.,Chapter 6 begins here. It is still being made.

@@ -5,6 +5,7 @@ extends Node2D
 ## 아이 엄마와 이야기하면 고대 십자가를 빌리고 퀘스트 M05가 시작되며, 그때부터 동굴에 들어갈 수 있다.
 ## 아이 셋을 데리고 나오면(입구 이름 "rescued") RescueScene → M05 완료. 그 뒤 브람에게 말을 걸면 신성력 이야기.
 ## 완료 창을 닫으면 길가에 망자 하나가 보이고, 다가가면 기술 "대쉬 차징"을 만든다 (BullMemory).
+## 그 뒤 공터 동쪽에 숲길이 열려 동굴 뒤 숲길(forest_road)로 갈 수 있다.
 ## 동굴 안은 cross_cave. 동굴에서 나오면(입구 이름 "cave") 동굴 문 앞에 선다.
 
 const QUEST := "M05"
@@ -16,6 +17,9 @@ const QUEST := "M05"
 
 ## 기술 장면의 망자가 서 있는 자리 (십자가 둥근 땅 바로 바깥 길)
 @export var bull_at: Vector2 = Vector2(2180, 775)
+
+## 구출 뒤 열리는 동쪽 숲길 (맵 좌표. 이 안의 나무를 치우고 흙길을 깐다)
+@export var trail: Rect2 = Rect2(2976, 640, 224, 96)
 
 @onready var _bram: TownPerson = $World/Bram
 @onready var _mouth: CaveMouth = $World/CaveMouth
@@ -38,6 +42,9 @@ func _ready() -> void:
 		_bram.queue_free()  # 테오를 따라 동굴에 들어갔다
 	if SceneRouter.last_entrance in ["cave", "rescued"]:
 		_player.global_position = _mouth.global_position + Vector2(0, 60)
+		_player.health.respawn_point = _player.global_position
+	elif SceneRouter.last_entrance == "east":
+		_player.global_position = Vector2(trail.position.x - 40, trail.get_center().y)
 		_player.health.respawn_point = _player.global_position
 	if rescued:
 		_rescue()
@@ -89,7 +96,9 @@ func _after_rescue() -> void:
 
 ## 길가에 남은 망자 하나. 이미 배웠으면 없다
 func _open_bull() -> void:
+	_open_trail()
 	if BullMemory.SKILL in GameState.skills_known:
+		_goal_trail()
 		return
 	var tracker := QuestTracker.find(get_tree())
 	tracker.track(QUEST, "GOAL_LONE_UNDEAD")
@@ -98,8 +107,29 @@ func _open_bull() -> void:
 	b.world = $World
 	b.player = _player
 	b.position = bull_at
-	b.finished.connect(tracker.untrack)
+	b.finished.connect(_goal_trail)
 	add_child(b)
+
+
+func _goal_trail() -> void:
+	QuestTracker.find(get_tree()).track(QUEST, "GOAL_BACK_TRAIL")
+
+
+## 공터 동쪽 숲을 터서 동굴 뒤 숲길로 잇는다
+func _open_trail() -> void:
+	var walls := $World/Walls as TileMapLayer
+	var ground := $Ground as TileMapLayer
+	for cell in ground.get_used_cells():
+		if trail.has_point(ground.map_to_local(cell)):
+			walls.erase_cell(cell)
+			ground.set_cell(cell, 0, Vector2i(2, 0))
+	var exit := MapExit.new()
+	exit.name = "ToForest"
+	exit.size = Vector2(48, trail.size.y)
+	exit.to_scene = "res://scenes/levels/forest_road.tscn"
+	exit.entrance = "west"
+	exit.position = Vector2(trail.end.x - 24, trail.get_center().y)
+	add_child(exit)
 
 
 func _bram_talks() -> void:

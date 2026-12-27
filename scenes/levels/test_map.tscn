@@ -1447,6 +1447,12 @@ to_scene = "res://scenes/levels/bronze_armory.tscn"
 entrance = "children"
 text = "아이 셋"
 
+[node name="TravelForest" type="Node2D" parent="World"]
+position = Vector2(1920, 1066)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/forest_road.tscn"
+text = "숲길"
+
 [node name="NightCampFire" type="Node2D" parent="World"]
 position = Vector2(980, 1480)
 script = ExtResource("35_camp")

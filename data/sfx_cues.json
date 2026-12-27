@@ -10,6 +10,10 @@
       "ko": "기술 대쉬 차징: 첫 적에게 방패로 부딪히는 순간 (여럿이어도 한 번)",
       "steps": [{"sfx": "combat/sfx_block.wav", "at": 0.0}, {"sfx": "combat/sfx_hit_heavy.wav", "at": 0.03}]
     },
+    "bridge_break": {
+      "ko": "1부 끝: 오크링 다리가 뜯겨 떠내려가는 순간",
+      "steps": [{"sfx": "combat/sfx_debris.wav", "at": 0.0}, {"sfx": "combat/sfx_debris.wav", "at": 0.45}]
+    },
     "first_relic": {
       "ko": "5장 봉인의 방: 수도사의 유골이 안은 첫 성물을 얻는 순간",
       "steps": [{"sfx": "pickup/sfx_loot_rare.wav", "at": 0.0}]

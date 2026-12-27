@@ -794,5 +794,25 @@
         "en": "If I raise a shield and ram them like that bull did..."
       }
     ]
+  },
+  "ch5_road_bram": {
+    "note_ko": "동굴 뒤 숲길의 갈림목에서 기다리는 브람 (임시 대사, 극본에 없음)",
+    "who": "bram",
+    "lines": [
+      {
+        "ko": "이 길로 가면 버들목이다. 빠뜨린 일이 없는지 돌아보고 오너라.",
+        "en": "This road leads to Buddlemok. Look back and make sure nothing's left undone."
+      }
+    ]
+  },
+  "bark_part1_closed": {
+    "note_ko": "1부가 끝난 뒤 서쪽으로 돌아가려 할 때 (임시 대사)",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "다리가 떠내려갔으니 돌아갈 수 없어. 앞으로 가자.",
+        "en": "The bridge is gone. There's no going back. Onward."
+      }
+    ]
   }
 }
