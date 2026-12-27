@@ -149,3 +149,6 @@ TOAST_AUTO_OFF,{item}: 자동 사용 끔,{item}: auto-use off
 TOAST_AUTO_USED,자동 사용: {item},Auto-used: {item}
 QUICK_AUTO_TIP_ON,자동 사용 켜짐 (클릭하면 끔),Auto-use is on (click to turn off)
 QUICK_AUTO_TIP_OFF,자동 사용 꺼짐 (클릭하면 켬),Auto-use is off (click to turn on)
+NAME_BRAM,브람,Bram
+LADDER_CLIMB_HOLD,누르고 있기: 오르기,Hold to climb
+GOAL_TALK_PIP,교회 마당의 핍과 이야기하시오,Talk to Pip in the churchyard

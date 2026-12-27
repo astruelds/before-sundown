@@ -242,6 +242,54 @@
       }
     ]
   },
+  "ch4_arrive_road": {
+    "note_ko": "docs/script_review.md 4장 상황. 저녁, 길가 담 뒤에 숨어서 (핍과 테오는 작게)",
+    "who": "chief",
+    "lines": [
+      {
+        "who": "chief",
+        "ko": "식량 반만 내놔! 그럼 오늘 밤 망자는 우리가 막아 주지!",
+        "en": "Hand over half your food! Then we'll hold off the dead tonight!"
+      },
+      {
+        "who": "villager",
+        "ko": "웃기지 마라! 너희한테 줄 건 한 톨도 없다!",
+        "en": "Not a chance! You're not getting a single grain!"
+      },
+      {
+        "who": "pip",
+        "ko": "너 그랬잖아. 밤에는 쓰러뜨려도 다시 일어난다고. 그런 놈들을 무슨 수로 막아 준다는 거야?",
+        "en": "You said it yourself. At night they get back up even if you knock them down. So how are those men going to stop them?"
+      },
+      {
+        "who": "teo",
+        "ko": "거짓말이야. 저 사람들 뭔가 꾸미고 있어.",
+        "en": "They're lying. Those men are up to something."
+      }
+    ]
+  },
+  "ch4_arrive_sunset": {
+    "note_ko": "docs/script_review.md 4장 상황. 약탈자들이 지붕으로 올라간 뒤",
+    "who": "bram",
+    "lines": [
+      {
+        "who": "bram",
+        "ko": "해가 졌다. 우리도 교회 안으로 들어가야 한다.",
+        "en": "The sun's down. We need to get inside that church too."
+      }
+    ]
+  },
+  "ch4_arrive_ringer": {
+    "note_ko": "docs/script_review.md 4장 상황. 교회 뒷담 아래, 종지기가 속삭인다",
+    "who": "ringer",
+    "lines": [
+      {
+        "who": "ringer",
+        "ko": "담 위에서 보니 너희는 저놈들 패거리가 아니더구먼. …저 패거리들은 성미를 모아 둔 창고의 곡식을 노리고 있어. 빨리 올라오거라.",
+        "en": "I watched from the wall. You're not with that gang. ...They're after the grain in our offering storehouse. Climb up, quickly."
+      }
+    ]
+  },
   "ch4_before_plan": {
     "note_ko": "docs/script_review.md 4장. 교회 마당에서 핍에게 말을 걸면. 이어서 PlanWindow",
     "who": "pip",

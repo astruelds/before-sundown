@@ -16,6 +16,11 @@ func _ready() -> void:
 	add_child(_rect)
 
 
+## 바로 까맣게 덮는다
+func cover() -> void:
+	_rect.color.a = 1.0
+
+
 func to(alpha: float) -> void:
 	var t := create_tween()
 	t.tween_property(_rect, "color:a", alpha, fade_s)

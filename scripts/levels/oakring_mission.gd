@@ -1,13 +1,13 @@
 class_name OakringMission
 extends Node2D
 ## 4장 오크링 마을 — "약탈자에게서 교회를 지켜라" (quests.json M04, docs/script_review.md 4장). 이 장면(oakring.tscn)의 맨 위 노드.
-## 밤의 교회 마당 → 핍과 작전 회의 → 잠입 → 교회로 돌아와 쉬기 → 아침 마을 되찾기(OakringMorning) → 묶인 약탈자 → 별 평가 → 종지기의 이야기.
+## 저녁의 도착(OakringArrival, 새 게임에서 한 번) → 밤의 교회 마당 → 핍과 작전 회의 → 잠입 → 교회로 돌아와 쉬기 → 아침 마을 되찾기(OakringMorning) → 묶인 약탈자 → 별 평가 → 종지기의 이야기.
 ## 목표가 끝났는지는 0.2초마다 지금 상태를 보고 판단한다(_goal_met). 순서를 조금 바꿔 해도 막히지 않게.
 ## 들켰을 때 (_caught, 미션은 끝까지 간다): 두목이 고함쳐 망자가 두목 건물로 몰리고 몇은 테오에게 온다
 ##   - 첫 지붕에서: 도망. 다른 지붕의 약탈자가 내려와 동료를 구해 달아난다 → 별 1개
 ##   - 두 번째 지붕에서: 지붕 위에서 정면 승부 → 별 2개까지, 가죽옷 없음
 ## 두목이 자유로울 때 (_chase_by_chief·_thrown_by_chief): 교회로 도망쳐도 실패 → 다시 시작하기 / 계속하기(새벽 난전, OakringDawn)
-## 아직 없는 것: 저녁의 도착 장면, 5장 동굴로 가는 길.
+## 아직 없는 것: 5장 동굴로 가는 길.
 
 const QUEST := "M04"
 
@@ -26,6 +26,9 @@ const QUEST := "M04"
 ## 아침에 두목 건물 둘레에 남는 망자: 새벽에 이 거리 안에 있던 수 (미터, 시험값)
 @export var morning_gather_m: float = 10.0
 
+## 도착 장면의 노을: 해가 지기까지 남은 시간 (초. 60 = 낮빛, 30 = 가장 붉음)
+@export var evening_left_s: float = 46.0
+
 @onready var _pip: TownPerson = $World/Pip
 @onready var _ringer: TownPerson = $World/Ringer
 @onready var _door: Interactable = $World/ChurchDoor
@@ -34,7 +37,8 @@ const QUEST := "M04"
 @onready var _chief: RoofRaider = $World/Chief
 
 var spotted: bool = false     # 한 번이라도 들켰다 (덤 "그림자처럼"을 못 받는다)
-var _state: String = "before" # before(작전 전) → night(잠입) → [escape(두목에게서 도망)] → rest(쉬는 중) → morning(마을 되찾기) / dawn(난전) → over
+var _bali: BaliHelper
+var _state: String = "before" # [arrive(도착 장면)] → before(작전 전) → night(잠입) → [escape(두목에게서 도망)] → rest(쉬는 중) → morning(마을 되찾기) / dawn(난전) → over
 var max_stars: int = 3        # 들키면 줄어든다
 var _fleeing: bool = false    # 첫 지붕에서 들켜 도망치는 중 (교회에 가면 쉴 수 있다)
 var _fighting: String = ""    # 정면 승부 중인 지붕
@@ -49,7 +53,10 @@ static var _start_items: Dictionary = {}  # 다시 시작할 때 되돌릴 가�
 func _enter_tree() -> void:
 	# 자식(망자)이 깨어나기 전에 장과 밤을 맞춘다: 망자의 HP·공격력이 4장 값이 되게
 	GameState.chapter = 4
-	TimeManager.start_phase(true)
+	var arrive: bool = not GameState.flags.get("ch4_arrived", false)
+	TimeManager.start_phase(not arrive)
+	if arrive:
+		TimeManager.set_remaining(evening_left_s)
 
 
 func _ready() -> void:
@@ -73,6 +80,37 @@ func _ready() -> void:
 	_jars.broke.connect(_on_jar_broke)
 	TimeManager.phase_changed.connect(_on_phase)
 	_player().health.respawned.connect(func(): _fail(_escape_reason if _state == "escape" else "FAIL_CAUGHT", _player().health.fade_s + 0.5))
+	_bali = BaliHelper.new()  # 밤에는 교회 마당에 남아 브람 곁을 지킨다
+	_bali.name = "BaliYard"
+	_bali.position = $World/Bram.position + Vector2(44, 12)
+	_bali.process_mode = Node.PROCESS_MODE_DISABLED
+	$World.add_child(_bali)
+	if not GameState.flags.get("ch4_arrived", false):
+		_arrive()
+
+
+# ---------------------------------------------------------------- 저녁의 도착
+
+func _arrive() -> void:
+	_state = "arrive"
+	_door.enabled = false
+	var a := OakringArrival.new()
+	a.name = "Arrival"
+	a.world = $World
+	a.player = _player()
+	a.pip = _pip
+	a.bram = $World/Bram
+	a.ringer = _ringer
+	a.bali = _bali
+	a.ladders = _ladders
+	a.finished.connect(func():
+		GameState.flags["ch4_arrived"] = true
+		_state = "before"
+		_door.enabled = true
+		var tracker := QuestTracker.find(get_tree())
+		tracker.track(QUEST)
+		tracker.set_special("GOAL_TALK_PIP"))
+	add_child(a)
 
 
 func _player() -> Player:
@@ -504,6 +542,8 @@ func _clear_night() -> void:
 	for v in $World.get_children():
 		if str(v.name).begins_with("Villager"):
 			v.queue_free()  # 싸우는 몸으로 바뀐다
+	if is_instance_valid(_bali):
+		_bali.queue_free()  # 난전의 발리는 따로 나온다
 	for who: TownPerson in [_pip, _ringer]:
 		who.enabled = false
 		SpeechBubble.clear(who)

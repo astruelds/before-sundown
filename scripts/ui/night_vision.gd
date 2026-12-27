@@ -70,6 +70,9 @@ void fragment() {
 }
 """
 
+## 이야기 장면에서 어둠이 이보다 짙어지지 않게 (0 = 어둠 없음, 1 = 보통 밤). 장면이 끝나면 꼭 1로 되돌린다
+static var scene_limit: float = 1.0
+
 var _rect: ColorRect
 var _mat: ShaderMaterial
 var _radius_px: float = 0.0
@@ -113,7 +116,7 @@ func _strength() -> float:
 
 
 func _process(_delta: float) -> void:
-	var s := _strength()
+	var s := minf(_strength(), scene_limit)
 	_rect.visible = s > 0.0
 	if not _rect.visible:
 		return

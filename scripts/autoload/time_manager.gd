@@ -116,6 +116,13 @@ func start_phase(night: bool) -> void:
 	phase_changed.emit(night)
 
 
+## 지금 때의 남은 시간을 정한다 (이야기 장면용: 노을에서 시작하거나 해를 빨리 지게 할 때). 종소리·말풍선은 울리지 않는다
+func set_remaining(s: float) -> void:
+	elapsed_s = phase_length_s() - s
+	_warned = true
+	_apply_sky()
+
+
 ## 쉼터에서 자기 (player.json time.shelter_rest_options): 밤이면 다음 날 아침, 낮이면 밤까지
 func rest_at_shelter() -> void:
 	start_phase(not GameState.is_night)
