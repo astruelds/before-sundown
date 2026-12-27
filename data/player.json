@@ -1431,7 +1431,7 @@
             "seconds": 0.5,
             "dmg": 1.5,
             "push_m": 2.0,
-            "spread_deg": 60,
+            "spread_deg": 75,
             "spread_min": 0.6,
             "front_m": 0.7,
             "half_width_m": 0.7
