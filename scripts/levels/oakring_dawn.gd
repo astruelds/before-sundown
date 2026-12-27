@@ -69,6 +69,7 @@ func _set_round() -> void:
 		else:
 			var v: Variant = _start[k]
 			GameState.set(k, v.duplicate(true) if v is Dictionary or v is Array else v)
+	GameState.equipment_changed.emit()  # 되돌린 무기를 다시 읽게
 	for n in world.get_children():
 		if n is ForagePickup or n is CoinPickup:
 			n.queue_free()  # 앞 판에서 떨어진 것

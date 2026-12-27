@@ -43,7 +43,7 @@ var _escape_reason: String = ""
 var _check_left: float = 0.0
 var _got_leather: bool = false
 
-static var _start_items: Dictionary = {}  # 다시 시작할 때 되돌릴 가방·퀵슬롯
+static var _start_items: Dictionary = {}  # 다시 시작할 때 되돌릴 가방·퀵슬롯·장비
 
 
 func _enter_tree() -> void:
@@ -54,7 +54,8 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	if _start_items.is_empty():
-		_start_items = {"bag": GameState.bag.duplicate(true), "quick": GameState.quick_items.duplicate(true)}
+		_start_items = {"bag": GameState.bag.duplicate(true), "quick": GameState.quick_items.duplicate(true),
+			"equipment": GameState.equipment.duplicate(true)}
 	GameState.quests.erase(QUEST)
 	_pip.interacted.connect(func(_p: Player): _on_pip())
 	_ringer.interacted.connect(func(_p: Player):
@@ -461,6 +462,7 @@ func _fail(reason_key: String, wait_s: float = -1.0) -> void:
 func _restart() -> void:
 	GameState.bag = _start_items["bag"].duplicate(true)
 	GameState.quick_items = _start_items["quick"].duplicate(true)
+	GameState.equipment = _start_items["equipment"].duplicate(true)
 	GameState.energy = GameState.energy_max
 	get_tree().reload_current_scene()
 

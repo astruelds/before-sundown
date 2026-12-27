@@ -73,12 +73,15 @@ func _ready() -> void:
 	_slash.show_behind_parent = true  # 테오 몸 뒤에 (z_index를 낮추면 바닥 아래로 숨어 버림)
 	add_child(_slash)
 	load_weapon()
+	GameState.equipment_changed.connect(load_weapon)
 
 
-## 지금 손에 든 무기 정보를 data에서 읽는다. 무기를 바꾸면 다시 부른다.
+## 지금 손에 든 무기(또는 방패) 정보를 data에서 읽는다. 장비가 바뀌면 다시 불린다 (GameState.equipment_changed).
 func load_weapon() -> void:
 	var id: String = GameState.equipment.get("hand_weapon", {}).get("id", "")
-	weapon = GameData.get_weapon(id)
+	if id == "":
+		id = GameState.equipment.get("shield", {}).get("id", "")  # 방패만 들었다: 모서리로 친다
+	weapon = GameData.hand_gear(id) if id != "" else {}
 	weapon_type = GameData.weapons_all.get("types", {}).get(weapon.get("type", ""), {})
 	reset_combo()
 

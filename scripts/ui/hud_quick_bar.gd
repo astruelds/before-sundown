@@ -42,6 +42,30 @@ const ICONS := {
 		"...oLLLLo...",
 		"....oooo....",
 	],
+	"herb": [
+		".....oo.....",
+		"..oooLLoo...",
+		".oLLoLLoLo..",
+		".oLLLoLLLLo.",
+		"..oLLoLLLo..",
+		"...oLoLoo...",
+		"....oooo....",
+		"....okko....",
+		".....ok.....",
+		".....oo.....",
+	],
+	"roll": [
+		"..oooooooo..",
+		".owwwwwwwwo.",
+		".owooowwwwo.",
+		".owowowLwwo.",
+		".owooowLwwo.",
+		".owwwwLLLwo.",
+		".owwwwwLwwo.",
+		".owwwwwwwwoo",
+		"..oooooowwwo",
+		".......ooooo",
+	],
 	"holy": [
 		"....oooo....",
 		"....okko....",
@@ -148,6 +172,10 @@ func _name_of(id: String) -> String:
 func _look(id: String) -> Array:
 	if LOOK.has(id):
 		return LOOK[id]
+	if id.begins_with("herb_"):
+		return ["herb", Color(0.4, 0.68, 0.35)]
+	if id == "bandage":
+		return ["roll", Color(0.8, 0.25, 0.25)]
 	if id.begins_with("food_"):
 		return LOOK["food"]
 	return LOOK["medicine"]

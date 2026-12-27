@@ -120,3 +120,17 @@ GOAL_FIGHT_ROOF,[싸움] 지붕 위의 약탈자를 모두 쓰러뜨리시오,[F
 GOAL_DAWN,[전투] 약탈자 두목을 쓰러뜨리시오,[Battle] Take down the raider chief
 GOAL_MORNING,[전투] 마을 사람들과 두목 건물 둘레의 망자를 모두 쓰러뜨리시오 (남은 망자 {n}),"[Battle] With the villagers, defeat all the dead around the chief's building ({n} left)"
 TOAST_DAWN_AGAIN,다시 일어나 싸운다,Back on your feet
+BAG_HAND,손,Hand
+BAG_BODY,몸,Body
+BAG_NONE,없음,None
+BAG_QUICK,퀵슬롯,Quick
+BAG_QUICK_OUT,누르면 가방으로 뺀다,Click to put it back in the bag
+BAG_QUICK_PUT,{n}번 칸에 넣기,Put in slot {n}
+BAG_HOLD,들기,Hold
+BAG_WEAR,입기,Wear
+BAG_TOO_HEAVY,아직 무거움,Too heavy yet
+BAG_STAT_DAMAGE,공격력 {n},Damage {n}
+BAG_STAT_REACH,거리 {n}m,Reach {n}m
+BAG_STAT_BLOCK,막기 {n},Block {n}
+BAG_STAT_DEFENSE,방어 {n}%,Defense {n}%
+BAG_STAT_DURABILITY,내구도 {n}/{m},Durability {n}/{m}

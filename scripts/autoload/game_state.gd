@@ -2,6 +2,9 @@ extends Node
 ## GameState — 지금 이 게임의 "기억". 저장할 때 이 값들을 그대로 적는다.
 ## 시작값은 data/player.json에서 읽는다 (GameData가 먼저 등록돼 있어야 한다).
 
+## 몸에 걸친 장비가 바뀌었다 (가방에서 갈아 들기, 다시 시작하며 되돌리기). 무기를 읽어 둔 곳(PlayerAttack)이 다시 읽는다
+signal equipment_changed
+
 ## 데모판 마지막 장. 0 = 제한 없음(본편). 데모 내보내기(feature tag "demo")에서만 켠다.
 const DEMO_LAST_CHAPTER := 2
 
@@ -179,6 +182,10 @@ func bag_count(id: String) -> int:
 
 
 func bag_add(id: String, n: int = 1) -> void:
+	if GameData.gear_slot_of(id) != "":
+		for i in n:
+			bag.append({"id": id, "count": 1})  # 장비는 겹치지 않는다 (하나하나 내구도·품질이 다르다)
+		return
 	for e: Dictionary in bag:
 		if e.get("id", "") == id:
 			e["count"] = int(e.get("count", 0)) + n
@@ -197,3 +204,71 @@ func bag_take(id: String, n: int = 1) -> bool:
 			n -= take
 	bag = bag.filter(func(e: Dictionary) -> bool: return int(e.get("count", 0)) > 0)
 	return true
+
+
+# ---------------------------------------------------------------- 가방에서 장비 갈아 들기
+
+## 가방의 장비 하나(bag 안의 칸)를 몸에 걸친다. 걸치고 있던 것은 가방으로. 못 걸치면 false
+## 테오는 하나만 든다: 무기를 들면 방패가, 방패를 들면 무기가 가방으로 간다 (game_data.md "테오는 하나만 든다")
+func equip_from_bag(entry: Dictionary) -> bool:
+	var slot := GameData.gear_slot_of(str(entry.get("id", "")))
+	var at := bag.find(entry)
+	if slot == "" or at < 0 or gear_too_heavy(str(entry["id"])):
+		return false
+	bag.remove_at(at)
+	var off: Array = ["hand_weapon", "shield"] if slot in ["hand_weapon", "shield"] else [slot]
+	for s: String in off:
+		var old: Dictionary = equipment[s]
+		if not old.is_empty():
+			var back := old.duplicate(true)  # 내구도·품질을 그대로 가지고 돌아간다
+			back["count"] = 1
+			bag.append(back)
+		equipment[s] = {}
+	var worn := entry.duplicate(true)
+	worn.erase("count")
+	equipment[slot] = worn
+	equipment_changed.emit()
+	return true
+
+
+## 아직 무거워 못 드는가: 긴 무기·큰 방패는 9장부터 (weapons.json types.{종류}.from_chapter)
+func gear_too_heavy(id: String) -> bool:
+	return chapter < int(GameData.weapon_type_of(id).get("from_chapter", 1))
+
+
+# ---------------------------------------------------------------- 퀵슬롯 1~4에 넣고 빼기
+
+## 가방의 물건을 퀵슬롯 칸에 넣는다 (가진 만큼 모두). 그 칸에 있던 것은 가방으로. 못 넣으면 false
+## 같은 물건이 이미 다른 칸에 있으면 그 칸에서 옮겨 와 합친다
+func quick_put(id: String, slot: String) -> bool:
+	if not GameData.is_quick_item(id) or bag_count(id) <= 0:
+		return false
+	var auto := bool(quick_items.get(slot, {}).get("auto", false))  # 자동 사용(A)은 칸에 남는다
+	if str(quick_items.get(slot, {}).get("id", "")) != id:
+		quick_take_out(slot)
+	for other: String in ["1", "2", "3", "4"]:
+		if other != slot and str(quick_items.get(other, {}).get("id", "")) == id:
+			quick_take_out(other)
+	var left := float(quick_items.get(slot, {}).get("left_s", 0.0))
+	var on := bool(quick_items.get(slot, {}).get("on", false))
+	for e: Dictionary in bag:
+		if e.get("id", "") == id:
+			left = maxf(left, float(e.get("left_s", 0.0)))
+	var n := bag_count(id)
+	bag_take(id, n)
+	n += int(quick_items.get(slot, {}).get("count", 0))
+	quick_items[slot] = {"id": id, "count": n, "left_s": left, "on": on, "auto": auto}
+	return true
+
+
+## 퀵슬롯 칸을 비우고 든 것을 가방으로 (켜 둔 것은 끄고, 쓰던 것의 남은 시간은 그대로)
+func quick_take_out(slot: String) -> void:
+	var e: Dictionary = quick_items.get(slot, {})
+	quick_items.erase(slot)
+	if int(e.get("count", 0)) <= 0:
+		return
+	bag_add(str(e["id"]), int(e["count"]))
+	if float(e.get("left_s", 0.0)) > 0.0:
+		for b: Dictionary in bag:
+			if b.get("id", "") == e["id"]:
+				b["left_s"] = e["left_s"]

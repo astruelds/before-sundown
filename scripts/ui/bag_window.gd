@@ -1,19 +1,28 @@
 class_name BagWindow
 extends Control
-## 가방 창 (Tab). 지금은 탭 두 개: "물건"(가방에 든 것 이름과 개수) · "읽을거리"(편지·일지, 누르면 다시 읽는다).
+## 가방 창 (Tab). 지금은 탭 두 개: "물건" · "읽을거리"(편지·일지, 누르면 다시 읽는다).
+## 물건 탭: 위 = 손에 든 것·입은 것·퀵슬롯 1~4(누르면 가방으로 뺌), 아래 = 가방에 든 것.
+##   장비 줄의 [들기]·[입기] = 갈아 걸치기 (지금 것과 견준 ▲▼), 음식·약 줄의 [1]~[4] = 그 퀵슬롯에 넣기.
+##   규칙은 GameState.equip_from_bag · quick_put · quick_take_out에 있다. 이 창은 보여 주고 누르기만 한다.
 ## 칸 그림·끌어다 놓기·무거움은 가방 단계(roadmap 2-4)에서 이 창에 붙인다.
 ## 열려 있는 동안 게임은 멈춘다. [Tab·Esc] = 닫기, [A·D] = 탭 바꾸기.
 ## 읽을거리는 칸을 차지하지 않고 버리거나 팔 수 없다 (data/readables.json rules).
 
 const GROUP := "bag_window"
 const TABS := ["items", "read"]
+const GOLD := Color(0.95, 0.82, 0.5)
+const SOFT := Color(0.78, 0.82, 0.92)
+const BETTER := Color(0.55, 0.92, 0.55)
+const WORSE := Color(0.95, 0.5, 0.45)
+const NAME_W := 240.0             # 이름 칸 너비 (줄을 맞춘다)
 
-@export var window_size: Vector2 = Vector2(900, 720)
+@export var window_size: Vector2 = Vector2(1100, 800)
 @export var font_size: int = 28
 
 var tab: String = "items"
 var _panel: Panel
 var _tab_buttons: Dictionary = {}
+var _head: VBoxContainer          # 물건 탭 위쪽: 걸친 것과 퀵슬롯 (굴러가지 않는다)
 var _list: VBoxContainer
 var _scroll: ScrollContainer
 var _opened_frame: int = -1
@@ -55,15 +64,22 @@ func _ready() -> void:
 		b.pressed.connect(show_tab.bind(TABS[i]))
 		_panel.add_child(b)
 		_tab_buttons[TABS[i]] = b
+	_head = VBoxContainer.new()
+	_head.position = Vector2(40, 156)
+	_head.size = Vector2(window_size.x - 80, 0)
+	_head.add_theme_constant_override("separation", 6)
+	_panel.add_child(_head)
 	_scroll = ScrollContainer.new()
-	_scroll.position = Vector2(40, 160)
-	_scroll.size = window_size - Vector2(80, 230)
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_panel.add_child(_scroll)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 8)
-	_scroll.add_child(_list)
+	var pad := MarginContainer.new()  # 오른쪽 스크롤 막대와 단추가 겹치지 않게
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.add_theme_constant_override("margin_right", 16)
+	pad.add_child(_list)
+	_scroll.add_child(pad)
 	var hint := Label.new()
 	hint.name = "Hint"
 	hint.add_theme_font_size_override("font_size", 20)
@@ -91,9 +107,14 @@ func show_tab(which: String) -> void:
 	tab = which
 	for t: String in _tab_buttons:
 		(_tab_buttons[t] as Button).button_pressed = t == tab
-	for c in _list.get_children():
-		_list.remove_child(c)
-		c.queue_free()
+	for box: VBoxContainer in [_head, _list]:
+		for c in box.get_children():
+			box.remove_child(c)
+			c.queue_free()
+	_head.visible = tab == "items"
+	var top := 160.0 if tab == "read" else 346.0
+	_scroll.position = Vector2(40, top)
+	_scroll.size = Vector2(window_size.x - 80, window_size.y - top - 70)
 	if tab == "read":
 		for id: String in GameState.readables:
 			var b := Button.new()
@@ -109,10 +130,150 @@ func show_tab(which: String) -> void:
 		if GameState.readables.is_empty():
 			_line(tr("BAG_READ_EMPTY"), 0.6)
 		return
+	_fill_head()
 	for e: Dictionary in GameState.bag:
-		_line("%s  ×%d" % [GameData.item_name(str(e.get("id", ""))), int(e.get("count", 0))])
+		_item_row(e)
 	if GameState.bag.is_empty():
 		_line(tr("BAG_EMPTY"), 0.6)
+
+
+# ---------------------------------------------------------------- 물건 탭
+
+func _fill_head() -> void:
+	var hand: Dictionary = GameState.equipment["hand_weapon"]
+	if hand.is_empty():
+		hand = GameState.equipment["shield"]
+	for pair: Array in [["BAG_HAND", hand], ["BAG_BODY", GameState.equipment["armor"]]]:
+		var e: Dictionary = pair[1]
+		var id := str(e.get("id", ""))
+		var row := _row(_head)
+		_text(row, tr(pair[0]), 90, GOLD)
+		_text(row, GameData.item_name(id) if id != "" else tr("BAG_NONE"), NAME_W)
+		if id != "":
+			_text(row, _stat_text(e), 0, SOFT)
+	var quick := _row(_head)
+	_text(quick, tr("BAG_QUICK"), 90, GOLD)
+	for slot: String in PlayerQuickItems.SLOTS:
+		var q: Dictionary = GameState.quick_items.get(slot, {})
+		var has := int(q.get("count", 0)) > 0
+		var b := _button(quick, "%s  %s" % [slot, "%s ×%d" % [GameData.item_name(str(q["id"])), int(q["count"])] if has else "—"],
+			func(): _do(func(): GameState.quick_take_out(slot)))
+		b.name = "Quick_" + slot
+		b.custom_minimum_size.x = 218
+		b.clip_text = true
+		b.add_theme_font_size_override("font_size", 20)
+		b.tooltip_text = tr("BAG_QUICK_OUT") if has else ""
+		b.disabled = not has
+	_head.add_child(HSeparator.new())
+
+
+## 가방에 든 것 한 줄: 이름 · (장비) 수치와 ▲▼, [들기] / (음식·약) [1]~[4] / (나머지) 이름만
+func _item_row(e: Dictionary) -> void:
+	var id := str(e.get("id", ""))
+	var row := _row(_list)
+	var slot := GameData.gear_slot_of(id)
+	var n := int(e.get("count", 0))
+	_text(row, GameData.item_name(id) + ("" if slot != "" else "  ×%d" % n), NAME_W + 98)
+	if slot != "":
+		_text(row, _stat_text(e), 0, SOFT)
+		var diff := _compare(id, slot)
+		if diff != 0:
+			_text(row, ("▲%d" if diff > 0 else "▼%d") % absi(diff), 0, BETTER if diff > 0 else WORSE)
+		_spacer(row)
+		var heavy := GameState.gear_too_heavy(id)
+		var b := _button(row, tr("BAG_TOO_HEAVY") if heavy else tr("BAG_WEAR" if slot == "armor" else "BAG_HOLD"),
+			func(): _do(func(): GameState.equip_from_bag(e)))
+		b.name = "Equip_" + id
+		b.disabled = heavy
+	elif GameData.is_quick_item(id):
+		_spacer(row)
+		for q: String in PlayerQuickItems.SLOTS:
+			var b := _button(row, q, func(): _do(func(): GameState.quick_put(id, q)))
+			b.name = "Put_%s_%s" % [id, q]
+			b.custom_minimum_size.x = 52
+			b.tooltip_text = tr("BAG_QUICK_PUT").replace("{n}", q)
+
+
+## 바꾸고 나서 창을 다시 그린다 (굴려 둔 자리는 그대로)
+func _do(change: Callable) -> void:
+	var at := _scroll.scroll_vertical
+	change.call()
+	show_tab.call_deferred("items")  # 누른 단추를 지금 지우지 않고 한 박자 뒤에
+	_scroll.set_deferred("scroll_vertical", at)
+
+
+## 장비의 수치 한 줄: 무기 "공격력 14 · 거리 2.1m", 방패 "막기 60 · 내구도 70/70", 갑옷 "방어 15% · 내구도 …"
+func _stat_text(e: Dictionary) -> String:
+	var id := str(e.get("id", ""))
+	var out := PackedStringArray([tr({"hand_weapon": "BAG_STAT_DAMAGE", "shield": "BAG_STAT_BLOCK", "armor": "BAG_STAT_DEFENSE"}[GameData.gear_slot_of(id)])
+		.replace("{n}", str(_score(id)))])
+	if GameData.weapons.has(id):
+		var t := GameData.weapon_type_of(id)
+		out.append(tr("BAG_STAT_REACH").replace("{n}", "%.1f" % float(t.get("hit_zone", {}).get("outer_m", t.get("range_m", 0)))))
+	else:
+		var full: Variant = (GameData.shields.get(id, GameData.armors.get(id, {})) as Dictionary).get("durability")
+		if full != null:
+			out.append(tr("BAG_STAT_DURABILITY").replace("{n}", str(ceili(float(e.get("durability", full))))).replace("{m}", str(int(full))))
+	return " · ".join(out)
+
+
+## 견줄 때 쓰는 대표 수치: 무기 = 공격력 × 크기 배율, 방패 = 막기 점수, 갑옷 = 방어 %
+func _score(id: String) -> int:
+	if GameData.weapons.has(id):
+		return roundi(float(GameData.weapons[id].get("damage", 0)) * float(GameData.weapon_type_of(id).get("dmg", 1.0)))
+	if GameData.shields.has(id):
+		return roundi(float(GameData.shields[id].get("block", 0)) * 100.0)
+	return roundi(float(GameData.armors.get(id, {}).get("defense", 0)) * 100.0)
+
+
+## 지금 같은 칸에 걸친 것보다 얼마나 나은가 (같은 칸이 비어 있으면 0 = 견주지 않음)
+func _compare(id: String, slot: String) -> int:
+	var now := str(GameState.equipment[slot].get("id", ""))
+	return _score(id) - _score(now) if now != "" else 0
+
+
+func _row(box: VBoxContainer) -> HBoxContainer:
+	var r := HBoxContainer.new()
+	r.custom_minimum_size.y = 48
+	r.add_theme_constant_override("separation", 12)
+	box.add_child(r)
+	return r
+
+
+func _spacer(row: HBoxContainer) -> void:
+	var s := Control.new()
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(s)
+
+
+func _text(row: HBoxContainer, text: String, width: float, color: Color = Color.WHITE) -> void:
+	var l := Label.new()
+	l.text = text
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.custom_minimum_size.x = width
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	l.add_theme_font_size_override("font_size", 24)
+	l.add_theme_color_override("font_color", color)
+	row.add_child(l)
+
+
+func _button(row: HBoxContainer, text: String, on_press: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(110, 44)
+	b.add_theme_font_size_override("font_size", 22)
+	for state: String in ["normal", "hover", "pressed"]:
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color8(44, 52, 84) if state == "normal" else Color8(70, 80, 120)
+		box.border_color = Color(GOLD, 0.5 if state == "normal" else 1.0)
+		box.set_border_width_all(2)
+		box.set_content_margin_all(4)
+		b.add_theme_stylebox_override(state, box)
+	b.pressed.connect(on_press)
+	row.add_child(b)
+	return b
 
 
 func _line(text: String, alpha: float = 1.0) -> void:

@@ -153,6 +153,47 @@ func item_name(id: String) -> String:
 	return id
 
 
+## 이 물건을 걸치는 장비 칸 (GameState.equipment의 이름). 장비가 아니면 ""
+func gear_slot_of(id: String) -> String:
+	if weapons.has(id):
+		return "hand_weapon"
+	if shields.has(id):
+		return "shield"
+	return "armor" if armors.has(id) else ""
+
+
+## 손에 드는 것의 종류 (weapons.json types). 방패는 크기에 따라 shield_mid·shield_long
+func weapon_type_id(id: String) -> String:
+	if shields.has(id):
+		return "shield_" + str(shields[id].get("size", "mid"))
+	return str(weapons[id].get("type", "")) if weapons.has(id) else ""
+
+
+func weapon_type_of(id: String) -> Dictionary:
+	return weapons_all.get("types", {}).get(weapon_type_id(id), {})
+
+
+## 손에 든 것으로 칠 때의 무기 정보. 방패는 모서리로 치는 힘을 무기 모양으로 바꿔 준다 (shields.json bash)
+func hand_gear(id: String) -> Dictionary:
+	if not shields.has(id):
+		return get_weapon(id)
+	var s: Dictionary = shields[id]
+	var t := weapon_type_of(id)
+	return {"id": id, "type": weapon_type_id(id), "cooldown": t.get("cooldown", 0.7), "range_m": t.get("range_m", 1.3),
+		"damage": shields_all.get("bash", {}).get("base_damage_by_tier", {}).get(str(int(s.get("tier", 0))), 6),
+		"holy_power": s.get("holy_power", 0.0)}
+
+
+## 소모품 퀵슬롯 1~4에 넣을 수 있는가: 음식·약·켜고 끄는 것(성수·성유·밤눈 포션) (player.json quickslots.items.accepts)
+func is_quick_item(id: String) -> bool:
+	if foods.has(id) or medicines.has(id):
+		return true
+	for c: Dictionary in consumables.values():
+		if str(c.get("uses_item", c.get("id", ""))) == id:
+			return true
+	return false
+
+
 func get_undead(kind: String) -> Dictionary:
 	return _find(undead, kind, "망자")
 
