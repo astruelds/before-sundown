@@ -51,5 +51,5 @@ func _tumble() -> void:
 		var key := PlayerInteract.key_text("skill_" + str(GameState.skill_slots.find_key(SKILL)))
 		Toast.say(get_tree(), tr("TOAST_NEW_SKILL").replace("{name}", SkillRules.title(SKILL)).replace("{key}", key))
 		if not SkillRules.fits_hand(SKILL):
-			Toast.say(get_tree(), tr("SKILL_WRONG_WEAPON"))
+			Toast.say(get_tree(), SkillRules.wrong_gear_text(SKILL))
 		finished.emit())

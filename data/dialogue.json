@@ -780,5 +780,19 @@
         "en": "I meant the relic, {name}."
       }
     ]
+  },
+  "ch5_bull_memory": {
+    "note_ko": "5장 끝, 기술을 만든다 (player.json sk_shield_rush.invent). 이름은 최종 이름 '대쉬 차징'(2026-12-08)으로. 첫 줄은 장면을 풀어 쓴 임시 대사",
+    "who": "teo",
+    "lines": [
+      {
+        "ko": "…어릴 때 황소한테 받혀서 붕 날아간 적 있었는데.",
+        "en": "...When I was little, a bull rammed me and sent me flying."
+      },
+      {
+        "ko": "그 소처럼 방패 들고 들이받으면…",
+        "en": "If I raise a shield and ram them like that bull did..."
+      }
+    ]
   }
 }

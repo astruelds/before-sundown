@@ -79,8 +79,13 @@ func _physics_process(delta: float) -> void:
 ##   "hit" 안 막음 / "shield" 방패로 막음 / "weapon" 무기로 막음 / "parry" 패링
 func filter_hit(info: Dictionary) -> Dictionary:
 	info["block"] = "hit"
-	if not _blocking:
+	var rushing := _player.rush != null and _player.rush.is_rushing()  # 대쉬 차징: 앞은 방패로 막은 셈
+	if not _blocking and not rushing:
 		return info
+	if rushing:
+		if get_hand_shield().is_empty():
+			return info
+		_dir = _player.rush.dir()
 	if info.get("unblockable", false):  # 잡기·물기
 		return info
 	var from: Vector2 = info.get("from", global_position)
@@ -92,7 +97,7 @@ func filter_hit(info: Dictionary) -> Dictionary:
 	var parry: Dictionary = rules.get("parry", {})
 	var dmg := float(info.get("damage", 0.0))
 	# 패링 (세키로식, 2026-12-14): F를 맞기 직전 0.2초 안에 누르기 시작했다 → 우클릭 패링과 똑같이 성공
-	if _since_press <= float(parry.get("window_s", 0.2)):
+	if not rushing and _since_press <= float(parry.get("window_s", 0.2)):
 		if _player.parry:
 			_player.parry.succeed(info, _since_press)
 		else:
@@ -101,7 +106,7 @@ func filter_hit(info: Dictionary) -> Dictionary:
 		_flash(Color(0.75, 0.92, 1.0))
 		_spend("parry")  # 패링 3
 		return info
-	if _player.parry:
+	if _player.parry and not rushing:
 		_player.parry.note_too_early(_since_press)  # 막기는 됐지만 패링엔 너무 일찍 누름
 	# 방패로 막기 (부서지지 않았을 때)
 	var shield := get_hand_shield()

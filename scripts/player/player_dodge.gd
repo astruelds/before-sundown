@@ -64,10 +64,7 @@ func _physics_process(delta: float) -> void:
 	if _rolling:
 		_time += delta
 		if _time >= float(_now["seconds"]) - 0.0001:  # 소수 계산 오차로 한 프레임 더 구르지 않게
-			_rolling = false
-			_cooldown_left = float(_now["cooldown"])
-			_player.queue_redraw()
-			rolled_out.emit()
+			_finish()
 		return
 	if Input.is_action_just_pressed("dodge") and _can_start():
 		_start()
@@ -100,10 +97,25 @@ func _start() -> void:
 	_begin({"px": _distance_px, "seconds": _seconds, "safe_s": _invincible_s, "cooldown": _cooldown_s})
 
 
-## 기술이 시키는 구르기: 정한 거리·시간만큼, 끝까지 무적. Space 구르기의 대기 시간은 건드리지 않는다
-func roll(dir: Vector2, px: float, seconds: float) -> void:
+## 기술이 시키는 구르기: 정한 거리·시간만큼. Space 구르기의 대기 시간은 건드리지 않는다.
+## safe_s = 무적 시간 (안 적으면 끝까지). 대쉬 차징은 구르지 않고 달리므로 0
+func roll(dir: Vector2, px: float, seconds: float, safe_s: float = -1.0) -> void:
 	_dir = dir
-	_begin({"px": px, "seconds": seconds, "safe_s": seconds, "cooldown": _cooldown_left})
+	_begin({"px": px, "seconds": seconds, "safe_s": seconds if safe_s < 0.0 else safe_s, "cooldown": _cooldown_left})
+
+
+## 여기서 멈춘다 (대쉬 차징이 벽이나 큰 적에게 막혔을 때)
+func end_roll() -> void:
+	if _rolling:
+		_time = float(_now["seconds"])
+		_finish()
+
+
+func _finish() -> void:
+	_rolling = false
+	_cooldown_left = float(_now["cooldown"])
+	_player.queue_redraw()
+	rolled_out.emit()
 
 
 func _begin(roll_now: Dictionary) -> void:

@@ -4,6 +4,7 @@ extends Node2D
 ## 서쪽 끝 = 오크링, 가운데 = 숲길(발굴꾼 망자), 동쪽 = 수도사들의 십자가와 동굴 입구(쉼터: 기도·모닥불).
 ## 아이 엄마와 이야기하면 고대 십자가를 빌리고 퀘스트 M05가 시작되며, 그때부터 동굴에 들어갈 수 있다.
 ## 아이 셋을 데리고 나오면(입구 이름 "rescued") RescueScene → M05 완료. 그 뒤 브람에게 말을 걸면 신성력 이야기.
+## 완료 창을 닫으면 길가에 망자 하나가 보이고, 다가가면 기술 "대쉬 차징"을 만든다 (BullMemory).
 ## 동굴 안은 cross_cave. 동굴에서 나오면(입구 이름 "cave") 동굴 문 앞에 선다.
 
 const QUEST := "M05"
@@ -12,6 +13,9 @@ const QUEST := "M05"
 @onready var _mother: TownPerson = $World/Mother
 ## 구출 뒤 브람이 서는 자리 (동굴 문에서 픽셀)
 @export var bram_after: Vector2 = Vector2(-150, 150)
+
+## 기술 장면의 망자가 서 있는 자리 (십자가 둥근 땅 바로 바깥 길)
+@export var bull_at: Vector2 = Vector2(2180, 775)
 
 @onready var _bram: TownPerson = $World/Bram
 @onready var _mouth: CaveMouth = $World/CaveMouth
@@ -66,7 +70,7 @@ func _rescue() -> void:
 		_mouth.enabled = true
 		QuestTracker.find(get_tree()).complete()
 		_bram_talks()
-		MissionResult.find(get_tree()).show_result(QUEST, 0))
+		MissionResult.find(get_tree()).show_result(QUEST, 0, {}, func(_c: String): _open_bull()))
 	add_child(s)
 
 
@@ -80,6 +84,22 @@ func _after_rescue() -> void:
 		if i == 0:
 			RescueScene.hang_cross(k)
 	_bram_talks()
+	_open_bull()
+
+
+## 길가에 남은 망자 하나. 이미 배웠으면 없다
+func _open_bull() -> void:
+	if BullMemory.SKILL in GameState.skills_known:
+		return
+	var tracker := QuestTracker.find(get_tree())
+	tracker.track(QUEST, "GOAL_LONE_UNDEAD")
+	var b := BullMemory.new()
+	b.name = "BullMemory"
+	b.world = $World
+	b.player = _player
+	b.position = bull_at
+	b.finished.connect(tracker.untrack)
+	add_child(b)
 
 
 func _bram_talks() -> void:

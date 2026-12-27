@@ -59,6 +59,7 @@ var throwing: PlayerThrow  # T 던지기 (돌 꾀어내기)
 ## 클릭으로 이동·공격 (2026-12-26). _ready에서 만든다
 var click_move: PlayerClickMove
 var skills: PlayerSkills
+var rush: PlayerRush
 
 
 func _ready() -> void:
@@ -91,6 +92,9 @@ func _ready() -> void:
 	click_move = PlayerClickMove.new()
 	click_move.name = "ClickMove"
 	add_child(click_move)
+	rush = PlayerRush.new()
+	rush.name = "Rush"
+	add_child(rush)
 	skills = PlayerSkills.new()
 	skills.name = "Skills"
 	add_child(skills)
@@ -159,7 +163,7 @@ func _physics_process(delta: float) -> void:
 	velocity = input_dir * walk_speed * (steps.speed_mult() if steps else 1.0)  # Shift 달리기 1.6배
 	if (health and health.is_down()) or pose != "" or is_hidden() or (quick and quick.is_using()):
 		velocity = Vector2.ZERO  # 쓰러져 있는 동안·기도하는 동안·숨어 있는 동안·먹고 마시는 동안(퀵슬롯)은 못 움직인다
-	elif health and health.is_pushed():
+	elif health and health.is_pushed() and not (rush and rush.is_rushing()):  # 대쉬 차징 중에는 맞아도 안 밀린다
 		velocity = health.get_push_velocity()  # 맞아서 밀리는 중
 	elif dodge and dodge.is_rolling():
 		velocity = dodge.get_velocity()  # 구르는 동안은 정해진 방향·속도로만 (키로 꺾지 못함)
@@ -344,7 +348,7 @@ func _draw() -> void:
 		h *= sneak_height  # 살금 걷기 (임시 그림): 몸을 낮춤
 	elif not Engine.is_editor_hint() and (is_hidden() or (steps and steps.is_crouched)):
 		h *= hiding.crouch_height  # 앉기·숨기 (임시 그림): 웅크려 키가 반쯤
-	if not Engine.is_editor_hint() and dodge and dodge.is_rolling():
+	if not Engine.is_editor_hint() and dodge and dodge.is_rolling() and not rush.is_rushing():
 		# 구르는 동안 납작하게 (임시 표시). 무적 동안은 반투명
 		w *= dodge.squash.x
 		h *= dodge.squash.y

@@ -1391,6 +1391,13 @@ script = ExtResource("39_plan")
 position = Vector2(1780, 1110)
 script = ExtResource("91_skill")
 
+[node name="SkillBoard2" type="Node2D" parent="World"]
+position = Vector2(1860, 1110)
+script = ExtResource("91_skill")
+skill = "sk_shield_rush"
+gear = "shield_wood"
+text = "방패"
+
 [node name="FoodMerchant" type="Node2D" parent="World"]
 position = Vector2(2040, 1040)
 script = ExtResource("90_merchant")

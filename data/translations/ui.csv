@@ -199,3 +199,5 @@ TOAST_SHIELD_BROKEN,방패를 부쉈다!,Shield broken!
 TOAST_BOSS_DROPS_SHIELD,방패를 버렸다! 더 빨라진다,He threw the shield away! He's faster now
 TOAST_XP,경험치 +{n},XP +{n}
 BOSS_BRONZE_WARRIOR,무기고를 지키는 청동기 전사,Bronze Warrior of the Armory
+SKILL_NEEDS_SHIELD,방패를 들어야 쓸 수 있다,Needs a shield in hand
+GOAL_LONE_UNDEAD,길가에 남은 망자에게 다가가시오,Approach the last undead by the road

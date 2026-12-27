@@ -34,6 +34,7 @@ var _hitstop_left: float = 0.0  # 멈춤: 아무것도 안 움직임
 var _stun_left: float = 0.0     # 굳음: 떨리고 젖혀 있음
 var _push_velocity: Vector2 = Vector2.ZERO
 var _push_left: float = 0.0
+var _shoved_mask: int = 0       # 방패 돌진에 밀리는 동안 꺼 둔 충돌 층 (테오·다른 적에게 안 걸리게)
 var _lean: float = 0.0          # 젖힌 각도 (라디안)
 var _lean_target: float = 0.0
 var _state_time: float = 0.0
@@ -132,6 +133,11 @@ func _on_hit_taken(info: Dictionary) -> void:
 	if push_m > 0.0 and state == State.STAND and not killed:
 		_push_velocity = dir * push_m * NoiseBus.METER / push_time
 		_push_left = push_time
+		if info.get("shove", false):  # 방패 돌진: 멈춤 없이 바로, 서로 걸리지 않고 밀려난다
+			_hitstop_left = 0.0
+			_end_shove()
+			_shoved_mask = collision_mask & 6
+			collision_mask &= ~6
 	_on_hit(info)
 	queue_redraw()
 
@@ -167,7 +173,14 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 
+func _end_shove() -> void:
+	collision_mask |= _shoved_mask
+	_shoved_mask = 0
+
+
 func _update_stand(delta: float) -> void:
+	if _push_left <= 0.0:
+		_end_shove()
 	if _pending_fly:
 		_pending_fly = false
 		_pending_down = false
@@ -217,6 +230,7 @@ func _side() -> float:
 
 func _set_state(s: State) -> void:
 	state = s
+	_end_shove()
 	_state_time = 0.0
 	_stun_left = 0.0
 	_push_left = 0.0

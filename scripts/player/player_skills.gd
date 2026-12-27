@@ -3,6 +3,7 @@ extends Node
 ## 기술 쓰기 (Q·E·R, 또는 왼쪽 아래 기술 칸 클릭). 테오(Player)의 자식 노드 "Skills".
 ## 규칙 (data/player.json skills·skill_bar, docs/game_data.md "기술"): 마나 없음. 대기 시간 + 기운(vitals stamina.cost.skill)만 쓴다.
 ## 지금 있는 기술: 롤링 썬더 = 앞으로 구르고(PlayerDodge.roll, 끝까지 무적) → 멈춤 없이 크게 내려친다(PlayerAttack.start_skill_strike).
+##   대쉬 차징 = 방패를 앞세우고 달려 앞의 적을 모두 밀어낸다 (PlayerRush).
 ## 새 기술을 만들면 _perform에 한 줄씩 더한다.
 ## R은 야영 모닥불 3m 안에서는 장작 넣기라 기술이 나가지 않는다 (CLAUDE.md 5절)
 
@@ -81,6 +82,15 @@ func _perform(id: String, dir: Vector2, st: Dictionary, shout: bool) -> void:
 	match id:
 		"sk_rolling_thunder":
 			roll_and_strike(id, dir, st, float(st.get("reach_m", 1.5)), shout)
+		"sk_shield_rush":
+			shield_rush(id, dir, st, shout)
+
+
+## 방패로 들이받기. 배우는 장면(BullMemory)도 이것을 쓴다
+func shield_rush(id: String, dir: Vector2, st: Dictionary, shout: bool) -> void:
+	_player.rush.start(dir, st)
+	if shout:
+		SpeechBubble.shout(_player, GameData.localized(SkillRules.info(id), "shout_line"), maxf(0.8, float(st.get("seconds", 0.5)) + 0.2))
 
 
 ## 굴러 파고들어 내려치기. 배우는 장면(CreekTumble)도 이것을 쓴다 (그때는 무기·대기 시간을 따지지 않는다)

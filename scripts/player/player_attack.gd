@@ -663,6 +663,12 @@ func _damage(angle: float, half_arc: float) -> float:
 		* (1.0 + power_points * 0.01) * place * randf_range(1.0 - jitter, 1.0 + jitter)
 
 
+## 기술 한 방의 피해 (휘두르지 않는 기술: 대쉬 차징). mult = 단계의 dmg
+func skill_damage(mult: float) -> float:
+	_step_mult = mult
+	return _damage(0.0, PI)
+
+
 ## "CRITICAL!" 글자 (영어 그대로, 번역 안 함): 맞은 자리 위에서 label_rise_px만큼 떠오르며 label_time_s 뒤 사라진다 (weapons.json crit)
 func _spawn_crit_label(at: Vector2) -> void:
 	var c: Dictionary = GameData.weapons_all.get("crit", {})

@@ -61,7 +61,7 @@ func _get_tooltip(at: Vector2) -> String:
 	if id == "":
 		return ""
 	var text := "%s [%s]\n%s" % [SkillRules.title(id), PlayerInteract.key_text("skill_" + slot), GameData.localized(SkillRules.info(id), "tip")]
-	return text if SkillRules.fits_hand(id) else text + "\n" + tr("SKILL_WRONG_WEAPON")
+	return text if SkillRules.fits_hand(id) else text + "\n" + SkillRules.wrong_gear_text(id)
 
 
 func _draw() -> void:
@@ -85,8 +85,20 @@ func _draw() -> void:
 		draw_string(font, at, key, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, CREAM)
 
 
-## 임시 그림: 롤링 썬더 = 구르는 둥근 화살표 + 노란 번개
+## 임시 그림: 롤링 썬더 = 구르는 둥근 화살표 + 노란 번개, 대쉬 차징 = 방패 + 달리는 줄
 func _draw_icon(id: String, c: Vector2, ok: bool) -> void:
+	if id == "sk_shield_rush":
+		var plate := Color(0.75, 0.52, 0.3) if ok else Color(0.5, 0.5, 0.5)
+		for y: float in [-10.0, 0.0, 10.0]:
+			draw_line(c + Vector2(-22, y), c + Vector2(-8 - absf(y) * 0.3, y), Color(1.0, 0.95, 0.8) if ok else Color(0.45, 0.45, 0.45), 3.0)
+		var sh := PackedVector2Array([Vector2(-5, -17), Vector2(19, -17), Vector2(19, 3), Vector2(7, 18), Vector2(-5, 3)])
+		for k in sh.size():
+			sh[k] += c
+		draw_colored_polygon(sh, plate)
+		sh.append(sh[0])
+		draw_polyline(sh, DARK, 2.5)
+		draw_circle(c + Vector2(7, -4), 4.0, DARK)
+		return
 	if id != "sk_rolling_thunder":
 		draw_circle(c, 14, Color.GRAY)
 		return

@@ -84,9 +84,11 @@ func _label(box: Control, size_px: int, col: Color) -> Label:
 	return l
 
 
-func track(id: String) -> void:
+## special_key를 함께 주면 처음부터 그 글자를 보여 준다 (다 끝낸 퀘스트의 뒷일. 목표가 없으면 저절로 닫히므로 나중에 바꾸면 늦다)
+func track(id: String, special_key: String = "") -> void:
 	quest_id = id
-	special = ""
+	special = special_key
+	_special_n = -1
 	_done_left = 0.0
 	visible = true
 	_refresh()

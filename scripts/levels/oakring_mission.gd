@@ -547,8 +547,7 @@ func _open_east_road() -> void:
 
 func _goal_cave() -> void:
 	var tracker := QuestTracker.find(get_tree())
-	tracker.track(QUEST)
-	tracker.set_special("GOAL_GO_CAVE")
+	tracker.track(QUEST, "GOAL_GO_CAVE")
 
 
 ## 울타리가 닫혀 있을 때 다가가면 까닭을 말한다 (한 번 벗어나야 다시)
@@ -564,8 +563,7 @@ func _open_creek() -> void:
 	if CreekTumble.SKILL in GameState.skills_known:
 		return
 	var tracker := QuestTracker.find(get_tree())
-	tracker.track(QUEST)
-	tracker.set_special("GOAL_CREEK")
+	tracker.track(QUEST, "GOAL_CREEK")
 	var c := CreekTumble.new()
 	c.name = "CreekTumble"
 	c.world = $World

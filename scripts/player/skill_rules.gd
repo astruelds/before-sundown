@@ -25,6 +25,11 @@ static func fits_hand(id: String) -> bool:
 	return family in (needs as Array)
 
 
+## 손에 든 것이 안 맞을 때의 안내
+static func wrong_gear_text(id: String) -> String:
+	return TranslationServer.translate("SKILL_NEEDS_SHIELD" if info(id).get("needs") == ["shield"] else "SKILL_WRONG_WEAPON")
+
+
 ## 지금 단계의 값 (stages). 1단계는 배우면 바로, 2단계부터는 능력치 포인트와 장이 조건에 닿으면 저절로
 static func stage(id: String) -> Dictionary:
 	var best: Dictionary = {}
