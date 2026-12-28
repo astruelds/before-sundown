@@ -19,6 +19,7 @@ var quest_id: String = ""
 ## 비어 있지 않으면 목표 대신 이 글자를 보여 준다 (도망·싸움처럼 목표가 잠시 바뀔 때)
 var special: String = ""
 var _special_n: int = -1
+static var _heard: Dictionary = {}   # 새 퀘스트 소리를 낸 퀘스트 id
 var _title: Label
 var _goal: Label
 var _done_left: float = 0.0
@@ -87,11 +88,21 @@ func _label(box: Control, size_px: int, col: Color) -> Label:
 ## special_key를 함께 주면 처음부터 그 글자를 보여 준다 (다 끝낸 퀘스트의 뒷일. 목표가 없으면 저절로 닫히므로 나중에 바꾸면 늦다)
 func track(id: String, special_key: String = "") -> void:
 	quest_id = id
+	if not _heard.has(id):  # 처음 뜨는 퀘스트만 알린다 (맵을 다시 들어오거나 다시 부를 때는 조용히)
+		_heard[id] = true
+		UiSfx.play("quest_new")
+		_glint.call_deferred()
 	special = special_key
 	_special_n = -1
 	_done_left = 0.0
 	visible = true
 	_refresh()
+
+
+## 목표 상자에서 금빛이 반짝 (새 퀘스트·목표 마침·목표 바뀜)
+func _glint() -> void:
+	var panel := _title.get_parent().get_parent() as Control
+	ParticleFx.burst(self, panel.global_position + panel.size / 2.0, "quest_glint")
 
 
 func untrack() -> void:
@@ -134,6 +145,8 @@ func complete() -> void:
 	_goal.text = "✓ " + _goal.text
 	_goal.add_theme_color_override("font_color", Color(0.6, 0.9, 0.6))
 	_done_left = done_s
+	UiSfx.play("quest_goal")
+	_glint()
 	GameState.quests[quest_id]["goal"] = current() + 1
 
 
@@ -147,6 +160,9 @@ func _process(delta: float) -> void:
 
 ## 목표를 잠시 바꾼다 (key = ui.csv). 빈 글자면 원래 목표로 돌아간다. n = 글자의 {n} 자리에 넣을 수
 func set_special(key: String, n: int = -1) -> void:
+	if key != "" and key != special and quest_id != "":
+		_glint.call_deferred()
+		UiSfx.play("quest_goal")  # 목표가 바뀌었다 (남은 수만 바뀔 때는 조용히)
 	special = key
 	_special_n = n
 	if quest_id != "":

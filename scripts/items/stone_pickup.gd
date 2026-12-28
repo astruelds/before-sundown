@@ -37,5 +37,7 @@ func _on_interact(_player: Player) -> void:
 		print("돌을 더 들 수 없다 (%d개)" % top)
 		return
 	gs.quick_items["5"] = {"id": "throw_stone", "count": mini(top, have + amount)}
+	SfxCue.play(get_parent(), global_position, "pickup_item")
+	ParticleFx.burst(get_parent(), global_position + Vector2(0, -8), "pickup_glint")
 	print("돌 주움: %d개" % gs.quick_items["5"]["count"])
 	queue_free()

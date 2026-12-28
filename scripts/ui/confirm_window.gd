@@ -69,6 +69,8 @@ func _fill(lines: Array[String], yes_text: String) -> void:
 	_button(row, yes_text, _close.bind(true))
 	_select(0)
 	_opened_frame = Engine.get_process_frames()
+	UiSfx.play("menu_open")
+	UiSfx.watch(self)
 	get_tree().paused = true
 
 
@@ -87,6 +89,8 @@ func _button(row: Control, text: String, on_press: Callable) -> void:
 
 
 func _select(i: int) -> void:
+	if _selected != wrapi(i, 0, _buttons.size()) and Engine.get_process_frames() != _opened_frame:
+		UiSfx.play("menu_move")
 	_selected = wrapi(i, 0, _buttons.size())
 	for j in _buttons.size():
 		_buttons[j].modulate = Color(1.0, 0.88, 0.5) if j == _selected else Color.WHITE

@@ -138,6 +138,7 @@ func show_result(quest_id: String, stars: int, opts: Dictionary = {}, on_done: C
 	else:
 		_button(_button_row(), tr("MISSION_OK"), _close.bind(""))
 	_reveal_left = float(_rules().get("star_reveal_s", 0.5))
+	UiSfx.play("quest_complete")
 	_open()
 	print("미션 결과: %s 별 %d, 경험치 %d, 은화 %d" % [quest_id, _stars, xp + bonus, silver])
 
@@ -232,6 +233,8 @@ func _button(row: Control, text: String, on_press: Callable) -> void:
 
 
 func _select(i: int) -> void:
+	if _selected != wrapi(i, 0, _buttons.size()) and Engine.get_process_frames() != _opened_frame:
+		UiSfx.play("menu_move")
 	_selected = wrapi(i, 0, _buttons.size())
 	for j in _buttons.size():
 		_buttons[j].modulate = Color(1.0, 0.88, 0.5) if j == _selected else Color.WHITE

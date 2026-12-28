@@ -57,6 +57,7 @@ func _ready() -> void:
 	add_child(_title)
 
 	_make_buttons()
+	UiSfx.watch(self)
 
 
 func _make_buttons() -> void:
@@ -136,6 +137,8 @@ func _layout() -> void:
 
 
 func _select(i: int) -> void:
+	if i != _selected and Engine.get_process_frames() != _opened_frame:
+		UiSfx.play("menu_move")
 	_selected = i
 	for j in _buttons.size():
 		var b := _buttons[j]
@@ -156,7 +159,8 @@ func _process(_delta: float) -> void:
 		_step(-1)
 	elif Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("dodge") \
 			or Input.is_action_just_pressed("ui_accept"):
-		_choose(_selected)
+		if not _buttons[_selected].disabled:
+			_buttons[_selected].pressed.emit()  # 마우스로 누른 것과 같게 (누르는 소리도)
 
 
 func _step(d: int) -> void:

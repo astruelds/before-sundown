@@ -8,7 +8,8 @@ extends Node2D
 
 ## THUNDER: 롤링 썬더 — 노란 번개 줄기 3개(0.1초)와 함께 "쾅!" 글자
 
-enum Kind { IMPLODE, IMPACT, ALERT, PARRY, THUNDER }
+## LEVEL_UP: 레벨 업 — 발밑에서 금빛 기둥이 올라왔다가 흐려짐
+enum Kind { IMPLODE, IMPACT, ALERT, PARRY, THUNDER, LEVEL_UP }
 
 const BOLT_S := 0.1   # 번개가 보이는 시간 (sk_rolling_thunder.fx_ko "짧게 0.1초")
 
@@ -49,6 +50,12 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var t := clampf(_age / max(life, 0.001), 0.0, 1.0)  # 0 → 1
+	# 설정 "번쩍임": 빛나는 효과만 옅게 (0이면 안 그림). 머리 위 "!"와 "쾅!" 글자는 알려 주는 표시라 그대로
+	var glow := HitFeel.flash_mult()
+	if kind in [Kind.IMPLODE, Kind.IMPACT, Kind.PARRY]:
+		if glow <= 0.0:
+			return
+		self_modulate.a = glow
 	match kind:
 		Kind.IMPLODE:
 			# 고리가 크게 → 점으로, 줄기 10개가 밖에서 안으로, 가운데 빛 점이 작게 → 환하게
@@ -81,11 +88,11 @@ func _draw() -> void:
 			draw_arc(Vector2.ZERO, lerpf(ring_px, 56.0, ease_out), 0, TAU, 40, Color(0.7, 0.9, 1.0, 1.0 - t), 3.0)
 			draw_arc(Vector2.ZERO, lerpf(ring_px, 40.0, ease_out), 0, TAU, 32, Color(1, 1, 1, (1.0 - t) * 0.6), 1.0)
 		Kind.THUNDER:
-			if _age < BOLT_S:
+			if _age < BOLT_S and glow > 0.0:
 				for pts in _bolts:
-					draw_polyline(pts, Color(1.0, 0.75, 0.1, 0.55), float(line_px) + 5.0)
-					draw_polyline(pts, Color(1.0, 0.95, 0.55), float(line_px))
-				draw_circle(Vector2.ZERO, 12.0, Color(1.0, 0.95, 0.6, 0.8))
+					draw_polyline(pts, Color(1.0, 0.75, 0.1, 0.55 * glow), float(line_px) + 5.0)
+					draw_polyline(pts, Color(1.0, 0.95, 0.55, glow), float(line_px))
+				draw_circle(Vector2.ZERO, 12.0, Color(1.0, 0.95, 0.6, 0.8 * glow))
 			var font := ThemeDB.fallback_font
 			var word := tr("SKILL_BOOM")
 			var fs := int(lerpf(46.0, 34.0, clampf(_age / 0.08, 0.0, 1.0)))  # 크게 나타났다가 제 크기로
@@ -93,6 +100,19 @@ func _draw() -> void:
 			var pos := Vector2(-font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x / 2.0, 34)
 			draw_string_outline(font, pos, word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 8, Color(0.25, 0.08, 0.03, alpha))
 			draw_string(font, pos, word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.85, 0.25, alpha))
+		Kind.LEVEL_UP:
+			var rule: Dictionary = ParticleFx.data().get("level_light", {})
+			var gold := Color(str(rule.get("color", "#ffd76a")))
+			var w := float(rule.get("width_px", 44.0)) * lerpf(1.0, 0.6, t)
+			var h := float(rule.get("height_px", 96.0)) * minf(t / 0.35, 1.0)
+			var a := 0.65 * (1.0 - t) * glow
+			for part: float in [1.0, 0.55]:  # 넓고 옅은 빛 + 가운데 진한 빛. 위로 갈수록 투명
+				var x := w * part / 2.0
+				draw_polygon(PackedVector2Array([Vector2(-x, 0), Vector2(x, 0), Vector2(x, -h), Vector2(-x, -h)]),
+					PackedColorArray([Color(gold, a), Color(gold, a), Color(gold, 0.0), Color(gold, 0.0)]))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.35))
+			draw_arc(Vector2.ZERO, lerpf(w * 0.4, w, t), 0, TAU, 32, Color(gold, a), 4.0)
+			draw_set_transform(Vector2.ZERO)
 		Kind.ALERT:
 			# 처음 0.08초 동안 6px 튀어 오르고, 끝 0.1초에 흐려짐
 			var y := -6.0 * minf(_age / 0.08, 1.0)

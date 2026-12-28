@@ -18,7 +18,8 @@
 | 캐릭터 | 테오(예전 teo8 그림결), 브람, 마부, 발리, 잉크 | `assets/characters_pixellab/` |
 | 그림자 | 캐릭터별 크기 | `assets/characters_pixellab/shadow/` |
 | 효과음 | 141개 + 동물·말·마차·문 CC0 소리 | `assets/audio/before_sundown_sfx_plinkfx/` |
-| 효과음 사용 순서 | 역마차 출발·도착, 잉크·발리 소리 | `data/sfx_cues.json` |
+| 효과음 사용 순서 | 기본 동작(휘두르기·맞히기·막기·발소리·줍기·알림·메뉴), 역마차, 잉크·발리 소리 | `data/sfx_cues.json` (트는 법: `SfxCue.play`, 메뉴는 `UiSfx`) |
+| 입자 효과 | 흙먼지·막기 불꽃·재와 금빛 알갱이·보라 기운·불티 | `data/fx.json` (`ParticleFx`) |
 | 배경음 | 18장면 확정, 보스전 3단계 | `assets/audio/music/bgm/`, `data/bgm.json` |
 | Godot 프로젝트 | 빈 프로젝트만 있음 (12-06 S단계: 화면 설정, 빈 메인 씬) | `클로드코드_프롬프트_모음.md` 0단계부터 |
 | 테오 무기 세트 | 대검·도끼·방패(세움·평평)·망치(플라잉킥만) 8방향 공격, 맞는 장 표시 | `assets/characters_pixellab/teo_set_*/frames/` (hit_frames.json) |

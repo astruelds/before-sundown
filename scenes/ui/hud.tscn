@@ -21,6 +21,8 @@
 
 [ext_resource type="Script" path="res://scripts/ui/hud_skill_bar.gd" id="19_skill"]
 [ext_resource type="Script" path="res://scripts/ui/hud_boss.gd" id="20_boss"]
+[ext_resource type="Script" path="res://scripts/ui/settings_window.gd" id="21_settings"]
+[ext_resource type="Script" path="res://scripts/ui/hurt_edge.gd" id="22_hurt"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -32,6 +34,10 @@ script = ExtResource("5_night")
 [node name="AwarenessIcons" type="CanvasLayer" parent="."]
 layer = 6
 script = ExtResource("6_aware")
+
+[node name="HurtEdge" type="TextureRect" parent="."]
+mouse_filter = 2
+script = ExtResource("22_hurt")
 
 [node name="Status" type="Control" parent="."]
 layout_mode = 3
@@ -149,3 +155,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("14_plan")
+
+[node name="SettingsWindow" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("21_settings")

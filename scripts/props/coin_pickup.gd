@@ -100,6 +100,8 @@ func _take() -> void:
 	var per := int(GameData.currency.get("copper_per_silver", 10))
 	GameState.add_money(count * (per if silver else 1))
 	Toast.coins(get_tree(), silver, count)
+	SfxCue.play(get_parent(), global_position, "pickup_coins" if count > 1 else "pickup_coin")
+	ParticleFx.burst(get_parent(), global_position + Vector2(0, -8), "pickup_glint")
 	print("동전 주움: %s %d (지금 은화 %d 동화 %d)" % ["은화" if silver else "동화", count, GameState.get_silver(), GameState.get_copper_rest()])
 	queue_free()
 

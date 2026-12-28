@@ -14,6 +14,8 @@ var volume_music: float = 1.0
 var volume_sfx: float = 1.0
 ## 화면 흔들림 세기: 0 = 끔, 0.5 = 약하게, 1 = 보통 (hit_feel.shake_ko "설정에서 흔들림 끄기/약하게")
 var screen_shake: float = 1.0
+## 번쩍임 세기: 0 = 끔, 0.5 = 약하게, 1 = 보통. 맞은 몸의 흰 번쩍, 타격 빛, 막기·패링 빛, 번개, 맞은 뒤 깜빡임 (HitFeel.flash_mult)
+var flash_strength: float = 1.0
 ## 패링 성공 슬로우 (0.3초 느리게) 켜기/끄기. 멀미 나면 끔 (docs/settings.md, weapons.json success_fx.slow.setting)
 var parry_slow: bool = true
 ## 시험용: 패링 타이밍 표시 ("패링 성공 (0.12초 전) / 너무 늦음 / 너무 이름"). 시제품 점검 동안 켬
@@ -30,6 +32,7 @@ var auto_use_medicine: float = 0.0
 func _ready() -> void:
 	load_settings()
 	TranslationServer.set_locale(language)
+	add_child(UiSfx.new())  # 메뉴 소리 (장면이 바뀌어도 남아 있게 여기에 둔다)
 
 
 ## 언어를 바꾸고 바로 저장한다. 화면의 Label·Button 글자는 저절로 다시 번역된다.
@@ -50,6 +53,7 @@ func save_settings() -> void:
 	cfg.set_value("audio", "music", volume_music)
 	cfg.set_value("audio", "sfx", volume_sfx)
 	cfg.set_value("video", "screen_shake", screen_shake)
+	cfg.set_value("video", "flash_strength", flash_strength)
 	cfg.set_value("video", "parry_slow", parry_slow)
 	cfg.set_value("game", "parry_timing_hint", parry_timing_hint)
 	cfg.set_value("game", "show_vision_cone", show_vision_cone)
@@ -74,6 +78,7 @@ func load_settings() -> void:
 	volume_music = cfg.get_value("audio", "music", volume_music)
 	volume_sfx = cfg.get_value("audio", "sfx", volume_sfx)
 	screen_shake = cfg.get_value("video", "screen_shake", screen_shake)
+	flash_strength = cfg.get_value("video", "flash_strength", flash_strength)
 	parry_slow = cfg.get_value("video", "parry_slow", parry_slow)
 	parry_timing_hint = cfg.get_value("game", "parry_timing_hint", parry_timing_hint)
 	show_vision_cone = cfg.get_value("game", "show_vision_cone", show_vision_cone)

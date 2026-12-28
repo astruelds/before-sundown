@@ -9,6 +9,8 @@ extends Node2D
 ## 타격감 (1-4c, HitFeel): 판정에 걸리면 ① 축소 효과 0.04초 → ② 그때 맞힘(흰 번쩍·불꽃은 맞은 쪽이)
 ##   → ③ 테오도 등급만큼 멈춤(역경직) → ⑥ 화면 흔들림. 밀릴 거리(push_m)는 여기서 계산해 맞은 쪽에 넘긴다.
 
+const SWING_LEAD_S := 0.05   # 공격선과 휘두르는 소리는 맞는 장보다 이만큼 먼저 (초)
+
 signal swung(step: int)
 
 ## 개발용: 판정 띠를 반투명으로 보여 줄지. 게임 중 F3으로도 켜고 끈다.
@@ -40,6 +42,7 @@ var _time: float = 0.0            # 이번 타를 시작한 뒤 지난 시간
 var _total: float = 0.0           # 이번 타 전체 길이
 var _hit_windows: Array = []      # [[시작, 끝], ...] 3타는 두 개
 var _window_index: int = -1
+var _swings_heard: int = 0         # 이번 타에서 휘두르는 소리를 낸 횟수
 var _dir: Vector2 = Vector2.DOWN  # 이번 타 방향 (누른 순간 고정)
 var _arc_deg: float = 70.0
 var _inner_px: float = 0.0
@@ -195,6 +198,7 @@ func _physics_process(delta: float) -> void:
 	if _attacking:
 		_time += delta
 		_update_slash()
+		_update_swing_sound()
 		_update_dash()
 		_update_hit_windows()
 		if _time >= _total:
@@ -332,6 +336,7 @@ func _start_step(n: int) -> void:
 	_attacking = true
 	_time = 0.0
 	_window_index = -1
+	_swings_heard = 0
 	_already_hit.clear()
 	_chain_left = 0.0
 	_zone_time_left = _total + zone_linger
@@ -385,6 +390,7 @@ func _start_counter() -> void:
 	_attacking = true
 	_time = 0.0
 	_window_index = -1
+	_swings_heard = 0
 	_already_hit.clear()
 	_chain_left = 0.0
 	_zone_time_left = _total + zone_linger
@@ -415,6 +421,7 @@ func start_skill_strike(dir: Vector2, mult: float, ring_m: float, ring_mult: flo
 	_attacking = true
 	_time = 0.0
 	_window_index = -1
+	_swings_heard = 0
 	_already_hit.clear()
 	_zone_time_left = _total + zone_linger
 	_load_slash(1)
@@ -549,6 +556,7 @@ func _check_hits() -> void:
 
 ## 축소가 끝난 것을 맞힌다: 맞은 쪽에 넘기고, 테오는 멈추고, 화면이 흔들린다.
 func _deliver_pending(delta: float) -> void:
+	var heard := false  # 여럿을 한꺼번에 맞혀도 무기 소리는 한 번
 	for i in range(_pending.size() - 1, -1, -1):
 		var p: Dictionary = _pending[i]
 		p.left -= delta
@@ -561,6 +569,10 @@ func _deliver_pending(delta: float) -> void:
 		var info: Dictionary = p.info
 		var g := HitFeel.grade(info.grade)
 		hb.take_hit(info)
+		ParticleFx.burst(_player.get_parent(), info.hit_point, "hit_debris", info.dir)  # 작은 파편
+		if not heard:
+			heard = true
+			_play_hit_sound(info, hb.get_center())
 		_player.make_noise("attack_block")  # 맞힌 소리 (noise_m.attack_block, 낮 4m·밤 8m)
 		if info.crit:
 			_spawn_crit_label(hb.get_center())
@@ -568,6 +580,30 @@ func _deliver_pending(delta: float) -> void:
 		_hitstop_left = max(_hitstop_left, float(g.get("hitstop_ms", 100)) / 1000.0)
 		# ⑥ 화면 흔들림
 		HitFeel.shake_camera(get_tree(), g)
+
+
+## 맞힌 소리 (data/sfx_cues.json hit_…): 무기 종류마다 다르다. 3타 마지막·기술은 묵직한 소리를, 치명타는 짧은 고음을 겹친다
+func _play_hit_sound(info: Dictionary, at: Vector2) -> void:
+	var world := _player.get_parent()
+	var kicked: bool = int(info.step) == 4 and not info.strong
+	SfxCue.play(world, at, "hit_kick" if kicked else "hit_" + str(info.line))
+	if info.strong:
+		SfxCue.play(world, at, "hit_strong")
+	if info.crit:
+		SfxCue.play(world, at, "hit_crit")
+
+
+## 휘두르는 소리: 맞는 장 바로 앞(공격선이 그어지기 시작할 때). 두 번 치는 3타는 두 번 난다. 헛쳐도 난다
+func _update_swing_sound() -> void:
+	if _swings_heard >= _hit_windows.size() or _time < float(_hit_windows[_swings_heard][0]) - SWING_LEAD_S:
+		return
+	_swings_heard += 1
+	var cue := "swing_long" if str(weapon.get("type", "")).ends_with("_long") else "swing_mid"
+	if _skill_strike or _is_counter or step == 3:
+		cue = "swing_strong"
+	elif step == 4:
+		cue = "swing_kick"
+	SfxCue.play(_player.get_parent(), global_position, cue)
 
 
 ## 밀릴 거리 (미터, 맞은 쪽의 등급 저항은 맞은 쪽이 곱한다) — weapons.json hit_reaction.monster
@@ -615,7 +651,7 @@ func _load_slash(n: int, crit: bool = false) -> void:
 func _update_slash() -> void:
 	if _slash_frames.is_empty():
 		return
-	var lead := 0.05
+	var lead := SWING_LEAD_S
 	for w: Array in _hit_windows:
 		var start: float = w[0]
 		var end: float = w[1]

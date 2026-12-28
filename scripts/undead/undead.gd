@@ -112,6 +112,8 @@ var _dust: float = 0.0            # 먼지가 되는 중 (0 → 1)
 var _shield_up: bool = false      # 앞을 막는 방패를 들고 있다 (undead.json shield_front)
 var _shield_crack: float = 0.0    # 방패에 간 금 (1 = 부서짐)
 var _shield_flash: float = 0.0    # 방패가 막은 순간 하얗게
+var _finish_done: bool = false    # 끝나는 소리와 먼지·금빛 알갱이를 냈다 (한 번만)
+var _veil_fx: CPUParticles2D      # 밤에 다시 일어날 몸 위의 보라 기운
 var _coins_dropped: bool = false  # 진짜 쓰러져 동전을 떨어뜨렸다 (한 번만)
 
 
@@ -875,6 +877,7 @@ func _on_hit(info: Dictionary) -> void:
 		if not was_down:
 			_revive_s = maxf(float(_night_rules().get("revive_seconds", 4.0)), float(info.get("revive_s", 0.0)))
 		_will_revive = _night_rule_applies() and not (_last_finish if was_down else _last_holy)
+		_show_veil(_will_revive)
 		if was_down and not _will_revive:
 			_state_time = 0.0  # 성물로 마무리: 지금부터 2초 뒤 흐려진다
 			print("망자: 성물로 마무리 — 다시 일어나지 않는다")
@@ -903,6 +906,7 @@ func _on_dead_process(delta: float) -> void:
 	if _will_revive:
 		if _state_time >= _revive_s:
 			_will_revive = false
+			_show_veil(false)
 			hp = max_hp
 			_set_state(State.GET_UP)
 			_set_ai(AI.CHASE)
@@ -916,15 +920,56 @@ func _on_dead_process(delta: float) -> void:
 	var dust := _dust_rule()
 	if not dust.is_empty():
 		_dust = clampf((_state_time - dust_wait_s) / maxf(0.1, float(dust.get("dust_s", 0.9))), 0.0, 1.0)
+		if _dust > 0.0:
+			_finish_fx()
 		if _dust >= 1.0:
 			queue_free()
 		return
 	# death_ko: 쓰러짐 → 2초 뒤 흐려지며 사라짐
 	if _state_time >= 2.0:
+		if str(_data.get("tier", "")) in ["thrall", "spirit"]:
+			_finish_fx()
 		_fade += delta / 0.5
 		modulate.a = 1.0 - _fade
 		if _fade >= 1.0:
 			queue_free()
+
+
+## 완전히 끝난 순간 (먼지가 되기 시작할 때, 한 번): 성물이면 맑은 정화 소리, 낮의 보통 무기면 마른 바람 소리.
+## 회색 먼지가 흩어지고 금빛 알갱이가 하늘로 올라간다 (data/fx.json undead_ash·undead_gold)
+func _finish_fx() -> void:
+	if _finish_done:
+		return
+	_finish_done = true
+	SfxCue.play(get_parent(), global_position, "finish_holy" if _last_holy or _last_finish else "finish_day")
+	var at := global_position + Vector2(body_size.y * 0.5 * _side(), -8.0)  # 누운 몸 가운데
+	ParticleFx.burst(get_parent(), at, "undead_ash")
+	ParticleFx.burst(get_parent(), at, "undead_gold")
+
+
+## 밤에 보통 무기로 넘어진 몸 위로 피어오르는 보라 기운 = 곧 다시 일어난다 (fx.json veil_rise)
+func _show_veil(on: bool) -> void:
+	if on and _veil_fx == null:
+		_veil_fx = ParticleFx.attach(self, Vector2(body_size.y * 0.5 * _side(), -6.0), "veil_rise")
+	elif not on and _veil_fx != null:
+		ParticleFx.fade_out(_veil_fx)
+		_veil_fx = null
+
+
+func _is_beast() -> bool:
+	return str(_data.get("tier", "")) in ["beast", "animal"]
+
+
+func _hit_cue() -> String:
+	return "body_hit_beast" if _is_beast() else "body_hit"
+
+
+func _fall_cue() -> String:
+	if _will_revive:
+		return "fall_night"
+	if _is_beast():
+		return "fall_beast"
+	return "fall_body" if str(_data.get("tier", "")) == "human" else "fall_undead"
 
 
 ## 먼지 규칙 (undead.json rules.day.dust, 2026-12 극본 점검판): 장막 망자(tier veil)만. 아니면 빈 Dictionary
@@ -1034,7 +1079,7 @@ func _draw_shield(dark: float) -> void:
 	if not _shield_up or state == State.DEAD:
 		return
 	var at := Vector2(0, -body_size.y * 0.45) + Vector2(_facing.x, _facing.y * 0.5) * 16.0
-	var col := Color(0.72, 0.52, 0.28).darkened(dark).lerp(Color.WHITE, _shield_flash * 4.0)
+	var col := Color(0.72, 0.52, 0.28).darkened(dark).lerp(Color.WHITE, _shield_flash * 4.0 * HitFeel.flash_mult())
 	draw_circle(at, 14, Color(0.12, 0.1, 0.08))
 	draw_circle(at, 12, col)
 	draw_circle(at, 4, col.lightened(0.35))

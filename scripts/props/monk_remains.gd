@@ -55,6 +55,8 @@ func _on_interact(player: Player) -> void:
 
 
 func _light_up(player: Player) -> void:
+	SfxCue.play(get_parent(), global_position, "relic_glow")  # 낮은 울림
+	ParticleFx.burst(get_parent(), global_position + Vector2(0, -38), "relic_glow")
 	var t := create_tween()
 	t.tween_method(func(v: float):
 		_shine = v
@@ -109,7 +111,7 @@ func _draw() -> void:
 		# 품에 안은 것 (천에 싸여 종류는 아직 모른다)
 		if _shine > 0.0:
 			for i in 4:
-				draw_circle(Vector2(0, -24), (14.0 + 14.0 * i) * (0.5 + 0.5 * _shine), Color(1.0, 0.95, 0.75, 0.22 * _shine))
+				draw_circle(Vector2(0, -24), (14.0 + 14.0 * i) * (0.5 + 0.5 * _shine), Color(1.0, 0.82, 0.4, 0.22 * _shine * (0.8 + 0.2 * sin(Time.get_ticks_msec() / 130.0))))
 		draw_line(Vector2(-16, -10), Vector2(16, -38), line, 12.0)
 		draw_line(Vector2(-15, -11), Vector2(15, -37), Color(0.66, 0.62, 0.52).lerp(Color.WHITE, _shine), 8.0)
 	# 앞으로 모은 팔뼈

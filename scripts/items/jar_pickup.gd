@@ -19,6 +19,8 @@ func _on_interact(_p: Player) -> void:
 		GameState.flags["jar_swapped"] = now.duplicate()
 		GameState.quick_items["5"] = {"id": ITEM, "count": 1}
 	Toast.say(get_tree(), tr("TOAST_GOT_JAR"))
+	SfxCue.play(get_parent(), global_position, "pickup_item")
+	ParticleFx.burst(get_parent(), global_position + Vector2(0, -8), "pickup_glint")
 	queue_free()
 
 

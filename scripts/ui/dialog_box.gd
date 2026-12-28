@@ -146,6 +146,7 @@ func _process(delta: float) -> void:
 	elif Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("dodge") \
 			or Input.is_action_just_pressed("attack"):
 		_index += 1
+		UiSfx.play("dialog_next")
 		if _index >= _lines.size():
 			_close()
 		else:

@@ -31,6 +31,7 @@ static func find(tree: SceneTree) -> ReadablePopup:
 func _ready() -> void:
 	add_to_group(GROUP)
 	add_to_group("pause_window")
+	UiSfx.watch(self, "menu_page", "menu_page")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP  # 뒤에 있는 버튼이 눌리지 않게

@@ -35,6 +35,7 @@ var _sprint: Dictionary = {}
 var _step_left: float = 0.0
 var _breath_left: float = 0.0
 var _was_rolling: bool = false
+var _ground: TileMapLayer      # 맵의 바닥 타일 (발소리 고르기)
 var _bumped: Dictionary = {}   # 부딪힌 물건 id → 남은 시간 (같은 물건 1초에 한 번)
 
 
@@ -240,6 +241,8 @@ func _physics_process(delta: float) -> void:
 	var rolling := p.dodge != null and p.dodge.is_rolling()
 	if rolling and not _was_rolling:
 		p.make_noise("dodge")
+		SfxCue.play(p.get_parent(), p.global_position, "roll")
+		_dust("roll_dust", -p.dodge.get_dodge_dir())
 	_was_rolling = rolling
 	if rolling or (p.health and p.health.is_down()):
 		return
@@ -250,13 +253,55 @@ func _physics_process(delta: float) -> void:
 		if _step_left <= 0.0:
 			# 살금 걸음은 걸음이 느려(그림 0.6배) 간격이 길다
 			_step_left = step_interval_s / (0.6 if is_sneaking else 1.0)
-			p.make_noise("sneak" if is_sneaking else ("sprint" if is_sprinting else "walk"))
+			var how := "sneak" if is_sneaking else ("sprint" if is_sprinting else "walk")
+			p.make_noise(how)
+			_step_fx(how)
 	else:
 		_step_left = 0.0  # 다시 걷기 시작하면 첫 걸음에 바로 소리
 		_breath_left -= delta
 		if _breath_left <= 0.0:
 			_breath_left = breath_interval_s
 			p.make_noise("breathing_still")  # 낮 0 = 소리 없음, 밤 1.5m
+
+
+# ---------------------------------------------------------------- 바닥별 발소리·흙먼지 (귀로 듣는 소리. 망자가 듣는 거리는 make_noise)
+
+## 한 걸음: 바닥에 맞는 소리(data/sfx_cues.json footsteps), 달리면 흙먼지도
+func _step_fx(how: String) -> void:
+	var p := _player
+	var volume := float(SfxCue.data().get("footsteps", {}).get("volume_db", {}).get(how, -12.0))
+	SfxCue.play(p.get_parent(), p.global_position, "step_" + floor_kind(), volume)
+	if how == "sprint":
+		_dust("run_dust", -p.velocity.normalized() + Vector2(0, -0.6))
+
+
+func _dust(id: String, dir: Vector2) -> void:
+	if _player.is_elevated() or floor_kind() == "water":
+		return  # 지붕 위·물웅덩이에서는 흙먼지가 없다
+	ParticleFx.burst(_player.get_parent(), _player.global_position + Vector2(0, -2), id, dir)
+
+
+## 지금 밟은 바닥: dirt / grass / stone / wood / water / straw / glass / gravel
+func floor_kind() -> String:
+	var rules: Dictionary = SfxCue.data().get("footsteps", {})
+	var at := _player.global_position + Vector2(0, -2)  # 발밑
+	if _player.is_elevated():
+		return str(rules.get("on_roof", "wood"))
+	for n in get_tree().get_nodes_in_group(NoisyFloor.GROUP):
+		var nf := n as NoisyFloor
+		if nf and nf.has_at(at):
+			return str(rules.get("noisy_floor", {}).get(nf.floor_type, "dirt"))
+	var crop := CropField.find(get_tree())
+	if crop and crop.has_at(at):
+		return str(rules.get("crop_field", "straw"))
+	if get_tree().get_first_node_in_group("dark_dungeon"):
+		return str(rules.get("dark_dungeon", "stone"))
+	if not is_instance_valid(_ground) and get_tree().current_scene:
+		_ground = get_tree().current_scene.find_child("Ground", true, false) as TileMapLayer
+	if _ground:
+		var tile := _ground.get_cell_atlas_coords(_ground.local_to_map(_ground.to_local(at)))
+		return str(rules.get("tiles", {}).get(str(tile.x), rules.get("default", "dirt")))
+	return str(rules.get("default", "dirt"))
 
 
 ## 기운이 바닥났다 (달리다가든 싸우다가든): 헉헉

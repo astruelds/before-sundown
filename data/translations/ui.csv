@@ -258,3 +258,11 @@ PROMPT_CALL_SAILORS,선원 부르기,Call the sailors
 TOAST_GOT_JAR,항아리를 들었다 (T: 던지기),Picked up a jar (T: throw)
 TOAST_JAR_DRY,물가가 아니라 아무도 오지 않는다,Too far from the water; no one comes
 TOAST_STORY_SO_FAR,여기까지 만들었어요. 9장 리벤은 준비 중입니다,That's all for now. Chapter 9: Riven is in the works
+SET_SHAKE,화면 흔들림,Screen shake
+SET_SHAKE_NOTE,때리거나 맞을 때 화면이 흔들리는 세기,How much the screen shakes on hits
+SET_FLASH,번쩍임,Flashes
+SET_FLASH_NOTE,하얀 번쩍과 불꽃과 깜빡임의 밝기,"Brightness of white flashes, sparks and blinking"
+SET_OFF,끔,Off
+SET_WEAK,약하게,Low
+SET_NORMAL,보통,Normal
+SET_RESUME,계속하기,Resume

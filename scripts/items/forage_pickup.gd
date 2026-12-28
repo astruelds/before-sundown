@@ -58,6 +58,8 @@ func _on_interact(_player: Player) -> void:
 		if n <= 0:
 			return
 	_auto("GameState").bag_add(item_id, n)
+	SfxCue.play(get_parent(), global_position, "pickup_soft")
+	ParticleFx.burst(get_parent(), global_position + Vector2(0, -8), "pickup_glint")
 	var nm := str(_auto("GameData").item_name(item_id))
 	Toast.say(get_tree(), "%s +%d" % [nm, n])
 	print("%s %d개 주움 (가방 %d)" % [nm, n, _auto("GameState").bag_count(item_id)])

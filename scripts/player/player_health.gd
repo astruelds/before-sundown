@@ -72,6 +72,11 @@ func get_push_velocity() -> Vector2:
 	return _push_velocity
 
 
+## 맞은 뒤 무적으로 깜빡이는 중인가
+func is_blinking() -> bool:
+	return _invuln_left > 0.0 and not _down
+
+
 ## 무적 깜빡임: 보일 때 true
 func blink_visible() -> bool:
 	if _invuln_left <= 0.0 or _down:
@@ -197,6 +202,7 @@ func _well_fed_regen(delta: float) -> void:
 
 func _go_down() -> void:
 	_down = true
+	SfxCue.play(_player.get_parent(), _player.global_position, "teo_down")
 	_push_left = 0.0
 	if _player.targeting:
 		_player.targeting.clear_target()

@@ -138,8 +138,8 @@ func _spend(action: String) -> void:
 
 
 func _flash(color: Color) -> void:
-	_flash_left = 0.1
-	_flash_color = color
+	_flash_left = 0.1 if HitFeel.flash_mult() > 0.0 else 0.0  # 설정 "번쩍임"을 끄면 반짝이지 않는다
+	_flash_color = Color(0.58, 0.42, 0.25).lerp(color, HitFeel.flash_mult())
 
 
 ## 막는 자세 (임시 그림): 커서 쪽 앞에 무기를 가로로 든 막대, 방패면 둥근 판

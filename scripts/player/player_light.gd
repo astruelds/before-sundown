@@ -34,6 +34,8 @@ const LURE_GROUP := "light_lure"
 @export var glow_offset: Vector2 = Vector2(0, -24)
 
 var lit: bool = false
+var _crackle: AudioStreamPlayer2D   # 켜져 있는 동안 타닥 (sfx_cues.json light_torch·light_lantern)
+var _embers: CPUParticles2D         # 횃불의 불티 (fx.json torch_embers)
 var _glow: PointLight2D
 var _time: float = 0.0
 var _wobble: float = 0.0   # 지금 일렁임 (-1 ~ 1)
@@ -345,10 +347,25 @@ func _debug_cycle() -> void:
 func set_lit(on: bool) -> void:
 	lit = on and has_light()
 	_glow.enabled = lit
+	_update_burn_fx()
 	if lit:
 		_glow.color = Color.html(str(item().get("light_color", "#ffa040")))
 		_apply_wobble()
 	print("빛: ", "켬" if lit else "끔")
+
+
+## 켜져 있는 동안: 타닥 소리 (횃불은 크게, 등잔류는 아주 작게), 횃불이면 불티도
+func _update_burn_fx() -> void:
+	SfxCue.stop_loop(_crackle)
+	_crackle = null
+	if _embers:
+		ParticleFx.fade_out(_embers)
+		_embers = null
+	if not lit:
+		return
+	_crackle = SfxCue.loop_on(self, "light_torch" if _is_torch() else "light_lantern")
+	if _is_torch():
+		_embers = ParticleFx.attach(self, glow_offset, "torch_embers")
 
 
 ## 일렁임: 빠르기가 다른 sin 세 개를 더해 불규칙하게 (-1 ~ 1). 세기는 flicker (횃불 0.12 = ±12%)

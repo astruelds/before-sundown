@@ -34,6 +34,7 @@ static func find(tree: SceneTree) -> PlanWindow:
 func _ready() -> void:
 	add_to_group(GROUP)
 	add_to_group("pause_window")
+	UiSfx.watch(self)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -174,6 +175,8 @@ func _select(i: int) -> void:
 	i = wrapi(i, 0, _buttons.size())
 	if _buttons[i].disabled:
 		return  # 잠긴 '계속'은 고를 수 없다
+	if i != _selected and Engine.get_process_frames() != _opened_frame:
+		UiSfx.play("menu_move")
 	_selected = i
 	for j in _buttons.size():
 		_buttons[j].modulate = Color(1.0, 0.88, 0.5) if j == _selected else Color.WHITE

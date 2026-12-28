@@ -18,5 +18,8 @@ ui / jingle / alert / pickup / growth / object / footstep / combat / creature / 
 - 효과음은 WAV 그대로 가져온다. 반복 재생할 소리(sfx_amb_rain, sfx_amb_wind, sfx_fire_crackle, sfx_dread_drone)는 Import 탭에서 Loop를 켠다.
 - 발소리처럼 자주 나는 소리는 재생할 때마다 높낮이(pitch_scale)를 0.9~1.1 사이로 조금씩 바꾸면 반복 느낌이 줄어든다.
 
-## 라이선스
-plinkfx 효과음은 CC0로 소개되어 있다. 출시 전에 github.com/maximilianfeix/plinkfx 저장소의 LICENSE 파일로 최종 확인하고 license_log.csv를 확정할 것.
+## 라이선스 (2026-12-28 확인)
+github.com/maximilianfeix/plinkfx 저장소를 직접 확인했다.
+- **소리**(소리 정의와 만들어진 음원): **CC0 1.0** — `LICENSE-SOUNDS`. 상업적 사용 가능, 크레딧 필요 없음.
+- 엔진·도구 코드: MIT — `LICENSE`. 이 게임은 소리 파일만 쓰므로 해당 없음.
+파일마다의 기록은 license_log.csv.

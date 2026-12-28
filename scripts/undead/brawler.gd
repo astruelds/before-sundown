@@ -306,6 +306,10 @@ func _on_hit(info: Dictionary) -> void:
 		downed.emit(self, _last_by_teo)
 
 
+func _fall_cue() -> String:
+	return "fall_body" if is_human() else super._fall_cue()
+
+
 func _on_dead_process(delta: float) -> void:
 	if not is_human():
 		super._on_dead_process(delta)

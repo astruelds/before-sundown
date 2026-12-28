@@ -85,6 +85,10 @@ func lure_pace_m() -> float:
 	return pace_m
 
 
+func _burning() -> bool:
+	return lit
+
+
 func set_lit(on: bool) -> void:
 	lit = on
 	_apply()

@@ -11,6 +11,12 @@ static func data() -> Dictionary:
 	return GameData.weapons_all.get("hit_feel", {})
 
 
+## 설정 "번쩍임"의 세기 (0 = 끔, 0.5 = 약하게, 1 = 보통). 하얗게·밝게 번쩍이는 것에는 모두 이 값을 곱한다
+static func flash_mult() -> float:
+	var settings := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Settings")
+	return float(settings.get("flash_strength")) if settings else 1.0
+
+
 ## 등급 이름: 치명타 > 강함(3·4타) > 보통(1·2타)
 static func grade_name(step: int, crit: bool) -> String:
 	if crit:
@@ -89,6 +95,13 @@ static func spawn_parry(parent: Node, at: Vector2) -> void:
 ## 롤링 썬더가 땅을 치는 순간: 노란 번개 줄기 + "쾅!" 글자. at = 내려친 땅
 static func spawn_thunder(parent: Node, at: Vector2) -> void:
 	_spawn(parent, at, HitFx.Kind.THUNDER, 0.45, 0.0, 1.0, 3)
+
+
+## 레벨 업: 테오 발밑에서 올라오는 빛 (밤에도 금빛으로 보이게 어둠 위 층에). 창이 떠 있으면 닫힌 뒤에 흐른다
+static func spawn_level_up(parent: Node, at: Vector2) -> void:
+	var time_s := float(ParticleFx.data().get("level_light", {}).get("time_s", 1.1))
+	_spawn(ParticleFx.above_dark(parent), at, HitFx.Kind.LEVEL_UP, time_s, 0.0, 1.0, 1)
+	ParticleFx.burst(parent, at, "level_up")
 
 
 static func _spawn(parent: Node, at: Vector2, kind: HitFx.Kind, time_s: float, ring: float, scale_: float, line: int) -> HitFx:

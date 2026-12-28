@@ -25,6 +25,7 @@ var _motion_total: float = 0.61
 var _since_press: float = 99.0
 var _dir: Vector2 = Vector2.DOWN
 var _success_left: float = 0.0     # 성공 반짝 (그림)
+var _rim_left: float = 0.0         # 몸 둘레 금빛 테두리가 사라지기까지 (실제 시간, data/fx.json parry_rim)
 
 
 func _ready() -> void:
@@ -58,6 +59,7 @@ func _physics_process(delta: float) -> void:
 			_hint_label.visible = false
 	_motion_left = maxf(0.0, _motion_left - delta)
 	_success_left = maxf(0.0, _success_left - delta)
+	_rim_left = maxf(0.0, _rim_left - TimeFx.real_delta(delta))
 	var rolling := (_player.dodge != null and _player.dodge.is_rolling()) \
 		or (_player.health != null and _player.health.is_down()) or _player.is_hidden() \
 		or _player.combat_locked_by_sneak() \
@@ -108,6 +110,8 @@ func succeed(info: Dictionary, pressed_ago: float) -> void:
 		if _player.attack:
 			_player.attack.open_counter(attacker, counter_window_s)
 	_success_left = 0.15
+	_rim_left = _rim_s()
+	queue_redraw()  # 곧 세상이 0.08초 멈춘다: 멈춘 동안에도 테두리가 보이게
 	var from: Vector2 = info.get("from", global_position)
 	var at: Vector2 = info.get("hit_point", global_position + (from - global_position).limit_length(16.0))
 	HitFeel.spawn_parry(_player.get_parent(), at)     # 흰 불꽃 크게 + 퍼지는 고리
@@ -124,8 +128,9 @@ func _success_fx(attacker: HitBody) -> void:
 	var fx: Dictionary = GameData.weapons_all.get("combo", {}).get("parry_anim", {}).get("success_fx", {})
 	if attacker:
 		attacker.mark_parried()
-	if not _play_sound(str(fx.get("sound", ""))):
-		_play_ting()  # 소리 파일이 아직 없다: 코드로 만든 임시 '띵'
+	# 소리 차례: 따로 만든 "챙—!" 파일 → sfx_cues.json parry → 둘 다 없으면 코드로 만든 '띵'
+	if not _play_sound(str(fx.get("sound", ""))) and not SfxCue.play(_player.get_parent(), global_position, "parry"):
+		_play_ting()
 	var settings := get_node_or_null("/root/Settings")
 	var allow_slow: bool = settings == null or bool(settings.get("parry_slow"))
 	TimeFx.parry_sequence(get_tree(), float(fx.get("hitstop_s", 0.08)), fx.get("slow", {}), allow_slow)
@@ -245,8 +250,29 @@ func note_press() -> void:
 		_last_unparried_ms = -100000
 
 
+func _rim_s() -> float:
+	return float(ParticleFx.data().get("parry_rim", {}).get("time_s", 0.45))
+
+
+## 패링 성공: 테오 몸 둘레의 금빛 테두리가 밝았다가 흐려진다 (임시 그림: 몸 네모 둘레. 도트 그림을 붙이면 윤곽선 셰이더로 바꾼다)
+func _draw_rim() -> void:
+	var k := _rim_left / maxf(_rim_s(), 0.01) * HitFeel.flash_mult()
+	if k <= 0.0:
+		return
+	var rim: Dictionary = ParticleFx.data().get("parry_rim", {})
+	var col := Color(str(rim.get("color", "#ffd24a")))
+	var w := float(rim.get("width_px", 3.0))
+	var size := _player.body_size
+	var body := Rect2(-size.x / 2.0, -size.y, size.x, size.y)
+	body.position -= position  # 이 노드는 몸통 가운데에 있다: 발밑 기준으로 되돌린다
+	body = body.grow(float(rim.get("spread_px", 12.0)) * (1.0 - _rim_left / maxf(_rim_s(), 0.01)))  # 바깥으로 번진다
+	draw_rect(body.grow(w * 1.8), Color(col, 0.35 * k), false, w * 2.0)
+	draw_rect(body.grow(w * 0.5), Color(col, k), false, w)
+
+
 ## 임시 그림: 누른 뒤 0.2초 동안 앞쪽 호를 빠르게 긋고, 성공하면 금빛으로 번쩍
 func _draw() -> void:
+	_draw_rim()
 	if _motion_left <= 0.0 and _success_left <= 0.0:
 		return
 	var half := deg_to_rad(parry_arc_deg) / 2.0

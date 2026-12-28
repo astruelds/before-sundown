@@ -11,6 +11,7 @@ extends CharacterBody2D
 ##   _act(delta)            멀쩡히 서 있을 때 할 일 (망자: 배회·추격·공격)
 ##   _on_hit(info)          맞은 순간 (망자: 하던 공격 끊기, 알아채기)
 ##   _on_dead_process(delta) 쓰러진 뒤 (허수아비: 다시 서기, 망자: 흐려지며 사라짐)
+##   _hit_cue()·_fall_cue()  맞을 때·쓰러질 때 나는 소리 (data/sfx_cues.json 이름)
 ##   _draw_shape(white, dark) 몸 그림 (발밑 기준). white = 흰 번쩍 비율, dark = 어둡게 비율
 ##   _draw_overlay(c)       기울지 않는 덧그림 (HP 막대, 머리 위 표시). 맨 위 층(OverHead) c에 그린다
 
@@ -94,6 +95,7 @@ func _knockdown_flight() -> Dictionary:
 func _on_hit_taken(info: Dictionary) -> void:
 	if state == State.DEAD and not _can_hit_while_down():
 		return
+	var was_down := state == State.DEAD
 	var dmg := _adjust_damage(info)
 	hp = max(0.0, hp - dmg)
 	var killed := hp <= 0.0
@@ -102,7 +104,7 @@ func _on_hit_taken(info: Dictionary) -> void:
 
 	# ② 흰 번쩍(이 몸에만) + 충격 불꽃 (세기 5단계)
 	_flash_left = float(g.get("flash_ms", 60)) / 1000.0
-	_flash_white = float(g.get("flash_white", 0.65))
+	_flash_white = float(g.get("flash_white", 0.65)) * HitFeel.flash_mult()  # 설정 "번쩍임"
 	var power := HitFeel.power_index(dmg, max_hp, killed)
 	HitFeel.spawn_impact(get_parent(), info.get("hit_point", global_position), grade_name, power)
 
@@ -139,6 +141,11 @@ func _on_hit_taken(info: Dictionary) -> void:
 			_shoved_mask = collision_mask & 6
 			collision_mask &= ~6
 	_on_hit(info)
+	# 소리: 맞은 몸의 '퍽' (무기 소리는 때린 쪽이 낸다) + 쓰러지는 소리. 밤에 다시 일어날 몸인지는 _on_hit이 정한다
+	if dmg > 0.0:
+		SfxCue.play(get_parent(), global_position, _hit_cue())
+	if hp <= 0.0 and not was_down:
+		SfxCue.play(get_parent(), global_position, _fall_cue())
 	queue_redraw()
 
 
@@ -271,6 +278,16 @@ func _act(_delta: float) -> void:
 
 func _on_hit(_info: Dictionary) -> void:
 	pass
+
+
+## 맞을 때 몸에서 나는 소리
+func _hit_cue() -> String:
+	return "body_hit"
+
+
+## HP가 0이 되어 쓰러질 때 나는 소리
+func _fall_cue() -> String:
+	return "fall_body"
 
 
 func _on_staggered() -> void:

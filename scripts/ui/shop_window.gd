@@ -32,6 +32,7 @@ static func find(tree: SceneTree) -> ShopWindow:
 func _ready() -> void:
 	add_to_group(GROUP)
 	add_to_group("pause_window")
+	UiSfx.watch(self)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	visible = false

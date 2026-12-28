@@ -4,6 +4,7 @@ extends Node
 
 ## 몸에 걸친 장비가 바뀌었다 (가방에서 갈아 들기, 다시 시작하며 되돌리기). 무기를 읽어 둔 곳(PlayerAttack)이 다시 읽는다
 signal equipment_changed
+signal leveled_up(new_level: int)
 
 ## 데모판 마지막 장. 0 = 제한 없음(본편). 데모 내보내기(feature tag "demo")에서만 켠다.
 const DEMO_LAST_CHAPTER := 2
@@ -160,6 +161,9 @@ func add_xp(n: int) -> int:
 		level += 1
 		unopened_sp_boxes += 1
 		ups += 1
+	if ups > 0:
+		leveled_up.emit(level)
+		UiSfx.play("level_up")
 	return ups
 
 

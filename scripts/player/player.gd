@@ -105,6 +105,7 @@ func _ready() -> void:
 	var hb := get_node_or_null("Hurtbox") as Hurtbox
 	if hb:
 		hb.hit_taken.connect(_on_hit_taken)
+	GameState.leveled_up.connect(func(_n: int) -> void: HitFeel.spawn_level_up(get_parent(), global_position))
 	if health:
 		health.respawned.connect(func():  # 쓰러졌다 다시 시작: 땅에서, 평소 자세로
 			pose = ""
@@ -150,6 +151,9 @@ func _on_hit_taken(info: Dictionary) -> void:
 	elif parry and not info.get("unblockable", false):
 		parry.note_unparried_hit()  # 이 직후 F·우클릭을 누르면 "너무 늦음"
 	var lost := health.apply_hit(info) if health else float(info.get("damage", 0.0))
+	_hit_fx(info)
+	if info.get("block", "") not in ["weapon", "shield", "deflect", "parry"]:
+		HurtEdge.flash(get_tree(), lost / maxf(1.0, float(GameState.energy_max)))  # 화면 가장자리 붉게
 	if info.get("block", "") != "parry":  # 패링은 자기 연출(흰 불꽃·고리·PARRY!)이 따로 있다
 		HitFeel.spawn_impact(get_parent(), info.get("hit_point", global_position), "normal",
 			HitFeel.power_index(lost, float(GameState.energy_max), GameState.energy <= 0.0))
@@ -159,6 +163,20 @@ func _on_hit_taken(info: Dictionary) -> void:
 		GameState.energy_max,
 		(", 갑옷 내구도 %.1f" % armor.durability) if armor.has("durability") else "",
 		(", 방패 내구도 %.1f" % info.shield_left) if info.has("shield_left") else ""])
+
+
+## 맞거나 막은 순간의 소리와 불꽃. 패링은 PlayerParry가 따로 낸다
+func _hit_fx(info: Dictionary) -> void:
+	var how := str(info.get("block", ""))
+	if how == "parry":
+		return
+	if how in ["shield", "weapon", "deflect"]:
+		SfxCue.play(get_parent(), global_position, "block_shield" if how == "shield" else "block_weapon")
+		var center := global_position + aim_origin
+		var out: Vector2 = ((info.get("from", center) as Vector2) - center).normalized()  # 때린 쪽
+		ParticleFx.burst(get_parent(), center + out * 20.0, "block_sparks", out)
+	else:
+		SfxCue.play(get_parent(), global_position, "teo_hurt")
 
 
 func _physics_process(delta: float) -> void:
@@ -190,6 +208,9 @@ func _physics_process(delta: float) -> void:
 	click_move.check_blocked(move_before)
 	if health:
 		var a := 1.0 if health.blink_visible() else 0.35
+		var flash := HitFeel.flash_mult()  # 설정 "번쩍임": 약하면 옅게 깜빡이고, 끄면 깜빡이지 않고 조금 흐리게만
+		if health.is_blinking():
+			a = lerpf(0.7, a, flash)
 		if modulate.a != a:
 			modulate.a = a  # 맞은 뒤 무적 동안 깜빡임
 	if health and health.is_down():

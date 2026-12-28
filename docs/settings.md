@@ -21,7 +21,8 @@
 |---|---|---|---|
 | 창 / 전체 화면 | 전체 화면 | 창 / 전체 화면 | `CLAUDE.md` 4절 |
 | 밝기 | 100% | 70~130% | `game_data.md` 환경 설정 |
-| 화면 흔들림 | 보통 | 끔 / 약하게 / 보통 | `weapons.json` hit_feel (어지러우면 가로부터 줄임) |
+| 화면 흔들림 | 보통 | 끔 / 약하게 / 보통 | `weapons.json` hit_feel (어지러우면 가로부터 줄임). 코드: `Settings.screen_shake`, **설정 창에 있음** (2026-12-28) |
+| 번쩍임 | 보통 | 끔 / 약하게 / 보통 | 맞은 몸의 흰 번쩍, 타격 빛, 막기 불꽃, 패링 불꽃·금빛 테두리, 번개, 레벨 업 빛기둥, 다칠 때 붉은 화면 가장자리, 맞은 뒤 깜빡임에 곱한다. 끄면 안 보임. 머리 위 "!"·"쾅!" 글자는 그대로. 코드: `Settings.flash_strength`, `HitFeel.flash_mult()`, **설정 창에 있음** (2026-12-28) |
 | 타격 순간 짧은 확대 | 켬 | 켬 / 끔 | `weapons.json` hit_feel.punch_zoom — 정예·보스에게만 |
 | 패링 슬로우 | 켬 | 켬 / 끔 | `weapons.json` combo.parry_anim.success_fx.slow (멀미 나면 끔). 코드: `Settings.parry_slow` (user://settings.cfg [video]) |
 | 패링 타이밍 표시 (시험용) | 켬 | 켬 / 끔 | 화면 왼쪽에 "패링 성공 (0.12초 전) / 너무 늦음 / 너무 이름". 코드: `Settings.parry_timing_hint` (settings.cfg [game]), `weapons.json` success_fx.timing_hint |

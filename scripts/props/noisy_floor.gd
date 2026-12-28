@@ -9,6 +9,7 @@ extends Node2D
 ## 시험 맵 만들기(script 모드)에서도 쓰므로 Autoload는 이름 대신 /root/에서 찾는다.
 
 const T := 32.0
+const GROUP := "noisy_floor"
 
 ## twigs / crockery / bottles / glass / gravel / puddle
 @export var floor_type: String = "twigs":
@@ -18,6 +19,15 @@ const T := 32.0
 	set(v): cells = v; queue_redraw()
 
 var _cool: Dictionary = {}   # 칸 → 남은 시간
+
+
+func _enter_tree() -> void:
+	add_to_group(GROUP)
+
+
+## 이 맵 자리가 깔린 칸인가 (발소리 고르기)
+func has_at(at: Vector2) -> bool:
+	return cells.has(Vector2i(((at - global_position) / T).floor()))
 
 
 func _auto(n: String) -> Node:

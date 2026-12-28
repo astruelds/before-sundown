@@ -21,6 +21,8 @@ func _ready() -> void:
 
 func _on_interact(_player: Player) -> void:
 	GameState.add_readable(readable_id)
+	SfxCue.play(get_parent(), global_position, "pickup_readable")
+	ParticleFx.burst(get_parent(), global_position + Vector2(0, -8), "pickup_glint")
 	enabled = false
 	var popup := ReadablePopup.find(get_tree())
 	if popup:

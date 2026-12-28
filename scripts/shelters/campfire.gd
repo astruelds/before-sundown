@@ -10,6 +10,8 @@ extends Interactable
 @export var flicker_hz: float = 6.0
 
 var _time: float = 0.0
+var _crackle: AudioStreamPlayer2D   # 타닥거리는 소리 (sfx_cues.json fire_burn)
+var _embers: CPUParticles2D   # 날아오르는 불티 (data/fx.json campfire_embers)
 
 
 func _init() -> void:
@@ -34,7 +36,29 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	_update_embers()
 	queue_redraw()
+
+
+## 지금 타고 있나 (들판·야영 모닥불은 켜고 끌 수 있다)
+func _burning() -> bool:
+	return true
+
+
+## 타는 동안 불티가 계속 날아오르고, 불을 붙이는 순간에는 확 튀며 소리가 난다
+func _update_embers() -> void:
+	if _burning() == (_embers != null):
+		return
+	if _burning():
+		_embers = ParticleFx.attach(self, Vector2(0, -14), "campfire_embers")
+		_crackle = SfxCue.loop_on(self, "fire_burn")
+		if _time > 0.5:  # 맵이 열릴 때부터 타던 불은 조용히
+			SfxCue.play(self, global_position, "fire_ignite")
+			ParticleFx.burst(self, global_position + Vector2(0, -12), "campfire_ignite")
+	else:
+		ParticleFx.fade_out(_embers)
+		SfxCue.stop_loop(_crackle)
+		_embers = null
 
 
 func _on_interact(player: Player) -> void:
