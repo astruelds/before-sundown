@@ -35,6 +35,7 @@ var hunting: Dictionary = {}     # data/hunting.json 전체 (camp_cooking 모닥
 var quests_all: Dictionary = {}  # data/quests.json 전체 (mission_rating 별 평가 …)
 var puzzles_all: Dictionary = {}  # data/puzzles.json 전체 (밀고 당기기 퍼즐)
 var sfx_cues: Dictionary = {}     # data/sfx_cues.json 전체 (효과음 묶음: 순서와 간격)
+var bgm: Dictionary = {}          # data/bgm.json 전체 (장면별 배경음)
 var fx: Dictionary = {}           # data/fx.json 전체 (입자 효과: 흙먼지·불꽃·재 …)
 var world_map: Dictionary = {}    # data/world_map.json (대륙 지도, 배·마차 이동 장면)
 var terrain: Dictionary = {}     # data/terrain.json (밀밭·옥수수밭 같은 밭 구간, 2026-12-18)
@@ -67,6 +68,7 @@ func _ready() -> void:
 	quests_all = _load_json("quests.json")
 	puzzles_all = _load_json("puzzles.json")
 	sfx_cues = _load_json("sfx_cues.json")
+	bgm = _load_json("bgm.json")
 	fx = _load_json("fx.json")
 
 	# undead.json은 맨 위에 망자 종류가 바로 있고, 그 사이에 규칙 묶음(bosses 등)이 섞여 있다.

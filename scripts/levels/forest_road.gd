@@ -47,7 +47,7 @@ func _enter_part2() -> void:
 	_player.global_position = _gate.global_position + after_gate
 	$World/Bram.global_position = _gate.global_position + after_gate + Vector2(70, 44)
 	$World/Pip.global_position = _gate.global_position + after_gate + Vector2(110, 10)
-	($World/Bram as TownPerson).enabled = false
+	($World/Bram as TownPerson).mutter_id = ""
 	var cam := $FollowCamera as Camera2D
 	cam.global_position = _player.global_position
 	cam.reset_smoothing()

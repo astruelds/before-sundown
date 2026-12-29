@@ -195,3 +195,31 @@ creature/sfx_cat_angry_06.wav,https://freesound.org/s/518171/,CC0 (사용자 확
 creature/sfx_cat_angry_07.wav,https://freesound.org/s/518171/,CC0 (사용자 확인 2026-12-06),drummy,아니요(CC0),2026-12-06 추가. 48kHz 모노 16bit 정리
 creature/sfx_cat_angry_08.wav,https://freesound.org/s/518171/,CC0 (사용자 확인 2026-12-06),drummy,아니요(CC0),2026-12-06 추가. 48kHz 모노 16bit 정리
 creature/sfx_cat_angry_09.wav,https://freesound.org/s/518171/,CC0 (사용자 확인 2026-12-06),drummy,아니요(CC0),2026-12-06 추가. 48kHz 모노 16bit 정리
+ambient/sfx_water_flow_temp.wav,직접 만듦 (tools/sfx/make_water_flow.py),자체 제작,프로젝트,아니요,2026-12-29 임시 소리. 녹음을 찾으면 바꿔 끼운다
+ambient/sfx_water_fall_temp.wav,직접 만듦 (tools/sfx/make_water_flow.py),자체 제작,프로젝트,아니요,2026-12-29 임시 소리. 녹음을 찾으면 바꿔 끼운다
+ambient/sfx_water_drain_temp.wav,직접 만듦 (tools/sfx/make_water_flow.py),자체 제작,프로젝트,아니요,2026-12-29 임시 소리. 녹음을 찾으면 바꿔 끼운다
+ambient/sfx_amb_wind_grass.wav,https://bigsoundbank.com/ (sound 0908),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_amb_wind_trees.wav,https://bigsoundbank.com/ (sound 0904),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_amb_wind_howl.wav,https://bigsoundbank.com/ (sound 0155),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_amb_crickets.wav,https://bigsoundbank.com/ (sound 1469),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_amb_insects.wav,https://bigsoundbank.com/ (sound 3187),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_amb_river.wav,https://opengameart.org/content/sea-and-river-wave-sounds,CC0 (페이지 확인 2026-12-29),RandomMind,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_amb_flag.wav,https://bigsoundbank.com/ (sound 1632),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_amb_crowd.wav,https://bigsoundbank.com/ (sound 2728),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_owl_01.wav,https://bigsoundbank.com/ (sound 1763),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_owl_02.wav,https://bigsoundbank.com/ (sound 1764),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_wolf_far_01.wav,https://freesound.org/s/500646/,CC0 1.0 (페이지 확인 2026-12-29),betchkal,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_wolf_far_02.wav,https://freesound.org/s/500646/,CC0 1.0 (페이지 확인 2026-12-29),betchkal,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_rooster_01.wav,https://bigsoundbank.com/ (sound 0104),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_rooster_02.wav,https://bigsoundbank.com/ (sound 0440),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_hen_01.wav,https://bigsoundbank.com/ (sound 0978),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_hen_02.wav,https://bigsoundbank.com/ (sound 0978),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_frog_01.wav,https://bigsoundbank.com/ (sound 0819),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_frog_02.wav,https://bigsoundbank.com/ (sound 0819),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_anvil_far.wav,https://bigsoundbank.com/ (sound 3590),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_bell_far.wav,https://bigsoundbank.com/ (sound 0135),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_claw_far.wav,https://bigsoundbank.com/ (sound 0857),CC0 1.0 (licenses.html 확인 2026-12-29),Joseph Sardin,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+ambient/sfx_cart_pass.wav,https://freesound.org/s/363018/,CC0 (사용자 확인 2026-12-06),j_o_j,아니요(CC0),2026-12-29 추가. 자르고 다듬음 (tools/sfx/make_ambience.py)
+../music/bgm/combat_randommind_medieval_battle.mp3,https://opengameart.org/content/medieval-battle,CC0 (페이지 확인 2026-12-29),RandomMind,아니요(CC0),전투 음악: 보통 싸움
+../music/bgm/combat_eldritch_grim_massive_hunt.ogg,https://opengameart.org/content/massive-battle,CC0 (페이지 확인 2026-12-29),Eldritch Grim,아니요(CC0),전투 음악: 수가 많거나 쫓기는 싸움
+../music/bgm/combat_peastman_battle.ogg,https://opengameart.org/content/battle-music-0,CC BY 3.0 (페이지 확인 2026-12-29),Peter Eastman,"예: ""Music: Peter Eastman""",전투 음악: 엘리트 적. 0:04.6~1:28.6 되풀이 (작가가 안내한 구간)

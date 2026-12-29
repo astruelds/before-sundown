@@ -23,6 +23,15 @@ const DIRS: Array[String] = ["right", "down_right", "down", "down_left", "left",
 var aim_override: Vector2 = Vector2.ZERO
 ## 특별한 자세 (""= 평소, "pray" = 무릎 꿇고 기도). 자세 중에는 움직이지 않는다
 var pose: String = ""
+## 왼팔의 모습을 장면이 잠깐 정할 때: "bare"(맨팔 + 십자가 반점) / "blood" / "clean". 비우면 GameState.arm_state()
+var arm_show: String = "":
+	set(v): arm_show = v; queue_redraw()
+## 붕대가 감긴 정도 (0 = 다 풀림, 1 = 다 감김). 풀고 감는 장면에서만 바뀐다
+var arm_wrap: float = 1.0:
+	set(v): arm_wrap = v; queue_redraw()
+## 오른손으로 왼팔을 움켜쥐고 있나 (5장 벽화 앞)
+var arm_grip: bool = false:
+	set(v): arm_grip = v; queue_redraw()
 ## 손이 묶인 자세: 공격·막기·패링·구르기·던지기·G를 못 한다 (사다리 오르기 climb · 사다리 눕히기 lay · 지붕에서 때릴 때 재기 timing · 요리 cook · 바위 밀기 push)
 const LOCK_POSES: Array[String] = ["climb", "lay", "timing", "cook", "push"]
 ## 발밑 높이 (픽셀). 0 = 땅. 사다리·지붕 위면 그만큼 높다 → 망자가 닿지 못한다 (undead.json rules.cannot_climb)
@@ -67,7 +76,7 @@ var poison: PlayerPoison  # 중독 (9장)
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-	walk_speed = float(GameData.player.get("walk_speed_mps", 3.2)) * NoiseBus.METER
+	walk_speed = float(GameData.player.get("walk_speed_mps", 4.0)) * NoiseBus.METER
 	add_to_group("player")  # 망자가 테오를 찾을 때 쓰는 이름표
 	light = PlayerLight.new()
 	light.name = "Light"
@@ -81,6 +90,9 @@ func _ready() -> void:
 	steps = PlayerSteps.new()
 	steps.name = "Steps"
 	add_child(steps)
+	var water := PlayerWater.new()
+	water.name = "Water"
+	add_child(water)
 	hiding = PlayerHide.new()
 	hiding.name = "Hide"
 	add_child(hiding)
@@ -332,6 +344,7 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO)
 		draw_rect(Rect2(-w / 2, -h * 0.45, w, h * 0.45), body_color)
 		draw_circle(Vector2(0, -h * 0.52), w * 0.42, Color(0.93, 0.8, 0.66))
+		_draw_left_arm(Vector2(w * 0.42, -h * 0.24))
 		return
 	if not Engine.is_editor_hint() and pose == "open":
 		# 버려진 짐 열기 (임시 그림): 몸을 숙이고 손을 앞으로 뻗어 뒤적인다
@@ -344,6 +357,7 @@ func _draw() -> void:
 		draw_rect(Rect2(-w / 2, -oh, w, oh), body_color)
 		draw_circle(Vector2(0, -oh - w * 0.3), w * 0.42, Color(0.93, 0.8, 0.66))
 		draw_circle(Vector2(w * 0.2, -oh * 0.35 - 4.0 * reach), w * 0.18, Color(0.93, 0.8, 0.66))  # 뻗은 손
+		_draw_left_arm(Vector2(w * 0.45, -oh * 0.45))
 		queue_redraw()
 		return
 	if not Engine.is_editor_hint() and pose == "dig":
@@ -359,6 +373,7 @@ func _draw() -> void:
 		var tip := Vector2(w * 0.9, -4.0 - 10.0 * (1.0 - bend))
 		draw_line(Vector2(w * 0.3, -dh * 0.6), tip, Color(0.45, 0.32, 0.2), 3.0)
 		draw_rect(Rect2(tip - Vector2(4, 2), Vector2(8, 7)), Color(0.6, 0.6, 0.62))
+		_draw_left_arm(Vector2(w * 0.45, -dh * 0.45))
 		queue_redraw()
 		return
 	if not Engine.is_editor_hint() and pose in ["climb", "lay"]:
@@ -368,12 +383,14 @@ func _draw() -> void:
 		var sway := 4.0 * signf(sin(height_px * 0.25)) if pose == "climb" else 0.0
 		draw_circle(Vector2(-w * 0.35, -h * 0.85 - sway), w * 0.15, Color(0.93, 0.8, 0.66))
 		draw_circle(Vector2(w * 0.35, -h * 0.85 + sway), w * 0.15, Color(0.93, 0.8, 0.66))
+		_draw_left_arm(Vector2(-w * 0.42, -h * 0.7 - sway))
 		queue_redraw()
 		return
 	if not Engine.is_editor_hint() and health and health.is_down():
 		# 쓰러짐 (임시 그림): 옆으로 누운 회색 네모
 		draw_rect(Rect2(-h * 0.5, -w * 0.6, h, w * 0.6), body_color.darkened(0.5))
 		draw_circle(Vector2(h * 0.5 + w * 0.2, -w * 0.3), w * 0.35, Color(0.6, 0.5, 0.42))
+		_draw_left_arm(Vector2(-2, -w * 0.3))
 		return
 	if not Engine.is_editor_hint() and hiding and hiding.is_inside():
 		return  # 속에 숨었다: 몸이 보이지 않는다
@@ -397,11 +414,17 @@ func _draw() -> void:
 	var back_seen := facing.begins_with("up")  # 뒤돌아 있으면 등이 보이니 몸보다 나중에 그린다
 	if not back_seen:
 		_draw_back_gear(on_back, w, h)
+	var arm := arm_pos() * Vector2(w / body_size.x, h / body_size.y)
+	var arm_behind := _facing_vec().x > 0.3  # 오른쪽을 보면 왼팔은 몸 뒤
+	if arm_behind:
+		_draw_left_arm(arm)
 	# 몸 + 머리 (3등신 느낌)
 	draw_rect(Rect2(-w / 2, -h * 0.66, w, h * 0.66), color)
 	draw_circle(Vector2(0, -h * 0.78), w * 0.45, Color(0.93, 0.8, 0.66))
 	if back_seen:
 		_draw_back_gear(on_back, w, h)
+	if not arm_behind:
+		_draw_left_arm(arm)
 	if swap and swap.is_swapping():
 		draw_circle(Vector2(w * 0.5, -h * 0.68), w * 0.16, Color(0.93, 0.8, 0.66))
 	# 바라보는 방향 화살표 (몸 가운데에서)
@@ -410,6 +433,45 @@ func _draw() -> void:
 	var tip := center + d * 30.0
 	draw_line(center, tip, Color.YELLOW, 3.0)
 	draw_colored_polygon(PackedVector2Array([tip + d * 8, tip + d.orthogonal() * 6, tip - d.orthogonal() * 6]), Color.YELLOW)
+
+
+func _facing_vec() -> Vector2:
+	return Vector2.RIGHT.rotated(DIRS.find(facing) * PI / 4.0)
+
+
+## 왼팔(반점 자리)의 위치 (발밑 기준). 보는 방향의 왼쪽: 앞을 보면 화면 오른쪽, 뒤돌면 화면 왼쪽, 왼쪽을 보면 몸 앞
+func arm_pos() -> Vector2:
+	var d := _facing_vec()
+	return Vector2(d.y * body_size.x * 0.5 + d.x * body_size.x * 0.22, -body_size.y * 0.42)
+
+
+## 왼팔 (임시 그림): 1장에서 물린 뒤 ~ 4장 밤 = 피 묻은 붕대, 4장 아침부터 = 깨끗한 붕대.
+## 그림이 생기면 이 붕대를 왼팔 기준점에 붙인다 (서쪽은 좌우 반전 그림이라 팔이 바뀌지 않게 주의)
+func _draw_left_arm(at: Vector2) -> void:
+	if Engine.is_editor_hint():
+		return
+	var kind := arm_show if arm_show != "" else GameState.arm_state()
+	if kind == "":
+		return
+	var size := Vector2(10, 20)
+	var top := at - size / 2.0
+	draw_rect(Rect2(top, size).grow(1), Color(0.2, 0.13, 0.1))
+	draw_rect(Rect2(top, size), Color(0.93, 0.8, 0.66))
+	if kind == "bare" or arm_wrap < 1.0:
+		MuralWall.draw_pattern(self, at + Vector2(0, -2), 7.0, MuralWall.PATTERN)
+	if kind != "bare" and arm_wrap > 0.0:
+		var long := size.y * arm_wrap
+		draw_rect(Rect2(top, Vector2(size.x, long)), Color(0.93, 0.91, 0.85) if kind == "clean" else Color(0.8, 0.74, 0.65))
+		if kind == "blood":
+			draw_rect(Rect2(top + Vector2(2, 0), Vector2(7, minf(long, 12))), Color(0.6, 0.12, 0.1))
+			draw_rect(Rect2(top + Vector2(4, 0), Vector2(3, minf(long, 17))), Color(0.48, 0.08, 0.08))
+		for y in range(4, int(long), 5):
+			draw_line(top + Vector2(0, y), top + Vector2(size.x, y - 2), Color(0.45, 0.38, 0.32), 1.0)
+		if arm_wrap < 1.0:  # 풀려 늘어진 끝
+			draw_line(top + Vector2(size.x, long), top + Vector2(size.x + 5, long + 18), Color(0.85, 0.8, 0.72), 3.0)
+	if arm_grip:
+		draw_circle(at + Vector2(0, 2), 5.5, Color(0.2, 0.13, 0.1))
+		draw_circle(at + Vector2(0, 2), 4.5, Color(0.93, 0.8, 0.66))
 
 
 func _draw_back_gear(id: String, w: float, h: float) -> void:

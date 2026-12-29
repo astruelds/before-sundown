@@ -12,6 +12,7 @@ extends TownPerson
 func _init() -> void:
 	super._init()
 	label_key = "PROMPT_SHOP"
+	serves = true
 
 
 func _on_interact(_player: Player) -> void:

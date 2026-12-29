@@ -36,6 +36,7 @@ func _ready() -> void:
 	_twigs()
 	if QuestBook.is_done(QUEST):
 		_make_child(mother.global_position + Vector2(24, 8))
+		_child.mutter_id = "hut_child"
 		set_physics_process(false)
 		return
 	_door = Interactable.new()
@@ -52,6 +53,7 @@ func _ready() -> void:
 		_make_child(player.global_position)
 	mother.finished.connect(func():
 		if _child:
+			_child.mutter_id = "hut_child"
 			create_tween().tween_property(_child, "global_position", mother.global_position + Vector2(24, 8), 0.5)
 		set_physics_process(false))
 

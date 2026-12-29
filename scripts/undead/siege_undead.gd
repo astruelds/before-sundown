@@ -77,3 +77,8 @@ func _draw_shape(white: float, dark: float) -> void:
 	if is_biting():  # 물어뜯는 팔
 		var k := sin(Time.get_ticks_msec() / 90.0) * 6.0
 		draw_line(Vector2(0, -30), Vector2(0, -30) + _facing * (18.0 + k), Color(0.3, 0.38, 0.28), 5.0)
+
+
+## 울타리를 물어뜯는 동안도 싸움이다 (전투 음악)
+func is_in_fight() -> bool:
+	return not hold

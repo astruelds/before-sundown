@@ -1,16 +1,16 @@
 class_name NightVision
 extends CanvasLayer
 ## 밤 시야 (1-12c, docs/game_data.md "밤의 시야 — 흑백과 빛", player.json night_vision).
-## 밤에는 테오를 가운데 둔 동그란 시야가 또렷하다. 가장자리 1.5m는 그라데이션.
-## 시야 밖: 바깥 밤은 보라 달빛 (night_vision.moonlight: 밝기 18%, 흑백 + 보라빛 #5a4a7a 35%) → 윤곽만 흐릿하게.
-##          어두운 던전·동굴(그룹 "dark_dungeon"에 든 노드가 있는 맵)은 완전 검정, 낮에도.
-## - 빛이 없으면 3m, 흑백(푸른 회색). 빛 칸에 빛을 켜면 컬러로 넓어진다 (PlayerLight).
+## 밤에는 테오를 가운데 둔 동그란 시야가 또렷하다. 가장자리 2.5m는 그라데이션.
+## 시야 밖: 바깥 밤은 보라 달빛 (night_vision.moonlight: 밝기 30%, 흑백 + 보라빛 #5a4a7a 35%) → 윤곽만 흐릿하게.
+##          어두운 던전·동굴(그룹 "dark_dungeon"에 든 노드가 있는 맵)은 낮에도, 밝기 15% 회색 (moonlight.dark_dungeon_outside).
+## - 빛이 없으면 5m, 흑백(푸른 회색). 빛 칸에 빛을 켜면 컬러로 넓어진다 (PlayerLight).
 ## - 켠 모닥불 같은 다른 불빛 둘레도 컬러로 보인다 (그룹 "light_lure", 최대 8개).
 ## - 잉크가 함께 있으면 반경 1.5배 (흑백/컬러는 그대로).
 ## - 반경은 0.3초 동안 부드럽게 바뀌고, 낮밤이 바뀌는 1분 동안 어둠이 서서히 내려온다(걷힌다).
 ##
 ## 셰이더: 화면 전체를 덮는 ColorRect가 "지금까지 그려진 화면"(screen texture)을 읽어,
-## 점마다 테오와의 거리를 재서 → 시야 안이면 그대로(또는 흑백), 밖이면 검게 칠한다.
+## 점마다 테오와의 거리를 재서 → 시야 안이면 그대로(또는 흑백), 밖이면 흐릿하게 칠한다.
 
 ## 시야가 넓어지고 좁아지는 데 걸리는 시간 (초)
 @export var radius_change_s: float = 0.3
@@ -54,7 +54,7 @@ void fragment() {
 	float lit = 0.0;
 	for (int i = 0; i < 24; i++) {
 		if (i >= light_count) { break; }
-		lit = max(lit, 1.0 - smoothstep(lights[i].z - fade, lights[i].z, distance(px, lights[i].xy)));
+		lit = max(lit, 1.0 - smoothstep(max(0.0, lights[i].z - fade), lights[i].z, distance(px, lights[i].xy)));
 	}
 	// 반사 등잔: 앞쪽 부채꼴은 컬러로 멀리 (옆 두 변·끝은 부드럽게)
 	if (cone_len > 0.0) {
@@ -141,22 +141,25 @@ func _process(_delta: float) -> void:
 	_mat.set_shader_parameter("color_amount", _color)
 	_mat.set_shader_parameter("gray_tint", Vector3(gray_tint.r, gray_tint.g, gray_tint.b))
 	_mat.set_shader_parameter("strength", s)
-	# 시야 밖 달빛 (바깥 밤) / 검정 (어두운 던전)
+	# 시야 밖: 달빛 (바깥 밤) / 흐릿한 회색 (어두운 던전)
 	var moon: Dictionary = nv.get("moonlight", {})
-	var gain := 0.0
-	if not _is_dark_dungeon():
-		gain = float(moon.get("brightness", 0.18))
-		if eye.has("moonlight_brightness"):  # 밤눈 포션: 달빛 18% → 30%
-			gain = float(eye["moonlight_brightness"])
-		# 밤 하늘색이 이미 화면을 어둡게 했으니, 그만큼 나눠서 "원래 밝기의 18%"가 되게
-		gain /= _sky_lum()
-		var settings := get_node_or_null("/root/Settings")
-		if settings and settings.get("brightness") != null:
-			gain *= float(settings.get("brightness"))  # 설정 '밝기' (아직 없음, 생기면 저절로 곱해짐)
+	var dungeon: Dictionary = moon.get("dark_dungeon_outside", {})
+	var gain := float(moon.get("brightness", 0.3))
+	var tint_k := float(moon.get("tint_strength", 0.35))
+	if _is_dark_dungeon():
+		gain = float(dungeon.get("brightness", 0.15))
+		tint_k = float(dungeon.get("tint_strength", 0.0))
+	elif eye.has("moonlight_brightness"):  # 밤눈 포션
+		gain = maxf(gain, float(eye["moonlight_brightness"]))
+	# 밤 하늘색이 이미 화면을 어둡게 했으니, 그만큼 나눠서 "원래 밝기의 30%"가 되게
+	gain /= _sky_lum()
+	var settings := get_node_or_null("/root/Settings")
+	if settings and settings.get("brightness") != null:
+		gain *= float(settings.get("brightness"))  # 설정 '밝기' (아직 없음, 생기면 저절로 곱해짐)
 	_mat.set_shader_parameter("inside_gain", inside_brightness / _sky_lum())
 	var tint := Color.html(str(moon.get("tint", "#5a4a7a")))
 	_mat.set_shader_parameter("moon_tint", Vector3(tint.r, tint.g, tint.b))
-	_mat.set_shader_parameter("moon_tint_strength", float(moon.get("tint_strength", 0.35)))
+	_mat.set_shader_parameter("moon_tint_strength", tint_k)
 	_mat.set_shader_parameter("moon_gain", gain)
 	# 반사 등잔: 앞쪽 부채꼴 (잉크와 함께면 +2m)
 	var cone_m := light.cone_length_m() if light else 0.0
@@ -185,7 +188,7 @@ func _process(_delta: float) -> void:
 
 
 ## 반경·색을 radius_change_s(0.3초) 동안 부드럽게 바꾼다. 처음엔 바로
-## 밤 시야 반경 (미터, 2026-12-16 night_vision): 빛 없는 테오 3m < 밤 망자 5m < 잉크 6m < 횃불 8m < 광부의 등잔 9m < 등불 10m
+## 밤 시야 반경 (미터, 2026-12-16 night_vision): 빛 없는 테오 5m = 밤 망자 5m < 잉크 6m < 횃불 11m < 광부의 등잔 12m < 등불 13m
 ##   - 밤눈 포션: 빛 없는 시야 6m, 잉크와 함께면 8m (흑백 그대로)
 ##   - 잉크(동료): 빛 없을 때 6m, 빛이 있으면 빛 + 2m
 ##   - 빛을 켜면 빛(+잉크)과 포션 중 넓은 쪽

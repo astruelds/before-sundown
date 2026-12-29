@@ -145,6 +145,7 @@ func _play_sound(sound_name: String) -> bool:
 		if ResourceLoader.exists(path):
 			var p := AudioStreamPlayer2D.new()
 			p.stream = load(path)
+			p.bus = SfxCue.bus
 			p.global_position = global_position
 			_player.get_parent().add_child(p)
 			p.finished.connect(p.queue_free)
@@ -173,6 +174,7 @@ func _play_ting() -> void:
 		_ting.data = bytes
 	var p := AudioStreamPlayer.new()
 	p.stream = _ting
+	p.bus = SfxCue.bus
 	p.volume_db = -6.0
 	add_child(p)
 	p.finished.connect(p.queue_free)

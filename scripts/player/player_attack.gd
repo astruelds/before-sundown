@@ -563,9 +563,9 @@ func _deliver_pending(delta: float) -> void:
 		if p.left > 0.0:
 			continue
 		_pending.remove_at(i)
-		var hb: Hurtbox = p.hb
-		if not is_instance_valid(hb):
+		if not is_instance_valid(p.hb):  # 그사이 먼지가 되어 사라졌다. 형식을 적은 변수에 담기 전에 봐야 한다
 			continue
+		var hb: Hurtbox = p.hb
 		var info: Dictionary = p.info
 		var g := HitFeel.grade(info.grade)
 		hb.take_hit(info)

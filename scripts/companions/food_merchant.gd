@@ -15,6 +15,7 @@ const MET := "met_food_merchant"
 func _init() -> void:
 	super._init()
 	label_key = "PROMPT_SHOP"
+	serves = true
 	prompt_offset = Vector2(0, -112)  # 천막 위로
 
 

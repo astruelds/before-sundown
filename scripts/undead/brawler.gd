@@ -117,8 +117,17 @@ func sees_player_now() -> bool: return false
 func eye_offsets() -> Array[Vector2]: return [] if is_human() else super.eye_offsets()
 
 
+func is_undead() -> bool:
+	return side == "undead"
+
+
 func awareness() -> String:
 	return "alerted"  # 모두 싸우는 중: 감은 눈을 띄우지 않는다
+
+
+## 시작 전에 서 있거나 무기를 버린 몸, 상대가 없는 몸은 싸우는 중이 아니다. 마을 사람은 우리 편
+func is_in_fight() -> bool:
+	return side != "villager" and not hold and not yielded and is_instance_valid(foe)
 
 
 # ---------------------------------------------------------------- 상대 고르기

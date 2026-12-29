@@ -50,7 +50,6 @@ func at(x: float, y: float) -> Vector2:
 
 
 func _ready() -> void:
-	WaterArea.let_block(player)
 	match SceneRouter.last_entrance:
 		"cellar": player.global_position = at(46, 16.6)
 		"waterway": player.global_position = at(63, 33)
@@ -99,8 +98,12 @@ func _set_stage(s: String) -> void:
 		var crates := get_node_or_null("World/Crates")  # 술집 앞문 쪽 상자를 치워 큰길로 바로 나간다
 		if crates:
 			crates.queue_free()
-	marta.story_mark = "?" if s == "info" and not "marta" in state()["info"] else ("!" if s == "marta" else "")
-	innkeeper.story_mark = "?" if s == "info" and not "innkeeper" in state()["info"] else ""
+	# 머리 위 표시: 노란 ! = 이야기, ? = 정보 (TownPerson.mark)
+	marta.mark = "info" if s == "info" and not "marta" in state()["info"] else ("story" if s == "marta" else "")
+	innkeeper.mark = "info" if s == "info" and not "innkeeper" in state()["info"] else ""
+	malcolm.mark = "story" if s == "malcolm" else ""
+	sexton.mark = "story" if s == "door" else ""
+	sexton.mutter_id = "ch9_sexton_shut" if s == "info" else ("ch9_sexton_after" if QuestBook.is_done(RESCUE) else ("ch9_sexton_wait" if s == "down" else ""))
 	var tracker := QuestTracker.find(get_tree())
 	match s:
 		"marta": tracker.track(LAST, "GOAL_FIND_MARTA")
@@ -196,19 +199,15 @@ func _innkeeper_first() -> bool:
 
 
 func _ask_sexton() -> void:
-	match stage():
-		"info":
-			DialogBox.play(get_tree(), "ch9_sexton_shut")
-		"door":
-			DialogBox.play(get_tree(), "ch9_sexton", func():
-				QuestBook.finish(QUEST)
-				state()["done"] = true
-				if not GameState.quests.has(RESCUE):
-					GameState.quests[RESCUE] = {"goal": 0, "stage": "maze"}
-				iron_door.open()
-				_set_stage("down"))
-		_:
-			DialogBox.play(get_tree(), "ch9_sexton_after" if QuestBook.is_done(RESCUE) else "ch9_sexton_wait")
+	if stage() != "door":
+		return
+	DialogBox.play(get_tree(), "ch9_sexton", func():
+		QuestBook.finish(QUEST)
+		state()["done"] = true
+		if not GameState.quests.has(RESCUE):
+			GameState.quests[RESCUE] = {"goal": 0, "stage": "maze"}
+		iron_door.open()
+		_set_stage("down"))
 
 
 # ---------------------------------------------------------------- 부 퀘스트 B09 리나의 주머니

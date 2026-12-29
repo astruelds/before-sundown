@@ -15,6 +15,12 @@ var _hurt_left: float = 0.0
 var _away: Vector2
 var _face: float = 1.0
 var bites: int = 0
+var _fetch := BaliFetch.new()   # 둘레 4m의 동전 줍기 (싸우는 동안은 쉰다)
+
+
+func _ready() -> void:
+	_fetch.busy = func() -> bool: return _mode != Mode.FOLLOW
+	add_child(_fetch)
 
 
 func _physics_process(delta: float) -> void:
@@ -70,6 +76,7 @@ func _run(to: Vector2, mps: float, delta: float, near: float) -> bool:
 func _draw() -> void:
 	var fur := Color(0.86, 0.78, 0.62)
 	var line := Color(0.2, 0.14, 0.09)
+	draw_set_transform(_fetch.lift())  # 동전을 받으면 깡충
 	draw_rect(Rect2(-14, -20, 28, 12), fur)
 	draw_rect(Rect2(-14, -20, 28, 12), line, false, 1.0)
 	for x: float in [-11.0, 7.0]:

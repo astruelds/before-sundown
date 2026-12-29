@@ -78,7 +78,7 @@ func _lit_by() -> Node2D:
 		var at: Vector2 = l.call("lure_point")
 		var hit := false
 		if l is PlayerLight and (l as PlayerLight).is_cone():
-			hit = (l as PlayerLight).in_beam(global_position, (l as PlayerLight).cone_length_m() * NoiseBus.METER)
+			hit = (l as PlayerLight).in_beam(global_position, (l as PlayerLight).beam_alert_m() * NoiseBus.METER)
 		elif l.has_method("vision_radius_px"):
 			hit = global_position.distance_to(at) <= float(l.call("vision_radius_px"))
 		if hit and _clear_line(at):

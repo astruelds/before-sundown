@@ -49,6 +49,7 @@ func begin(prepare: Callable) -> void:
 
 
 func _fight() -> void:
+	add_to_group(PlaceMusic.HORDE_GROUP)
 	for b in _bodies:
 		if is_instance_valid(b) and b is Brawler:
 			(b as Brawler).hold = false
@@ -130,6 +131,7 @@ func _on_downed(who: Brawler, by_teo: bool) -> void:
 	if who != chief or _over:
 		return
 	_over = true
+	remove_from_group(PlaceMusic.HORDE_GROUP)
 	print("두목이 쓰러졌다")
 	for b in _bodies:
 		if is_instance_valid(b) and b is Brawler and (b as Brawler).side == "raider":

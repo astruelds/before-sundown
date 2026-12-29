@@ -43,7 +43,6 @@ func _ready() -> void:
 	ambush_kill = true
 	_post = global_position
 	_facing = Vector2.UP if job == "door" else (Vector2.LEFT if job == "rest" else Vector2.DOWN)
-	WaterArea.let_block(self)
 
 
 func _apply_time_rules(_night: bool = false) -> void:

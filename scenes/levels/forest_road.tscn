@@ -188,7 +188,8 @@ position = Vector2(1456, 380)
 script = ExtResource("person")
 body_color = Color(0.45, 0.32, 0.24, 1)
 tall = 66.0
-dialogue_id = "ch5_road_bram"
+can_talk = false
+mutter_id = "ch5_road_bram"
 
 [node name="Pip" type="Node2D" parent="World"]
 position = Vector2(1520, 372)

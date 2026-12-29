@@ -46,6 +46,8 @@ func _ready() -> void:
 		"find":
 			QuestTracker.find(get_tree()).track(QUEST, "GOAL_FIND_HUNTERS")
 			hunter1.label_key = "PROMPT_TALK"
+			hunter1.mark = "story"
+			hunter2.mutter_id = "hunter2_trapped"
 			hunter1.interacted.connect(func(_p: Player): _found(), CONNECT_ONE_SHOT)
 			_block_east(true)
 		"wood", "fire", "night":
@@ -66,6 +68,7 @@ func _ready() -> void:
 ## 덫에 걸린 사냥꾼들을 찾았다 → 야영지로
 func _found() -> void:
 	hunter1.enabled = false
+	hunter2.mutter_id = ""
 	var s := StoryScene.new()
 	s.player = player
 	s.world = world
@@ -94,6 +97,7 @@ func _camp_stage() -> void:
 	bram.place(fire.global_position + Vector2(-70, -20))
 	pip.place(fire.global_position + Vector2(-60, 36))
 	hunter1.global_position = fire.global_position + Vector2(70, -36)
+	hunter1.mutter_id = "hunter1"
 	hunter2.global_position = fire.global_position + Vector2(100, 4)
 	if not world.has_node("TrapHunter"):  # 부 퀘스트를 맡기는 사냥꾼
 		hunter2.visible = false

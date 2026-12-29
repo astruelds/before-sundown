@@ -86,6 +86,7 @@ func _blip(loud: bool) -> void:
 		db += float(rules().get("whisper_db", -8.0))
 	var p := AudioStreamPlayer.new()
 	p.stream = load(file)
+	p.bus = SfxCue.bus
 	p.volume_db = db
 	var wobble := 0.0 if loud else float(_voice.get("wobble", 0.05))
 	p.pitch_scale = maxf(0.1, float(_voice.get("pitch", 1.0)) * randf_range(1.0 - wobble, 1.0 + wobble))

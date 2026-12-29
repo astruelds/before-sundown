@@ -25,6 +25,11 @@ func _ready() -> void:
 	add_to_group(GROUP)
 
 
+## 지금 G를 받나 (안내도 이때만 뜬다)
+func can_use() -> bool:
+	return enabled
+
+
 func get_range_px() -> float:
 	var w: Dictionary = GameData.player.get("prompts", {}).get("world", {}).get(kind, {})
 	return float(w.get("range_m", 1.5)) * NoiseBus.METER

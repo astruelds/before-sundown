@@ -1,5 +1,30 @@
 {
  "note_ko": "장면별 배경음 확정 (2026-12-06). 경로는 assets/audio/music/bgm/ 기준. loop=true 곡은 반복 재생.",
+ "rules": {
+  "ko": "도착하면 fade_in_s초에 걸쳐 들어와 한 곡을 한 번, 끝나기 fade_out_s초 전부터 줄어든다. 다른 맵에 갔다 오거나 같은 곳에 again_after_s초 있으면 다시 한 번. 적이 알아채면 전투 음악 combat_in_s초 만에, 알아챈 적이 combat_calm_s초 동안 없으면 combat_out_s초 동안 줄인다 (PlaceMusic). loop는 전투·보스 곡에만 쓴다",
+  "fade_in_s": 2, "fade_out_s": 4, "again_after_s": 300,
+  "combat_in_s": 1, "combat_out_s": 3, "combat_calm_s": 5, "combat_hear_m": 25, "horde_count": 4,
+  "combat_pick_ko": "전투 곡 고르기: 이야기가 정한 큰 싸움(horde_fight 무리: 4장 도망·새벽 난전, 6장 수성전) → combat_horde, 엘리트가 있으면 combat_elite, 알아챈 적이 horde_count 이상이면 combat_horde, 나머지 combat. 싸우는 도중에는 더 큰 싸움 쪽으로만 바뀐다",
+  "volume_db": -14,
+  "trial_ko": "combat_calm_s, combat_hear_m, horde_count와 모든 volume_db는 (전투 세 곡은 Throne of Storms와 비슷하게 들리도록 맞춤) 시험값"
+ },
+ "maps": {
+  "note_ko": "맵마다 낮·밤에 트는 곡 (scenes의 이름). night가 없으면 밤낮이 없다. combat이 비어 있으면 전투 음악도 없다. 새 맵을 만들면 꼭 적는다",
+  "test_map": {"day": "village", "night": "night"},
+  "buddlemok": {"day": "village", "night": "night"},
+  "oakring": {"day": "city", "night": "night"},
+  "riven": {"day": "city", "night": "night"},
+  "forest_road": {"day": "forest", "night": "night"},
+  "boar_trail": {"day": "forest", "night": "night"},
+  "dark_forest": {"day": "forest", "night": "night"},
+  "cave_road": {"day": "forest", "night": "night"},
+  "cornfield": {"day": "road", "night": "night"},
+  "river_ferry": {"day": "road", "night": "night"},
+  "cross_cave": {"day": "dungeon"},
+  "bronze_armory": {"day": "dungeon"},
+  "inn_cellar": {"day": "dungeon"},
+  "waterway": {"day": "waterway", "combat": ""}
+ },
  "scenes": {
   "title": {
    "ko": "타이틀·메뉴",
@@ -92,8 +117,43 @@
    "pack": "Tallbeard",
    "loop": true
   },
+  "combat": {
+   "ko": "보통 싸움",
+   "file": "combat_randommind_medieval_battle.mp3",
+   "track": "Medieval: Battle",
+   "pack": "RandomMind (CC0)",
+   "loop": true,
+   "volume_db": -23
+  },
+  "combat_horde": {
+   "ko": "수가 많거나 쫓기는 싸움 (4장 교회, 6장 수성전, 19장 행렬 등)",
+   "file": "combat_eldritch_grim_massive_hunt.ogg",
+   "track": "Massive Battle (massive_hunt)",
+   "pack": "Eldritch Grim (CC0)",
+   "loop": true,
+   "volume_db": -27
+  },
+  "combat_elite": {
+   "ko": "엘리트 적 (6장 우두머리 멧돼지 등)",
+   "file": "combat_peastman_battle.ogg",
+   "track": "Battle Music",
+   "pack": "Peter Eastman (CC BY 3.0)",
+   "loop": true,
+   "loop_from_s": 4.6,
+   "loop_to_s": 88.6,
+   "credit": "Music: Peter Eastman",
+   "credit_ko": "크레딧에 꼭 넣는다 (docs/credits.md)",
+   "volume_db": -21
+  },
+  "waterway": {
+   "ko": "9장 지하 수로·모래받이: 음악 없음, 물소리만 (보스전만 boss)",
+   "file": "",
+   "note_ko": "2026-12-29 사용자"
+  },
   "boss": {
    "ko": "보스 전투",
+   "volume_db": -10,
+   "trial_ko": "volume_db는 시험값. 5장·9장 보스가 튼다 (BossMusic)",
    "track": "Week 4 - Cloak of Darkness (STAGE 1~3)",
    "pack": "Tallbeard (CC0)",
    "loop": true,

@@ -195,3 +195,28 @@ creature/sfx_cat_angry_06.wav,화난 고양이 후보 (용도 정할 것),후보
 creature/sfx_cat_angry_07.wav,화난 고양이 후보 (용도 정할 것),후보,freesound 518171 drummy angry_cats.flac (17.9~24.0초)
 creature/sfx_cat_angry_08.wav,화난 고양이 후보 (용도 정할 것),후보,freesound 518171 drummy angry_cats.flac (24.7~27.6초)
 creature/sfx_cat_angry_09.wav,화난 고양이 후보 (용도 정할 것),후보,freesound 518171 drummy angry_cats.flac (28.4~34.3초)
+ambient/sfx_water_flow_temp.wav,깊은 물길 곁 (9장 수로),임시,tools/sfx/make_water_flow.py
+ambient/sfx_water_fall_temp.wav,모래받이 물막이 폭포 (9장 수로),임시,tools/sfx/make_water_flow.py
+ambient/sfx_water_drain_temp.wav,모래받이 물이 한꺼번에 빠짐 (9장),임시,tools/sfx/make_water_flow.py
+ambient/sfx_amb_wind_grass.wav,풀밭 바람 (들판) (주변 소리),임시,https://bigsoundbank.com/ (sound 0908)
+ambient/sfx_amb_wind_trees.wav,나뭇잎 바람 (숲) (주변 소리),임시,https://bigsoundbank.com/ (sound 0904)
+ambient/sfx_amb_wind_howl.wav,성벽 바람 (성채) (주변 소리),임시,https://bigsoundbank.com/ (sound 0155)
+ambient/sfx_amb_crickets.wav,밤 풀벌레 (주변 소리),임시,https://bigsoundbank.com/ (sound 1469)
+ambient/sfx_amb_insects.wav,늪 벌레 떼 (주변 소리),임시,https://bigsoundbank.com/ (sound 3187)
+ambient/sfx_amb_river.wav,강 물결 (주변 소리),임시,https://opengameart.org/content/sea-and-river-wave-sounds
+ambient/sfx_amb_flag.wav,깃발 펄럭임 (성채) (주변 소리),임시,https://bigsoundbank.com/ (sound 1632)
+ambient/sfx_amb_crowd.wav,사람들 웅성거림 (주변 소리),임시,https://bigsoundbank.com/ (sound 2728)
+ambient/sfx_owl_01.wav,부엉이 1 (주변 소리),임시,https://bigsoundbank.com/ (sound 1763)
+ambient/sfx_owl_02.wav,부엉이 2 (주변 소리),임시,https://bigsoundbank.com/ (sound 1764)
+ambient/sfx_wolf_far_01.wav,먼 늑대 울음 1 (주변 소리),임시,https://freesound.org/s/500646/
+ambient/sfx_wolf_far_02.wav,먼 늑대 울음 2 (주변 소리),임시,https://freesound.org/s/500646/
+ambient/sfx_rooster_01.wav,수탉 1 (주변 소리),임시,https://bigsoundbank.com/ (sound 0104)
+ambient/sfx_rooster_02.wav,수탉 2 (주변 소리),임시,https://bigsoundbank.com/ (sound 0440)
+ambient/sfx_hen_01.wav,암탉 1 (주변 소리),임시,https://bigsoundbank.com/ (sound 0978)
+ambient/sfx_hen_02.wav,암탉 2 (주변 소리),임시,https://bigsoundbank.com/ (sound 0978)
+ambient/sfx_frog_01.wav,개구리 1 (주변 소리),임시,https://bigsoundbank.com/ (sound 0819)
+ambient/sfx_frog_02.wav,개구리 2 (주변 소리),임시,https://bigsoundbank.com/ (sound 0819)
+ambient/sfx_anvil_far.wav,먼 대장간 망치 (주변 소리),임시,https://bigsoundbank.com/ (sound 3590)
+ambient/sfx_bell_far.wav,먼 종소리 (주변 소리),임시,https://bigsoundbank.com/ (sound 0135)
+ambient/sfx_claw_far.wav,멀리서 긁는 소리 (주변 소리),임시,https://bigsoundbank.com/ (sound 0857)
+ambient/sfx_cart_pass.wav,지나가는 수레 (주변 소리),임시,https://freesound.org/s/363018/

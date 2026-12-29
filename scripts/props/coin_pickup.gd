@@ -2,7 +2,8 @@ class_name CoinPickup
 extends Node2D
 ## 땅에 떨어진 동전 더미 (1-13 2단계). docs/game_data.md "주울 것" 표, player.json pickup.coins.
 ##   - 그림: 동전 하나 + 개수 숫자 (은화 = 흰 은색, 동화 = 구리색). 2초마다 반짝
-##   - 테오가 0.8m(magnet_m) 안에 오면 0.25초(fly_seconds) 동안 테오에게 날아와 저절로 들어간다 (가방이 차도 동전은 주움)
+##   - 테오가 3m(magnet_m) 안에 오면 0.25초(fly_seconds) 동안 테오에게 날아와 저절로 들어간다 (가방이 차도 동전은 주움)
+##   - 테오가 멀어도 발리가 4m 안에 있으면 발리 쪽으로 날아가 테오의 돈이 된다 (BaliFetch)
 ##   - 들어가면 화면 오른쪽 아래에 "은화 +2"가 1.5초 (Toast)
 ##   - 생길 때 짐·망자 자리에서 톡 튀어나와 떨어진다 (pop_from)
 
@@ -18,6 +19,7 @@ extends Node2D
 var _player: Node2D
 var _flying: float = -1.0      # 날아가는 중이면 0 → 1
 var _fly_from: Vector2
+var _pet: BaliFetch            # 테오가 아니라 발리에게 날아가는 중이면
 var _pop_left: float = 0.0
 var _pop_from: Vector2
 var _pop_to: Vector2
@@ -68,11 +70,18 @@ func _process(delta: float) -> void:
 		if _player == null:
 			return
 	var target := _player.global_position + Vector2(0, -20)
+	if is_instance_valid(_pet):
+		target = _pet.spot() + Vector2(0, -20)
 	if _flying < 0.0:
-		var magnet := float(_coins_rule().get("magnet_m", 0.8)) * NoiseBus.METER
+		var magnet := float(_coins_rule().get("magnet_m", 3.0)) * NoiseBus.METER
 		if global_position.distance_to(_player.global_position) <= magnet:
 			_flying = 0.0
 			_fly_from = global_position
+		else:
+			_pet = BaliFetch.near(get_tree(), global_position)
+			if _pet:
+				_flying = 0.0
+				_fly_from = global_position
 	else:
 		_flying = minf(1.0, _flying + delta / float(_coins_rule().get("fly_seconds", 0.25)))
 		global_position = _fly_from.lerp(target, _flying * _flying)  # 점점 빨라지며 빨려 든다
@@ -102,6 +111,8 @@ func _take() -> void:
 	Toast.coins(get_tree(), silver, count)
 	SfxCue.play(get_parent(), global_position, "pickup_coins" if count > 1 else "pickup_coin")
 	ParticleFx.burst(get_parent(), global_position + Vector2(0, -8), "pickup_glint")
+	if is_instance_valid(_pet):
+		_pet.got()
 	print("동전 주움: %s %d (지금 은화 %d 동화 %d)" % ["은화" if silver else "동화", count, GameState.get_silver(), GameState.get_copper_rest()])
 	queue_free()
 

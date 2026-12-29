@@ -83,6 +83,7 @@ func _run() -> void:
 	await fade(0.0)
 	await talk("ch6_siege_start")
 	unlock()
+	add_to_group(PlaceMusic.HORDE_GROUP)
 	_next_wave()
 	_going = true
 
@@ -216,6 +217,7 @@ func _show_time(k: float) -> void:
 
 func _end(held: bool) -> void:
 	_over = true
+	remove_from_group(PlaceMusic.HORDE_GROUP)
 	QuestTracker.find(get_tree()).untrack()
 	if not held:
 		SpeechBubble.say(level.captain, "bark_siege_retreat")

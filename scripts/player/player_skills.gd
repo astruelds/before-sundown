@@ -8,6 +8,10 @@ extends Node
 ## 새 기술을 만들면 _perform에 한 줄씩 더한다.
 ## R은 야영 모닥불 3m 안에서는 장작 넣기라 기술이 나가지 않는다 (CLAUDE.md 5절)
 
+## 대기 시간이 막 끝났다 / 대기 중인 칸을 눌렀다 (HudSkillBar가 반짝이고 흔든다)
+signal cooled(id: String)
+signal pressed_cooling(slot: String)
+
 const SLOTS := ["1", "2", "3"]
 
 var _player: Player
@@ -26,20 +30,27 @@ func slot_id(slot: String) -> String:
 	return str(GameState.skill_slots.get(slot, ""))
 
 
-## 칸의 원형 덮개: 0 = 막 썼다 → 1 = 다 됐다. 쓸 수 있으면 0 (덮개 없음)
-func wipe_ratio(slot: String) -> float:
-	var id := slot_id(slot)
-	var left := float(_cooldown_left.get(id, 0.0))
-	return 1.0 - left / SkillRules.cooldown(id) if left > 0.0 else 0.0
+## 이 칸의 기술을 다시 쓸 때까지 남은 초 (0 = 쓸 수 있다)
+func seconds_left(slot: String) -> float:
+	return float(_cooldown_left.get(slot_id(slot), 0.0))
+
+
+## 대기 시간이 얼마나 지났나: 0 = 막 썼다 → 1 = 다 됐다
+func ready_ratio(slot: String) -> float:
+	var left := seconds_left(slot)
+	return 1.0 - left / SkillRules.cooldown(slot_id(slot)) if left > 0.0 else 1.0
 
 
 func is_cooling(slot: String) -> bool:
-	return float(_cooldown_left.get(slot_id(slot), 0.0)) > 0.0
+	return seconds_left(slot) > 0.0
 
 
 func _physics_process(delta: float) -> void:
 	for id: String in _cooldown_left:
-		_cooldown_left[id] = maxf(0.0, float(_cooldown_left[id]) - delta)
+		var before := float(_cooldown_left[id])
+		_cooldown_left[id] = maxf(0.0, before - delta)
+		if before > 0.0 and float(_cooldown_left[id]) <= 0.0:
+			cooled.emit(id)
 	for slot: String in SLOTS:
 		if Input.is_action_just_pressed("skill_" + slot):
 			use(slot, _player.get_aim_direction())
@@ -56,6 +67,8 @@ func use_by_click(slot: String) -> bool:
 ## 기술을 쓴다. 지금 쓸 수 없으면 false
 func use(slot: String, dir: Vector2) -> bool:
 	var id := slot_id(slot)
+	if is_cooling(slot) and not _is_firewood_key(slot):
+		pressed_cooling.emit(slot)
 	if id == "" or is_cooling(slot) or not SkillRules.fits_hand(id) or not _free(slot):
 		return false
 	var cost: Dictionary = SkillRules.info(id).get("cost", {})
@@ -81,7 +94,12 @@ func _free(slot: String) -> bool:
 		return false
 	if not p.attack.can_cancel():
 		return false
-	return slot != "3" or not NightCampFire.takes_firewood_key(get_tree(), p.global_position)
+	return not _is_firewood_key(slot)
+
+
+## 모닥불 곁의 R은 장작 넣기라 기술 키가 아니다
+func _is_firewood_key(slot: String) -> bool:
+	return slot == "3" and NightCampFire.takes_firewood_key(get_tree(), _player.global_position)
 
 
 func _perform(id: String, dir: Vector2, st: Dictionary, shout: bool) -> void:

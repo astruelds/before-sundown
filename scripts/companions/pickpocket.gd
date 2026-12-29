@@ -26,7 +26,7 @@ func _ready() -> void:
 	_catch = float(r.get("catch_m", 1.0)) * NoiseBus.METER
 	motion_mode = MOTION_MODE_FLOATING
 	collision_layer = 0
-	collision_mask = 1 | 32
+	collision_mask = 1 | 32 | WaterArea.LAYER
 	var s := CollisionShape2D.new()
 	var box := RectangleShape2D.new()
 	box.size = Vector2(16, 10)

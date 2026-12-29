@@ -1,6 +1,9 @@
 class_name Waterway
 extends Node2D
-## 9장 — 리벤의 지하 수로 (docs/script_review.md 9장). 교회 옆 쇠문 → 갈래길 미로(왼손의 법칙, 왼쪽 벽의 분필 십자가) → 배수조 방(보스) → 끝 문 → 성 밖.
+## 9장 — 리벤의 지하 수로 (docs/script_review.md 9장). 교회 옆 쇠문 → 갈래길 미로(왼손의 법칙, 왼쪽 벽의 분필 십자가) → 모래받이(보스) → 끝 문 → 성 밖.
+## 물은 북쪽에서 남쪽으로 흐른다: 북쪽 벽의 물막이(Weir) → 모래받이 → 가운데 배수구 → 미로 어귀(Mouth) → 물길 → 교회 쪽. 테오는 교회 쪽 쇠문(남)에서 물을 거슬러 끝 문(북)으로 간다.
+## 통로마다 폭 5m의 깊은 물길이 흐르고 테오는 양옆 돌길로만 다닌다. 건너편은 돌다리·널빤지로. 왼쪽 벽의 돌길은 끊기지 않고 끝까지 이어진다.
+## 물이 막는 것은 물 타일의 충돌 모양이다 (맵에서 따로 막지 않는다). 모래받이만 충돌 없는 얕은 물 타일($Shallow).
 ## 땅 밑이라 낮에도 밤 규칙(GameState.sunless): 보통 무기로 쓰러뜨린 망자는 다시 일어난다.
 ## 미로 안에서 새 칸에 들어가지 않은 채 1분(quests.json M09 hint_after_s)이 지나면 브람이 귀띔한다.
 ## GameState.quests["M09"]["stage"]: maze → free (보스를 쓰러뜨림) → done
@@ -8,8 +11,8 @@ extends Node2D
 const QUEST := "M09"
 const RIVEN := "res://scenes/levels/riven.tscn"
 ## 미로의 첫 칸 자리와 칸 간격 (타일). 맵을 만든 값과 같다
-const MAZE := Rect2i(6, 4, 11, 7)
-const PITCH := 5
+const MAZE := Rect2i(9, 41, 5, 7)
+const PITCH := 11
 const ROOM_RADIUS := Vector2(12.5, 9.5)
 
 @onready var player: Player = $World/Player
@@ -18,11 +21,13 @@ const ROOM_RADIUS := Vector2(12.5, 9.5)
 @onready var pip: Companion = $World/Pip
 @onready var boss: BloatedBoss = $World/Boss
 @onready var pool: DrainPool = $Pool
+@onready var shallow: TileMapLayer = $Shallow   # 모래받이 바닥의 얕은 물 (충돌 없는 타일)
 @onready var gate: IronGate = $World/RoomGate
 @onready var end_gate: IronGate = $World/EndGate
 @onready var levers: Array[DrainLever] = [$World/LeverL, $World/LeverR]
 
 var folk: Array[TownPerson] = []   # 난간 위의 목사님과 젊은이 둘
+var sound: WaterwaySound
 var _seen_cells: Dictionary = {}
 var _lost_s: float = 0.0
 var _fighting: bool = false
@@ -50,12 +55,17 @@ func mark(n: String) -> Vector2:
 
 
 func _ready() -> void:
+	sound = WaterwaySound.new()
+	sound.pool = pool
+	sound.weir = $World/Weir
+	sound.player = player
+	add_child(sound)
 	var stage := str(state()["stage"])
-	if SceneRouter.last_entrance == "boss":  # 시험 팻말: 배수조 방 앞에서 시작
+	if SceneRouter.last_entrance == "boss":  # 시험 팻말: 모래받이 앞에서 시작
 		player.global_position = mark("RoomDoor")
 	player.health.respawn_point = player.global_position
-	bram.place(player.global_position + Vector2(-30, 10))
-	pip.place(player.global_position + Vector2(-34, -14))
+	bram.place(player.global_position + Vector2(-16, 30))
+	pip.place(player.global_position + Vector2(18, 36))
 	($World/Up as Interactable).interacted.connect(func(_p: Player): MapExit.leave(self, RIVEN, "waterway"))
 	($PartGate as PartGate).crossed.connect(_leave_city)
 	var ledge := $World/Ledge as Node2D
@@ -80,6 +90,7 @@ func _ready() -> void:
 	else:
 		boss.queue_free()
 		boss = null
+		shallow.hide()
 		end_gate.open_now()
 	await MapExit.arrive(self)
 	if stage == "maze" and not GameState.flags.get("ch9_maze_intro", false):
@@ -100,7 +111,7 @@ func _physics_process(delta: float) -> void:
 	if _busy or player.pose != "" and not _fighting:
 		return
 	_watch_maze(delta)
-	if not _fighting and boss and not player.health.is_down() and player.global_position.x > mark("RoomIn").x \
+	if not _fighting and boss and not player.health.is_down() and player.global_position.y < mark("RoomIn").y \
 			and ((player.global_position - pool.global_position) / 32.0 / ROOM_RADIUS).length() < 1.0:
 		_start_fight()
 
@@ -125,13 +136,16 @@ func _watch_maze(delta: float) -> void:
 
 func _start_fight() -> void:
 	_fighting = true
-	player.health.respawn_point = mark("RoomDoor")  # 쓰러지면 배수조 방 입구에서 다시
+	player.health.respawn_point = mark("RoomDoor")  # 쓰러지면 모래받이 입구에서 다시
 	bram.following = false
 	pip.following = false
-	bram.place(mark("RoomDoor") + Vector2(-30, 0))
-	pip.place(mark("RoomDoor") + Vector2(-60, 12))
+	bram.place(mark("RoomDoor") + Vector2(-14, 26))
+	pip.place(mark("RoomDoor") + Vector2(14, 44))
 	gate.close()
 	boss.wake()
+	sound.music.start()
+	if not boss.hp_changed.is_connected(sound.music.set_hp):
+		boss.hp_changed.connect(sound.music.set_hp)
 	QuestTracker.find(get_tree()).set_special("GOAL_BLOATED")
 	var bar := HudBoss.find(get_tree())
 	bar.open("BOSS_BLOATED", float(GameData.undead_all.get("boss_rules", {}).get("phase2_at_hp", 0.5)))
@@ -186,6 +200,7 @@ func _on_respawned() -> void:
 		return
 	_fighting = false
 	_losses += 1
+	sound.music.stop()
 	_clear_room()
 	pool.reset()
 	boss.reset()
@@ -200,10 +215,14 @@ func _on_respawned() -> void:
 
 func _on_boss_down() -> void:
 	_busy = true
+	sound.music.stop()  # 물소리만 남는다
 	boss = null
 	state()["stage"] = "free"
 	_clear_room()
 	pool.drain()
+	var t := create_tween()  # 얕은 물도 다 빠진다
+	t.tween_property(shallow, "modulate:a", 0.0, 1.6)
+	t.tween_callback(shallow.hide)
 	player.poison.cure()
 	var xp := int(GameData.undead_all["bosses"]["boss_bloated"]["stats"].get("xp", 0))
 	GameState.add_xp(xp)

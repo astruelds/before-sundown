@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Script" path="res://scripts/props/old_well.gd" id="93_well"]
 [ext_resource type="TileSet" path="res://assets/tiles/test_tileset.tres" id="1_test_til"]
 [ext_resource type="Script" path="res://scripts/levels/oakring_mission.gd" id="2_oakring_"]
 [ext_resource type="Script" path="res://scripts/shelters/shelter_cross.gd" id="3_shelter_"]
@@ -406,6 +407,10 @@ position = Vector2(1760, 1090)
 script = ExtResource("10_hiding_s")
 look = 4
 
+[node name="Well" type="StaticBody2D" parent="World"]
+position = Vector2(1724, 730)
+script = ExtResource("93_well")
+
 [node name="WallLadderIn" type="Node2D" parent="World"]
 position = Vector2(1400, 504)
 script = ExtResource("11_wall_lad")
@@ -446,13 +451,15 @@ script = ExtResource("13_town_per")
 body_color = Color(0.5, 0.45, 0.35, 1)
 armed = true
 can_talk = false
+mutter_id = "villager1"
 
 [node name="Villager2" type="Node2D" parent="World"]
 position = Vector2(1440, 900)
 script = ExtResource("13_town_per")
 body_color = Color(0.5, 0.45, 0.35, 1)
 armed = true
-dialogue_id = "ch4_villager"
+can_talk = false
+mutter_id = "villager2"
 
 [node name="Villager3" type="Node2D" parent="World"]
 position = Vector2(1640, 900)
@@ -460,6 +467,7 @@ script = ExtResource("13_town_per")
 body_color = Color(0.5, 0.45, 0.35, 1)
 armed = true
 can_talk = false
+mutter_id = "villager3"
 
 [node name="Villager4" type="Node2D" parent="World"]
 position = Vector2(1770, 900)
@@ -467,6 +475,7 @@ script = ExtResource("13_town_per")
 body_color = Color(0.5, 0.45, 0.35, 1)
 armed = true
 can_talk = false
+mutter_id = "villager4"
 
 [node name="Stone1" type="Node2D" parent="World"]
 position = Vector2(1330, 560)

@@ -1,7 +1,7 @@
 @tool
 class_name SewerLedge
 extends StaticBody2D
-## 배수조 방 북쪽 벽의 좁은 난간 (9장, 임시 그림). 목사님과 젊은이 둘이 여기 몰려 있다. 위치 = 난간 앞면 아래 가운데.
+## 모래받이 북쪽 벽의 좁은 난간 (9장, 임시 그림). 목사님과 젊은이 둘이 여기 몰려 있다. 위치 = 난간 앞면 아래 가운데.
 
 @export var size: Vector2 = Vector2(300, 34):
 	set(v): size = v; queue_redraw()

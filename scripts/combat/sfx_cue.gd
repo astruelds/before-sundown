@@ -3,16 +3,24 @@ extends RefCounted
 ## 효과음 묶음 틀기: data/sfx_cues.json의 cues에 적힌 순서와 간격(at, 초)대로 그 자리에서 소리를 낸다.
 ## 한 번 나는 소리는 play·play_flat, 되풀이하는 소리(steps에 "loop": true)는 loop_on → 끝낼 때 stop_loop.
 ## - 묶음에 pitch_range [0.9, 1.1]이 있으면 틀 때마다 음 높이를 그 사이에서 골라 곱한다 (발소리·타격음이 똑같이 들리지 않게)
+## - 묶음에 "pick_one": true가 있으면 steps 가운데 하나만 골라 튼다 (부엉이 1·2)
 ## - 같은 묶음이 SAME_CUE_MS 안에 또 불리면 한 번만 튼다 (여럿을 한꺼번에 맞혀도 소리가 겹쳐 커지지 않게)
 ## 시험 맵 만들기(script 모드)에서 쓰는 물건들도 부르므로 Autoload는 이름 대신 /root/에서 찾는다.
 
 const SAME_CUE_MS := 40
 
+## 새로 트는 효과음이 거쳐 갈 오디오 버스. 수로 같은 땅속에서는 "Underground"(울림)로 바꾼다 → underground()
+static var bus: StringName = &"Master"
 static var _last_ms: Dictionary = {}   # 묶음 이름 → 마지막으로 튼 때
 
 
-## at 자리에서 튼다 (멀면 작게 들린다). 소리를 냈으면 true. volume_db = 이번만 더할 크기
-static func play(parent: Node, at: Vector2, cue: String, volume_db: float = 0.0) -> bool:
+## 땅속에 들어가고 나올 때 맵이 부른다: 그 뒤에 트는 효과음이 모두 울린다 / 원래대로
+static func underground(on: bool) -> void:
+	bus = &"Underground" if on and AudioServer.get_bus_index(&"Underground") >= 0 else &"Master"
+
+
+## at 자리에서 튼다 (멀면 작게 들린다). 소리를 냈으면 true. volume_db = 이번만 더할 크기, on_bus = 다른 버스로 (주변 소리)
+static func play(parent: Node, at: Vector2, cue: String, volume_db: float = 0.0, on_bus: StringName = &"") -> bool:
 	if parent == null or not parent.is_inside_tree():
 		return false
 	var steps := _steps(cue)
@@ -21,7 +29,7 @@ static func play(parent: Node, at: Vector2, cue: String, volume_db: float = 0.0)
 		var p := AudioStreamPlayer2D.new()
 		parent.add_child(p)
 		p.global_position = at
-		_start(p, s, volume_db, pitch)
+		_start(p, s, volume_db, pitch, on_bus)
 	return not steps.is_empty()
 
 
@@ -38,23 +46,36 @@ static func play_flat(parent: Node, cue: String) -> bool:
 	return not steps.is_empty()
 
 
-## 되풀이하는 소리를 host에 붙인다 (모닥불·횃불). 돌려받은 노드를 stop_loop에 준다. hear_px보다 멀면 안 들린다
-static func loop_on(host: Node2D, cue: String, hear_px: float = 480.0) -> AudioStreamPlayer2D:
+## 되풀이하는 소리를 host에 붙인다 (모닥불·횃불·폭포). 돌려받은 노드를 stop_loop에 준다. hear_px보다 멀면 안 들린다
+static func loop_on(host: Node2D, cue: String, hear_px: float = 480.0, on_bus: StringName = &"") -> AudioStreamPlayer2D:
+	var p := AudioStreamPlayer2D.new()
+	p.max_distance = hear_px
+	return p if _start_loop(p, host, cue, on_bus) else null
+
+
+## 자리 없이 화면 전체에 깔리는 되풀이 소리 (바람·풀벌레 같은 주변 소리)
+static func loop_flat(host: Node, cue: String, on_bus: StringName = &"") -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	return p if _start_loop(p, host, cue, on_bus) else null
+
+
+## p = AudioStreamPlayer 또는 AudioStreamPlayer2D. 소리 파일이 없으면 p를 지우고 false
+static func _start_loop(p: Node, host: Node, cue: String, on_bus: StringName) -> bool:
 	for s: Dictionary in data().get("cues", {}).get(cue, {}).get("steps", []):
 		if not s.get("loop", false) or not ResourceLoader.exists(_path(s)):
 			continue
 		var wav := (load(_path(s)) as AudioStreamWAV).duplicate() as AudioStreamWAV  # 원본은 그대로 두고 복사본만 되풀이로
 		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		wav.loop_end = int(wav.get_length() * wav.mix_rate)
-		var p := AudioStreamPlayer2D.new()
-		p.stream = wav
-		p.volume_db = float(s.get("volume_db", 0.0))
-		p.pitch_scale = float(s.get("pitch", 1.0)) * randf_range(0.95, 1.05)
-		p.max_distance = hear_px
+		p.set("stream", wav)
+		p.set("bus", on_bus if on_bus != &"" else bus)
+		p.set("volume_db", float(s.get("volume_db", 0.0)))
+		p.set("pitch_scale", float(s.get("pitch", 1.0)) * randf_range(0.95, 1.05))
 		host.add_child(p)
-		p.play(randf() * wav.get_length())  # 불이 여럿이어도 똑같이 겹치지 않게 아무 데서나 시작
-		return p
-	return null
+		p.call("play", randf() * wav.get_length())  # 불이 여럿이어도 똑같이 겹치지 않게 아무 데서나 시작
+		return true
+	p.free()
+	return false
 
 
 static func stop_loop(p: AudioStreamPlayer2D) -> void:
@@ -76,6 +97,8 @@ static func _steps(cue: String) -> Array[Dictionary]:
 	for s: Dictionary in data().get("cues", {}).get(cue, {}).get("steps", []):
 		if not s.get("loop", false) and ResourceLoader.exists(_path(s)):
 			out.append(s)
+	if out.size() > 1 and data()["cues"][cue].get("pick_one", false):
+		out = [out.pick_random()]
 	if out.is_empty():
 		push_warning("효과음 묶음이 없다: " + cue)
 	else:
@@ -93,8 +116,9 @@ static func _path(s: Dictionary) -> String:
 
 
 ## p = AudioStreamPlayer 또는 AudioStreamPlayer2D
-static func _start(p: Node, s: Dictionary, volume_db: float, pitch: float) -> void:
+static func _start(p: Node, s: Dictionary, volume_db: float, pitch: float, on_bus: StringName = &"") -> void:
 	p.set("stream", load(_path(s)))
+	p.set("bus", on_bus if on_bus != &"" else bus)
 	p.set("volume_db", float(s.get("volume_db", 0.0)) + volume_db)
 	p.set("pitch_scale", float(s.get("pitch", 1.0)) * pitch)
 	p.connect("finished", p.queue_free)

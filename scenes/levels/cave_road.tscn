@@ -83,6 +83,7 @@ script = ExtResource("person")
 body_color = Color(0.4, 0.45, 0.6, 1)
 tall = 56.0
 can_talk = false
+mutter_id = "mother2"
 
 [node name="Bram" type="Node2D" parent="World"]
 position = Vector2(2290, 640)

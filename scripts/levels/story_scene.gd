@@ -3,6 +3,9 @@ extends Node
 ## 이야기 장면의 공통 도구 (6장부터). 장면마다 이것을 물려받아 _run()에 순서대로 적는다.
 ##   lock/unlock = 테오를 못 움직이게/다시 움직이게, talk = 대화창, say = 말풍선, move = 걸어가기, wait = 기다리기, fade = 어둡게/밝게
 
+## lock()부터 unlock()·done()까지 이 무리에 든다 → 그동안 배경 음악을 줄인다 (PlaceMusic)
+const GROUP := "story_now"
+
 signal finished
 signal _talked
 
@@ -12,11 +15,15 @@ var _fade: ScreenFade
 
 
 func lock() -> void:
+	add_to_group(GROUP)
 	player.pose = "climb"
 	player.velocity = Vector2.ZERO
+	player.queue_redraw()
 
 
 func unlock() -> void:
+	if is_in_group(GROUP):
+		remove_from_group(GROUP)
 	player.pose = ""
 	player.queue_redraw()
 

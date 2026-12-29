@@ -12,15 +12,21 @@ enum Sign { SAFE, NEAR, CLOSE }
 @export var close_m: float = 3.5
 @export var speed_mps: float = 5.0
 
-var now: Sign = Sign.SAFE
+var now: Sign = Sign.SAFE:
+	set(v): now = v; queue_redraw()
+## 이를 드러냈나 (1장 물리는 장면)
+var teeth: bool = false:
+	set(v): teeth = v; queue_redraw()
 var _step: int = 0
 var _nose: Vector2 = Vector2.RIGHT
 var _said_s: float = 0.0
 var _time: float = 0.0
+var _fetch := BaliFetch.new()   # 둘레 4m의 동전 줍기
 
 
 func _ready() -> void:
 	z_index = 4
+	add_child(_fetch)
 
 
 func _physics_process(delta: float) -> void:
@@ -53,9 +59,16 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 
+## 그쪽을 본다 (장면에서 쓴다)
+func look(dir: Vector2) -> void:
+	_nose = dir.normalized()
+	queue_redraw()
+
+
 func _draw() -> void:
 	var fur := Color(0.86, 0.78, 0.62)
 	var line := Color(0.2, 0.14, 0.09)
+	draw_set_transform(_fetch.lift())  # 동전을 받으면 깡충
 	var face := 1.0 if _nose.x >= 0.0 else -1.0
 	var low := 6.0 if now == Sign.CLOSE else 0.0
 	draw_rect(Rect2(-14, -20 + low, 28, 12), fur)
@@ -65,12 +78,16 @@ func _draw() -> void:
 	var head := Vector2(face * 16, -24 + low * 1.4)
 	draw_circle(head, 7, fur)
 	draw_circle(head + _nose * 8.0, 2.5, line)  # 코: 망자가 있는 쪽을 가리킨다
+	if teeth:  # 주둥이 아래로 드러난 이빨
+		draw_rect(Rect2(head + Vector2(face * 6 - 5, 2), Vector2(10, 3)), Color(0.35, 0.08, 0.08))
+		for i in 3:
+			draw_rect(Rect2(head + Vector2(face * 6 - 4 + i * 3, 2), Vector2(2, 3)), Color.WHITE)
 	if now != Sign.SAFE:
 		for s: float in [-3.0, 3.0]:
 			draw_line(head + Vector2(s, -5), head + Vector2(s, -12), fur.darkened(0.2), 3.0)  # 세운 귀
 	var wag := sin(_time * 16.0) * 7.0 if now == Sign.SAFE else 0.0
 	draw_line(Vector2(-face * 14, -18 + low), Vector2(-face * 21 + wag, -28 + low), fur, 3.0)
-	if now != Sign.SAFE:
+	if now != Sign.SAFE and not teeth:
 		# 코끝에서 그쪽으로 뻗는 냄새 줄기
 		var col := Color(1.0, 0.45, 0.35, 0.9) if now == Sign.CLOSE else Color(1.0, 0.9, 0.6, 0.8)
 		for i in 3:

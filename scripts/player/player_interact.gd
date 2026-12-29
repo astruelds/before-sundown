@@ -52,7 +52,7 @@ func _find() -> Interactable:
 	var best_d := INF
 	for node in get_tree().get_nodes_in_group(Interactable.GROUP):
 		var it := node as Interactable
-		if it == null or not it.enabled or not it.is_visible_in_tree():
+		if it == null or not it.can_use() or not it.is_visible_in_tree():
 			continue
 		# 앉아 있으면 '뒤에 숨기' 곳은 안내하지 않는다 (멈추면 저절로 숨고, 머리 위엔 [Ctrl] 일어서기)
 		if it is HidingSpot and (it as HidingSpot).hide_kind == "behind" and _player.steps and _player.steps.is_crouched:
@@ -70,7 +70,7 @@ static func key_text(action: String) -> String:
 		if e is InputEventKey:
 			var k := e as InputEventKey
 			var code := k.physical_keycode if k.physical_keycode != 0 else k.keycode
-			return OS.get_keycode_string(code)
+			return "Esc" if code == KEY_ESCAPE else OS.get_keycode_string(code)
 	return "?"
 
 

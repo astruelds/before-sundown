@@ -224,7 +224,7 @@ func _enemy_reachable(enemy: HitBody) -> bool:
 	return ClickFloor.is_floor(get_tree(), enemy.global_position) and clear_line(enemy.global_position, enemy)
 
 
-## 테오와 at 사이 직선이 트여 있나: 발 너비만큼 벌린 세 줄을 쏜다 (벽 1번 층 + 소품 6번 층)
+## 테오와 at 사이 직선이 트여 있나: 발 너비만큼 벌린 세 줄을 쏜다 (벽 1번 층 + 소품 6번 층 + 물 10번 층)
 func clear_line(at: Vector2, except: HitBody = null) -> bool:
 	var from := _player.global_position + Vector2(0, -5)
 	var to := at + Vector2(0, -5)
@@ -233,7 +233,7 @@ func clear_line(at: Vector2, except: HitBody = null) -> bool:
 	if except:
 		skip.append(except.get_rid())
 	for off: Vector2 in [Vector2.ZERO, side, -side]:
-		var q := PhysicsRayQueryParameters2D.create(from + off, to + off, 1 | 32, skip)
+		var q := PhysicsRayQueryParameters2D.create(from + off, to + off, 1 | 32 | WaterArea.LAYER, skip)
 		if not _player.get_world_2d().direct_space_state.intersect_ray(q).is_empty():
 			return false
 	return true

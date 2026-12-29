@@ -153,6 +153,8 @@ func _draw() -> void:
 	draw_rect(Rect2(-12, -h * 0.7, 24, h * 0.7), body_color)
 	draw_rect(Rect2(-12, -h * 0.7, 24, h * 0.7), line, false, 1.0)
 	draw_circle(Vector2(0, -h * 0.7 - 8), 10, skin)
+	if name.ends_with("Bram"):
+		TownPerson.draw_sleeves(self, h * 0.7)
 	if _target and is_instance_valid(_target) and state == S.FIGHT:
 		var d := (_target.global_position - global_position).normalized()
 		draw_line(Vector2(0, -24), Vector2(0, -24) + d * (30.0 if _swing > 0.0 else 16.0), Color(0.75, 0.75, 0.8), 4.0)

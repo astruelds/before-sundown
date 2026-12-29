@@ -58,6 +58,7 @@ BAG_TAB_READ,읽을거리,Readings
 BAG_EMPTY,비어 있다,Empty
 BAG_READ_EMPTY,아직 주운 읽을거리가 없다,Nothing to read yet
 BAG_CLOSE_HINT,닫기,Close
+WINDOW_CLOSE,닫기,Close
 READ_CLOSE_HINT,덮기,Close
 READ_KEEP_HINT,가방의 읽을거리에서 다시 볼 수 있다,You can read it again in your bag
 PROMPT_CLIMB,오르기,Climb
@@ -103,7 +104,9 @@ PROMPT_TALK,말 걸기,Talk
 PROMPT_WALL_LADDER,담 넘기,Cross the wall
 PROMPT_THROW_JAR,항아리 던지기,Throw jar
 PROMPT_REST,쉬기,Rest
-PROMPT_TEST_TRAVEL,오크링으로 (시험),To Oakring (test)
+PROMPT_TEST_TRAVEL,{name} 가기 (시험),Go to {name} (test)
+PROMPT_TEST_BITE,물리는 장면 보기 (시험),Watch the bite scene (test)
+PROMPT_TEST_WELL,우물가 장면 보기 (시험),Watch the well scene (test)
 NAME_RINGER,종지기,Bell-ringer
 NAME_VILLAGER,마을 사람,Villager
 NAME_CHIEF,약탈자 두목,Raider chief
@@ -270,6 +273,10 @@ SET_TEXT_SPEED,대사 글자 속도,Text speed
 SET_TEXT_SPEED_NOTE,대화창과 말풍선의 글자가 찍히는 빠르기,How fast the dialogue text is typed out
 SET_TYPE_VOLUME,타이핑 소리,Typing sound
 SET_TYPE_VOLUME_NOTE,글자가 찍힐 때 나는 톡 소리의 크기,Loudness of the blips while text is typed
+SET_STEP_VOLUME,발소리 크기,Footstep volume
+SET_STEP_VOLUME_NOTE,걷고 달릴 때 들리는 소리. 망자가 듣는 거리는 바뀌지 않는다,How loud your steps sound. How far the dead can hear you stays the same
+SET_AMBIENCE,주변 소리 크기,Ambient volume
+SET_AMBIENCE_NOTE,"바람, 새, 풀벌레, 물결처럼 늘 작게 깔리는 소리","Quiet background sounds such as wind, birds, insects and water"
 SET_SLOW,느리게,Slow
 SET_FAST,빠르게,Fast
 SET_INSTANT,바로,Instant
@@ -292,7 +299,7 @@ QUEST_FOLLOW,따라가기,Follow
 QUEST_FOLLOWING,따라가는 중,Following
 QUEST_BACK,목록으로,Back to list
 QUEST_CLOSED,이 부가 끝나 닫혔다,Closed when this part ended
-QUEST_HINT,[{key}] 닫기   ·   [A·D] 탭   ·   [W·S] 고르기   ·   [G] 내용 보기,[{key}] Close   ·   [A·D] Tab   ·   [W·S] Select   ·   [G] Details
+QUEST_HINT,[A·D] 탭   ·   [W·S] 고르기   ·   [G] 내용 보기,[A·D] Tab   ·   [W·S] Select   ·   [G] Details
 QUEST_XP,경험치 {n},{n} XP
 QUEST_SILVER,은화 {n},{n} silver
 PROMPT_BANDAGE,붕대 감기,Bandage
@@ -341,3 +348,7 @@ NAME_RIVEN_APOTHECARY,약방 주인,Apothecary
 NAME_RIVEN_GENERAL,잡화점 주인,Shopkeeper
 NAME_CHURCH_HAND,교회 일꾼,Church helper
 SHOP_CURE,중독 해독,Cures poison
+NAME_AURELIA,오렐리아,Aurelia
+HAVE_SILVER,은화 {n},Silver {n}
+HAVE_COPPER,동화 {n},Copper {n}
+TOAST_BALI_FETCH,발리가 물어 왔다!,Bali fetched it!

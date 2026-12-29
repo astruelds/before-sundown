@@ -126,6 +126,7 @@ func _tied_scene() -> void:
 		var v := TownPerson.new()
 		v.name = "Guard%d" % i
 		v.can_talk = false
+		v.mutter_id = "yard_guard%d" % (i + 1)
 		v.armed = true
 		v.body_color = Color(0.5, 0.45, 0.35)
 		v.position = tied_at + Vector2(290, -20 + i * 34)

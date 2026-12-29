@@ -79,9 +79,9 @@ func _ready() -> void:
 		_start_items = {"bag": GameState.bag.duplicate(true), "quick": GameState.quick_items.duplicate(true),
 			"equipment": GameState.equipment.duplicate(true)}
 	GameState.quests.erase(QUEST)
+	_pip.mark = "story"  # 작전 회의
 	_pip.interacted.connect(func(_p: Player): _on_pip())
-	_ringer.interacted.connect(func(_p: Player):
-		DialogBox.play(get_tree(), {"before": "ch4_ringer_before", "over": "ch4_ringer_reward"}.get(_state, "ch4_ringer_night")))
+	_ringer.mutter_id = "ch4_ringer_before"
 	_door.interacted.connect(func(p: Player): _on_door(p))
 	for n in [$World/WallLadderIn, $World/WallLadderOut]:
 		n.enabled = false
@@ -150,7 +150,6 @@ func _cleared(team: String) -> bool:
 
 func _on_pip() -> void:
 	if _state != "before":
-		DialogBox.play(get_tree(), "ch4_plan_close")
 		return
 	DialogBox.play(get_tree(), "ch4_before_plan", func():
 		PlanWindow.find(get_tree()).open(QUEST, func(_a: Dictionary):
@@ -159,6 +158,9 @@ func _on_pip() -> void:
 
 func _go() -> void:
 	_state = "night"
+	_pip.mark = ""
+	_pip.mutter_id = "ch4_plan_close"
+	_ringer.mutter_id = "ch4_ringer_night"
 	QuestTracker.find(get_tree()).track(QUEST)
 	for n in [$World/WallLadderIn, $World/WallLadderOut]:
 		n.enabled = true
@@ -423,6 +425,7 @@ func _thrown_by_chief() -> void:
 func _escape(reason: String, goal: String) -> void:
 	spotted = true
 	_state = "escape"
+	add_to_group(PlaceMusic.HORDE_GROUP)  # 쫓기는 싸움 음악
 	_escape_reason = reason
 	print("오크링: 탈출 — ", tr(reason))
 	QuestTracker.find(get_tree()).set_special(goal)
@@ -446,6 +449,7 @@ func _on_door(p: Player) -> void:
 
 
 func _rest(p: Player) -> void:
+	_stop_chase_music()
 	_state = "rest"
 	p.health.sleep_at(_door.global_position + Vector2(0, 40))  # 화면이 깜깜한 사이 아침이 된다 → _on_phase
 
@@ -487,12 +491,21 @@ func _go_morning() -> void:
 	m.start()
 
 
-## 끝: 별 보상 → 종지기의 이야기 → 자유롭게 걷기
+## 끝: 우물가 (WellMorning) → 별 보상 → 종지기의 이야기 → 자유롭게 걷기
 func _finish(stars: int, opts: Dictionary) -> void:
 	_state = "over"
 	QuestTracker.find(get_tree()).untrack()
 	GameState.quests[QUEST]["stars"] = stars
 	GameState.quests[QUEST]["done"] = true
+	var w := WellMorning.new()
+	w.name = "WellMorning"
+	w.player = _player()
+	w.world = $World
+	w.well = $World/Well
+	w.pip = _pip
+	w.bram = $World/Bram
+	add_child(w)
+	await w.finished
 	MissionResult.find(get_tree()).show_result(QUEST, stars, opts, func(_choice: String):
 		DialogBox.play(get_tree(), "ch4_ringer_reward", func():
 			GameState.flags["ch4_done"] = true
@@ -503,7 +516,8 @@ func _finish(stars: int, opts: Dictionary) -> void:
 ## 되찾은 마을: 음식 상인, 개울 둑의 장면, 동굴로 가는 동쪽 숲길
 func _open_village() -> void:
 	_state = "over"
-	for n in [$World/WallLadderIn, $World/WallLadderOut, _ringer]:
+	_ringer.mutter_id = "ringer"
+	for n in [$World/WallLadderIn, $World/WallLadderOut]:
 		n.enabled = true
 	($World/FoodMerchant as FoodMerchant).open_stall()
 	_open_east_road()
@@ -517,7 +531,6 @@ func _come_back() -> void:
 		r.queue_free()
 	for who: Node2D in [_pip, $World/Bram]:
 		who.queue_free()
-	_ringer.interacted.connect(func(_p: Player): DialogBox.play(get_tree(), "ch4_ringer_reward"))
 	var p := _player()
 	p.global_position = east_road.get_center() - Vector2(130, 0)
 	p.health.respawn_point = p.global_position
@@ -535,7 +548,8 @@ func _open_east_road() -> void:
 	guard.name = "RoadGuard"
 	guard.armed = true
 	guard.body_color = Color(0.5, 0.45, 0.35)
-	guard.dialogue_id = "ch4_road_guard"
+	guard.can_talk = false
+	guard.mutter_id = "ch4_road_guard"
 	guard.position = east_road.position + Vector2(-90, -14)
 	$World.add_child(guard)
 	var exit := MapExit.new()
@@ -577,6 +591,7 @@ func _open_creek() -> void:
 
 ## 실패: 잠시 뒤 실패 화면 → 다시 시작하기(작전 회의부터) / 계속하기(새벽 난전)
 func _fail(reason_key: String, wait_s: float = -1.0) -> void:
+	_stop_chase_music()
 	if _state not in ["night", "escape"]:
 		return
 	_state = "over"
@@ -639,9 +654,15 @@ func _clear_night() -> void:
 		_bali.queue_free()  # 난전의 발리는 따로 나온다
 	for who: TownPerson in [_pip, _ringer]:
 		who.enabled = false
+		who.mutter_id = ""
 		SpeechBubble.clear(who)
 	_pip.global_position = Vector2(1580, 740)
 	_ringer.global_position = Vector2(1500, 780)
 	var p := _player()
 	p.set_elevated(0.0)
 	p.velocity = Vector2.ZERO
+
+
+func _stop_chase_music() -> void:
+	if is_in_group(PlaceMusic.HORDE_GROUP):
+		remove_from_group(PlaceMusic.HORDE_GROUP)

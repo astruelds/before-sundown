@@ -1,5 +1,5 @@
 class_name QuestWindow
-extends Control
+extends WindowFrame
 ## 퀘스트 목록 (L 키, Input Map open_quests). docs/script_review.md "공통 규칙 — 퀘스트 목록". 떠 있는 동안 게임은 멈춘다.
 ##   목록: [진행 중][끝남] 두 칸. 이야기 퀘스트 = 금빛 ★, 부 퀘스트 = 회색 !, 이야기가 위. 한 줄 = 제목 · 몇 장 · 지금 할 일
 ##   클릭(또는 W·S로 고르고 G): 팝업 — 맡긴 사람, 줄거리, 목표 체크, 읽을거리, 보상, [따라가기]
@@ -10,79 +10,47 @@ const CREAM := Color(1, 0.96, 0.9)
 const GRAY := Color(0.62, 0.63, 0.7)
 const TABS := ["QUEST_TAB_NOW", "QUEST_TAB_DONE"]
 
-@export var width: float = 1080.0
-@export var height: float = 760.0
-
 var tab: int = 0
 var detail: String = ""      # 팝업에 떠 있는 퀘스트 id
 var _box: VBoxContainer
 var _rows: Array[Button] = []
 var _ids: Array[String] = []
 var _row: int = 0
-var _opened_frame: int = -1
+
+
+func _init() -> void:
+	window_size = Vector2(1080, 760)
+	close_actions = ["open_quests"]
 
 
 func _ready() -> void:
-	add_to_group("pause_window")
-	UiSfx.watch(self)
-	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	visible = false
-	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.02, 0.06, 0.6)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(shade)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(center)
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(width, height)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color8(20, 24, 44, 245)
-	style.border_color = Color(0.88, 0.75, 0.44)
-	style.set_border_width_all(3)
-	style.set_content_margin_all(36)
-	panel.add_theme_stylebox_override("panel", style)
-	center.add_child(panel)
-	_box = VBoxContainer.new()
-	_box.add_theme_constant_override("separation", 12)
-	panel.add_child(_box)
+	super()
+	_box = content_box(36, 12)
 
 
 func open() -> void:
 	if visible or get_tree().paused:
 		return
-	_opened_frame = Engine.get_process_frames()
 	tab = 0
-	visible = true
-	get_tree().paused = true
+	show_frame()
 	_show_list()
 
 
-func close() -> void:
-	visible = false
-	DialogBox.resume_when_released(get_tree())
-
-
-func _process(_delta: float) -> void:
-	if not visible:
-		if Input.is_action_just_pressed("open_quests"):
-			open()
-		return
-	var popup := ReadablePopup.find(get_tree())
-	if Engine.get_process_frames() == _opened_frame or popup.is_open() or popup.closed_frame == Engine.get_process_frames():
-		return
-	if Input.is_action_just_pressed("open_quests"):
+## Esc: 퀘스트 내용이 떠 있으면 목록으로, 목록이면 닫기
+func _back() -> void:
+	if detail != "":
+		_show_list()
+	else:
 		close()
-	elif Input.is_action_just_pressed("cancel"):
-		if detail != "":
-			_show_list()
-		else:
-			close()
-	elif detail != "":
+
+
+func _keys_closed() -> void:
+	if Input.is_action_just_pressed("open_quests"):
+		open()
+
+
+func _keys() -> void:
+	if detail != "":
 		if Input.is_action_just_pressed("interact"):
 			_show_list()
 	elif Input.is_action_just_pressed("move_left") or Input.is_action_just_pressed("move_right"):
@@ -140,7 +108,7 @@ func _show_list() -> void:
 		_label(list, tr("QUEST_NONE"), 26, GRAY).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	for i in _ids.size():
 		list.add_child(_make_row(i))
-	_label(_box, tr("QUEST_HINT").replace("{key}", PlayerInteract.key_text("open_quests")), 20, GRAY).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label(_box, tr("QUEST_HINT"), 20, GRAY).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_row = 0
 	_paint()
 

@@ -152,6 +152,7 @@ func _process(_delta: float) -> void:
 func _close() -> void:
 	visible = false
 	closed_frame = Engine.get_process_frames()
+	WindowFrame.closed_frame = closed_frame
 	var cb := _on_close
 	_on_close = Callable()
 	if cb.is_valid():

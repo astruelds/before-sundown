@@ -32,7 +32,8 @@ func _physics_process(delta: float) -> void:
 	for i in range(1, _trail.size()):
 		left += _trail[i - 1].distance_to(_trail[i])
 	left += global_position.distance_to(_trail[0])
-	var step := minf(speed_mps * NoiseBus.METER * delta, left - gap_px)
+	var pace := maxf(speed_mps * NoiseBus.METER, p.velocity.length())  # 테오가 달리면 함께 달린다
+	var step := minf(pace * delta, left - gap_px)
 	while step > 0.0 and not _trail.is_empty():
 		var d := global_position.distance_to(_trail[0])
 		if d > step:

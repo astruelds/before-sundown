@@ -13,9 +13,6 @@ extends Node
 signal phase_changed(is_night: bool)
 ## 낮이 끝나기 2분 전 (한 번)
 signal dusk_warning
-## 지금 틀 음악이 바뀌었다 (key = player.json time.music의 이름: day / day_last_2min / night / shelter)
-## 아직 소리 파일을 틀지 않고 이름만 바꾼다. 나중에 음악 플레이어가 이 시그널을 듣는다
-signal music_changed(key: String, track: String)
 
 ## 하늘색 (세상에 곱하는 색). 밤 시야 셰이더(1-12c)가 오면 다시 맞춘다
 @export var day_color: Color = Color(1, 1, 1)
@@ -29,8 +26,6 @@ signal music_changed(key: String, track: String)
 var elapsed_s: float = 0.0   # 지금 때가 시작된 뒤 흐른 초
 var _warned: bool = false
 var _modulate: CanvasModulate
-var music_key: String = ""   # 지금 음악 이름 (music_changed)
-var _music_check: float = 0.0
 
 
 func _ready() -> void:
@@ -38,6 +33,10 @@ func _ready() -> void:
 	add_child(_modulate)
 	_apply_sky()
 	dusk_warning.connect(_ring_bell)
+	# 배경 음악과 주변 소리 (장면이 바뀌어도 남아 있게 여기에 둔다)
+	var music := PlaceMusic.new()
+	add_child(music)
+	add_child(Ambience.new(music))
 
 
 ## 지금 하늘색 (세상에 곱해진 색). 밤 시야가 달빛 밝기를 맞출 때 쓴다
@@ -79,29 +78,6 @@ func _process(delta: float) -> void:
 	if elapsed_s >= phase_length_s():
 		start_phase(not GameState.is_night)
 	_apply_sky()
-	_music_check -= delta
-	if _music_check <= 0.0:
-		_music_check = 0.5  # 쉼터 안인지는 0.5초마다 본다
-		_update_music()
-
-
-## 음악 고르기: 쉼터 십자가 반경 안 → shelter, 밤 → night, 낮 끝 2분 → day_last_2min, 그 밖 → day
-func _update_music() -> void:
-	var t: Dictionary = GameData.player.get("time", {})
-	var key := "day"
-	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if player and ShelterCross.find_at(get_tree(), player.global_position) != null:
-		key = "shelter"
-	elif GameState.is_night:
-		key = "night"
-	elif remaining_s() <= float(t.get("dusk_warning_before_night_minutes", 2)) * 60.0:
-		key = "day_last_2min"
-	if key == music_key:
-		return
-	music_key = key
-	var track := str(t.get("music", {}).get(key, key))
-	print("음악: %s (%s)" % [key, track])
-	music_changed.emit(key, track)
 
 
 ## 새 때를 처음부터 시작한다. 밤 → 낮이면 날짜가 하루 넘어간다
@@ -173,6 +149,7 @@ func _ring_bell() -> void:
 		_bell.data = bytes
 	var p := AudioStreamPlayer.new()
 	p.stream = _bell
+	p.bus = SfxCue.bus
 	add_child(p)
 	p.finished.connect(p.queue_free)
 	p.play()

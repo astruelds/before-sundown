@@ -149,7 +149,7 @@ func errand() -> String:
 
 func _goal_now() -> String:
 	if special != "":
-		return tr(special).replace("{n}", str(_special_n))
+		return tr(special).replace("{n}", str(maxi(0, _special_n)))
 	var list := goals()
 	return list[current()] if current() >= 0 and current() < list.size() else ""
 

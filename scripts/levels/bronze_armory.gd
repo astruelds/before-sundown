@@ -40,6 +40,7 @@ const GAPS_KIDS: Array[float] = [118.0, 158.0]
 var _waiting: Array[String] = ["", ""]   # 일행마다 "" = 따라감, "lock" / "gate" = 기다리는 중
 var _fighting: bool = false
 var _losses: int = 0
+var _music := BossMusic.new()
 
 
 func _enter_tree() -> void:
@@ -65,6 +66,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	add_child(_music)
 	QuestTracker.find(get_tree()).track(CrossCave.QUEST)
 	($World/Rope as Interactable).interacted.connect(func(_p: Player): _on_rope())
 	($World/Monk as MonkRemains).finished.connect(_wait_for_children)
@@ -259,6 +261,9 @@ func _start_fight() -> void:
 	_gate.close()
 	_floor.lit = true
 	_boss.wake()
+	_music.start()
+	if not _boss.hp_changed.is_connected(_music.set_hp):
+		_boss.hp_changed.connect(_music.set_hp)
 	var bar := HudBoss.find(get_tree())
 	bar.open("BOSS_BRONZE_WARRIOR", float(GameData.undead_all.get("boss_rules", {}).get("phase2_at_hp", 0.5)))
 	if not _boss.hp_changed.is_connected(bar.set_hp):
@@ -274,6 +279,7 @@ func _on_respawned() -> void:
 	_floor.stop()
 	_floor.lit = false
 	_boss.reset()
+	_music.stop()
 	_gate.open_now()
 	HudBoss.find(get_tree()).close()
 	if _losses >= int(GameData.undead_all.get("boss_rules", {}).get("hint_after_losses", 3)):
@@ -282,6 +288,7 @@ func _on_respawned() -> void:
 
 func _on_boss_down() -> void:
 	GameState.flags[BOSS_FLAG] = true
+	_music.stop()
 	_floor.stop()
 	var xp := int(GameData.undead_all.get("bosses", {}).get("boss_bronze_warrior", {}).get("stats", {}).get("xp", 0))
 	GameState.add_xp(xp)

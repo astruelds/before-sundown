@@ -36,7 +36,6 @@ static func rules() -> Dictionary:
 
 
 func _ready() -> void:
-	WaterArea.let_block(player)
 	teo_mask = player.collision_mask
 	var stage := str(state()["stage"])
 	if stage == "done":
@@ -48,10 +47,13 @@ func _ready() -> void:
 	door.enabled = false
 	door.interacted.connect(func(_p: Player): _open_door())
 	captain.interacted.connect(func(_p: Player): _captain())
+	captain.mutter_id = "ch8_captain_wait"
+	captain.serves = stage == "done"  # 강을 건넌 뒤에는 언제든 리벤까지 태워 준다
 	NoiseBus.noise_made.connect(_on_noise)
 	match stage:
 		"corn":
 			QuestTracker.find(get_tree()).track(QUEST, "GOAL_CAPTAIN")
+			captain.mark = "story"
 		"go":
 			_start_warehouse()
 		"free":
@@ -83,12 +85,11 @@ func _captain() -> void:
 			captain.enabled = false
 			DialogBox.play(get_tree(), "ch8_captain", func():
 				captain.enabled = true
+				captain.mark = ""
 				state()["stage"] = "go"
 				_start_warehouse())
 		"done":
 			DialogBox.play(get_tree(), "ch8_captain_later", to_riven)
-		_:
-			DialogBox.play(get_tree(), "ch8_captain_wait")
 
 
 # ---------------------------------------------------------------- 창고 앞 강도 다섯

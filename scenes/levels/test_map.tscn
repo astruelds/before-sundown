@@ -31,6 +31,7 @@
 [ext_resource type="Script" uid="uid://dq7c42l35hnjq" path="res://scripts/levels/click_floor.gd" id="40_floor"]
 [ext_resource type="Script" uid="uid://wkfhlmt38bhs" path="res://scripts/levels/travel_board.gd" id="41_travel"]
 [ext_resource type="Script" uid="uid://berwg1l0l7cw6" path="res://scripts/companions/food_merchant.gd" id="90_merchant"]
+[ext_resource type="Script" path="res://scripts/levels/bite_test_board.gd" id="92_bite"]
 [ext_resource type="Script" uid="uid://cit4htrj4q1ub" path="res://scripts/levels/skill_test_board.gd" id="91_skill"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_56hnm"]
@@ -1385,6 +1386,54 @@ position = Vector2(2270, 1066)
 script = ExtResource("41_travel")
 to_scene = "res://scenes/levels/river_ferry.tscn"
 text = "나루"
+
+[node name="WellTest" type="Node2D" parent="World"]
+position = Vector2(1526, 1030)
+script = ExtResource("92_bite")
+text = "4장"
+which = "well"
+
+[node name="BiteTest" type="Node2D" parent="World"]
+position = Vector2(1592, 1030)
+script = ExtResource("92_bite")
+
+[node name="TravelCh5" type="Node2D" parent="World"]
+position = Vector2(1658, 1030)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/cave_road.tscn"
+text = "5장"
+ready_chapter = 5
+ready_weapon = "steel_sword_1h"
+ready_armor = "armor_cowhide"
+
+[node name="TravelCh5Boss" type="Node2D" parent="World"]
+position = Vector2(1724, 1030)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/bronze_armory.tscn"
+entrance = "boss"
+text = "5장 보스"
+ready_chapter = 5
+ready_weapon = "steel_sword_1h"
+ready_armor = "armor_cowhide"
+
+[node name="TravelCh9" type="Node2D" parent="World"]
+position = Vector2(1790, 1030)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/riven.tscn"
+text = "9장"
+ready_chapter = 9
+ready_weapon = "faded_holy_steel_sword"
+ready_armor = "armor_boar"
+
+[node name="TravelCh9Boss" type="Node2D" parent="World"]
+position = Vector2(1856, 1030)
+script = ExtResource("41_travel")
+to_scene = "res://scenes/levels/waterway.tscn"
+entrance = "boss"
+text = "9장 보스"
+ready_chapter = 9
+ready_weapon = "faded_holy_steel_sword"
+ready_armor = "armor_boar"
 
 [node name="NightCampFire" type="Node2D" parent="World" unique_id=1625313704]
 position = Vector2(980, 1480)

@@ -1,8 +1,8 @@
 class_name SettingsWindow
 extends Control
-## 설정 창 (2026-12-28~29): 화면 흔들림·번쩍임·대사 글자 속도·타이핑 소리를 고른다. 고르는 즉시 저장된다 (Settings).
+## 설정 창 (2026-12-28~29): 화면 흔들림·번쩍임·대사 글자 속도·타이핑 소리·발소리·주변 소리를 고른다. 고르는 즉시 저장된다 (Settings).
 ## 여는 법: 오른쪽 위 톱니 버튼, 또는 Esc (창이 떠 있으면 그 창 닫기 → 대상이 있으면 대상 풀기 → 그다음에 설정).
-## W/S로 줄, A/D로 값을 바꾸고 Esc·G로 닫는다. 떠 있는 동안 게임은 멈춘다.
+## W/S로 줄, A/D로 값을 바꾼다. 닫기 = 오른쪽 위 [닫기] 버튼, Esc·G·Tab. 떠 있는 동안 게임은 멈춘다.
 ## 소리 크기·언어·저장하고 끄기 같은 나머지 줄은 로드맵 2-8에서 ROWS에 더한다.
 
 const GOLD := Color(0.95, 0.82, 0.5)
@@ -18,6 +18,8 @@ const ROWS := [
 	["SET_FLASH", "SET_FLASH_NOTE", "flash_strength", LEVELS],
 	["SET_TEXT_SPEED", "SET_TEXT_SPEED_NOTE", "text_speed", SPEEDS],
 	["SET_TYPE_VOLUME", "SET_TYPE_VOLUME_NOTE", "type_volume", VOLUMES],
+	["SET_STEP_VOLUME", "SET_STEP_VOLUME_NOTE", "step_volume", VOLUMES],
+	["SET_AMBIENCE", "SET_AMBIENCE_NOTE", "ambience_volume", VOLUMES],
 ]
 
 @export var width: float = 1060.0
@@ -25,12 +27,10 @@ const ROWS := [
 @export var gear_px: float = 63.0
 
 var _gear: TextureButton
-var _window: Control
+var _window: WindowFrame      # 창 틀 (이 노드는 늘 보이는 톱니 버튼도 들고 있어서 창을 따로 둔다)
 var _names: Array[Label] = []
 var _levels: Array = []        # 줄마다 버튼들
-var _resume: Button
-var _row: int = 0              # ROWS.size() = 계속하기
-var _opened_frame: int = -1
+var _row: int = 0
 
 
 func _ready() -> void:
@@ -61,44 +61,17 @@ func _make_gear() -> void:
 
 
 func _make_window() -> void:
-	_window = Control.new()
-	_window.visible = false
-	_window.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_window.mouse_filter = Control.MOUSE_FILTER_STOP
-	_window.add_to_group("pause_window")
+	_window = WindowFrame.new()
+	_window.window_size = Vector2(width, 0)
+	_window.fit_height = true
+	_window.close_actions = ["open_bag", "interact"]
 	add_child(_window)
-	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.02, 0.06, 0.6)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_window.add_child(shade)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_window.add_child(center)
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size.x = width
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color8(20, 24, 44, 245)
-	style.border_color = Color(0.88, 0.75, 0.44)
-	style.set_border_width_all(3)
-	style.set_content_margin_all(44)
-	panel.add_theme_stylebox_override("panel", style)
-	center.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 26)
-	panel.add_child(box)
+	var box := _window.content_box(44, 26)
 	var title := _label("MENU_SETTINGS", 40, GOLD)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 	for i in ROWS.size():
 		box.add_child(_make_row(i))
-	_resume = _button("SET_RESUME", close)
-	_resume.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_resume.custom_minimum_size.x = 260
-	_resume.mouse_entered.connect(_select.bind(ROWS.size()))
-	box.add_child(_resume)
-	UiSfx.watch(_window)
 
 
 func _make_row(i: int) -> Control:
@@ -146,24 +119,19 @@ func _button(key: String, on_press: Callable) -> Button:
 # ---------------------------------------------------------------- 열고 닫기
 
 func is_open() -> bool:
-	return _window.visible
+	return _window.is_open()
 
 
 func open() -> void:
 	if is_open() or get_tree().paused:
 		return
-	_opened_frame = Engine.get_process_frames()
 	_row = 0
 	_refresh()
-	_window.visible = true
-	get_tree().paused = true
+	_window.show_frame()
 
 
 func close() -> void:
-	if not is_open():
-		return
-	_window.visible = false
-	DialogBox.resume_when_released(get_tree())
+	_window.close()
 
 
 ## 게임이 안 멈춰 있고(= 다른 창이 없고) 지정한 대상도 없을 때의 Esc만 설정을 연다
@@ -177,20 +145,16 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
-	if not is_open() or Engine.get_process_frames() == _opened_frame:
-		return
-	if Input.is_action_just_pressed("cancel") or Input.is_action_just_pressed("interact"):
-		close()
-	elif Input.is_action_just_pressed("move_down"):
-		_select(wrapi(_row + 1, 0, ROWS.size() + 1))
+	if not is_open() or not _window.is_top():
+		return  # 닫는 키는 창 틀이 받는다
+	if Input.is_action_just_pressed("move_down"):
+		_select(wrapi(_row + 1, 0, ROWS.size()))
 	elif Input.is_action_just_pressed("move_up"):
-		_select(wrapi(_row - 1, 0, ROWS.size() + 1))
-	elif _row < ROWS.size() and (Input.is_action_just_pressed("move_left") or Input.is_action_just_pressed("move_right")):
+		_select(wrapi(_row - 1, 0, ROWS.size()))
+	elif Input.is_action_just_pressed("move_left") or Input.is_action_just_pressed("move_right"):
 		var i := clampi(_level_index(_row) + (1 if Input.is_action_just_pressed("move_right") else -1), 0, (ROWS[_row][3] as Array).size() - 1)
 		if i != _level_index(_row):
 			(_levels[_row][i] as Button).pressed.emit()
-	elif _row == ROWS.size() and Input.is_action_just_pressed("ui_accept"):
-		_resume.pressed.emit()
 
 
 func _select(i: int) -> void:
@@ -224,4 +188,3 @@ func _refresh() -> void:
 		var on := _level_index(r)
 		for i in (_levels[r] as Array).size():
 			(_levels[r][i] as Button).modulate = Color(1.0, 0.85, 0.45) if i == on else Color(1, 1, 1, 0.5)
-	_resume.modulate = Color(1.0, 0.88, 0.5) if _row == ROWS.size() else Color.WHITE

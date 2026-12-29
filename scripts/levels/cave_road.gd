@@ -35,6 +35,8 @@ func _ready() -> void:
 	_mother.interacted.connect(func(_p: Player): _on_mother())
 	_mouth.interacted.connect(func(_p: Player): _on_mouth())
 	_mouth.enabled = GameState.quests.has(QUEST)
+	_mother.mark = "" if GameState.quests.has(QUEST) else "story"
+	_mother.mutter_id = "ch5_mother_wait"
 	_track()
 	var rescued: bool = SceneRouter.last_entrance == "rescued" and GameState.flags.get(LostChildren.FLAG, "") == "found"
 	if rescued or _is_home():
@@ -49,6 +51,9 @@ func _ready() -> void:
 	elif SceneRouter.last_entrance == "east":
 		_player.global_position = Vector2(trail.position.x - 40, trail.get_center().y)
 		_player.health.respawn_point = _player.global_position
+	if rescued or _is_home():
+		_mother.mutter_id = "mother_home"  # 아이를 되찾았으니 걱정하는 말은 그만
+		_mothers()[1].mutter_id = "mother2_home"
 	if rescued:
 		_rescue()
 	elif _is_home():
@@ -135,8 +140,14 @@ func _open_trail() -> void:
 
 
 func _bram_talks() -> void:
+	if GameState.flags.get("ch5_bram_told", false):
+		return
 	_bram.dialogue_id = "ch5_bram_holy"
+	_bram.mark = "info"
 	_bram.enabled = true
+	_bram.interacted.connect(func(_p: Player):
+		GameState.flags["ch5_bram_told"] = true
+		_bram.mark = "", CONNECT_ONE_SHOT)
 
 
 func _track() -> void:
@@ -148,7 +159,6 @@ func _track() -> void:
 
 func _on_mother() -> void:
 	if GameState.quests.has(QUEST):
-		DialogBox.play(get_tree(), "ch5_mother_wait")
 		return
 	DialogBox.play(get_tree(), "ch5_mother", func():
 		var item: Dictionary = GameData.get_quest(QUEST).get("lend_item", {})
@@ -156,6 +166,7 @@ func _on_mother() -> void:
 		GameState.equipment["accessory"] = {"id": id, "borrowed": true}
 		GameState.equipment_changed.emit()
 		GameState.quests[QUEST] = {"goal": 0}
+		_mother.mark = ""
 		_mouth.enabled = true
 		Toast.say(get_tree(), tr("TOAST_BORROWED").replace("{name}", GameData.item_name(id)))
 		_track())

@@ -16,17 +16,20 @@ var _full: String = ""
 @export var show_s: float = 3.0
 ## 머리 위 높이 (발밑 기준 픽셀)
 @export var height_px: float = 96.0
+## 이보다 긴 말은 줄을 바꾼다 (픽셀)
+@export var max_px: float = 480.0
 
 
-## who 머리 위에 dialogue.json[id]의 첫 줄을 띄운다 (주인공 이름은 TextUtil.fill)
-static func say(who: Node2D, id: String) -> void:
+## who 머리 위에 dialogue.json[id]의 첫 줄을 띄운다 (주인공 이름은 TextUtil.fill). line = 몇 번째 줄 (끝을 넘으면 처음부터)
+static func say(who: Node2D, id: String, line: int = 0) -> void:
 	var data: Dictionary = GameData.dialogue.get(id, {})
 	var lines: Array = data.get("lines", [])
 	if lines.is_empty():
 		return
+	var said: Dictionary = lines[line % lines.size()]
 	var en := TranslationServer.get_locale().begins_with("en")
-	_put(who, TextUtil.fill(str(lines[0].get("en" if en else "ko", ""))), 0.0, false,
-		str(lines[0].get("who", data.get("who", ""))), str(lines[0].get("style", "")))
+	_put(who, TextUtil.fill(str(said.get("en" if en else "ko", ""))), 0.0, false,
+		str(said.get("who", data.get("who", ""))), str(said.get("style", "")))
 
 
 ## 말풍선을 차례로 주고받는다: [[테오, "id1"], [핍, "id2"], …]. 앞 말풍선이 사라지면 다음이 뜬다
@@ -57,6 +60,8 @@ static func _put(who: Node2D, text: String, seconds: float, is_shout: bool, voic
 	b.show_s = seconds
 	b._shout = is_shout
 	b._who = who
+	if who is TownPerson:  # 작은 아이의 말이 옆 어른의 말처럼 보이지 않게 키에 맞춘다
+		b.height_px = (who as TownPerson).tall + 30.0
 	# 밤 시야 어둠보다 위 층에 그려 밤에도 읽히게 (OverHead와 같은 방법)
 	var layer := CanvasLayer.new()
 	layer.layer = OverHead.NIGHT_LAYER
@@ -96,6 +101,8 @@ func _ready() -> void:
 	add_theme_stylebox_override("normal", box)
 	if _style == "whisper":
 		modulate.a = 0.65
+	if not _shout and not "\n" in _full:
+		_full = _fold(_full)
 	_type = Typewriter.new(_full, _voice, _style, not _on_screen())
 	visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	text = _type.text
@@ -103,6 +110,24 @@ func _ready() -> void:
 	_hold = show_s if _shout else float(Typewriter.rules().get("bubble_hold_s", 2.5))
 	reset_size()
 	_follow()
+
+
+## 긴 말은 띄어쓰기 자리에서 줄을 바꾼다. 줄 길이가 비슷하게 나눈다
+func _fold(said: String) -> String:
+	var font := get_theme_font("font")
+	var px := get_theme_font_size("font_size")
+	var wide := font.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	if wide <= max_px:
+		return said
+	var each := wide / ceilf(wide / max_px)
+	var out := ""
+	var row := ""
+	for word in said.split(" "):
+		if row != "" and font.get_string_size(row, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x >= each * 0.92:
+			out += row + "\n"
+			row = ""
+		row += ("" if row == "" else " ") + word
+	return out + row
 
 
 func _on_screen() -> bool:

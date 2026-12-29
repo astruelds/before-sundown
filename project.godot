@@ -274,6 +274,7 @@ locale/translations=PackedStringArray("res://data/translations/ui.ko.translation
 2d_physics/layer_6="props"
 2d_physics/layer_7="pickups"
 2d_physics/layer_8="shelter"
+2d_physics/layer_10="water"
 
 [rendering]
 

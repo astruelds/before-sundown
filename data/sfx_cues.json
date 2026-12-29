@@ -2,15 +2,72 @@
   "note_ko": "효과음 사용법 (2026-12-06). 경로는 assets/audio/before_sundown_sfx_plinkfx/ 기준. 시간 단위 초. Godot에서는 이 표대로 AudioStreamPlayer를 켜고 끈다. 미리듣기: pack_tools/sfx_cue_preview.py <cue>",
   "base_dir": "assets/audio/before_sundown_sfx_plinkfx",
   "note_pitch_ko": "묶음의 pitch_range [낮게, 높게]: 틀 때마다 이 사이에서 음 높이를 골라 pitch에 곱한다. 같은 묶음이 0.04초 안에 또 불리면 한 번만 튼다 (여럿을 한꺼번에 맞힐 때 소리가 커지지 않게).",
+  "ambience": {
+    "note_ko": "주변 소리 (2026-12-29, 점검판 '배경 음악과 주변 소리'). 장소 종류(places) × 낮/밤(day/night, night가 없으면 밤에도 day). loops = 늘 깔리는 소리, shots = every초 사이 무작위로 한 번씩. 이름은 아래 cues의 묶음, 크기와 높낮이도 거기서. reverb = 울림(Underground 버스). 새 맵을 만들면 maps에 꼭 적는다",
+    "rules": {
+      "near_m": 8,
+      "near_db": -6,
+      "duck_db_per_s": 6,
+      "near_cues": ["amb_far_groan", "amb_far_claw"],
+      "near_every": [20, 45],
+      "shot_m": [5, 11],
+      "ko": "망자가 near_m 안에 있으면 주변 소리를 near_db만큼 줄이고, near_every초마다 near_cues 하나를 섞는다. shot_m = 한 번씩 나는 소리가 테오에게서 떨어진 거리",
+      "trial_ko": "-6dB와 물방울 4~10초만 사용자가 정함. 거리·간격·크기는 모두 시험값"
+    },
+    "places": {
+      "field": {
+        "ko": "들판·밀밭",
+        "day": {"loops": ["amb_wind_field"], "shots": [{"cue": "amb_bird", "every": [15, 40]}]},
+        "night": {"loops": ["amb_wind_field", "amb_crickets"], "shots": []}
+      },
+      "forest": {
+        "ko": "숲·산길",
+        "day": {"loops": ["amb_wind_forest"], "shots": [{"cue": "amb_bird", "every": [6, 18]}, {"cue": "amb_twig", "every": [12, 30]}]},
+        "night": {"loops": ["amb_crickets"], "shots": [{"cue": "amb_owl", "every": [20, 50]}, {"cue": "amb_wolf_far", "every": [90, 200]}]}
+      },
+      "village": {
+        "ko": "마을",
+        "day": {"loops": ["amb_crowd_few"], "shots": [{"cue": "amb_chicken", "every": [20, 50]}, {"cue": "amb_anvil_far", "every": [35, 80]}]},
+        "night": {"loops": ["amb_wind_field"], "shots": [{"cue": "amb_dog_far", "every": [50, 120]}]}
+      },
+      "city": {
+        "ko": "시장·도시",
+        "day": {"loops": ["amb_crowd"], "shots": [{"cue": "amb_cart", "every": [25, 60]}]},
+        "night": {"loops": ["amb_river_far"], "shots": [{"cue": "amb_bell_far", "every": [60, 140]}]}
+      },
+      "river": {
+        "ko": "강가·나루",
+        "day": {"loops": ["amb_river"], "shots": [{"cue": "amb_reeds", "every": [8, 20]}]},
+        "night": {"loops": ["amb_river"], "shots": [{"cue": "amb_frog", "every": [6, 18]}]}
+      },
+      "cave": {
+        "ko": "동굴·던전·수로 (땅 밑은 밤낮이 없다)",
+        "reverb": true,
+        "day": {"loops": [], "shots": [{"cue": "water_drip", "every": [4, 10]}, {"cue": "amb_stone_far", "every": [45, 110]}]}
+      },
+      "swamp": {
+        "ko": "늪 (13장)",
+        "day": {"loops": [], "shots": [{"cue": "amb_frog", "every": [5, 15]}, {"cue": "amb_bubble", "every": [6, 16]}]},
+        "night": {"loops": ["amb_insects"], "shots": [{"cue": "amb_frog", "every": [5, 15]}]}
+      },
+      "keep": {
+        "ko": "성채·탑",
+        "day": {"loops": ["amb_wind_keep", "amb_flag"], "shots": []},
+        "night": {"loops": ["amb_wind_keep"], "shots": [{"cue": "amb_chain_far", "every": [40, 100]}]}
+      }
+    },
+    "maps": {"test_map": "village", "oakring": "village", "buddlemok": "village", "riven": "city", "river_ferry": "river", "cornfield": "field", "forest_road": "forest", "boar_trail": "forest", "dark_forest": "forest", "cave_road": "forest", "cross_cave": "cave", "bronze_armory": "cave", "inn_cellar": "cave", "waterway": "cave"}
+  },
   "footsteps": {
     "ko": "바닥마다 어떤 발소리(cues의 step_…)를 쓰나. 위에서부터 먼저 맞는 것: 지붕 위 → 소리 나는 바닥(NoisyFloor) → 키 큰 밭 → 던전·동굴 → 바닥 타일 번호",
     "on_roof": "wood",
     "noisy_floor": {"twigs": "straw", "crockery": "glass", "bottles": "glass", "glass": "glass", "gravel": "gravel", "puddle": "water"},
     "crop_field": "straw",
-    "dark_dungeon": "stone",
+    "dark_dungeon": "dirt",
     "tiles": {"0": "grass", "1": "grass", "2": "dirt", "3": "dirt"},
     "default": "dirt",
-    "volume_db": {"sneak": -20.0, "walk": -12.0, "sprint": -7.0}
+    "volume_db": {"sneak": null, "walk": -24.0, "sprint": -16.0},
+    "note_ko": "2026-12-29 사용자: 동굴·던전 바닥 stone → dirt (돌 소리는 성채 같은 돌 건물에만). 크기 sneak -20 → 끔(null), walk -12 → -24, sprint -7 → -16. 걸음마다 음 높이는 cues의 step_… pitch_range 0.9~1.1"
   },
   "typing": {
     "ko": "대사 글자가 한 자씩 찍히는 빠르기와 '톡' 소리 (docs/script_review.md 공통 규칙 — 대화 표시). 띄어쓰기·문장부호에서는 소리가 안 난다",
@@ -52,15 +109,160 @@
     },
     "fire_burn": {
       "ko": "모닥불이 타는 동안: 타닥타닥 (되풀이, 가까이 가면 커진다)",
-      "steps": [{"sfx": "object/sfx_fire_crackle.wav", "at": 0.0, "volume_db": -7, "pitch": 1.0, "loop": true}]
+      "steps": [{"sfx": "object/sfx_fire_crackle.wav", "at": 0.0, "volume_db": -16, "pitch": 1.0, "loop": true}],
+      "note_ko": "2026-12-29 사용자: 크기 -7 → -16, 되풀이는 그대로"
+    },
+    "water_flow": {
+      "ko": "깊은 물이 흐르는 동안 (되풀이, 물가에 갈수록 커진다)",
+      "steps": [{"sfx": "ambient/sfx_water_flow_temp.wav", "at": 0.0, "volume_db": -28, "pitch": 1.0, "loop": true}],
+      "note_ko": "2026-12-29 사용자: 아주 약하게 -28 안팎. 소리 파일은 코드로 만든 임시(tools/sfx/make_water_flow.py)"
+    },
+    "amb_wind_field": {
+      "ko": "풀밭을 스치는 바람 (되풀이)",
+      "steps": [{"sfx": "ambient/sfx_amb_wind_grass.wav", "at": 0.0, "volume_db": -22, "pitch": 1.0, "loop": true}]
+    },
+    "amb_wind_forest": {
+      "ko": "나뭇잎 사이 바람 (되풀이)",
+      "steps": [{"sfx": "ambient/sfx_amb_wind_trees.wav", "at": 0.0, "volume_db": -23, "pitch": 1.0, "loop": true}]
+    },
+    "amb_wind_keep": {
+      "ko": "성벽에 부는 바람 (되풀이)",
+      "steps": [{"sfx": "ambient/sfx_amb_wind_howl.wav", "at": 0.0, "volume_db": -22, "pitch": 1.0, "loop": true}]
+    },
+    "amb_crickets": {
+      "ko": "밤 풀벌레 (되풀이)",
+      "steps": [{"sfx": "ambient/sfx_amb_crickets.wav", "at": 0.0, "volume_db": -24, "pitch": 1.0, "loop": true}]
+    },
+    "amb_insects": {
+      "ko": "늪의 벌레 떼 (되풀이)",
+      "steps": [{"sfx": "ambient/sfx_amb_insects.wav", "at": 0.0, "volume_db": -26, "pitch": 1.0, "loop": true}]
+    },
+    "amb_river": {
+      "ko": "강 물결 (되풀이)",
+      "steps": [{"sfx": "ambient/sfx_amb_river.wav", "at": 0.0, "volume_db": -21, "pitch": 1.0, "loop": true}]
+    },
+    "amb_river_far": {
+      "ko": "먼 물결 (되풀이, 밤의 리벤)",
+      "steps": [{"sfx": "ambient/sfx_amb_river.wav", "at": 0.0, "volume_db": -28, "pitch": 1.0, "loop": true}]
+    },
+    "amb_crowd": {
+      "ko": "사람들이 웅성거림 (되풀이, 시장·도시)",
+      "steps": [{"sfx": "ambient/sfx_amb_crowd.wav", "at": 0.0, "volume_db": -22, "pitch": 1.0, "loop": true}]
+    },
+    "amb_crowd_few": {
+      "ko": "마을 사람 말소리 조금 (되풀이)",
+      "steps": [{"sfx": "ambient/sfx_amb_crowd.wav", "at": 0.0, "volume_db": -30, "pitch": 1.0, "loop": true}]
+    },
+    "amb_bird": {
+      "ko": "새 한 마리",
+      "pitch_range": [0.85, 1.2],
+      "steps": [{"sfx": "ambient/sfx_amb_birds.wav", "at": 0.0, "volume_db": -22, "pitch": 1.0}]
+    },
+    "amb_twig": {
+      "ko": "작은 동물이 나뭇가지를 바스락",
+      "pitch_range": [0.8, 1.2],
+      "steps": [{"sfx": "ambient/sfx_leaf_rustle.wav", "at": 0.0, "volume_db": -22, "pitch": 1.0}]
+    },
+    "amb_reeds": {
+      "ko": "갈대 스치는 소리",
+      "pitch_range": [0.65, 0.85],
+      "steps": [{"sfx": "ambient/sfx_leaf_rustle.wav", "at": 0.0, "volume_db": -22, "pitch": 1.0}]
+    },
+    "amb_owl": {
+      "ko": "부엉이",
+      "pitch_range": [0.92, 1.06],
+      "pick_one": true,
+      "steps": [{"sfx": "ambient/sfx_owl_01.wav", "at": 0.0, "volume_db": -26, "pitch": 1.0}, {"sfx": "ambient/sfx_owl_02.wav", "at": 0.0, "volume_db": -26, "pitch": 1.0}]
+    },
+    "amb_wolf_far": {
+      "ko": "먼 늑대 울음",
+      "pitch_range": [0.92, 1.05],
+      "pick_one": true,
+      "steps": [{"sfx": "ambient/sfx_wolf_far_01.wav", "at": 0.0, "volume_db": -30, "pitch": 1.0}, {"sfx": "ambient/sfx_wolf_far_02.wav", "at": 0.0, "volume_db": -30, "pitch": 1.0}]
+    },
+    "amb_chicken": {
+      "ko": "닭",
+      "pitch_range": [0.94, 1.06],
+      "pick_one": true,
+      "steps": [{"sfx": "ambient/sfx_rooster_01.wav", "at": 0.0, "volume_db": -26, "pitch": 1.0}, {"sfx": "ambient/sfx_hen_01.wav", "at": 0.0, "volume_db": -26, "pitch": 1.0}, {"sfx": "ambient/sfx_hen_02.wav", "at": 0.0, "volume_db": -26, "pitch": 1.0}, {"sfx": "ambient/sfx_rooster_02.wav", "at": 0.0, "volume_db": -26, "pitch": 1.0}]
+    },
+    "amb_anvil_far": {
+      "ko": "먼 대장간 망치",
+      "pitch_range": [0.95, 1.05],
+      "steps": [{"sfx": "ambient/sfx_anvil_far.wav", "at": 0.0, "volume_db": -30, "pitch": 1.0}]
+    },
+    "amb_dog_far": {
+      "ko": "멀리서 개 짖는 소리",
+      "pitch_range": [0.8, 0.95],
+      "steps": [{"sfx": "creature/sfx_dog_bark.wav", "at": 0.0, "volume_db": -32, "pitch": 1.0}]
+    },
+    "amb_cart": {
+      "ko": "지나가는 수레바퀴",
+      "pitch_range": [0.9, 1.08],
+      "steps": [{"sfx": "ambient/sfx_cart_pass.wav", "at": 0.0, "volume_db": -22, "pitch": 1.0}]
+    },
+    "amb_bell_far": {
+      "ko": "먼 종소리",
+      "pitch_range": [0.97, 1.03],
+      "steps": [{"sfx": "ambient/sfx_bell_far.wav", "at": 0.0, "volume_db": -28, "pitch": 1.0}]
+    },
+    "amb_frog": {
+      "ko": "개구리",
+      "pitch_range": [0.88, 1.12],
+      "pick_one": true,
+      "steps": [{"sfx": "ambient/sfx_frog_01.wav", "at": 0.0, "volume_db": -26, "pitch": 1.0}, {"sfx": "ambient/sfx_frog_02.wav", "at": 0.0, "volume_db": -26, "pitch": 1.0}]
+    },
+    "amb_stone_far": {
+      "ko": "먼 곳에서 돌 떨어지는 소리",
+      "pitch_range": [0.7, 0.95],
+      "steps": [{"sfx": "ambient/sfx_stone_drop.wav", "at": 0.0, "volume_db": -20, "pitch": 1.0}]
+    },
+    "amb_bubble": {
+      "ko": "늪 물거품 뽀글",
+      "pitch_range": [0.8, 1.15],
+      "steps": [{"sfx": "object/sfx_bubble.wav", "at": 0.0, "volume_db": -20, "pitch": 1.0}]
+    },
+    "amb_flag": {
+      "ko": "깃발 펄럭임 (되풀이)",
+      "steps": [{"sfx": "ambient/sfx_amb_flag.wav", "at": 0.0, "volume_db": -24, "pitch": 1.0, "loop": true}]
+    },
+    "amb_chain_far": {
+      "ko": "먼 쇠사슬",
+      "pitch_range": [0.8, 0.95],
+      "steps": [{"sfx": "horror/sfx_chains.wav", "at": 0.0, "volume_db": -28, "pitch": 1.0}]
+    },
+    "amb_far_groan": {
+      "ko": "멀리서 들리는 신음 (망자가 가까울 때 드물게)",
+      "pitch_range": [0.7, 0.9],
+      "steps": [{"sfx": "creature/sfx_undead_groan.wav", "at": 0.0, "volume_db": -26, "pitch": 1.0}]
+    },
+    "amb_far_claw": {
+      "ko": "멀리서 긁는 소리 (망자가 가까울 때 드물게)",
+      "pitch_range": [0.85, 1.1],
+      "steps": [{"sfx": "ambient/sfx_claw_far.wav", "at": 0.0, "volume_db": -26, "pitch": 1.0}]
+    },
+    "water_drip": {
+      "ko": "수로 어딘가에서 물방울이 똑 (4~10초마다)",
+      "pitch_range": [0.85, 1.15],
+      "steps": [{"sfx": "object/sfx_water_drop.wav", "at": 0.0, "volume_db": -16, "pitch": 1.0}],
+      "trial_ko": "크기는 시험값"
+    },
+    "water_fall": {
+      "ko": "모래받이 물막이와 배수구 어귀에서 물이 떨어지는 동안 (되풀이)",
+      "steps": [{"sfx": "ambient/sfx_water_fall_temp.wav", "at": 0.0, "volume_db": -15, "pitch": 1.0, "loop": true}],
+      "trial_ko": "소리 파일은 코드로 만든 임시(tools/sfx/make_water_flow.py), 크기도 시험값"
     },
     "light_torch": {
-      "ko": "횃불이 켜져 있는 동안: 타닥타닥 (되풀이)",
-      "steps": [{"sfx": "object/sfx_fire_crackle.wav", "at": 0.0, "volume_db": -16, "pitch": 1.1, "loop": true}]
+      "ko": "횃불에 불이 붙는 순간: 짧은 화륵 한 번",
+      "steps": [{"sfx": "object/sfx_ignite.wav", "at": 0.0, "volume_db": -8, "pitch": 1.25}],
+      "note_ko": "2026-12-29 사용자: 되풀이 타닥 소리를 없애고 불붙는 소리 한 번(약 0.5초)만",
+      "trial_ko": "소리 크기는 시험값"
     },
     "light_lantern": {
-      "ko": "등불·등잔이 켜져 있는 동안: 아주 작게 타닥 (되풀이)",
-      "steps": [{"sfx": "object/sfx_fire_crackle.wav", "at": 0.0, "volume_db": -24, "pitch": 1.25, "loop": true}]
+      "ko": "등불·등잔에 불이 붙는 순간: 작은 화륵 한 번",
+      "steps": [{"sfx": "object/sfx_ignite.wav", "at": 0.0, "volume_db": -14, "pitch": 1.35}],
+      "note_ko": "2026-12-29 사용자: 되풀이 타닥 소리를 없애고 불붙는 소리 한 번(약 0.5초)만",
+      "trial_ko": "소리 크기는 시험값"
     },
     "swing_mid": {
       "ko": "휘두르기: 중간 무기 1·2타 (맞는 장 바로 앞)",
@@ -188,6 +390,20 @@
       "ko": "낮에 끝냄: 먼지로 흩어지기 시작할 때 (성물과 같은 종소리를 조금 작게)",
       "steps": [{"sfx": "ui/sfx_ui_notify.wav", "at": 0.0, "volume_db": 0, "pitch": 0.6}, {"sfx": "ui/sfx_ui_notify.wav", "at": 0.0, "volume_db": -6, "pitch": 0.3}, {"sfx": "magic/sfx_sparkle.wav", "at": 0.3, "volume_db": -10, "pitch": 0.85}]
     },
+    "well_wash": {
+      "ko": "4장 아침 우물가: 헌 붕대를 풀어 물에 씻음",
+      "trial_ko": "소리 고르기와 크기는 시험값",
+      "steps": [{"sfx": "object/sfx_splash.wav", "at": 0.0, "volume_db": -10, "pitch": 1.2}, {"sfx": "footstep/sfx_step_water.wav", "at": 0.45, "volume_db": -8, "pitch": 1.1}]
+    },
+    "ash_crumble": {
+      "ko": "1장: 테오를 문 망자가 가루로 바스러짐 (종소리 없이 마른 소리만. 팩에 재 소리가 없어 자갈 + 잎 스침)",
+      "trial_ko": "소리 고르기와 크기는 시험값",
+      "steps": [{"sfx": "footstep/sfx_step_gravel.wav", "at": 0.0, "volume_db": -8, "pitch": 0.7}, {"sfx": "ambient/sfx_leaf_rustle.wav", "at": 0.1, "volume_db": 0, "pitch": 0.7}, {"sfx": "footstep/sfx_step_gravel.wav", "at": 0.35, "volume_db": -12, "pitch": 0.6}]
+    },
+    "bali_growl": {
+      "ko": "발리가 이를 드러내고 낮게 으르렁 (animals.barley.growl과 같은 소리)",
+      "steps": [{"sfx": "creature/sfx_growl.wav", "at": 0.0, "volume_db": -4}]
+    },
     "step_dirt": {
       "ko": "발소리: 흙길·밭흙",
       "pitch_range": [0.9, 1.1],
@@ -199,7 +415,7 @@
       "steps": [{"sfx": "footstep/sfx_step_grass.wav", "at": 0.0}]
     },
     "step_stone": {
-      "ko": "발소리: 돌바닥 (동굴·던전)",
+      "ko": "발소리: 돌바닥 (성채 같은 돌 건물. 동굴·던전은 step_dirt)",
       "pitch_range": [0.9, 1.1],
       "steps": [{"sfx": "footstep/sfx_step_stone.wav", "at": 0.0}]
     },
@@ -272,7 +488,9 @@
       "steps": [{"sfx": "object/sfx_lever.wav", "at": 0.0, "volume_db": -4, "pitch": 0.9}]
     },
     "water_drain": {
-      "steps": [{"sfx": "object/sfx_splash.wav", "at": 0.0, "volume_db": -3, "pitch": 0.7}, {"sfx": "object/sfx_bubble.wav", "at": 0.3, "volume_db": -5, "pitch": 0.7}]
+      "ko": "모래받이 손잡이 둘을 다 돌림: 물이 한꺼번에 촤아아 빠진다",
+      "steps": [{"sfx": "object/sfx_splash.wav", "at": 0.0, "volume_db": -6, "pitch": 0.7}, {"sfx": "ambient/sfx_water_drain_temp.wav", "at": 0.0, "volume_db": -2, "pitch": 1.0}, {"sfx": "object/sfx_bubble.wav", "at": 2.4, "volume_db": -8, "pitch": 0.7}],
+      "trial_ko": "촤아아 소리는 코드로 만든 임시(tools/sfx/make_water_flow.py), 크기와 간격도 시험값"
     },
     "crate_break": {
       "steps": [{"sfx": "object/sfx_crate_break.wav", "at": 0.0, "volume_db": -3, "pitch": 1.0}]
@@ -329,6 +547,11 @@
     "menu_click": {
       "ko": "버튼 누름 (화면의 모든 버튼)",
       "steps": [{"sfx": "ui/sfx_ui_click.wav", "at": 0.0, "volume_db": -5}]
+    },
+    "skill_ready": {
+      "ko": "기술 대기 시간이 끝남: 짧은 '팅'",
+      "trial_ko": "소리 크기와 높이는 시험값",
+      "steps": [{"sfx": "ui/sfx_ui_notify.wav", "at": 0.0, "volume_db": -8, "pitch": 2.0}]
     },
     "menu_page": {
       "ko": "편지·일지를 펴고 덮음",

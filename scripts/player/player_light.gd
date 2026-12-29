@@ -4,7 +4,7 @@ extends Node2D
 ## 그림은 없다 (2026-12-15, player.json light_slot.visual "light_only"): 테오 둘레만 밝아진다 (디아블로식).
 ## 종류는 빛 모양으로 구별: light_color(색)와 flicker(일렁임 세기). 횃불 주황·크게 일렁, 등잔 노랑·조금, 등불 하양·거의 안.
 ## C(toggle_light)로 켜고 끈다.
-## - 켜면 밤 시야가 컬러로 넓어진다 (횃불 5m, 광부의 등잔 6m, 등불 7m). 밤 시야 셰이더(NightVision)가 이 값을 읽는다.
+## - 켜면 밤 시야가 컬러로 넓어진다 (횃불 11m, 광부의 등잔 12m, 등불 13m). 밤 시야 셰이더(NightVision)가 이 값을 읽는다.
 ## - 켠 빛은 망자를 부른다 (2026-12-17 light_seen_by_los.by_light): 횃불은 맵 전체(가로막히지 않으면 모두),
 ##   등불·광부의 등잔은 테오를 정면으로 보는 망자만, 반사 등잔은 빛줄기 안 + 정면만. 그룹 "light_lure".
 ## - 빛과 기름 (2026-12-16, light_slot.fuel):
@@ -16,7 +16,7 @@ extends Node2D
 ##   시험용: F4로 빛 칸을 횃불 → 등불 → 광부의 등잔으로 바꿔 단다
 ## - 횃불 만들기 (materials.json torch.craft, 2026-12-17): 나뭇가지 1 + 천 1 → 횃불 1, 2초. 기름은 쓰지 않는다 (등잔류에만).
 ##   가방에서 언제든 (가방 화면은 2-4에서. 지금은 시험용 F6). 만드는 동안 움직이거나 맞으면 멈춘다
-## - 반사 등잔 (2026-12-16, light_slot.items.reflector_lamp): 거울로 빛을 커서 쪽 60° 부채꼴 12m에 모은다.
+## - 반사 등잔 (2026-12-16, light_slot.items.reflector_lamp): 거울로 빛을 커서 쪽 60° 부채꼴 15m에 모은다.
 ##   둘레는 2m만(밤 시야는 빛 없는 시야 그대로 흑백). 부채꼴 안(+둘레 3m)의 망자만 불빛을 보고(seen_from),
 ##   빛 줄기를 망자에게 비추면(12m 안, 벽에 안 막힘) 그 망자가 알아챈다(붉은 눈)
 ## - 켠 횃불 던지기 (2026-12-16, throwables.json throw_torch): 켠 횃불이 있을 때 C를 0.5초 누르고 있으면
@@ -34,7 +34,6 @@ const LURE_GROUP := "light_lure"
 @export var glow_offset: Vector2 = Vector2(0, -24)
 
 var lit: bool = false
-var _crackle: AudioStreamPlayer2D   # 켜져 있는 동안 타닥 (sfx_cues.json light_torch·light_lantern)
 var _embers: CPUParticles2D         # 횃불의 불티 (fx.json torch_embers)
 var _glow: PointLight2D
 var _time: float = 0.0
@@ -84,7 +83,7 @@ func has_light() -> bool:
 	return not item().is_empty()
 
 
-## 지금 시야 반경 (미터). 꺼져 있거나 빛이 없으면 0 → 밤 시야는 빛 없음(3m 흑백)
+## 지금 시야 반경 (미터). 꺼져 있거나 빛이 없으면 0 → 밤 시야는 빛 없음(5m 흑백)
 ## 반사 등잔은 둘레(around_m 2m)만. 앞쪽 부채꼴은 cone_length_m()
 func vision_radius_m() -> float:
 	if not lit:
@@ -107,6 +106,11 @@ func is_cone() -> bool:
 ## 부채꼴 길이 (미터, 꺼져 있거나 부채꼴 빛이 아니면 0)
 func cone_length_m() -> float:
 	return float(item().get("radius_m", 12.0)) if lit and is_cone() else 0.0
+
+
+## 빛줄기를 받은 망자가 알아채는 거리 (미터). 보이는 길이(cone_length_m)와는 따로다
+func beam_alert_m() -> float:
+	return float(item().get("attracts_undead_m", 12.0)) if lit and is_cone() else 0.0
 
 
 ## 부채꼴 반각 (라디안)
@@ -354,16 +358,14 @@ func set_lit(on: bool) -> void:
 	print("빛: ", "켬" if lit else "끔")
 
 
-## 켜져 있는 동안: 타닥 소리 (횃불은 크게, 등잔류는 아주 작게), 횃불이면 불티도
+## 불이 붙는 순간: 짧은 화륵 한 번 (sfx_cues.json light_torch·light_lantern). 켜져 있는 동안은 조용하고, 횃불이면 불티만
 func _update_burn_fx() -> void:
-	SfxCue.stop_loop(_crackle)
-	_crackle = null
 	if _embers:
 		ParticleFx.fade_out(_embers)
 		_embers = null
 	if not lit:
 		return
-	_crackle = SfxCue.loop_on(self, "light_torch" if _is_torch() else "light_lantern")
+	SfxCue.play(self, global_position, "light_torch" if _is_torch() else "light_lantern")
 	if _is_torch():
 		_embers = ParticleFx.attach(self, glow_offset, "torch_embers")
 
@@ -460,7 +462,7 @@ func _process(delta: float) -> void:
 ## 빛 줄기를 망자에게 비추면 그 망자가 알아챈다 (부채꼴 12m 안, 테오와 망자 사이가 벽에 안 막힘)
 func _beam_alerts() -> void:
 	var space := get_world_2d().direct_space_state
-	var len_px := cone_length_m() * NoiseBus.METER
+	var len_px := beam_alert_m() * NoiseBus.METER
 	for body in get_tree().get_nodes_in_group("targetable"):
 		var u := body as Undead
 		if u == null or u.state != HitBody.State.STAND or u.awareness() == "alerted":
@@ -531,9 +533,9 @@ func lure_kind() -> String:
 	return str(GameState.equipment.get("light", {}).get("id", "torch"))
 
 
-## 빛 둘레 (시야선 검사용)
+## 망자·짐승·박쥐가 이 빛에 반응하는 둘레 (시야선 검사, 불을 무서워하는 거리). 테오에게 보이는 시야(vision_radius_m)와는 따로다
 func vision_radius_px() -> float:
-	return vision_radius_m() * NoiseBus.METER
+	return (float(item().get("react_radius_m", vision_radius_m())) if lit else 0.0) * NoiseBus.METER
 
 
 ## 망자가 오는 곳 = 테오 (빛이 따라 움직인다)

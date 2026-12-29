@@ -19,6 +19,7 @@ func _ready() -> void:
 	SpeechBubble.say(player, "bark_siege_prep")
 	level.captain.label_key = "PROMPT_READY"
 	level.captain.enabled = true
+	level.captain.mark = "story"
 	level.captain.interacted.connect(_ask)
 	TimeManager.phase_changed.connect(_on_phase)
 
@@ -44,5 +45,6 @@ func _over() -> void:
 		TimeManager.phase_changed.disconnect(_on_phase)
 	level.captain.interacted.disconnect(_ask)
 	level.captain.enabled = false
+	level.captain.mark = ""
 	level.captain.label_key = "PROMPT_TALK"
 	done()

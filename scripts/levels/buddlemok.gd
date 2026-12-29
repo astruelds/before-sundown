@@ -143,8 +143,7 @@ func settle_done() -> void:
 	gate.passable = true
 	close_forest(false)
 	captain.global_position = gate.global_position + Vector2(96, 60)
-	captain.dialogue_id = "ch6_captain_after"
-	captain.enabled = true
+	captain.mutter_id = "ch6_captain_after"
 	bram.following = true
 	pip.following = true
 	if not GameState.quests.get("M07", {}).get("done", false):

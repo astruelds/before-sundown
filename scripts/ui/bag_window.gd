@@ -1,5 +1,5 @@
 class_name BagWindow
-extends Control
+extends WindowFrame
 ## 가방 창 (Tab). 지금은 탭 두 개: "물건" · "읽을거리"(편지·일지, 누르면 다시 읽는다).
 ## 물건 탭: 위 = 손에 든 것·등에 멘 것·입은 것·퀵슬롯 1~4(누르면 가방으로 뺌), 아래 = 가방에 든 것.
 ##   장비 줄의 [들기]·[등에]·[입기] = 갈아 걸치기 (지금 것과 견준 ▲▼), [7]~[9] = 장비 퀵슬롯에 등록(다시 누르면 풀림), 음식·약 줄의 [1]~[4] = 그 퀵슬롯에 넣기.
@@ -17,40 +17,30 @@ const BETTER := Color(0.55, 0.92, 0.55)
 const WORSE := Color(0.95, 0.5, 0.45)
 const NAME_W := 300.0             # 이름 칸 너비 (줄을 맞춘다)
 
-@export var window_size: Vector2 = Vector2(1300, 880)
 @export var font_size: int = 28
 
 var tab: String = "items"
-var _panel: Panel
 var _tab_buttons: Dictionary = {}
 var _head: VBoxContainer          # 물건 탭 위쪽: 걸친 것과 퀵슬롯 (굴러가지 않는다)
 var _list: VBoxContainer
 var _scroll: ScrollContainer
 var _slots_label: Label         # 제목 옆 "12 / 18"
+var _money: Label               # 탭 줄 오른쪽 "은화 3 · 동화 5"
 var _to_drop: Dictionary = {}   # [버리기]를 한 번 누른 칸 (한 번 더 누르면 버린다)
-var _opened_frame: int = -1
 
 
 static func find(tree: SceneTree) -> BagWindow:
 	return tree.get_first_node_in_group(GROUP) as BagWindow
 
 
+func _init() -> void:
+	window_size = Vector2(1300, 880)
+	close_actions = ["open_bag"]
+
+
 func _ready() -> void:
+	super()
 	add_to_group(GROUP)
-	add_to_group("pause_window")
-	UiSfx.watch(self)
-	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	visible = false
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	_panel = Panel.new()
-	var box := StyleBoxFlat.new()  # UI 공통 모양: 짙은 남색 + 얇은 금빛 테두리
-	box.bg_color = Color8(20, 24, 44, 240)
-	box.border_color = Color(0.88, 0.75, 0.44)
-	box.set_border_width_all(3)
-	_panel.add_theme_stylebox_override("panel", box)
-	_panel.size = window_size
-	add_child(_panel)
 	var title := Label.new()
 	title.text = "BAG_TITLE"
 	title.add_theme_font_size_override("font_size", 36)
@@ -61,6 +51,14 @@ func _ready() -> void:
 	_slots_label.add_theme_font_size_override("font_size", 28)
 	_slots_label.position = Vector2(150, 31)
 	_panel.add_child(_slots_label)
+	_money = Label.new()
+	_money.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_money.add_theme_font_size_override("font_size", 28)
+	_money.add_theme_color_override("font_color", GOLD)
+	_money.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_money.position = Vector2(window_size.x - 540, 94)
+	_money.size.x = 500
+	_panel.add_child(_money)
 	for i in TABS.size():
 		var b := Button.new()
 		b.text = "BAG_TAB_ITEMS" if TABS[i] == "items" else "BAG_TAB_READ"
@@ -88,26 +86,12 @@ func _ready() -> void:
 	pad.add_theme_constant_override("margin_right", 16)
 	pad.add_child(_list)
 	_scroll.add_child(pad)
-	var hint := Label.new()
-	hint.name = "Hint"
-	hint.add_theme_font_size_override("font_size", 20)
-	hint.modulate.a = 0.7
-	hint.position = Vector2(40, window_size.y - 50)
-	_panel.add_child(hint)
-
-
-func is_open() -> bool:
-	return visible
 
 
 func open(which: String = "") -> void:
 	if which != "":
 		tab = which
-	_opened_frame = Engine.get_process_frames()
-	_panel.position = ((get_viewport_rect().size - window_size) / 2.0).round()
-	(_panel.get_node("Hint") as Label).text = "[%s] %s" % [PlayerInteract.key_text("open_bag"), tr("BAG_CLOSE_HINT")]
-	visible = true
-	get_tree().paused = true
+	show_frame()
 	_to_drop = {}
 	show_tab(tab)
 
@@ -122,6 +106,7 @@ func show_tab(which: String) -> void:
 			c.queue_free()
 	_head.visible = tab == "items"
 	_slots_label.text = "%d / %d" % [GameState.bag.size(), GameState.bag_slots()]
+	_money.text = HudMoney.text_now()
 	if GameState.bag_full():
 		_slots_label.text += "   " + tr("BAG_FULL_HINT")
 	_slots_label.add_theme_color_override("font_color", HudBagButton.fill_color())
@@ -347,18 +332,12 @@ func _read(id: String) -> void:
 		popup.open(id)
 
 
-func _process(_delta: float) -> void:
-	var now := Engine.get_process_frames()
-	if not visible:
-		# 게임이 멈춰 있으면(대화창·모닥불 메뉴 등) 열지 않는다
-		if Input.is_action_just_pressed("open_bag") and not get_tree().paused:
-			open()
-		return
-	var popup := ReadablePopup.find(get_tree())
-	if now == _opened_frame or (popup and (popup.is_open() or popup.closed_frame == now)):
-		return  # 읽는 중이면 키는 팝업 것
-	if Input.is_action_just_pressed("open_bag") or Input.is_action_just_pressed("cancel"):
-		visible = false
-		DialogBox.resume_when_released(get_tree())
-	elif Input.is_action_just_pressed("move_right") or Input.is_action_just_pressed("move_left"):
+## 게임이 멈춰 있으면(대화창·모닥불 메뉴 등) 열지 않는다
+func _keys_closed() -> void:
+	if Input.is_action_just_pressed("open_bag") and not get_tree().paused:
+		open()
+
+
+func _keys() -> void:
+	if Input.is_action_just_pressed("move_right") or Input.is_action_just_pressed("move_left"):
 		show_tab("read" if tab == "items" else "items")

@@ -438,3 +438,11 @@ func quick_take_out(slot: String) -> void:
 			if b.get("id", "") == e["id"]:
 				b["left_s"] = e["left_s"]
 				break
+
+
+## 테오 왼팔의 모습 (docs/script_review.md 1·4·5장): "" = 아직 안 물림,
+## "blood" = 피 묻은 붕대 (1장에서 물린 뒤 ~ 4장 밤), "clean" = 깨끗한 붕대 (4장 아침 우물가부터 계속)
+func arm_state() -> String:
+	if chapter >= 5 or flags.get("ch4_arm_clean", false):
+		return "clean"
+	return "blood" if chapter >= 2 or flags.get("ch1_arm_bitten", false) else ""

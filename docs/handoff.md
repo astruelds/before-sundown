@@ -149,7 +149,7 @@
   - 두목 사다리 쿵·건너뜀 → 두목이 내려와 쫓음 / 두목 지붕에 오름 → 맞고 나가떨어짐 → 교회로 도망쳐도 실패.
   - 실패 → 다시 시작하기(작전 회의부터) / 계속하기(`scripts/levels/oakring_dawn.gd`, 무너진 담 세 갈래 난전, 발리가 도움, 별 1).
   - 싸우는 사람 = `scripts/undead/brawler.gd` (편 raider/villager/undead). 10장 산적 등에도 쓸 수 있다.
-- **4단계 (됨)**: 다음 날 아침 (`scripts/levels/oakring_morning.gd`).
+- **4단계 (됨)**: 다음 날 아침 (`scripts/levels/oakring_morning.gd`). 별 보상 바로 앞에 우물가 장면 (`scripts/levels/well_morning.gd`, 새벽 난전으로 이어 갔을 때도 나온다). 테오 왼팔의 붕대는 `GameState.arm_state()` 한 곳에서 정한다.
   - 교회에서 쉼 → 마을 사람 12명과 두목 건물 둘레의 망자 소탕 (수 = 새벽에 그 둘레에 있던 수, 적어도 4) → 교회 마당에 묶인 약탈자 → 빼앗은 장비·돈 → 별 평가 → 종지기의 동굴 이야기 → 자유롭게 걷기.
   - 별 셋이 아니면 담의 금이 더 커져 있다. 첫 지붕에서 들켰으면 두목만 묶여 있고 장비도 손도끼뿐.
   - 난전(계속하기) 뒤에도 별 평가 → 종지기의 이야기로 이어진다.
@@ -197,7 +197,7 @@
 - **① 구역**: `scenes/levels/cross_cave.tscn` + `scripts/levels/cross_cave.gd`. 어두운 던전(`dark_dungeon`). 갈림길 북쪽 = 발굴꾼 야영지(망자 3)와 보급굴(망자 1, 궤짝), 남쪽 = 박쥐 굴(5마리 + 4마리), 두 길이 동쪽 굴(망자 1)에서 만난다. 시험 맵 "동굴 안" 이정표.
 - **변이 박쥐** (`scripts/undead/bat.gd`, `undead.json` beast_bat.swarm, 숫자는 시험값): 천장에서 자다가 **빛이나 소리에 무리가 함께 깨어** 흩어진 뒤 둘레를 돌며 내리꽂는다(노란 몸 = 신호, 막기·패링 됨, 한꺼번에 둘까지). 빛을 끄고 살금 걸으면 안 깬다. 천장에 있을 때는 못 때린다. 4초 못 보면 천장으로 돌아간다. 12장 광산에서도 쓴다.
 - **천장 틈의 햇빛** (`scripts/props/skylight.gd`): 낮에만 둘레가 보인다. 망자를 부르지 않고 박쥐도 깨우지 않는다.
-- **② 구역** (같은 장면 `cross_cave.tscn`의 동쪽): 벽화의 방에 처음 들어서면 `scripts/levels/mural_scene.gd`가 한 번 나온다. 뒤따라온 브람이 곁에 서고 → 벽화 네 폭(`scripts/props/mural_wall.gd`)이 하나씩 빛나고 → 셋째 폭의 팔 무늬와 테오의 팔이 함께 빛나고 → 극본 대사 두 줄. 쫓기는 중이면 미룬다. `flags.ch5_mural`, 단서 2는 가방의 읽을거리(`mural_cross_cave`).
+- **② 구역** (같은 장면 `cross_cave.tscn`의 동쪽): 벽화의 방에 처음 들어서면 `scripts/levels/mural_scene.gd`가 한 번 나온다. 뒤따라온 브람이 곁에 서고 → 벽화 다섯 칸(`scripts/props/mural_wall.gd`, 그림 `assets/murals/cave_entrance`)이 하나씩 빛나고 → 넷째 칸의 십자가 무늬와 테오의 왼팔이 함께 빛나고 → 극본 대사 두 줄. 쫓기는 중이면 미룬다. `flags.ch5_mural`, 단서 2는 가방의 읽을거리(`mural_cross_cave`).
 - **꺼지는 바닥** (`scripts/props/crumble_floor.gd`): 벽화를 본 뒤 남쪽 굴의 금 간 바닥에 들어서면 무너져 아래 무기고로 떨어진다. 브람은 위에 남는다.
 - **③-1 고대 무기고**: `scenes/levels/bronze_armory.tscn` + `scripts/levels/bronze_armory.gd`. 떨어진 곳 → 돌 받침 셋(삭은 청동 무기, 손대면 부서지는 장식, `armory_relic.gd`) → 청동기 전사 망자 4 → 해의 자물쇠 → 돌문 너머 큰 방(보스). 시험 맵 "무기고" 이정표. 떨어진 곳의 밧줄 = 위로 돌아가기.
 - **해의 자물쇠** (`scripts/props/sun_lock.gd`, `push_stone.gd`, `sun_door.gd`, 데이터 `data/puzzles.json`): 바위 옆에서 G를 누른 채 이동 = 밀기·당기기 한 칸 1.2초. 제 홈이면 가라앉아 빛난다. 잡은 채 2초 가만히 = 되돌리기, 방을 나가면 처음 자리, 세 번 되돌리면 귀띔(`bark_sun_lock_hint`, 임시 대사). 단서 그림은 벽화 첫째 폭과 읽을거리 창(`readables.json` picture)에 같은 데이터로 그린다. **세 해의 자리는 시험값.** 21장(순서까지, 바위 5개)은 `ordered`를 아직 처리하지 않는다.
@@ -227,6 +227,10 @@
   - 미정: 별 조건과 경험치(지금 별 없음·120 시험값), 부 퀘스트 "잠든 아이", 다리 끊긴 때, 예배당(정리 표에 있어 십자가 반경만 넣음), 기술 2·3단계(방패는 표에 있음)
 - **2026-12-29 극본 갱신분**: 퀘스트 목록(L, `QuestBook`·`QuestWindow`·`QuestTracker`), 부 퀘스트 18개(데이터는 모두, 실제로 할 수 있는 것은 맵이 있는 장만), 글자 찍히는 대화(`Typewriter`), 지도 이동 장면(`MapTravel`, `data/world_map.json`), 5장 해의 자물쇠 3×3 판과 봉인의 방 벽화(`SealMural`), 기름 관 횃불(`OilBrazier`·`OilTorch`), 6장 멧돼지 돌담 골목
 - **9장 리벤** (`scenes/levels/riven.tscn` → `waterway.tscn`, 부 퀘스트 `inn_cellar.tscn`, 2026-12-29): `GameState.quests["M09A"]["stage"]` = marta → malcolm → gate → info → door → down, `["M09"]["stage"]` = maze → free → done. **지금 만든 이야기는 여기까지** (10장 잿돌 산길은 아직)
+  - 수로 물길 (2026-12-29): 폭 5m 깊은 물 + 양옆 돌길 2m. 막는 것은 `test_tileset.tres` 1번 묶음(물 타일)의 충돌 모양 — 어느 맵이든 Ground에 칠하면 저절로 막힌다(10번 층 water, 테오·망자 씬이 부딪힘. 시야와 던진 것은 지나감). 얕은 물 타일(32~47)은 충돌 없음. 물소리·첫 혼잣말은 `PlayerWater`, 값은 player.json `deep_water`. 타일 그림 `tools/art_pipeline/make_water_tiles.py`, 물소리는 임시(`tools/sfx/make_water_flow.py`)
+  - 물 방향 북 → 남 (2026-12-29): 북쪽 벽 물막이(`WaterFall` Weir) → 모래받이(보스 방) → 배수구 → 미로 어귀(Mouth) → 교회 쪽(남). 입구가 맵 아래, 끝 문이 맵 위. 가로 물길은 교회 쪽으로, 세로는 모두 남쪽으로. 물살 소리는 북쪽일수록 큼(`deep_water.downstream_db`)
+  - 수로 소리 (2026-12-29): 음악 없음(전투 음악도). 보스전 소리 `WaterwaySound`, 보스 음악 `BossMusic`(bgm.json boss, 5장·9장 보스)
+  - 배경 음악과 주변 소리 (2026-12-29): `PlaceMusic`·`Ambience`가 TimeManager 밑에 늘 있다. **새 맵을 만들면 `bgm.json` maps와 `sfx_cues.json` ambience.maps에 이름을 적는다** (안 적으면 조용하다). reverb 장소는 `SfxCue.bus`가 Underground로 바뀐다. 소리 원본은 모두 CC0(license_log.csv), 가공은 `tools/sfx/make_ambience.py`. 전투 곡 셋: combat·combat_horde·combat_elite (고르는 법은 bgm.json rules, 큰 싸움은 노드를 `PlaceMusic.HORDE_GROUP`에 넣는다). **크레딧 필수 목록은 `docs/credits.md`**
   - 수로는 땅 밑이라 낮에도 밤 규칙(`GameState.sunless`). 등잔 `WallLamp`(G로 켜면 저장됨), 분필 십자가 `ChalkCross`, 1분 막히면 브람 귀띔
   - 보스 `BloatedBoss`: 독 토하기·구르기·부풀기, HP 절반에 물 차오름(`DrainPool`)과 손잡이(`DrainLever`). HP 0이면 무릎을 꿇고, 성물로 한 번 더 쳐야 끝. **움직임 숫자는 시험값** (`undead.json` boss_bloated.pattern.moves)
   - 중독 `PlayerPoison`(player.json poison), 해독 포션·해독 허브는 퀵슬롯에서 씀. 기술 대쉬 크러쉬(sk_mega_crash)는 끝 문 앞 통에서 배움(임시 장면: 원래 설정은 리벤 대장간)

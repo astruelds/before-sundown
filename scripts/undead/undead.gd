@@ -808,6 +808,11 @@ func get_defense() -> float:
 	return clampf(d, 0.0, 0.9)
 
 
+## 망자인가 (장막 망자·직속 부하·망령). 짐승·사람은 아니다
+func is_undead() -> bool:
+	return _data.has("tier") and _holy_works()
+
+
 ## 신성이 통하는 상대인가: 망자·망령·직속 부하 (짐승·사람에게는 안 통함, holy_rule.lore_ko)
 func _holy_works() -> bool:
 	return not (str(_data.get("tier", "")) in ["beast", "animal", "human"])
@@ -1132,6 +1137,11 @@ func awareness() -> String:
 	if is_cautious():
 		return "heard"  # 경계: 흰 '?'가 계속 떠 있다
 	return ""
+
+
+## 지금 테오와 싸우는 중인가 (전투 음악이 본다, PlaceMusic)
+func is_in_fight() -> bool:
+	return awareness() == "alerted"
 
 
 ## 머리 위 눈 표시 자리 (발밑 기준)

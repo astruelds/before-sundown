@@ -12,7 +12,7 @@ extends Node
 ##     걷기 낮 2.5m·밤 7m, 달리기 낮 5m·밤 12m. 쇠·항아리·병은 1.5배('쨍그랑'). 벽을 따라 미끄러지면 안 남,
 ##     같은 물건은 1초에 한 번, 숨을 곳(HidingSpot)은 붙어도 소리 안 남. Player가 움직인 뒤 check_bump()를 부른다
 ##   - 앉기와 살금 걷기 (2026-12-17, player.json crouch·sneak):
-##     Ctrl 한 번 = 앉기(어디서든), 한 번 더 = 일어서기. 앉은 채 WASD = 살금 걷기 (0.5배 속도,
+##     Ctrl 한 번 = 앉기(어디서든), 한 번 더 = 일어서기. 앉은 채 WASD = 살금 걷기 (초당 1.6m,
 ##     발소리 낮 0.5m·밤 2m, 부딪힘·소리 나는 바닥 40%, 낮은 물건에도 가려짐(Player.is_low), 기운 안 씀).
 ##     숨을 곳 뒤에서 앉아 멈추면 저절로 숨는다(숨 참기). 속에 숨는 곳 옆에서 Ctrl = 들어가기(0.5초).
 ##     앉아 있다가 달리기·공격·구르기·막기·패링을 누르면 0.2초 만에 일어서며 그 동작
@@ -46,11 +46,11 @@ func _ready() -> void:
 		_player.stamina.breath_started.connect(_on_out_of_breath)
 
 
-## 이동 속도에 곱할 값: 달리면 1.6, 살금 걸으면 0.5, 아니면 1. 가방이 다 차면 거기에 0.8
+## 이동 속도에 곱할 값: 달리면 1.6, 살금 걸으면 0.4 (초당 1.6m), 아니면 1. 가방이 다 차면 거기에 0.8
 func speed_mult() -> float:
 	var heavy := float(_when_full().get("walk_mult", 0.8)) if GameState.bag_full() else 1.0
 	if is_sneaking:
-		return float(_sneak().get("speed_mult", 0.5)) * heavy
+		return float(_sneak().get("speed_mult", 0.4)) * heavy
 	return float(_sprint.get("speed_mult", 1.6)) if is_sprinting else heavy
 
 
@@ -159,6 +159,8 @@ func check_bump(want: Vector2, delta: float) -> void:
 	var dir := want.normalized()
 	for i in _player.get_slide_collision_count():
 		var hit := _player.get_slide_collision(i)
+		if PhysicsServer2D.body_get_collision_layer(hit.get_collider_rid()) == WaterArea.LAYER:
+			continue  # 물에 막힌 것은 부딪힌 게 아니다: 소리 없음
 		var body := hit.get_collider() as Node
 		if body == null:
 			continue
@@ -269,8 +271,9 @@ func _physics_process(delta: float) -> void:
 ## 한 걸음: 바닥에 맞는 소리(data/sfx_cues.json footsteps), 달리면 흙먼지도
 func _step_fx(how: String) -> void:
 	var p := _player
-	var volume := float(SfxCue.data().get("footsteps", {}).get("volume_db", {}).get(how, -12.0))
-	SfxCue.play(p.get_parent(), p.global_position, "step_" + floor_kind(), volume)
+	var volume: Variant = SfxCue.data().get("footsteps", {}).get("volume_db", {}).get(how)  # null = 이 걸음은 소리 없음
+	if volume != null and Settings.step_volume > 0.0:
+		SfxCue.play(p.get_parent(), p.global_position, "step_" + floor_kind(), float(volume) + linear_to_db(Settings.step_volume))
 	if how == "sprint":
 		_dust("run_dust", -p.velocity.normalized() + Vector2(0, -0.6))
 
@@ -294,6 +297,8 @@ func floor_kind() -> String:
 	var crop := CropField.find(get_tree())
 	if crop and crop.has_at(at):
 		return str(rules.get("crop_field", "straw"))
+	if PlayerWater.kind_at(get_tree(), at) == "shallow":
+		return "water"
 	if get_tree().get_first_node_in_group("dark_dungeon"):
 		return str(rules.get("dark_dungeon", "stone"))
 	if not is_instance_valid(_ground) and get_tree().current_scene:

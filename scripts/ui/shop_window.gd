@@ -1,5 +1,5 @@
 class_name ShopWindow
-extends Control
+extends WindowFrame
 ## 상점 창 (shops.json selling). 탭 두 개: [사기] [팔기]. 규칙과 값은 Shop, 이 창은 보여 주고 누르기만 한다.
 ## - 사기: [1개] [5개]. 돈이나 가방 자리가 모자라면 눌리지 않는다. 산 것은 가방으로 간다.
 ## - 팔기: 이 상점이 사 주는 것만 보인다. [1개] [모두], 잡동사니가 있으면 [잡동사니 모두 팔기].
@@ -11,42 +11,29 @@ const GROUP := "shop_window"
 const TABS := ["buy", "sell"]
 const GRAY := Color(0.68, 0.68, 0.7)
 
-@export var window_size: Vector2 = Vector2(1100, 760)
-
 var shop: String = ""
 var tab: String = "buy"
-var _panel: Panel
 var _title: Label
 var _money: Label
 var _tab_buttons: Dictionary = {}
 var _scroll: ScrollContainer
 var _list: VBoxContainer
 var _sold: Array = []            # 되사기 [{"id", "count", "price"}] (새것이 앞)
-var _opened_frame: int = -1
 
 
 static func find(tree: SceneTree) -> ShopWindow:
 	return tree.get_first_node_in_group(GROUP) as ShopWindow
 
 
+func _init() -> void:
+	close_actions = ["cancel", "interact", "open_bag"]
+
+
 func _ready() -> void:
+	super()
 	add_to_group(GROUP)
-	add_to_group("pause_window")
-	UiSfx.watch(self)
-	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	visible = false
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	_panel = Panel.new()
-	var box := StyleBoxFlat.new()  # UI 공통 모양: 짙은 남색 + 얇은 금빛 테두리
-	box.bg_color = Color8(20, 24, 44, 245)
-	box.border_color = Color(0.88, 0.75, 0.44)
-	box.set_border_width_all(3)
-	_panel.add_theme_stylebox_override("panel", box)
-	_panel.size = window_size
-	add_child(_panel)
 	_title = _label(Vector2(40, 24), 36, BagWindow.GOLD)
-	_money = _label(Vector2(window_size.x - 640, 28), 28, Color(1, 0.95, 0.8))
+	_money = _label(Vector2(window_size.x - 640 - 150, 28), 28, Color(1, 0.95, 0.8))
 	_money.size.x = 600
 	_money.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	for i in TABS.size():
@@ -73,8 +60,6 @@ func _ready() -> void:
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 8)
 	pad.add_child(_list)
-	var hint := _label(Vector2(40, window_size.y - 50), 20, Color(1, 1, 1, 0.7))
-	hint.name = "Hint"
 
 
 func _label(at: Vector2, size_px: int, col: Color) -> Label:
@@ -87,20 +72,12 @@ func _label(at: Vector2, size_px: int, col: Color) -> Label:
 	return l
 
 
-func is_open() -> bool:
-	return visible
-
-
 ## which = shops.json types의 이름
 func open(which: String) -> void:
 	shop = which
 	_sold.clear()
-	_opened_frame = Engine.get_process_frames()
-	_panel.position = ((get_viewport_rect().size - window_size) / 2.0).round()
 	_title.text = tr("SHOP_" + which.to_upper())
-	(_panel.get_node("Hint") as Label).text = "[%s·%s] %s" % [PlayerInteract.key_text("interact"), PlayerInteract.key_text("cancel"), tr("SHOP_LEAVE")]
-	visible = true
-	get_tree().paused = true
+	show_frame()
 	show_tab("buy")
 
 
@@ -248,11 +225,6 @@ func _do(change: Callable) -> void:
 	_scroll.set_deferred("scroll_vertical", at)
 
 
-func _process(_delta: float) -> void:
-	if not visible or Engine.get_process_frames() == _opened_frame:
-		return
-	if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("cancel") or Input.is_action_just_pressed("open_bag"):
-		visible = false
-		DialogBox.resume_when_released(get_tree())
-	elif Input.is_action_just_pressed("move_right") or Input.is_action_just_pressed("move_left"):
+func _keys() -> void:
+	if Input.is_action_just_pressed("move_right") or Input.is_action_just_pressed("move_left"):
 		show_tab("sell" if tab == "buy" else "buy")

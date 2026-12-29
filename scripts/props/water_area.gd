@@ -1,7 +1,7 @@
 class_name WaterArea
 extends StaticBody2D
 ## 물 (8장 강·연못, 임시 그림). 걸어 들어갈 수 없지만 눈과 던진 것은 지나간다 (10번 충돌 층).
-## 맵이 let_block(몸)으로 막을 몸을 정한다. rects = 칸 단위 x, y, 너비, 높이 …
+## 테오와 망자의 씬이 10번 층에 부딪히게 되어 있어 맵마다 따로 막지 않는다. 물 타일(test_tileset 1번 묶음)도 같은 층이다. rects = 칸 단위 x, y, 너비, 높이 …
 
 const LAYER := 1 << 9
 const CELL := 32.0
@@ -23,10 +23,6 @@ func _ready() -> void:
 		s.shape = box
 		s.position = r.get_center()
 		add_child(s)
-
-
-static func let_block(body: CollisionObject2D) -> void:
-	body.collision_mask |= LAYER
 
 
 func areas() -> Array[Rect2]:

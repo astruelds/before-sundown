@@ -111,6 +111,7 @@ func _close(yes: bool) -> void:
 	if not visible:
 		return
 	visible = false
+	WindowFrame.closed_frame = Engine.get_process_frames()
 	var tree := get_tree()
 	await DialogBox.resume_when_released(tree)
 	var cb := _on_yes if yes else _on_no

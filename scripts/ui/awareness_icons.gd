@@ -222,6 +222,7 @@ func _play(alarm: bool) -> void:
 		_alarm = _tone([[520.0, 520.0, 0.07], [780.0, 780.0, 0.11]], 0.5)   # 붉은 눈: '띠-딩' 경고음
 	var p := AudioStreamPlayer.new()
 	p.stream = _alarm if alarm else _blip
+	p.bus = SfxCue.bus
 	p.volume_db = sound_db + (2.0 if alarm else 0.0)
 	add_child(p)
 	p.finished.connect(p.queue_free)

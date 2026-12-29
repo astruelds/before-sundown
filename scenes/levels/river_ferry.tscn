@@ -110,7 +110,8 @@ position = Vector2(2438.16, 1128.68)
 script = ExtResource("e4")
 body_color = Color(0.55, 0.5, 0.42, 1)
 tall = 38.0
-dialogue_id = "ch8_refugee"
+can_talk = false
+mutter_id = "refugee1"
 
 [node name="Refugee2" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2460.24, 1124.98)
@@ -118,6 +119,7 @@ script = ExtResource("e4")
 body_color = Color(0.5, 0.42, 0.36, 1)
 tall = 40.0
 can_talk = false
+mutter_id = "refugee2"
 
 [node name="Refugee3" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2473.8, 997.736)
@@ -125,6 +127,7 @@ script = ExtResource("e4")
 body_color = Color(0.5, 0.42, 0.36, 1)
 tall = 44.0
 can_talk = false
+mutter_id = "refugee3"
 
 [node name="Refugee4" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2357.29, 995.579)
@@ -132,6 +135,7 @@ script = ExtResource("e4")
 body_color = Color(0.42, 0.46, 0.4, 1)
 tall = 40.0
 can_talk = false
+mutter_id = "refugee4"
 
 [node name="Refugee5" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2435.79, 1054.37)
@@ -139,6 +143,7 @@ script = ExtResource("e4")
 body_color = Color(0.5, 0.42, 0.36, 1)
 tall = 40.0
 can_talk = false
+mutter_id = "refugee5"
 
 [node name="Refugee6" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2307.75, 1129.05)
@@ -146,6 +151,7 @@ script = ExtResource("e4")
 body_color = Color(0.4, 0.36, 0.44, 1)
 tall = 40.0
 can_talk = false
+mutter_id = "refugee6"
 
 [node name="Refugee7" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2300.38, 976.341)
@@ -153,6 +159,7 @@ script = ExtResource("e4")
 body_color = Color(0.4, 0.36, 0.44, 1)
 tall = 40.0
 can_talk = false
+mutter_id = "refugee7"
 
 [node name="Refugee8" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2445.28, 1160.34)
@@ -160,6 +167,7 @@ script = ExtResource("e4")
 body_color = Color(0.42, 0.46, 0.4, 1)
 tall = 40.0
 can_talk = false
+mutter_id = "refugee8"
 
 [node name="Refugee9" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2336.8, 1160.6)
@@ -167,6 +175,7 @@ script = ExtResource("e4")
 body_color = Color(0.42, 0.46, 0.4, 1)
 tall = 38.0
 can_talk = false
+mutter_id = "refugee9"
 
 [node name="Refugee10" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2312.69, 1161.96)
@@ -174,6 +183,7 @@ script = ExtResource("e4")
 body_color = Color(0.42, 0.46, 0.4, 1)
 tall = 40.0
 can_talk = false
+mutter_id = "refugee10"
 
 [node name="Refugee11" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2338.93, 1045.35)
@@ -181,6 +191,7 @@ script = ExtResource("e4")
 body_color = Color(0.4, 0.36, 0.44, 1)
 tall = 40.0
 can_talk = false
+mutter_id = "refugee11"
 
 [node name="Refugee12" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2331.09, 1039.72)
@@ -188,6 +199,7 @@ script = ExtResource("e4")
 body_color = Color(0.42, 0.46, 0.4, 1)
 tall = 38.0
 can_talk = false
+mutter_id = "refugee12"
 
 [node name="Refugee13" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2405.5, 1111.87)
@@ -195,6 +207,7 @@ script = ExtResource("e4")
 body_color = Color(0.5, 0.42, 0.36, 1)
 tall = 40.0
 can_talk = false
+mutter_id = "refugee13"
 
 [node name="Refugee14" type="Node2D" parent="World" groups=["refugee"]]
 position = Vector2(2351.6, 1034.76)
@@ -202,6 +215,7 @@ script = ExtResource("e4")
 body_color = Color(0.55, 0.5, 0.42, 1)
 tall = 38.0
 can_talk = false
+mutter_id = "refugee14"
 
 [node name="Hand1" type="Node2D" parent="World"]
 position = Vector2(2243.2, 416)

@@ -352,6 +352,7 @@ body_color = Color(0.55, 0.3, 0.26, 1)
 tall = 62
 can_talk = true
 quest = "B09B"
+mutter_id = "innkeeper"
 
 [node name="CellarHatch" type="Node2D" parent="World"]
 position = Vector2(1472, 499.2)
@@ -436,56 +437,56 @@ position = Vector2(624, 908.8)
 script = ExtResource("e11")
 body_color = Color(0.5, 0.45, 0.55, 1)
 tall = 60
-can_talk = true
-dialogue_id = "ch9_folk1"
+can_talk = false
+mutter_id = "folk0"
 
 [node name="Folk1" type="Node2D" parent="World"]
 position = Vector2(896, 976)
 script = ExtResource("e11")
 body_color = Color(0.6, 0.5, 0.4, 1)
 tall = 60
-can_talk = true
-dialogue_id = "ch9_folk2"
+can_talk = false
+mutter_id = "folk1"
 
 [node name="Folk2" type="Node2D" parent="World"]
 position = Vector2(1120, 800)
 script = ExtResource("e11")
 body_color = Color(0.42, 0.5, 0.56, 1)
 tall = 60
-can_talk = true
-dialogue_id = "ch9_folk3"
+can_talk = false
+mutter_id = "folk2"
 
 [node name="Folk3" type="Node2D" parent="World"]
 position = Vector2(1312, 992)
 script = ExtResource("e11")
 body_color = Color(0.55, 0.42, 0.4, 1)
 tall = 60
-can_talk = true
-dialogue_id = "ch9_folk1"
+can_talk = false
+mutter_id = "folk3"
 
 [node name="Folk4" type="Node2D" parent="World"]
 position = Vector2(1504, 768)
 script = ExtResource("e11")
 body_color = Color(0.46, 0.44, 0.38, 1)
 tall = 60
-can_talk = true
-dialogue_id = "ch9_folk2"
+can_talk = false
+mutter_id = "folk4"
 
 [node name="Folk5" type="Node2D" parent="World"]
 position = Vector2(2080, 672)
 script = ExtResource("e11")
 body_color = Color(0.5, 0.42, 0.46, 1)
 tall = 60
-can_talk = true
-dialogue_id = "ch9_folk3"
+can_talk = false
+mutter_id = "folk5"
 
 [node name="Folk6" type="Node2D" parent="World"]
 position = Vector2(2368, 1248)
 script = ExtResource("e11")
 body_color = Color(0.44, 0.5, 0.4, 1)
 tall = 60
-can_talk = true
-dialogue_id = "ch9_folk1"
+can_talk = false
+mutter_id = "folk6"
 
 [node name="Tent0" type="StaticBody2D" parent="World"]
 position = Vector2(640, 1536)
@@ -566,6 +567,7 @@ body_color = Color(0.66, 0.36, 0.32, 1)
 tall = 60
 can_talk = true
 quest = "B09"
+mutter_id = "marta"
 
 [node name="Lina" type="Node2D" parent="World"]
 position = Vector2(880, 1523.2)
@@ -573,14 +575,15 @@ script = ExtResource("e11")
 body_color = Color(0.8, 0.62, 0.3, 1)
 tall = 38
 can_talk = false
+mutter_id = "lina"
 
 [node name="Refugee0" type="Node2D" parent="World"]
 position = Vector2(704, 1696)
 script = ExtResource("e11")
 body_color = Color(0.5, 0.42, 0.36, 1)
 tall = 60
-can_talk = true
-dialogue_id = "ch9_refugee"
+can_talk = false
+mutter_id = "refugee0"
 
 [node name="Refugee1" type="Node2D" parent="World"]
 position = Vector2(1136, 1632)
@@ -588,6 +591,7 @@ script = ExtResource("e11")
 body_color = Color(0.42, 0.46, 0.4, 1)
 tall = 56
 can_talk = false
+mutter_id = "refugee1"
 
 [node name="Refugee2" type="Node2D" parent="World"]
 position = Vector2(1171.2, 1644.8)
@@ -595,14 +599,15 @@ script = ExtResource("e11")
 body_color = Color(0.55, 0.5, 0.42, 1)
 tall = 36
 can_talk = false
+mutter_id = "refugee2"
 
 [node name="Refugee3" type="Node2D" parent="World"]
 position = Vector2(1376, 1696)
 script = ExtResource("e11")
 body_color = Color(0.4, 0.36, 0.44, 1)
 tall = 60
-can_talk = true
-dialogue_id = "ch9_refugee"
+can_talk = false
+mutter_id = "refugee3"
 
 [node name="Refugee4" type="Node2D" parent="World"]
 position = Vector2(915.2, 1715.2)
@@ -610,6 +615,7 @@ script = ExtResource("e11")
 body_color = Color(0.46, 0.5, 0.52, 1)
 tall = 58
 can_talk = false
+mutter_id = "refugee4"
 
 [node name="IronDoor" type="StaticBody2D" parent="World"]
 position = Vector2(2016, 979.2)
@@ -648,16 +654,18 @@ position = Vector2(2688, 217.6)
 script = ExtResource("e11")
 body_color = Color(0.3, 0.36, 0.5, 1)
 tall = 64
-can_talk = false
 armed = true
+can_talk = false
+mutter_id = "guard1"
 
 [node name="Guard2" type="Node2D" parent="World"]
 position = Vector2(2784, 217.6)
 script = ExtResource("e11")
 body_color = Color(0.3, 0.36, 0.5, 1)
 tall = 64
-can_talk = false
 armed = true
+can_talk = false
+mutter_id = "guard2"
 
 [node name="Porter" type="Node2D" parent="World"]
 position = Vector2(2585.6, 300.8)
@@ -665,6 +673,7 @@ script = ExtResource("e11")
 body_color = Color(0.48, 0.42, 0.34, 1)
 tall = 54
 can_talk = false
+mutter_id = "porter"
 
 [node name="Hide0" type="Node2D" parent="World"]
 position = Vector2(2227.2, 1792)
