@@ -1,7 +1,7 @@
 class_name FerryCrossing
 extends StoryScene
 ## 8장 끝 — 선원 둘을 데리고 나루로 돌아와 강을 건넌다. 건너편 선착장의 망자를 배에서 뛰어내리며 짓밟고 기술 "플라잉 메테오"를 떠올린다
-## (player.json sk_leap_strike.invent). 그 뒤 '미션 완료'. 여기까지가 지금 만든 이야기의 끝이다 (9장 리벤은 아직).
+## (player.json sk_leap_strike.invent). 그 뒤 '미션 완료' → 대륙 지도 위로 배가 움직이고(MapTravel) 리벤 나루에 닿는다 (9장 riven).
 
 const SKILL := "sk_leap_strike"
 
@@ -100,5 +100,4 @@ func _end() -> void:
 	level.pip.following = true
 	level.captain.enabled = true
 	unlock()
-	Toast.say(get_tree(), tr("TOAST_STORY_SO_FAR"))
-	done()
+	level.to_riven()

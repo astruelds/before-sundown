@@ -1,6 +1,6 @@
 class_name SettingsWindow
 extends Control
-## 설정 창 (2026-12-28, 첫 두 줄만): 화면 흔들림·번쩍임을 [끔][약하게][보통]으로 고른다. 고르는 즉시 저장된다 (Settings).
+## 설정 창 (2026-12-28~29): 화면 흔들림·번쩍임·대사 글자 속도·타이핑 소리를 고른다. 고르는 즉시 저장된다 (Settings).
 ## 여는 법: 오른쪽 위 톱니 버튼, 또는 Esc (창이 떠 있으면 그 창 닫기 → 대상이 있으면 대상 풀기 → 그다음에 설정).
 ## W/S로 줄, A/D로 값을 바꾸고 Esc·G로 닫는다. 떠 있는 동안 게임은 멈춘다.
 ## 소리 크기·언어·저장하고 끄기 같은 나머지 줄은 로드맵 2-8에서 ROWS에 더한다.
@@ -9,21 +9,25 @@ const GOLD := Color(0.95, 0.82, 0.5)
 const CREAM := Color(1, 0.96, 0.9)
 const GEAR_DIR := "res://assets/ui/hud_buttons/"
 const GRAY := Color(0.62, 0.63, 0.7)
-## [글자 키, 설명 키, Settings의 변수]
-const ROWS := [
-	["SET_SHAKE", "SET_SHAKE_NOTE", "screen_shake"],
-	["SET_FLASH", "SET_FLASH_NOTE", "flash_strength"],
-]
 const LEVELS := [["SET_OFF", 0.0], ["SET_WEAK", 0.5], ["SET_NORMAL", 1.0]]
+const SPEEDS := [["SET_SLOW", 0.5], ["SET_NORMAL", 1.0], ["SET_FAST", 2.0], ["SET_INSTANT", Typewriter.INSTANT]]
+const VOLUMES := [["SET_OFF", 0.0], ["SET_QUIET", 0.5], ["SET_NORMAL", 1.0]]
+## [글자 키, 설명 키, Settings의 변수, 고를 수 있는 값들]
+const ROWS := [
+	["SET_SHAKE", "SET_SHAKE_NOTE", "screen_shake", LEVELS],
+	["SET_FLASH", "SET_FLASH_NOTE", "flash_strength", LEVELS],
+	["SET_TEXT_SPEED", "SET_TEXT_SPEED_NOTE", "text_speed", SPEEDS],
+	["SET_TYPE_VOLUME", "SET_TYPE_VOLUME_NOTE", "type_volume", VOLUMES],
+]
 
-@export var width: float = 900.0
+@export var width: float = 1060.0
 ## 가방 버튼과 같은 크기 (21x21 그림의 3배)
 @export var gear_px: float = 63.0
 
 var _gear: TextureButton
 var _window: Control
 var _names: Array[Label] = []
-var _levels: Array = []        # 줄마다 버튼 3개
+var _levels: Array = []        # 줄마다 버튼들
 var _resume: Button
 var _row: int = 0              # ROWS.size() = 계속하기
 var _opened_frame: int = -1
@@ -110,7 +114,7 @@ func _make_row(i: int) -> Control:
 	text.add_child(note)
 	row.add_child(text)
 	var buttons: Array[Button] = []
-	for level: Array in LEVELS:
+	for level: Array in ROWS[i][3]:
 		var b := _button(str(level[0]), _set_level.bind(i, float(level[1])))
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		b.mouse_entered.connect(_select.bind(i))
@@ -182,7 +186,7 @@ func _process(_delta: float) -> void:
 	elif Input.is_action_just_pressed("move_up"):
 		_select(wrapi(_row - 1, 0, ROWS.size() + 1))
 	elif _row < ROWS.size() and (Input.is_action_just_pressed("move_left") or Input.is_action_just_pressed("move_right")):
-		var i := clampi(_level_index(_row) + (1 if Input.is_action_just_pressed("move_right") else -1), 0, LEVELS.size() - 1)
+		var i := clampi(_level_index(_row) + (1 if Input.is_action_just_pressed("move_right") else -1), 0, (ROWS[_row][3] as Array).size() - 1)
 		if i != _level_index(_row):
 			(_levels[_row][i] as Button).pressed.emit()
 	elif _row == ROWS.size() and Input.is_action_just_pressed("ui_accept"):
@@ -206,8 +210,9 @@ func _set_level(row: int, value: float) -> void:
 func _level_index(row: int) -> int:
 	var now := float(Settings.get(str(ROWS[row][2])))
 	var best := 0
-	for i in LEVELS.size():
-		if absf(float(LEVELS[i][1]) - now) < absf(float(LEVELS[best][1]) - now):
+	var values: Array = ROWS[row][3]
+	for i in values.size():
+		if absf(float(values[i][1]) - now) < absf(float(values[best][1]) - now):
 			best = i
 	return best
 
@@ -217,6 +222,6 @@ func _refresh() -> void:
 	for r in ROWS.size():
 		_names[r].add_theme_color_override("font_color", GOLD if r == _row else CREAM)
 		var on := _level_index(r)
-		for i in LEVELS.size():
+		for i in (_levels[r] as Array).size():
 			(_levels[r][i] as Button).modulate = Color(1.0, 0.85, 0.45) if i == on else Color(1, 1, 1, 0.5)
 	_resume.modulate = Color(1.0, 0.88, 0.5) if _row == ROWS.size() else Color.WHITE

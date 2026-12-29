@@ -57,6 +57,8 @@ var today_log: Array = []          # 오늘 한 일 (브람에게 이야기 나�
 var current_companion: String = "" # 지금 데려가는 동료
 var joined_companions: Array = []
 var quests: Dictionary = {}        # 퀘스트 id → 상태
+var quest_log: Dictionary = {}     # 퀘스트 목록(L): id → {"goals": 지나온 목표들, "done", "closed", "stars", "xp", "silver"} (QuestBook)
+var followed_quest: String = ""    # 목록에서 "따라가기"로 고른 퀘스트. 비면 이야기 퀘스트
 var flags: Dictionary = {}         # 이야기 표시 (예: "met_bram": true)
 var prayed_shelters: Array = []
 var opened_caches: Array = []      # 연 버려진 짐 (cache_id, 다시 못 연다)
@@ -112,12 +114,23 @@ func new_game() -> void:
 	current_companion = ""
 	joined_companions.clear()
 	quests.clear()
+	quest_log.clear()
+	followed_quest = ""
 	flags.clear()
 	readables.clear()
 	today_log.clear()
 	prayed_shelters.clear()
 	opened_caches.clear()
 	repaired_forges.clear()
+
+
+## 햇빛이 들지 않는 땅 밑 (9장 수로): 낮이라도 밤처럼 망자가 다시 일어나고, 신성 옵션이 밤만큼 든다. 맵이 켜고 끈다
+var sunless: bool = false
+
+
+## 지금 밤 규칙(다시 일어나기·신성 옵션)인가
+func night_rules_on() -> bool:
+	return is_night or sunless
 
 
 ## 기술을 배운다. 빈 기술 칸이 있으면 저절로 들어간다. 이미 아는 기술이면 false
@@ -247,6 +260,7 @@ func bag_add(id: String, n: int = 1) -> void:
 	while n > 0:
 		bag.append({"id": id, "count": mini(n, top)})
 		n -= top
+	QuestBook.recount()  # 물건을 모으는 부 퀘스트
 
 
 ## n개를 꺼낸다 (뒤 칸부터). 모자라면 꺼내지 않고 false

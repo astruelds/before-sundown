@@ -21,7 +21,7 @@ extends CanvasLayer
 ## 시야 가운데 = 발밑에서 이만큼 위 (몸통)
 @export var center_offset: Vector2 = Vector2(0, -28)
 
-const MAX_LIGHTS := 8
+const MAX_LIGHTS := 24
 
 const SHADER := """
 shader_type canvas_item;
@@ -34,7 +34,7 @@ uniform float color_amount;     // 0 = 흑백, 1 = 컬러
 uniform vec3 gray_tint;
 uniform float strength;         // 0 = 낮(효과 없음), 1 = 밤
 uniform int light_count;
-uniform vec4 lights[8];         // xy = 다른 불빛 자리, z = 반경 (픽셀)
+uniform vec4 lights[24];         // xy = 다른 불빛 자리, z = 반경 (픽셀)
 uniform vec3 moon_tint;         // 달빛 보라
 uniform float moon_tint_strength;
 uniform float inside_gain;       // 시야 안 흑백 밝기: 밤 하늘색으로 어두워진 만큼 되돌린다 (또렷하게)
@@ -52,7 +52,7 @@ void fragment() {
 	vec3 inside = mix(min(vec3(1.0), g * inside_gain * gray_tint), c, color_amount);
 	// 다른 불빛 둘레: 컬러로 보인다
 	float lit = 0.0;
-	for (int i = 0; i < 8; i++) {
+	for (int i = 0; i < 24; i++) {
 		if (i >= light_count) { break; }
 		lit = max(lit, 1.0 - smoothstep(lights[i].z - fade, lights[i].z, distance(px, lights[i].xy)));
 	}
@@ -172,7 +172,10 @@ func _process(_delta: float) -> void:
 		if n is PlayerLight or not n.call("is_lit") or not n.has_method("vision_radius_px"):
 			continue
 		var p: Vector2 = (n as Node2D).get_global_transform_with_canvas().origin
-		lights.append(Vector4(p.x, p.y, float(n.call("vision_radius_px")), 0.0))
+		var r := float(n.call("vision_radius_px"))
+		if not Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size).grow(r).has_point(p):
+			continue  # 화면 밖을 비추는 불은 세지 않는다 (횃불이 많은 던전)
+		lights.append(Vector4(p.x, p.y, r, 0.0))
 		if lights.size() >= MAX_LIGHTS:
 			break
 	while lights.size() < MAX_LIGHTS:

@@ -17,6 +17,12 @@ static func goods(shop: String) -> Array[String]:
 			for id: String in GameData.foods:
 				if "shop" in GameData.foods[id].get("sources", []) and base_price(id) > 0:
 					out.append(id)
+		elif what == "potion_up_to_local_tier":
+			for place: Dictionary in GameData.shops.get("places", []):
+				if str(place.get("chapter")).to_int() == GameState.chapter:
+					for n in range(1, int(place.get("potion_tier", 1)) + 1):
+						if base_price("potion_%d" % n) > 0:
+							out.append("potion_%d" % n)
 		elif base_price(what) > 0:
 			out.append(what)
 	return out
@@ -34,7 +40,12 @@ static func base_price(id: String) -> int:
 
 ## 하나 사는 값: 데이터 값 × 상점 배율(행상 1.2), 반올림, 적어도 1동화
 static func buy_price(shop: String, id: String) -> int:
-	return maxi(1, roundi(base_price(id) * float(type_of(shop).get("price_mult", 1.0))))
+	return maxi(1, roundi(base_price(id) * float(type_of(shop).get("price_mult", 1.0)) * discount()))
+
+
+## 깎아 주는 비율: 리벤에서 마르타가 말해 두었으면 10% (quests.json B09)
+static func discount() -> float:
+	return 0.9 if GameState.chapter == 9 and QuestBook.is_done("B09") else 1.0
 
 
 ## 하나 파는 값: 잡동사니 = 제값, 빈 병 = sell_price, 나머지 = 30% (적어도 1동화). 이 상점이 안 사 주면 0

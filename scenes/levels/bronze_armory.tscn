@@ -1,5 +1,8 @@
 [gd_scene format=4]
 
+[ext_resource type="Script" path="res://scripts/props/oil_torch.gd" id="oiltorch"]
+[ext_resource type="Script" path="res://scripts/props/oil_brazier.gd" id="oilbrazier"]
+[ext_resource type="Script" path="res://scripts/props/seal_mural.gd" id="ringmural"]
 [ext_resource type="TileSet" path="res://assets/tiles/test_tileset.tres" id="tiles"]
 [ext_resource type="Script" path="res://scripts/levels/bronze_armory.gd" id="level"]
 [ext_resource type="Script" path="res://scripts/props/hiding_spot.gd" id="hide"]
@@ -14,6 +17,7 @@
 [ext_resource type="Script" path="res://scripts/props/stone_pillar.gd" id="pillar"]
 [ext_resource type="Script" path="res://scripts/props/monk_remains.gd" id="monk"]
 [ext_resource type="Script" path="res://scripts/companions/lost_children.gd" id="kids"]
+[ext_resource type="Script" path="res://scripts/companions/companion.gd" id="pal"]
 [ext_resource type="PackedScene" path="res://scenes/undead/bronze_boss.tscn" id="boss"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/undead/undead.tscn" id="undead"]
@@ -35,13 +39,8 @@ position = Vector2(400, 660)
 script = ExtResource("sky")
 radius_m = 5.0
 
-[node name="SealLight" type="Node2D" parent="."]
-position = Vector2(2272, 610)
-script = ExtResource("sky")
-radius_m = 7.0
-
 [node name="SunLock" type="Node2D" parent="." node_paths=PackedStringArray("walls", "door")]
-position = Vector2(1504, 1120)
+position = Vector2(1536, 1152)
 script = ExtResource("lock")
 walls = NodePath("../World/Walls")
 door = NodePath("../World/SunDoor")
@@ -105,6 +104,121 @@ item_id = "torch"
 min_count = 1
 max_count = 1
 
+[node name="TorchLock1" type="Node2D" parent="World"]
+position = Vector2(1428, 1062)
+script = ExtResource("oiltorch")
+radius_m = 6.5
+
+[node name="TorchLock2" type="Node2D" parent="World"]
+position = Vector2(1740, 1062)
+script = ExtResource("oiltorch")
+radius_m = 6.5
+
+[node name="TorchLock3" type="Node2D" parent="World"]
+position = Vector2(1428, 1350)
+script = ExtResource("oiltorch")
+radius_m = 6.5
+
+[node name="TorchLock4" type="Node2D" parent="World"]
+position = Vector2(1740, 1350)
+script = ExtResource("oiltorch")
+radius_m = 6.5
+
+[node name="TorchBoss1" type="Node2D" parent="World"]
+position = Vector2(1488, 516)
+script = ExtResource("oiltorch")
+radius_m = 7.0
+
+[node name="TorchBoss2" type="Node2D" parent="World"]
+position = Vector2(1808, 516)
+script = ExtResource("oiltorch")
+radius_m = 7.0
+
+[node name="TorchBoss3" type="Node2D" parent="World"]
+position = Vector2(1488, 772)
+script = ExtResource("oiltorch")
+radius_m = 7.0
+
+[node name="TorchBoss4" type="Node2D" parent="World"]
+position = Vector2(1808, 772)
+script = ExtResource("oiltorch")
+radius_m = 7.0
+
+[node name="TorchHall1" type="Node2D" parent="World"]
+position = Vector2(880, 1108)
+script = ExtResource("oiltorch")
+radius_m = 6.0
+
+[node name="TorchHall2" type="Node2D" parent="World"]
+position = Vector2(1104, 1108)
+script = ExtResource("oiltorch")
+radius_m = 6.0
+
+[node name="TorchHall3" type="Node2D" parent="World"]
+position = Vector2(880, 1268)
+script = ExtResource("oiltorch")
+radius_m = 6.0
+
+[node name="TorchHall4" type="Node2D" parent="World"]
+position = Vector2(1104, 1268)
+script = ExtResource("oiltorch")
+radius_m = 6.0
+
+[node name="TorchStand1" type="Node2D" parent="World"]
+position = Vector2(832, 512)
+script = ExtResource("oiltorch")
+radius_m = 6.0
+
+[node name="TorchStand2" type="Node2D" parent="World"]
+position = Vector2(1090, 512)
+script = ExtResource("oiltorch")
+radius_m = 6.0
+
+[node name="TorchStand3" type="Node2D" parent="World"]
+position = Vector2(800, 836)
+script = ExtResource("oiltorch")
+radius_m = 6.0
+
+[node name="TorchStand4" type="Node2D" parent="World"]
+position = Vector2(1290, 836)
+script = ExtResource("oiltorch")
+radius_m = 6.0
+
+[node name="TorchSeal1" type="Node2D" parent="World"]
+position = Vector2(2130, 510)
+script = ExtResource("oiltorch")
+pipe = "seal"
+radius_m = 6.0
+
+[node name="TorchSeal2" type="Node2D" parent="World"]
+position = Vector2(2440, 510)
+script = ExtResource("oiltorch")
+pipe = "seal"
+radius_m = 6.0
+
+[node name="TorchSeal3" type="Node2D" parent="World"]
+position = Vector2(2130, 772)
+script = ExtResource("oiltorch")
+pipe = "seal"
+radius_m = 6.0
+
+[node name="TorchSeal4" type="Node2D" parent="World"]
+position = Vector2(2440, 772)
+script = ExtResource("oiltorch")
+pipe = "seal"
+radius_m = 6.0
+
+[node name="Brazier" type="Node2D" parent="World"]
+position = Vector2(1376, 1166)
+script = ExtResource("oilbrazier")
+
+[node name="SealBrazier" type="Node2D" parent="World"]
+position = Vector2(2068, 592)
+script = ExtResource("oilbrazier")
+pipe = "seal"
+spread_s = 1.2
+enabled = false
+
 [node name="SunDoor" type="StaticBody2D" parent="World"]
 position = Vector2(1584, 1055)
 script = ExtResource("door")
@@ -135,12 +249,16 @@ position = Vector2(1952, 672)
 script = ExtResource("door")
 size = Vector2(64, 96)
 
+[node name="SealMural" type="Node2D" parent="World"]
+position = Vector2(2288, 462)
+script = ExtResource("ringmural")
+
 [node name="Monk" type="Node2D" parent="World"]
 position = Vector2(2288, 540)
 script = ExtResource("monk")
 
 [node name="Children" type="Node2D" parent="World"]
-position = Vector2(1248, 514)
+position = Vector2(1240, 556)
 script = ExtResource("kids")
 
 [node name="Boss" parent="World" instance=ExtResource("boss")]
@@ -162,6 +280,20 @@ label_key = "PROMPT_ROPE_UP"
 points = PackedVector2Array(0, 0, 3, -30, -2, -64, 0, -110)
 width = 4.0
 default_color = Color(0.62, 0.5, 0.32, 1)
+
+[node name="Pip" type="Node2D" parent="World"]
+position = Vector2(336, 590)
+script = ExtResource("pal")
+speed_mps = 5.2
+body_color = Color(0.35, 0.55, 0.4, 1)
+tall = 54.0
+
+[node name="Bram" type="Node2D" parent="World"]
+position = Vector2(336, 590)
+script = ExtResource("pal")
+speed_mps = 5.0
+body_color = Color(0.45, 0.32, 0.24, 1)
+tall = 66.0
 
 [node name="Player" parent="World" instance=ExtResource("player")]
 position = Vector2(400, 692)

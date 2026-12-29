@@ -24,14 +24,14 @@ static func is_closed(of_part: int) -> bool:
 	return GameState.flags.get(flag(of_part), false)
 
 
-## 그 부에서 아직 끝내지 않은 서브 퀘스트 수
+## 그 부에서 아직 끝내지 않은 부 퀘스트 수 (맵이 아직 없는 장의 것은 세지 않는다)
 static func subs_left(of_part: int) -> int:
 	var range_: Array = GameData.progression.get("parts", {}).get(str(of_part), [0, -1])
 	var n := 0
-	for q: Dictionary in GameData.quests_all.get("items", []):
+	for q: Dictionary in GameData.quests_all.get("sub_quests", []):
 		var ch := int(q.get("chapter", 0))
-		if q.get("kind", "") == "sub" and ch >= int(range_[0]) and ch <= int(range_[1]) \
-				and not GameState.quests.get(q["id"], {}).get("done", false):
+		if q.get("playable", false) and ch >= int(range_[0]) and ch <= int(range_[1]) \
+				and not QuestBook.is_done(q["id"]):
 			n += 1
 	return n
 
@@ -55,6 +55,7 @@ func _physics_process(_delta: float) -> void:
 		lines.append(tr("PART_CLOSE_SUBS").replace("{n}", str(left)))
 	ConfirmWindow.ask(get_tree(), lines, tr("PART_CLOSE_GO"), func():
 		GameState.flags[flag(part)] = true
+		QuestBook.close_part(part)
 		print("%d부가 닫힘" % part)
 		crossed.emit())
 

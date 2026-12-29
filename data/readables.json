@@ -49,9 +49,8 @@
       "title_en": "What the cave murals showed",
       "where_ko": "십자가 동굴, 벽화의 방 (줍는 것이 아니라 장면을 보면 적힌다)",
       "clue": 2,
-      "body_ko": "십자가 동굴의 벽화 네 폭.\n\n해를 섬기던 부족. 네모 칸 사이에 해 셋을 그려 놓았다. (아래)\n거울.\n피 흘리는 사람. 팔에 무늬가 있다.\n일어나는 망자들.",
-      "body_en": "Four murals in the Cross Cave.\n\nA tribe that worshipped the sun. Three suns are drawn among square cells. (below)\nA mirror.\nA bleeding figure, with a pattern on the arm.\nThe dead, rising.",
-      "picture": "sun_lock_ch5"
+      "body_ko": "십자가 동굴의 벽화 네 폭.\n\n유일신을 섬기던 부족.\n거울.\n피 흘리는 사람. 팔에 무늬가 있다.\n일어나는 망자들.",
+      "body_en": "Four murals in the Cross Cave.\n\nA tribe that served the one God.\nA mirror.\nA bleeding figure, with a pattern on the arm.\nThe dead, rising."
     },
     {
       "id": "monk_diary_cave",
@@ -63,6 +62,79 @@
       "note_ko": "docs/story.md '왕국과 신앙'의 문장. 첫 성물이 네 종류가 되어 '이 검은'을 '이 성물은'으로 바꿈 (2026-12-28)",
       "body_ko": "빛은 어둠이 있어야 빛난다.\n밤이 깊을수록 이 성물은 더 맑게 운다.",
       "body_en": "Light needs the dark to shine.\nThe deeper the night, the clearer this relic sings."
+    },
+    {
+      "id": "refugee_thanks",
+      "kind": "letter",
+      "chapter": 8,
+      "title_ko": "피난민 엄마의 감사 편지",
+      "title_en": "A mother's letter of thanks",
+      "where_ko": "부 퀘스트 '잠든 아이를 깨우지 말고 데려와라' 보상",
+      "note_ko": "임시 글 (극본에 본문 없음)",
+      "body_ko": "{name}에게.\n\n글씨를 잘 못 쓰니 짧게 적어요.\n\n그 애가 오늘 밤엔 제 옆에서 자요. 숨소리가 들려요. 그게 얼마나 큰 소리인지 어제는 몰랐어요.\n\n리벤에 닿으면 빵을 굽는 집을 찾아볼 거예요. 지나가다 냄새가 나면 꼭 들러요.",
+      "body_en": "To {name}.\n\nI don't write well, so I'll be short.\n\nTonight my child sleeps beside me. I can hear the breathing. Until yesterday I never knew how loud a sound that is.\n\nIn Riven I'll look for a house with an oven. If you pass by and smell bread, come in."
+    },
+    {
+      "id": "mural_creation",
+      "kind": "mural",
+      "chapter": 5,
+      "title_ko": "돌문 위의 벽화",
+      "title_en": "The mural over the stone door",
+      "where_ko": "십자가 동굴, 해의 자물쇠가 있는 방의 북쪽 벽",
+      "note_ko": "docs/script_review.md 5장. 제목과 짧은 글귀만, 그림은 없다. 글은 puzzles.json mural",
+      "body_ko": "",
+      "body_en": "",
+      "paper": [
+        1080,
+        820
+      ],
+      "picture": "sun_lock_ch5",
+      "picture_box": [
+        60,
+        100,
+        960,
+        620
+      ]
+    },
+    {
+      "id": "mural_five_rings",
+      "kind": "mural",
+      "chapter": 5,
+      "title_ko": "다섯 겹의 원",
+      "title_en": "The five rings",
+      "where_ko": "십자가 동굴 봉인의 방, 수도사 유골 뒤쪽 벽",
+      "note_ko": "docs/script_review.md 5장의 글귀 그대로",
+      "body_ko": "1. 아래 것은 위의 것을 해칠 수 없다.\n2. 금속은 광물의 힘이다. 광물 그대로는 아무것도 부수지 못한다.\n3. 사람은 령을 이길 수 없으며, 령을 없앨 수 있는 것은 신뿐이다.\n4. 사람이 금속을 다듬으면 사람의 힘이 깃들어, 사람 아래의 것들에 힘을 미친다.\n5. 금속이나 사람에게 신의 힘이 더해지면 신 아래의 모든 것, 령에게까지 힘을 미친다.\n6. 신이 지은 해가 빛으로 모든 어둠을 몰아낼 때, 신성한 힘이 가장 가득하다. 그러므로 낮에는 령 붙은 것이 흩어진다.\n7. 밤에는 달이 해의 빛을 받아 비추어 땅을 지켰다. 그런데 그 달이 장막에 더럽혀졌다.\n8. 이제 밤에 령을 끊을 수 있는 것은 신성한 힘을 지닌 것뿐이다.",
+      "body_en": "1. What is below cannot harm what is above.\n2. Metal is the strength of stone. Stone as it lies can break nothing.\n3. People cannot overcome a spirit. Only God can end a spirit.\n4. When people work metal, their strength enters it, and it has power over all that is below them.\n5. When the power of God is added to metal or to a person, it reaches all that is below God, even spirits.\n6. When the sun God made drives out all darkness, holy power is at its fullest. So by day, what a spirit clings to scatters.\n7. By night the moon took the sun's light and kept the earth. But the moon has been stained by the Veil.\n8. Now, by night, only what holds holy power can cut a spirit away.",
+      "paper": [
+        1420,
+        860
+      ],
+      "font_size": 25,
+      "picture": "res://assets/murals/hierarchy_mural.png",
+      "picture_box": [
+        60,
+        150,
+        560,
+        537
+      ],
+      "body_box": [
+        660,
+        130,
+        700,
+        640
+      ]
+    },
+    {
+      "id": "malcolm_confession",
+      "kind": "note",
+      "chapter": 9,
+      "title_ko": "말콤의 고백",
+      "title_en": "Malcolm's confession",
+      "where_ko": "리벤 뒷골목 술집",
+      "note_ko": "단서 3. 9장 말콤 대사를 테오가 수첩에 간추린 것 (임시 글)",
+      "body_ko": "말콤이 칼렙을 찔렀다. 몸이 제 것 같지 않았다고 한다.\n칼렙의 피가 거울 속으로 빨려 들어갔고, 거울에서 보랏빛 안개가 피어올랐다.\n안개가 하늘로 올라가자 달이 보랏빛으로 물들었다.\n칼렙은 다시 일어나 거울을 들고 왕도 쪽으로 걸어갔다.",
+      "body_en": "Malcolm stabbed Caleb. Malcolm says it felt as if the body were someone else's.\nCaleb's blood was drawn into the mirror, and a purple mist rose out of it.\nWhen the mist climbed into the sky, the moon turned purple.\nCaleb stood up again and walked toward the capital, carrying the mirror."
     }
   ]
 }

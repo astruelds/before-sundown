@@ -43,6 +43,20 @@ func _physics_process(delta: float) -> void:
 		_trail.remove_at(0)
 
 
+## 따라가기를 멈추고 to까지 곧장 걸어가 선다
+func go(to: Vector2) -> Tween:
+	following = false
+	var t := create_tween()
+	t.tween_property(self, "global_position", to, maxf(0.05, global_position.distance_to(to) / (speed_mps * NoiseBus.METER)))
+	return t
+
+
+## 다시 따라간다. through = 먼저 지나갈 자리 (문 가운데처럼)
+func resume(through: PackedVector2Array = []) -> void:
+	_trail = through.duplicate()
+	following = true
+
+
 ## 그 자리로 옮기고 발자국을 새로 시작한다
 func place(at: Vector2) -> void:
 	_trail.clear()

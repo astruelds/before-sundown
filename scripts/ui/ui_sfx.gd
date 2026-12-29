@@ -34,6 +34,11 @@ static func play(cue: String) -> void:
 		SfxCue.play_flat(_me, cue)
 
 
+## 메뉴·대화 소리가 매달리는 곳 (게임이 멈춰도 소리가 난다)
+static func host() -> Node:
+	return _me
+
+
 static func watch(window: Control, open_cue: String = "menu_open", close_cue: String = "menu_close") -> void:
 	var on_change := func() -> void:
 		if window.is_inside_tree():

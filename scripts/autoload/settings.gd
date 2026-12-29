@@ -16,6 +16,10 @@ var volume_sfx: float = 1.0
 var screen_shake: float = 1.0
 ## 번쩍임 세기: 0 = 끔, 0.5 = 약하게, 1 = 보통. 맞은 몸의 흰 번쩍, 타격 빛, 막기·패링 빛, 번개, 맞은 뒤 깜빡임 (HitFeel.flash_mult)
 var flash_strength: float = 1.0
+## 대사 글자 속도 배율: 0.5 = 느리게, 1 = 보통, 2 = 빠르게, 99 = 바로 (Typewriter)
+var text_speed: float = 1.0
+## 대사 타이핑 소리 크기: 0 = 끔, 0.5 = 작게, 1 = 보통
+var type_volume: float = 1.0
 ## 패링 성공 슬로우 (0.3초 느리게) 켜기/끄기. 멀미 나면 끔 (docs/settings.md, weapons.json success_fx.slow.setting)
 var parry_slow: bool = true
 ## 시험용: 패링 타이밍 표시 ("패링 성공 (0.12초 전) / 너무 늦음 / 너무 이름"). 시제품 점검 동안 켬
@@ -52,6 +56,8 @@ func save_settings() -> void:
 	cfg.set_value("audio", "master", volume_master)
 	cfg.set_value("audio", "music", volume_music)
 	cfg.set_value("audio", "sfx", volume_sfx)
+	cfg.set_value("audio", "type_volume", type_volume)
+	cfg.set_value("game", "text_speed", text_speed)
 	cfg.set_value("video", "screen_shake", screen_shake)
 	cfg.set_value("video", "flash_strength", flash_strength)
 	cfg.set_value("video", "parry_slow", parry_slow)
@@ -77,6 +83,8 @@ func load_settings() -> void:
 	volume_master = cfg.get_value("audio", "master", volume_master)
 	volume_music = cfg.get_value("audio", "music", volume_music)
 	volume_sfx = cfg.get_value("audio", "sfx", volume_sfx)
+	type_volume = cfg.get_value("audio", "type_volume", type_volume)
+	text_speed = cfg.get_value("game", "text_speed", text_speed)
 	screen_shake = cfg.get_value("video", "screen_shake", screen_shake)
 	flash_strength = cfg.get_value("video", "flash_strength", flash_strength)
 	parry_slow = cfg.get_value("video", "parry_slow", parry_slow)

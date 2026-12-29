@@ -37,6 +37,7 @@ func _ready() -> void:
 	captain.armed = true
 	captain.can_talk = false
 	world.add_child(captain)
+	SubQuestPlaces.fill(self, "buddlemok")
 	if SceneRouter.last_entrance == "east":
 		player.global_position = ($ToForest as Node2D).global_position + Vector2(-90, 0)
 		_party_beside(player.global_position + Vector2(-60, 0))
@@ -147,7 +148,7 @@ func settle_done() -> void:
 	bram.following = true
 	pip.following = true
 	if not GameState.quests.get("M07", {}).get("done", false):
-		QuestTracker.find(get_tree()).track("M06", "GOAL_DARK_FOREST")
+		QuestTracker.find(get_tree()).track("M07", "GOAL_DARK_FOREST")
 
 
 ## 브람과 핍은 촌장 집 문 앞에, 자경단장은 마당에

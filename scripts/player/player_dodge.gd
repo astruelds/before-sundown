@@ -94,7 +94,7 @@ func _start() -> void:
 		_player.attack.reset_combo()
 	if _player.stamina:
 		_player.stamina.try_spend("dodge")  # 빵 기운 10
-	_begin({"px": _distance_px, "seconds": _seconds, "safe_s": _invincible_s, "cooldown": _cooldown_s})
+	_begin({"px": _distance_px * DrainPool.roll_mult(get_tree(), _player.global_position), "seconds": _seconds, "safe_s": _invincible_s, "cooldown": _cooldown_s})
 
 
 ## 기술이 시키는 구르기: 정한 거리·시간만큼. Space 구르기의 대기 시간은 건드리지 않는다.

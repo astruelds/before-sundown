@@ -259,6 +259,13 @@ body_color = Color(0.45, 0.32, 0.24, 1)
 tall = 66.0
 can_talk = false
 
+[node name="Pip" type="Node2D" parent="World"]
+position = Vector2(3210, 938)
+script = ExtResource("person")
+body_color = Color(0.35, 0.55, 0.4, 1)
+tall = 54.0
+can_talk = false
+
 [node name="Player" parent="World" instance=ExtResource("player")]
 position = Vector2(208, 1268)
 

@@ -682,6 +682,7 @@ func holy_state() -> Dictionary:
 	var finish := holy
 	var revive_s := 0.0   # 고대 십자가: 밤에 넘어진 망자가 다시 일어나기까지 (0 = 보통)
 	var mult := 1.0
+	var spirit := 1.0     # 령 계열(망령)에게 더 주는 피해
 	for slot: String in GameState.equipment:
 		var acc: Dictionary = GameData.accessories.get(GameState.equipment[slot].get("id", ""), {})
 		if acc.get("effect", {}).get("finish_downed_undead", false):
@@ -690,7 +691,11 @@ func holy_state() -> Dictionary:
 			revive_s = maxf(revive_s, float(acc["effect"]["undead_revive_s"]))
 		if acc.get("effect", {}).get("undead_damage_mult") != null:
 			mult = maxf(mult, float(acc["effect"]["undead_damage_mult"]))
-	return {"holy": holy, "holy_pct": pct, "holy_finish": finish, "revive_s": revive_s, "undead_mult": mult}
+		if not GameState.equipment[slot].get("borrowed", false):  # 고대 십자가: 선물로 받은 뒤부터
+			if holy:
+				mult *= float(acc.get("effect", {}).get("holy_damage_mult", 1.0))
+			spirit = maxf(spirit, float(acc.get("effect", {}).get("spirit_damage_mult", 1.0)))
+	return {"holy": holy, "holy_pct": pct, "holy_finish": finish, "revive_s": revive_s, "undead_mult": mult, "spirit_mult": spirit}
 
 
 ## 피해 = 무기 공격력 × 종류 배율 × 이번 타 배율 × 파괴력(고유 %) × 자리(가운데 100%·끝 60%) × 흔들림(±10%)

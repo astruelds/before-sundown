@@ -4,7 +4,7 @@ extends Node2D
 ## 입구 → 갈림길: 북쪽 = 발굴꾼 야영지(망자, 낡은 보급굴) / 남쪽 = 박쥐 굴 → 두 길이 동쪽 큰 굴에서 만난다
 ##   → 벽화의 방 (MuralScene, 단서 2) → 꺼지는 바닥 (CrumbleFloor) → 아래 = 고대 무기고
 ##   야영지: 발굴꾼 망자는 빛을 보고 온다. 박쥐 굴: 변이 박쥐는 빛과 소리에 깬다 → 빛을 끄고 살금 지나가면 자고 있다.
-## 떨어지면 bronze_armory.tscn. 아이 셋을 찾은 뒤에는 무기고에서 바로 동굴 입구로 나간다.
+## 떨어지면 bronze_armory.tscn. 아이 둘을 찾은 뒤에는 무기고에서 바로 동굴 입구로 나간다.
 
 const QUEST := "M05"
 
@@ -16,6 +16,7 @@ const QUEST := "M05"
 @onready var _player: Player = $World/Player
 @onready var _mural: MuralWall = $World/Murals
 @onready var _bram: TownPerson = $World/Bram
+@onready var _pip: TownPerson = $World/Pip
 @onready var _look: Interactable = $World/MuralLook
 @onready var _crumble: CrumbleFloor = $CrumbleFloor
 
@@ -35,6 +36,7 @@ func _ready() -> void:
 	_bram_wait = _bram.global_position
 	var seen: bool = GameState.flags.get(MuralScene.FLAG, false)
 	_bram.visible = seen
+	_pip.visible = seen
 	_look.enabled = seen
 	_look.interacted.connect(func(_p: Player): DialogBox.play(get_tree(), "ch5_mural_again"))
 	_crumble.fell.connect(_on_fell)
@@ -68,6 +70,7 @@ func _start_scene() -> void:
 	s.player = _player
 	s.mural = _mural
 	s.bram = _bram
+	s.pip = _pip
 	s.bram_from = ($BramFrom as Node2D).global_position
 	s.bram_to = _bram_wait
 	s.finished.connect(func():

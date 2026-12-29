@@ -61,6 +61,7 @@ var click_move: PlayerClickMove
 var skills: PlayerSkills
 var rush: PlayerRush
 var leap: PlayerLeap
+var poison: PlayerPoison  # 중독 (9장)
 
 
 func _ready() -> void:
@@ -99,6 +100,9 @@ func _ready() -> void:
 	leap = PlayerLeap.new()
 	leap.name = "Leap"
 	add_child(leap)
+	poison = PlayerPoison.new()
+	poison.name = "Poison"
+	add_child(poison)
 	skills = PlayerSkills.new()
 	skills.name = "Skills"
 	add_child(skills)
@@ -186,7 +190,7 @@ func _physics_process(delta: float) -> void:
 	#    대각선이 더 빠르지 않다. 방향키·게임패드 스틱도 같은 액션이라 그대로 된다.
 	#    WASD를 안 누르면 클릭 이동의 방향을 쓴다
 	var input_dir := move_input()
-	velocity = input_dir * walk_speed * (steps.speed_mult() if steps else 1.0) * CropField.speed_mult(get_tree(), global_position)  # Shift 달리기 1.6배
+	velocity = input_dir * walk_speed * (steps.speed_mult() if steps else 1.0) * CropField.speed_mult(get_tree(), global_position) * DrainPool.walk_mult(get_tree(), global_position)  # Shift 달리기 1.6배
 	if (health and health.is_down()) or pose != "" or is_hidden() or (quick and quick.is_using()):
 		velocity = Vector2.ZERO  # 쓰러져 있는 동안·기도하는 동안·숨어 있는 동안·먹고 마시는 동안(퀵슬롯)은 못 움직인다
 	elif health and health.is_pushed() and not (rush and rush.is_rushing()):  # 대쉬 차징 중에는 맞아도 안 밀린다

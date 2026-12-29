@@ -795,7 +795,9 @@ func _night_rules() -> Dictionary:
 
 ## 지금 밤 규칙을 받는가: 밤이고, 이 망자의 등급(tier)이 applies_to_tiers 안 (장막 망자·직속 부하 등)
 func _night_rule_applies() -> bool:
-	return GameState.is_night and str(_data.get("tier", "")) in _night_rules().get("applies_to_tiers", [])
+	if not GameState.is_night and str(_data.get("tier", "")) == "beast":
+		return false  # 땅 밑(sunless)에서도 짐승은 한 번에 쓰러진다
+	return GameState.night_rules_on() and str(_data.get("tier", "")) in _night_rules().get("applies_to_tiers", [])
 
 
 ## 지금 방어 (0~0.9): undead.json의 defense, 밤 규칙을 받으면 + undead_defense_add(15%)
@@ -829,6 +831,8 @@ func _adjust_damage(info: Dictionary) -> float:
 		dmg *= 1.0 + float(info.get("holy_pct", 0.0)) * GameData.holy_time_ratio()
 	if _holy_works():
 		dmg *= float(info.get("undead_mult", 1.0))  # 고대 십자가 (목걸이)
+		if str(_data.get("tier", "")) == "spirit":
+			dmg *= float(info.get("spirit_mult", 1.0))
 	return dmg * (1.0 - get_defense()) * _shield_mult(info)
 
 
@@ -1014,7 +1018,11 @@ func _drop_coins() -> void:
 
 ## 물건 떨어뜨리기: 짐승은 동전 대신 고기·가죽, 청동기 전사는 청동 조각 (undead.json drops: 물건 id → 확률, 1보다 크면 개수). 바닥에 떨어져 G로 줍는다
 func _drop_items() -> void:
-	var drops: Dictionary = _data.get("drops", {})
+	var drops: Dictionary = (_data.get("drops", {}) as Dictionary).duplicate()
+	# 부 퀘스트를 하는 동안에만 남기는 물건 (발굴꾼의 이름표)
+	for q: String in _data.get("quest_drops", {}):
+		if QuestBook.is_active(q) and QuestBook.count(q) < int(GameData.get_quest(q).get("count", 1)):
+			drops[str(_data["quest_drops"][q])] = 1.0
 	var x := -14.0
 	for id: String in drops:
 		if randf() >= float(drops[id]):

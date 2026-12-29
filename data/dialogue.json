@@ -361,7 +361,7 @@
     "who": "chief",
     "lines": [
       {
-        "ko": "저기다! 저놈 잡아라! …아니, 아무나 잡아!",
+        "style": "shout", "ko": "저기다! 저놈 잡아라! …아니, 아무나 잡아!",
         "en": "There! Get him! ...No, somebody just grab him!"
       }
     ]
@@ -496,7 +496,7 @@
     "who": "teo",
     "lines": [
       {
-        "ko": "어, 어어어—!",
+        "style": "shout", "ko": "어, 어어어—!",
         "en": "Whoa, whoa—!"
       }
     ]
@@ -531,46 +531,22 @@
       }
     ]
   },
-  "ch5_mother": {
-    "note_ko": "docs/script_review.md 5장 상황",
-    "who": "mother",
-    "lines": [
-      {
-        "ko": "제발… 그 애들 데려와 줘요. 어젯밤 교회를 지켜 준 분들이니까 부탁드려요.",
-        "en": "Please... bring those children back. You protected the church last night, so I'm asking you."
-      },
-      {
-        "who": "",
-        "ko": "(엄마가 자기 목에서 작은 은 십자가 목걸이를 풀어 {name}의 손에 쥐여 준다. 동굴 입구의 십자가와 같은 무늬가 새겨져 있다.)",
-        "en": "(She unclasps a small silver cross from her neck and presses it into {name}'s hand. It bears the same pattern as the cross at the cave.)"
-      },
-      {
-        "ko": "우리 집에 대대로 내려오던 거예요. 옛날 동굴 수도사들이 지니던 거래요.",
-        "en": "It's been in my family for generations. They say the old cave monks wore it."
-      },
-      {
-        "ko": "조금이라도 도움이 되길 바라요. 이걸 가져가세요.",
-        "en": "I hope it helps, even a little. Please, take it."
-      }
-    ]
-  },
-  "ch5_mother_wait": {
-    "note_ko": "목걸이를 빌린 뒤 다시 말을 걸었을 때 (임시 대사, 극본에 없음)",
-    "who": "mother",
-    "lines": [
-      {
-        "ko": "아이들이 저 안에 있어요. 부디 조심하세요.",
-        "en": "The children are in there. Please be careful."
-      }
-    ]
-  },
+  "ch5_mother": {"note_ko": "docs/script_review.md 5장 상황", "who": "mother", "lines": [
+      {"who": "mother", "ko": "제발… 그 애들 데려와 줘요. 어젯밤 교회를 지켜 준 분들이니까 부탁드려요.", "en": "Please… bring those children back. You're the ones who protected the church last night, so I'm asking you."},
+      {"who": "", "ko": "(엄마가 자기 목에서 작은 은 십자가 목걸이를 풀어 {name}의 손에 쥐여 준다. 가장자리가 닳았지만, 동굴 입구의 십자가와 같은 무늬가 새겨져 있다.)", "en": "(She unties a small silver cross from her own neck and presses it into {name}'s hand. Its edges are worn, but it bears the same pattern as the cross at the cave mouth.)"},
+      {"who": "mother", "ko": "우리 집에 대대로 내려오던 거야. 옛날 동굴 수도사들이 지니던 거래. 조금이라도 도움이 되면 좋겠다. 이걸 가져가렴.", "en": "It's been in our family for generations. They say the old cave monks carried it. I hope it helps, even a little. Take it with you."},
+      {"who": "pip", "ko": "(동굴 입구를 들여다보며) 보물 찾으러 들어갔다고? …나 같아도 들어갔겠다.", "en": "(peering into the cave mouth) They went in looking for treasure? …I'd have gone in too."}
+  ]},
+  "ch5_mother_wait": {"note_ko": "목걸이를 빌린 뒤 다시 말을 걸었을 때 (임시 대사, 극본에 없음)", "who": "mother", "lines": [
+      {"who": "mother", "ko": "애들이 저 안에 있어. 부디 조심하렴.", "en": "The children are in there. Please be careful."}
+  ]},
   "ch5_mural_1": {
     "note_ko": "docs/script_review.md 5장 벽화 설명을 폭마다 나눔",
     "who": "",
     "lines": [
       {
-        "ko": "(벽화가 희미하게 빛난다. 해를 섬기던 부족.)",
-        "en": "(The mural glows faintly. A tribe that worshipped the sun.)"
+        "ko": "(벽화가 희미하게 빛난다. 유일신을 섬기던 부족.)",
+        "en": "(The mural glows faintly. A tribe that served the one God.)"
       }
     ]
   },
@@ -629,21 +605,14 @@
     "who": "",
     "lines": [
       {
-        "ko": "(해를 섬기던 부족. 거울. 피 흘리는 사람. 일어나는 망자들.)",
-        "en": "(A tribe that worshipped the sun. A mirror. A bleeding figure. The dead, rising.)"
+        "ko": "(유일신을 섬기던 부족. 거울. 피 흘리는 사람. 일어나는 망자들.)",
+        "en": "(A tribe that served the one God. A mirror. A bleeding figure. The dead, rising.)"
       }
     ]
   },
-  "bark_sun_lock_hint": {
-    "note_ko": "임시 대사 (극본에 없음). 해의 자물쇠를 세 번 되돌리면",
-    "who": "teo",
-    "lines": [
-      {
-        "ko": "벽화에 해가 셋 있었지. 가방에 적어 둔 걸 다시 볼까.",
-        "en": "There were three suns on the mural. Let me check my notes in the bag."
-      }
-    ]
-  },
+  "bark_sun_lock_hint": {"note_ko": "docs/script_review.md 5장 힌트: 2분 동안 빛줄기가 늘지 않으면", "who": "teo", "lines": [
+      {"who": "teo", "ko": "돌 그림이 벽화 글귀랑 짝이 맞아. 벽화 자리대로 놓으면 되겠어.", "en": "The pictures on the stones match the words on the mural. I just need to set them in the same places."}
+  ]},
   "bark_bronze_crumble": {
     "note_ko": "임시 대사 (극본에 없음). 고대 무기고의 청동 무기에 손대면 부서진다",
     "who": "teo",
@@ -694,34 +663,9 @@
       }
     ]
   },
-  "ch5_children_found": {
-    "note_ko": "임시 대사 (극본에 없음). 무기고 위쪽 틈에서 아이 셋을 찾는다",
-    "who": "child",
-    "lines": [
-      {
-        "ko": "쉿! …어, 사람이다. 망자가 아니야!",
-        "en": "Shh! ...Oh, it's a person. Not one of the dead!"
-      },
-      {
-        "who": "teo",
-        "ko": "엄마들이 밖에서 기다려. 다친 데는 없어?",
-        "en": "Your mothers are waiting outside. Is anyone hurt?"
-      },
-      {
-        "ko": "없어요. 저 청동 아저씨들이 무서워서 못 나갔어요.",
-        "en": "No. We were too scared of those bronze men to come out."
-      },
-      {
-        "ko": "…근데 보물은요?",
-        "en": "...But what about the treasure?"
-      },
-      {
-        "who": "teo",
-        "ko": "보물은 엄마한테 혼나고 나서 생각하자. 내 뒤에 꼭 붙어 와.",
-        "en": "Think about treasure after your mothers are done scolding you. Stay right behind me."
-      }
-    ]
-  },
+  "ch5_children_found": {"note_ko": "docs/script_review.md 5장. 무기고 구석 무너진 받침 뒤의 아이 둘 앞에 핍이 먼저 무릎을 꿇는다", "who": "pip", "lines": [
+      {"who": "pip", "ko": "괜찮아, 이제 괜찮아. 나도 얼마 전에 방앗간에 갇혔었는데, {name:이/가} 꺼내 줬어. 엄마한테 가자.", "en": "It's okay. You're okay now. I was trapped in a mill not long ago, and {name} got me out. Let's go to your mothers."}
+  ]},
   "ch5_rescue_hug": {
     "note_ko": "docs/script_review.md 5장",
     "who": "",
@@ -732,36 +676,18 @@
       }
     ]
   },
-  "ch5_rescue_necklace": {
-    "note_ko": "docs/script_review.md 5장",
-    "who": "",
-    "lines": [
-      {
-        "ko": "({name:이/가} 목걸이를 풀어, 목걸이를 준 엄마의 아이 목에 걸어 준다.)",
-        "en": "({name} unclasps the necklace and hangs it around the neck of the child whose mother lent it.)"
-      }
-    ]
-  },
-  "ch5_rescue_thanks": {
-    "note_ko": "docs/script_review.md 5장",
-    "who": "mother",
-    "lines": [
-      {
-        "who": "teo",
-        "ko": "대대로 내려온 거라면서요. 이제 이 아이가 지니고 있어야죠.",
-        "en": "You said it's been handed down for generations. Now this child should carry it."
-      },
-      {
-        "who": "",
-        "ko": "(아이 엄마가 눈시울을 붉히며 아이를 꼭 끌어안는다.)",
-        "en": "(Her eyes redden, and she holds her child tight.)"
-      },
-      {
-        "ko": "…고마워요. 정말로.",
-        "en": "...Thank you. Truly."
-      }
-    ]
-  },
+  "ch5_rescue_necklace": {"note_ko": "docs/script_review.md 5장", "who": "teo", "lines": [
+      {"who": "", "ko": "({name:이/가} 목걸이를 풀어, 목걸이를 준 엄마에게 내민다.)", "en": "({name} unties the necklace and holds it out to the mother who gave it.)"},
+      {"who": "teo", "ko": "대대로 내려온 거라면서요. 돌려드릴게요. 저는 이제 이게 있어요. (성물을 들어 보인다)", "en": "You said it's been handed down for generations. Here, you should have it back. I've got this now. (holds up the relic)"},
+      {"who": "", "ko": "(엄마가 목걸이를 받지 않고, {name}의 손을 도로 접어 준다.)", "en": "(She doesn't take it. She folds {name}'s fingers closed again.)"},
+      {"who": "mother", "ko": "(고개를 저으며) 아니야. 네 덕분에 우리 아이가 살아 돌아왔잖니. 수도사들 물건이라면 너 같은 아이한테 가는 게 맞지.", "en": "(shaking her head) No. My child came back alive because of you. If it belonged to the monks, it should go to someone like you."},
+      {"who": "teo", "ko": "그래도…", "en": "But still…"},
+      {"who": "mother", "ko": "고마워서 그래. 선물이야. 받아 줘.", "en": "It's because I'm grateful. It's a gift. Please take it."},
+      {"who": "", "ko": "(핍은 한 걸음 뒤에서 지켜본다. {name:이/가} 목걸이를 다시 목에 건다.)", "en": "(Pip watches from a step behind. {name} puts the necklace back on.)"}
+  ]},
+  "ch5_rescue_thanks": {"note_ko": "docs/script_review.md 5장", "who": "teo", "lines": [
+      {"who": "teo", "ko": "(목걸이를 쥐고) …고마워요. 소중히 간직할게요.", "en": "(holding the necklace) …Thank you. I'll take good care of it."}
+  ]},
   "ch5_bram_holy": {
     "note_ko": "docs/story.md '왕국과 신앙' 5장 첫 성물. 성물이 네 종류라 '검 얘기다'를 '성물 얘기다'로 바꿈 (2026-12-28)",
     "who": "bram",
@@ -866,19 +792,19 @@
       {"who": "teo", "ko": "(성물을 들고) 넘어뜨리기만 해 주세요. 끝내는 건 제가 할게요!", "en": "Just knock them down. I'll finish them!"}
   ]},
   "bark_siege_wave1": {"note_ko": "첫 물결 (임시 대사)", "who": "captain", "lines": [
-      {"who": "captain", "ko": "첫 무리다! 자리를 지켜라!", "en": "The first pack! Hold your places!"}
+      {"who": "captain", "style": "shout", "ko": "첫 무리다! 자리를 지켜라!", "en": "The first pack! Hold your places!"}
   ]},
   "bark_siege_wave2": {"note_ko": "둘째 물결 (임시 대사)", "who": "captain", "lines": [
-      {"who": "captain", "ko": "더 많이 온다!", "en": "More of them!"}
+      {"who": "captain", "style": "shout", "ko": "더 많이 온다!", "en": "More of them!"}
   ]},
   "bark_siege_wave3": {"note_ko": "마지막 물결 (임시 대사)", "who": "captain", "lines": [
-      {"who": "captain", "ko": "이번이 마지막이다! 버텨라!", "en": "This is the last of them! Hold!"}
+      {"who": "captain", "style": "shout", "ko": "이번이 마지막이다! 버텨라!", "en": "This is the last of them! Hold!"}
   ]},
   "bark_siege_rest": {"note_ko": "물결 사이 (임시 대사)", "who": "captain", "lines": [
       {"who": "captain", "ko": "물러갔다. 틈을 다시 막아라!", "en": "They fell back. Close the gap again!"}
   ]},
   "bark_siege_breach": {"note_ko": "틈이 뚫림 (임시 대사)", "who": "captain", "lines": [
-      {"who": "captain", "ko": "뚫렸다! 뭐든 밀어 넣어라!", "en": "They broke through! Push anything in!"}
+      {"who": "captain", "style": "shout", "ko": "뚫렸다! 뭐든 밀어 넣어라!", "en": "They broke through! Push anything in!"}
   ]},
   "bark_siege_retreat": {"who": "captain", "lines": [
       {"who": "captain", "ko": "집 안으로 물러나라!", "en": "Back into the house!"}
@@ -934,7 +860,7 @@
       {"who": "pip", "ko": "날이 밝았어. 다리에 부목을 댔으니까, 부축해서 버들목까지 가자.", "en": "It's light. I've splinted their legs, so let's help them back to Buddlemok."}
   ]},
   "bark_hunters_back": {"note_ko": "망루에서 알아봄 (임시 대사)", "who": "captain", "lines": [
-      {"who": "captain", "ko": "돌아왔다! 사냥꾼들이 돌아왔다!", "en": "They are back! The hunters are back!"}
+      {"who": "captain", "style": "shout", "ko": "돌아왔다! 사냥꾼들이 돌아왔다!", "en": "They are back! The hunters are back!"}
   ]},
   "ch7_home": {"who": "captain", "lines": [
       {"who": "captain", "ko": "(사냥꾼들을 부축하며) …둘 다 살아 있구려.", "en": "(holding up the hunters) …Both of you, alive."},
@@ -969,13 +895,13 @@
       {"who": "ferryman", "ko": "둑길은 가운데로만 걸으시오. 물가는 위험해.", "en": "Keep to the middle of the causeway. The edges are dangerous."}
   ]},
   "ch8_captain_later": {"note_ko": "강을 건넌 뒤 (임시 대사)", "who": "ferryman", "lines": [
-      {"who": "ferryman", "ko": "덕분에 다들 건넜소. 리벤은 저 길 끝이오.", "en": "Everyone got across, thanks to you. Riven is at the end of that road."}
+      {"who": "ferryman", "ko": "리벤까지 태워 드리리다. 물길로 가면 금방이오.", "en": "I'll take you to Riven. By water it's quick."}
   ]},
   "ch8_refugee": {"note_ko": "기다리는 피난민 (임시 대사)", "who": "villager", "lines": [
       {"who": "villager", "ko": "다리만 안 끊겼어도 벌써 리벤에 닿았을 텐데…", "en": "If the bridge hadn't fallen, we'd be in Riven by now…"}
   ]},
   "bark_thief_alarm": {"note_ko": "들켰을 때 (임시 대사)", "who": "thief", "lines": [
-      {"who": "thief", "ko": "누구냐! 잡아라!", "en": "Who's there! Get them!"}
+      {"who": "thief", "style": "shout", "ko": "누구냐! 잡아라!", "en": "Who's there! Get them!"}
   ]},
   "bark_thief_what": {"note_ko": "항아리 소리 (임시 대사)", "who": "thief", "lines": [
       {"who": "thief", "ko": "뭐야, 누가 왔나?", "en": "What's that? Someone there?"}
@@ -992,5 +918,258 @@
   ]},
   "ch8_meteor": {"note_ko": "기술이 태어나는 순간 (player.json sk_leap_strike.invent)", "who": "teo", "lines": [
       {"who": "teo", "ko": "위에서 떨어지면 훨씬 세잖아? …플라잉 메테오!", "en": "Falling from above hits way harder! …Flying Meteor!"}
+  ]},
+  "sub_b04_offer": {"note_ko": "부 퀘스트 B04 다친 사람들: 맡김 (임시 대사)", "who": "warden", "lines": [
+      {"who": "warden", "ko": "손이 비었으면 좀 도와주렴. 약탈자들 항아리에 맞은 사람이 셋이야. 붕대는 여기 있는데 내 손은 둘뿐이고.", "en": "If your hands are free, help me. Three people were hit by the raiders' jars. I've got bandages, but only two hands."},
+      {"who": "teo", "ko": "저 붕대 감아 본 적 없는데요.", "en": "I've never bandaged anyone."},
+      {"who": "warden", "ko": "상처를 먼저 닦고, 너무 조이지 말고, 끝은 옆으로 묶어. 아프다고 소리쳐도 놀라지 말고.", "en": "Clean the cut first, don't pull too tight, tie it off to the side. And don't jump if they yell."}
+  ]},
+  "sub_b04_wait": {"note_ko": "B04 기다림 (임시 대사)", "who": "warden", "lines": [
+      {"who": "warden", "ko": "조이지 말고. 손가락 하나 들어갈 만큼은 남겨.", "en": "Not so tight. Leave room for one finger."}
+  ]},
+  "sub_b04_done": {"note_ko": "B04 끝 (임시 대사)", "who": "warden", "lines": [
+      {"who": "warden", "ko": "어디 보자… 한 사람은 매듭이 거꾸로네. 그래도 피는 멎었어.", "en": "Let me see… one knot's backwards. But the bleeding has stopped."},
+      {"who": "teo", "ko": "다시 묶을까요?", "en": "Should I redo it?"},
+      {"who": "warden", "ko": "그건 내가 할게. 자, 이건 교회 앞 헌금함에서 나온 게 아니라 내 주머니에서 나온 거다.", "en": "I'll do that. Here. This is from my own pocket, not the offering box."}
+  ]},
+  "sub_b05_offer": {"note_ko": "부 퀘스트 B05 발굴꾼의 이름표: 맡김 (임시 대사)", "who": "gravedigger", "lines": [
+      {"who": "gravedigger", "ko": "동쪽 동굴로 가나? 지난봄에 거기로 땅 파러 들어간 사람들이 있었지. 요즘 그 꼴로 숲을 돌아다녀.", "en": "Heading to the eastern cave? Last spring some folk went in there to dig. Now they wander the woods like that."},
+      {"who": "teo", "ko": "발굴꾼들이요? …말콤이랑 같이 있던 사람들이구나.", "en": "The diggers? …They were with Malcolm."},
+      {"who": "gravedigger", "ko": "이름은 몰라. 근데 허리에 나무 이름표를 차고 있더군. 몸은 못 데려와도 이름은 묻어 줄 수 있잖나. 셋만이라도 가져다주게.", "en": "I don't know their names. But they wore wooden tags on their belts. We can't bring the bodies, but we can bury the names. Bring me three, at least."}
+  ]},
+  "sub_b05_wait": {"note_ko": "B05 기다림 (임시 대사)", "who": "gravedigger", "lines": [
+      {"who": "gravedigger", "ko": "땅은 파 놨네. 이름이 와야 덮지.", "en": "The ground is dug. I can't fill it till the names come."}
+  ]},
+  "sub_b05_done": {"note_ko": "B05 이름표를 묻은 뒤 (임시 대사)", "who": "gravedigger", "lines": [
+      {"who": "gravedigger", "ko": "오드, 핀, 그리고… 이건 닳아서 못 읽겠군.", "en": "Odd, Finn, and… this one's too worn to read."},
+      {"who": "teo", "ko": "그래도 같이 묻어요.", "en": "Let's bury it with the others anyway."},
+      {"who": "gravedigger", "ko": "그래. 못 읽는 이름도 이름이지. 삯은 받아 두게. 묘지기는 빚지고는 잠을 못 자.", "en": "Aye. A name you can't read is still a name. Take your pay. A gravedigger can't sleep on a debt."}
+  ]},
+  "sub_b06_offer": {"note_ko": "부 퀘스트 B06 가죽 장인의 부탁: 맡김 (임시 대사)", "who": "tanner", "lines": [
+      {"who": "tanner", "ko": "멧돼지 때문에 다들 울상인데, 난 가죽이 없어서 울상이야. 자경단 장화가 다 해졌거든.", "en": "Everyone's miserable over the boars. I'm miserable over hides. The militia's boots are worn through."},
+      {"who": "teo", "ko": "몇 장이나 필요해요?", "en": "How many do you need?"},
+      {"who": "tanner", "ko": "넉 장. 어차피 잡을 놈들이면 버리지 말고 벗겨 와. 네 손 크기는 봐 뒀다.", "en": "Four. If you're killing them anyway, don't waste the skin. I've already sized up your hands."}
+  ]},
+  "sub_b06_wait": {"note_ko": "B06 기다림 (임시 대사)", "who": "tanner", "lines": [
+      {"who": "tanner", "ko": "넉 장이다. 석 장이면 장화가 한 짝 모자라.", "en": "Four hides. With three, somebody hops."}
+  ]},
+  "sub_b06_done": {"note_ko": "B06 끝 (임시 대사)", "who": "tanner", "lines": [
+      {"who": "tanner", "ko": "음, 배 쪽에 구멍이 났지만 쓸 만해. 손 내밀어 봐.", "en": "Hm, a hole in the belly side, but it'll do. Hold out your hand."},
+      {"who": "teo", "ko": "장갑이네요? 딱 맞아요!", "en": "Gloves? They fit!"},
+      {"who": "tanner", "ko": "당연하지. 장화 깔창 뜨고 남은 걸로 만들었어.", "en": "Of course they do. Made from what was left after the soles."}
+  ]},
+  "sub_b07_offer": {"note_ko": "부 퀘스트 B07 남은 덫 거두기: 맡김 (임시 대사)", "who": "hunter", "lines": [
+      {"who": "hunter", "ko": "우리가 놓은 덫이 숲에 네 개 더 있어. 우리 발목 문 놈이랑 똑같은 놈으로.", "en": "There are four more of our traps in the forest. Same kind that bit us."},
+      {"who": "pip", "ko": "그걸 왜 그렇게 많이 놨어요?", "en": "Why'd you set so many?"},
+      {"who": "hunter", "ko": "짐승 잡으려고 놨지, 사람 잡을 줄 알았나. 옆에서 고리를 누르면 풀려. 밟지는 마라, 진짜로.", "en": "They were for beasts, not people. Press the catch from the side and it opens. Don't step on one. I mean it."}
+  ]},
+  "sub_b07_wait": {"note_ko": "B07 기다림 (임시 대사)", "who": "hunter", "lines": [
+      {"who": "hunter", "ko": "길가 풀숲을 잘 봐. 쇠가 반짝이는 데가 있을 거야.", "en": "Watch the grass by the path. You'll see iron glinting."}
+  ]},
+  "sub_b07_done": {"note_ko": "B07 끝난 뒤 다시 말 걸기 (임시 대사)", "who": "hunter", "lines": [
+      {"who": "hunter", "ko": "네 개 다? 그럼 이제 이 숲에서 절뚝이는 건 우리뿐이겠군.", "en": "All four? Then we'll be the only ones limping in this forest."}
+  ]},
+  "sub_b08_offer": {"note_ko": "부 퀘스트 B08 잠든 아이를 깨우지 말고 데려와라: 맡김 (임시 대사)", "who": "mother", "lines": [
+      {"who": "mother", "ko": "저기요… 혹시 저쪽 서쪽 오두막에 가 줄 수 있어요? 우리 애가 거기 있어요. 망자가 오길래 숨기고, 제가 이쪽으로 끌고 왔는데…", "en": "Excuse me… could you go to that hut in the west? My child is there. The dead came, so I hid my child and led them this way…"},
+      {"who": "teo", "ko": "같이 가실래요?", "en": "Do you want to come with me?"},
+      {"who": "mother", "ko": "다리를 삐어서 소리를 내요. 오두막 둘레가 온통 마른 가지예요. 물에서 나온 것들이 그 옆에 엎드려 있고요. 조용히, 제발 조용히요.", "en": "My ankle's twisted, I'd make noise. There are dry twigs all around the hut, and those things from the water are lying beside it. Quietly. Please, quietly."}
+  ]},
+  "sub_b08_wait": {"note_ko": "B08 기다림 (임시 대사)", "who": "mother", "lines": [
+      {"who": "mother", "ko": "소리만 안 내면 안 일어나요. 그 애도 그걸 알아요. 그래서 여태 안 울었을 거예요.", "en": "They don't get up if there's no sound. My child knows that too. That's why there's been no crying."}
+  ]},
+  "sub_b08_child": {"note_ko": "B08 오두막의 아이 (임시 대사)", "who": "child", "lines": [
+      {"who": "child", "ko": "…졸려. 엄마는?", "en": "…Sleepy. Where's Mama?"},
+      {"who": "teo", "ko": "(작게) 나루에서 기다리셔. 내가 밟는 데만 밟고 따라와.", "en": "(softly) Waiting at the ferry. Step only where I step."},
+      {"who": "child", "ko": "(작게) 응. 나 그거 잘해.", "en": "(softly) Okay. I'm good at that."}
+  ]},
+  "sub_b08_done": {"note_ko": "B08 끝 (임시 대사)", "who": "mother", "lines": [
+      {"who": "mother", "ko": "(아이를 안고 한참 말이 없다가) …발이 차네. 신발은 어쨌어.", "en": "(holding the child, silent for a while) …Your feet are cold. Where are your shoes?"},
+      {"who": "child", "ko": "벗었어. 소리 나니까.", "en": "Took them off. They make noise."},
+      {"who": "mother", "ko": "이거 받아요. 많진 않아요. 글도 몇 줄 적었어요.", "en": "Take this. It isn't much. I wrote a few lines, too."}
+  ]},
+  "sub_b09_offer": {"note_ko": "부 퀘스트 B09 리나의 주머니: 맡김 (임시 대사)", "who": "marta", "lines": [
+      {"who": "marta", "ko": "리나가 아침부터 입을 꾹 다물고 있어. 장터에서 동전 주머니를 털렸대. 저 혼자 모은 거라 말을 못 하고 있었던 거야.", "en": "Lina hasn't said a word since morning. Her coin purse was stolen at the market. She'd saved it up herself, so she didn't dare tell me."},
+      {"who": "teo", "ko": "어떤 놈인지 봤대요?", "en": "Did she see who?"},
+      {"who": "marta", "ko": "회색 두건 쓴 젊은이래. 빠르다니까 뒤에서 살살 다가가야 할 거다.", "en": "A young one in a gray hood. Quick, she says, so come up softly from behind."}
+  ]},
+  "sub_b09_wait": {"note_ko": "B09 기다림 (임시 대사)", "who": "marta", "lines": [
+      {"who": "marta", "ko": "회색 두건이야. 장터 좌판 사이를 돌아다닌대.", "en": "A gray hood. Hanging around the market stalls."}
+  ]},
+  "sub_b09_caught": {"note_ko": "B09 소매치기를 잡았다 (임시 대사)", "who": "pickpocket", "lines": [
+      {"who": "pickpocket", "ko": "알았어, 알았어! 놔! 줄게! 뭐야, 동화 여섯 닢밖에 안 들었더만.", "en": "All right, all right! Let go! Take it! Only six coppers in there anyway."},
+      {"who": "teo", "ko": "그거 모으는 데 얼마나 걸렸는지 알아?", "en": "Do you know how long it took her to save that?"},
+      {"who": "pickpocket", "ko": "…몰라. 가져가.", "en": "…No. Just take it."}
+  ]},
+  "sub_b09_done": {"note_ko": "B09 끝 (임시 대사)", "who": "marta", "lines": [
+      {"who": "marta", "ko": "그대로 있네. 리나가 묶은 매듭까지.", "en": "It's all here. Even Lina's knot."},
+      {"who": "marta", "ko": "빵 가져가거라. 오늘 구운 거야. 상점 사람들한테도 말해 두마. 하슬 애라고, 값 좀 깎아 주라고.", "en": "Take some bread. Baked today. I'll have a word with the shopkeepers too. A child from Hasl, go easy on the price."}
+  ]},
+  "sub_b09b_offer": {"note_ko": "부 퀘스트 B09B 수로의 쥐: 맡김 (임시 대사)", "who": "innkeeper", "lines": [
+      {"who": "innkeeper", "ko": "혹시 쥐 잡을 줄 아오? 보통 쥐 말고. 눈이 뻘건 놈들이 지하 창고 벽을 뚫고 올라왔소.", "en": "Can you catch rats? Not the ordinary kind. Red-eyed ones chewed through the cellar wall."},
+      {"who": "pip", "ko": "벽 너머가 뭔데요?", "en": "What's behind the wall?"},
+      {"who": "innkeeper", "ko": "수로지. 요즘 거기서 별게 다 올라와. 여섯 마리까진 세다가 문을 닫아 버렸소.", "en": "The waterway. All sorts of things come up from there lately. I counted six and shut the door."}
+  ]},
+  "sub_b09b_wait": {"note_ko": "B09B 기다림 (임시 대사)", "who": "innkeeper", "lines": [
+      {"who": "innkeeper", "ko": "아직 바닥 밑에서 긁는 소리가 나는데.", "en": "I can still hear scratching under the floor."}
+  ]},
+  "sub_b09b_done": {"note_ko": "B09B 끝 (임시 대사)", "who": "innkeeper", "lines": [
+      {"who": "innkeeper", "ko": "조용하네. 며칠 만에 들어 보는 조용한 소리요. 구멍은 돌로 막겠소. 이건 약속한 은화.", "en": "Quiet. First quiet I've heard in days. I'll block the hole with stones. Here, the silver I promised."}
+  ]},
+  "bark_wounded_thanks": {"note_ko": "붕대를 감아 준 사람 (임시 대사)", "who": "villager", "lines": [
+      {"who": "villager", "ko": "아야… 고맙다.", "en": "Ow… thank you."}
+  ]},
+  "ch5_rescue_secret": {"note_ko": "docs/script_review.md 5장. 엄마가 돌아선 뒤 혼잣말. 테오만 아는 비밀이다", "who": "teo", "lines": [
+      {"who": "teo", "style": "whisper", "ko": "(혼잣말, 작게) …해의 자물쇠를 연 열쇠. 이건 나만 알고 있어야 해.", "en": "(under the breath, quietly) …The key that opened the Lock of the Sun. Only I should know that."}
+  ]},
+  "ch5_seal_mural_teo": {"note_ko": "docs/script_review.md 5장. 벽화를 다 읽고, 손에 든 무기를 내려다보며", "who": "teo", "lines": [
+      {"who": "teo", "ko": "그래서였구나. 사람이 만든 칼로는 망자의 몸을 쓰러뜨릴 수는 있어도, 그 안의 령은 끝낼 수 없었어.", "en": "So that's why. A blade made by people can bring down a dead one's body, but it could never end the spirit inside."},
+      {"who": "teo", "ko": "망자가 낮엔 먼지가 되고, 밤엔 몇 번을 쳐도 다시 일어난 게 그래서야.", "en": "That's why they turn to dust by day, and get up again at night no matter how many times I hit them."}
+  ]},
+  "ch5_seal_not_yet": {"note_ko": "벽화를 읽기 전에 유골을 살필 때 (임시 대사)", "who": "teo", "lines": [
+      {"who": "", "ko": "(수도사의 유골이다. 품에 안은 것은 천에 싸여 어둡다. 뒤쪽 벽에 무언가 새겨져 있다.)", "en": "(The remains of a monk. What the arms hold is wrapped in cloth, dark. Something is carved on the wall behind.)"},
+      {"who": "teo", "ko": "…벽부터 볼까.", "en": "…Let's look at the wall first."}
+  ]},
+  "bark_sun_lock_mural": {"note_ko": "docs/script_review.md 5장 힌트: 벽화 앞에서 G", "who": "teo", "lines": [
+      {"who": "teo", "ko": "빛이 있으라… 교회에서 배운 이야기야. 창조부터 십자가까지, 순서대로네.", "en": "Let there be light… I learned this at church. From creation to the cross, all in order."}
+  ]},
+  "bark_brazier_bram": {"note_ko": "docs/script_review.md 5장: 해의 자물쇠 방에 들어서자마자, 벽의 횃불 받침을 가리키며", "who": "bram", "lines": [
+      {"who": "bram", "ko": "불부터 붙이자. 이래서야 아무것도 안 보인다.", "en": "Let's get a fire going first. Can't see a thing like this."}
+  ]},
+  "bark_oil_torch_teo": {"note_ko": "docs/script_review.md 5장: 횃불이 하나씩 켜지는 동안 (혼잣말)", "who": "teo", "lines": [
+      {"who": "teo", "ko": "어? 저절로 켜지네… 벽 속으로 기름이 흐르는 길이 있나 봐.\n수도사들이 불 하나로 방을 다 밝히게 만들어 둔 거구나.", "en": "Huh? They're lighting on their own… There must be oil running inside the walls.\nThe monks built it so one flame could light every room."}
+  ]},
+  "bark_oil_torch_pip": {"note_ko": "docs/script_review.md 5장: 이어서, 환해진 방을 둘러보며", "who": "pip", "lines": [
+      {"who": "pip", "ko": "우와… 수도사들, 머리 좋네.", "en": "Whoa… Those monks were clever."}
+  ]},
+  "bark_oil_seal_teo": {"note_ko": "docs/script_review.md 5장: 봉인의 방 횃불이 켜지는 것을 보며 (혼잣말)", "who": "teo", "lines": [
+      {"who": "teo", "ko": "여기까지 이어져 있었구나.\n문이 닫혀 있어서 불이 못 들어왔던 거야.", "en": "So it runs all the way here.\nThe door was shut, so the fire couldn't get in."}
+  ]},
+  "bark_sun_lock_pip": {"note_ko": "docs/script_review.md 5장: 퍼즐 벽화를 처음 읽은 뒤 한 번만", "who": "pip", "lines": [
+      {"who": "pip", "ko": "넌 이런 걸 어떻게 알아?", "en": "How do you even know this stuff?"}
+  ]},
+  "bark_sun_lock_church": {"note_ko": "docs/script_review.md 5장: 핍에게 대답", "who": "teo", "lines": [
+      {"who": "teo", "ko": "교회에서 배웠어. 주일마다 들었거든.", "en": "I learned it at church. I heard it every Sunday."}
+  ]},
+  "bark_sun_lock_cross": {"note_ko": "docs/script_review.md 5장 힌트: 여덟 돌을 놓고 30초", "who": "teo", "lines": [
+      {"who": "teo", "ko": "마지막 칸에 홈이 생겼어. 십자가 모양… 내 목걸이처럼.", "en": "There's a groove in the last tile. Shaped like a cross… like my necklace."}
+  ]},
+  "ch9_lina_call": {"note_ko": "9장: 천막 사이에서 부르는 목소리", "who": "lina", "lines": [
+      {"who": "lina", "ko": "테오 오빠!", "en": "Teo!"}
+  ]},
+  "ch9_marta": {"note_ko": "docs/script_review.md 9장: 마르타 재회", "who": "marta", "lines": [
+      {"who": "marta", "ko": "(달려와 {name:을/를} 끌어안으며) 살아 있었구나…! 남쪽 항구는 물린 사람이 섞였을까 봐 문을 닫아 버렸어. 짐배를 얻어 타고 강을 거슬러 여기까지 왔단다. 다들 무사해. 오토 아저씨도.", "en": "(running over to hug {name}) You're alive…! The southern port shut its gates, afraid some of us had been bitten. We begged a ride on a barge and came upriver. Everyone's safe. Otto too."},
+      {"who": "teo", "ko": "다행이에요. 정말로.", "en": "I'm glad. I really am."},
+      {"who": "marta", "ko": "(작게) 오토가… 미안했다고 전해 달래. 직접은 못 하겠대.", "en": "(softly) Otto… asked me to say sorry. Couldn't bring himself to say it to you."}
+  ]},
+  "ch9_malcolm": {"note_ko": "docs/script_review.md 9장: 말콤의 고백. 첫 다섯 줄(모르는 척·둘러대기)은 극본의 지문을 옮긴 임시 대사", "who": "malcolm", "lines": [
+      {"who": "malcolm", "ko": "(술잔에서 눈을 떼지 않고) 말콤? 그런 사람 몰라.", "en": "(not looking up from the cup) Malcolm? Never heard of him."},
+      {"who": "teo", "ko": "발굴 일을 하셨다고 들었어요.", "en": "I heard you worked on a dig."},
+      {"who": "malcolm", "ko": "…돌이나 나르던 시절 얘기야. 다 잊었어.", "en": "…I hauled some rocks once. I've forgotten all of it."},
+      {"who": "teo", "ko": "(품에서 일지 조각을 꺼내 탁자에 놓는다)", "en": "(takes the torn diary page out and lays it on the table)"},
+      {"who": "malcolm", "ko": "(종이를 보고 한참 말이 없다)", "en": "(stares at the page for a long while)"},
+      {"who": "malcolm", "ko": "(잔을 움켜쥐고) 칼렙을 찔렀어. 몫 때문에 다툰 건 맞아. 그런데 그 순간엔… 내 몸이 내 것 같지 않았어. 팔이 저절로 움직이더군. 정신을 차려 보니 칼이 내 손에 있었고, 칼렙의 피가 거울 속으로 빨려 들어가고 있었어.", "en": "(gripping the cup) I stabbed Caleb. We were fighting over our shares, that's true. But in that moment… my body didn't feel like mine. My arm moved on its own. When I came to, the knife was in my hand, and Caleb's blood was being drawn into the mirror."},
+      {"who": "malcolm", "ko": "그러더니 거울에서 보랏빛 안개가 피어올랐어. 이상하게… 그 안개는 제 뜻이 있는 것처럼 동굴 입구 쪽으로 흘러갔지. 그때 칼렙이 일어났어. 거울을 끌어안고 뭔가 중얼거리더군.", "en": "Then a purple mist rose out of the mirror. It was strange… it flowed toward the mouth of the cave as if it had a will of its own. That's when Caleb stood up. Hugging the mirror, muttering something."},
+      {"who": "malcolm", "ko": "무서워서 도망쳤어. 안개를 뒤따르듯 동굴을 빠져나와 풀숲에 숨었지. 거기서 봤어. 안개가 하늘로 올라가더니… 달이 보랏빛으로 물들더군. 조금 뒤 칼렙이 거울을 들고 왕도 쪽으로 걸어가는 것도 봤다. 왕도에 들어갔다는 건 나중에 소문으로 들었고.", "en": "I ran. I followed the mist out of the cave and hid in the brush. That's where I saw it. The mist climbed into the sky… and the moon turned purple. A little later I saw Caleb walking toward the capital with the mirror. I only heard later that Caleb had gone inside."},
+      {"who": "malcolm", "ko": "…내가 왜 그랬는지, 지금도 모르겠어. (고개를 저으며) 아니. 핑계지. 찌른 건 나야.", "en": "…I still don't know why I did it. (shaking his head) No. That's an excuse. I'm the one who stabbed him."},
+      {"who": "teo", "ko": "(오래 말이 없다가) 그럼 하슬에 달이 뜬 것도…", "en": "(after a long silence) Then the moon over Hasle was…"},
+      {"who": "malcolm", "ko": "…그날 밤 뒤로 여기저기 그 달이 떴다더군. 아니라고 믿고 싶었다.", "en": "…They say that moon rose in place after place after that night. I wanted to believe it wasn't us."},
+      {"who": "teo", "ko": "(봉인의 방 벽화를 떠올리며) …달이 장막에 더럽혀졌다던 그 벽화. 예전에도 이런 일이 있었던 거야. 그게 또 일어난 거고.", "en": "(remembering the mural in the sealed room) …That mural said the moon was stained by the Veil. This happened before, long ago. And now it's happening again."}
+  ]},
+  "ch9_decide": {"note_ko": "docs/script_review.md 9장: 술집 밖, 왕도로 가기로 마음먹는다", "who": "teo", "lines": [
+      {"who": "teo", "ko": "거울은 칼렙이 왕도로 가져갔어요. 보라 달도, 하슬에서 일어난 망자들도, 다 그 거울에서 시작된 거예요.", "en": "Caleb took the mirror to the capital. The purple moon, the dead who rose in Hasle… it all began with that mirror."},
+      {"who": "teo", "ko": "할아버지, 저 왕도로 갈래요. 칼렙을 찾아서 거울을 멈춰야 해요. 이대로 두면 달은 계속 보랏빛일 거예요.", "en": "Grandpa, I'm going to the capital. I have to find Caleb and stop the mirror. If we leave it, the moon will stay purple forever."},
+      {"who": "bram", "ko": "(한참 {name:을/를} 보다가) …왕도로 가려면 북쪽 산길을 넘어야 한다. 그 길에 해의 기사단 성채가 있지. (작게, 혼잣말처럼) 어차피 들러야 할 곳이었다.", "en": "(looking at {name} for a long time) …To reach the capital you cross the northern mountains. The fortress of the Order of the Sun stands on that road. (quietly, as if to himself) I had to stop there sooner or later anyway."},
+      {"who": "pip", "ko": "(어깨를 으쓱하며) 난 처음부터 돌아갈 데가 없었어. 같이 가.", "en": "(shrugging) I never had anywhere to go back to. I'm coming."}
+  ]},
+  "ch9_to_gate": {"note_ko": "docs/script_review.md 9장", "who": "bram", "lines": [
+      {"who": "bram", "ko": "왕도로 가려면 북문으로 나가야 한다. 가 보자.", "en": "The way to the capital is through the north gate. Let's go and see."}
+  ]},
+  "ch9_gate": {"note_ko": "docs/script_review.md 9장: 북문", "who": "guard", "lines": [
+      {"who": "guard", "ko": "성주님 명령이오. 망자가 잠잠해질 때까지 아무도 못 나가오.", "en": "By order of the lord. No one leaves until the dead have settled."},
+      {"who": "bram", "ko": "다른 길은 없소?", "en": "Is there no other way?"},
+      {"who": "guard", "ko": "(창끝을 내리며) 없소. 성벽을 넘거나 몰래 빠져나가려는 자는 잡아서 옥에 가두라 하셨소. 아이라도 봐주지 않소. 돌아가시오.", "en": "(lowering the spear) None. Anyone who climbs the wall or tries to sneak out goes to the cells. Children too. Turn back."}
+  ]},
+  "ch9_porter": {"note_ko": "docs/script_review.md 9장: 늙은 짐꾼", "who": "porter", "lines": [
+      {"who": "porter", "ko": "(경비병이 못 듣게 목소리를 낮추며) 쯧쯧, 문 닫힌 게 어디 처음이나. 예전 난리 때도 이랬지. 그때 장사꾼들은 성벽 밑 수로로 몰래 드나들며 소금이며 술이며 다 날랐어. 미로라 길 잃은 놈도 수두룩했지만.", "en": "(lowering his voice so the guards can't hear) Tsk. As if it's the first time they've shut that gate. Same thing in the old troubles. Back then the traders slipped through the waterway under the wall. Salt, wine, the lot. It's a maze, mind. Plenty of them got lost."},
+      {"who": "pip", "ko": "(작게) 수로래. 입구가 어딘지 찾아보자.", "en": "(whispering) A waterway. Let's find out where it starts."}
+  ]},
+  "ch9_info_marta": {"note_ko": "docs/script_review.md 9장 정보 1", "who": "marta", "lines": [
+      {"who": "marta", "ko": "교회 옆에 쇠문이 하나 있더라. 교회 사람들이 밤마다 거기를 지켜서, 무슨 문인가 했지.", "en": "There's an iron door beside the church. The church folk guard it every night. I wondered what it was for."}
+  ]},
+  "ch9_info_innkeeper": {"note_ko": "docs/script_review.md 9장 정보 2", "who": "innkeeper", "lines": [
+      {"who": "innkeeper", "ko": "수로 길을 아는 건 교회 목사님뿐이오. 근데 요 며칠 통 보이질 않더군.", "en": "Only the pastor knows the way through the waterway. But I haven't seen the pastor in days."}
+  ]},
+  "ch9_sexton": {"note_ko": "docs/script_review.md 9장: 교회지기", "who": "sexton", "lines": [
+      {"who": "sexton", "ko": "이 수로는 우리 교회가 대대로 맡아 왔소. 옛날 사람들이 일부러 미로처럼 지어서, 강바닥을 걸어 들어온 망자들도 대부분 안에서 헤매다 마오. 문은 여기 교회 쪽 문과 성 밖으로 나가는 수로 끝 문, 두 개뿐이오.", "en": "Our church has kept this waterway for generations. The old builders made it a maze on purpose, so most of the dead who walk in along the riverbed just wander. There are only two doors: this one by the church, and the end door that leads outside the walls."},
+      {"who": "sexton", "ko": "그런데 요 며칠 밤마다 이 문을 긁는 소리가 나오. 목사님이 수로 끝 문이 제대로 잠겼는지 보겠다고 젊은이 둘을 데리고 내려가셨는데, 사흘째 소식이 없소. 끝 문 열쇠도 목사님이 갖고 계시오. 목사님을 찾으면 그 문으로 성 밖에 나갈 수 있을 거요.", "en": "But these past nights something has been scratching at this door. The pastor took two young folk down to check that the end door was locked. That was three days ago, and there's been no word. The pastor has the key to the end door too. Find the pastor and you can leave the city that way."},
+      {"who": "teo", "ko": "다녀올게요.", "en": "We'll be back."}
+  ]},
+  "ch9_sexton_shut": {"note_ko": "교회지기: 정보를 다 듣기 전 (임시 대사)", "who": "sexton", "lines": [
+      {"who": "sexton", "ko": "여긴 볼 것 없소. 교회 문은 저쪽이오.", "en": "Nothing to see here. The church door is over there."}
+  ]},
+  "ch9_sexton_wait": {"note_ko": "교회지기: 수로에 다녀오는 동안 (임시 대사)", "who": "sexton", "lines": [
+      {"who": "sexton", "ko": "문은 열어 두었소. 부디 조심하시오.", "en": "The door is open. Please be careful."}
+  ]},
+  "ch9_sexton_after": {"note_ko": "교회지기: 목사님을 구한 뒤 (임시 대사)", "who": "sexton", "lines": [
+      {"who": "sexton", "ko": "목사님이 돌아오셨소. 밤마다 나던 긁는 소리도 멎었고. 고맙소.", "en": "The pastor is back. And the scratching has stopped. Thank you."}
+  ]},
+  "ch9_maze": {"note_ko": "docs/script_review.md 9장: 수로가 세 갈래로 나뉜다", "who": "pip", "lines": [
+      {"who": "pip", "ko": "우와, 이거 다 똑같이 생겼어.", "en": "Whoa. They all look the same."},
+      {"who": "bram", "ko": "어릴 때 어른들이 그러더라. 굴에서 길을 잃으면 왼손을 벽에 대고 걸으라고. 손을 떼지 않으면 돌고 돌아도 결국 나가는 길이 나온다.", "en": "When I was small the grown-ups used to say: if you're lost in a tunnel, put your left hand on the wall and walk. Never lift it, and however much you wind around, you'll come to the way out."}
+  ]},
+  "bark_bram_left_hand": {"note_ko": "docs/script_review.md 9장 힌트: 1분 동안 새 칸에 안 들어감", "who": "bram", "lines": [
+      {"who": "bram", "ko": "왼손을 벽에 대라니까.", "en": "Left hand on the wall, I told you."}
+  ]},
+  "bark_pip_poison": {"note_ko": "poison_warn.ch9_pip", "who": "pip", "lines": [
+      {"who": "pip", "ko": "수로 냄새 맡았어? 저건 독 냄새야. 해독 포션 있지?", "en": "Smell that? That's poison. You've got cure potions, right?"}
+  ]},
+  "bark_pip_poison_ready": {"note_ko": "poison_warn.ch9_pip if_ready", "who": "pip", "lines": [
+      {"who": "pip", "ko": "오, 잘 챙겼네. 그럼 가자!", "en": "Oh, you came prepared. Let's go!"}
+  ]},
+  "bark_first_poisoned": {"note_ko": "poison_warn.first_poisoned", "who": "teo", "lines": [
+      {"who": "teo", "ko": "윽… 몸이 저려. 피가 저절로 빠지는 것 같아.", "en": "Ugh… I feel numb. It's like my blood is draining out."}
+  ]},
+  "bark_water_rising": {"note_ko": "9장 보스 2단계 (임시 대사)", "who": "teo", "lines": [
+      {"who": "teo", "ko": "물이 차올라! 양쪽 벽에 손잡이가 있어!", "en": "The water's rising! There are levers on both walls!"}
+  ]},
+  "bark_boss_bloated_hint": {"note_ko": "9장 보스에게 세 번 진 뒤 (임시 대사)", "who": "bram", "lines": [
+      {"who": "bram", "ko": "구르거든 벽 앞에서 비켜라. 부풀면 기둥 뒤로 가고. 터진 다음이 때릴 때다.", "en": "When it rolls, step aside in front of a wall. When it swells, get behind a pillar. Hit it after it bursts."}
+  ]},
+  "ch9_pastor": {"note_ko": "docs/script_review.md 9장 끝", "who": "pastor", "lines": [
+      {"who": "pastor", "ko": "(숨을 고르며) 하나님이 보내 주셨구려. 저것이 끝 문을 막고 버티는 바람에, 돌아가지도 나가지도 못했소.", "en": "(catching their breath) God must have sent you. That thing planted itself before the end door. We could neither go back nor get out."}
+  ]},
+  "ch9_pastor_door": {"note_ko": "docs/script_review.md 9장 끝", "who": "pastor", "lines": [
+      {"who": "pastor", "ko": "(허리춤의 열쇠로 끝 문을 열며) 이 문으로 나가면 북쪽 산길이오. 가는 길에 하나님의 가호가 있기를.", "en": "(unlocking the end door with a key from the belt) Beyond this door is the northern mountain road. May God keep you on your way."}
+  ]},
+  "bark_barrel_in_way": {"note_ko": "9장 끝: 통이 길을 막았다 (임시 대사)", "who": "teo", "lines": [
+      {"who": "teo", "ko": "물에 떠내려온 통이네. 치우고 가야겠다.", "en": "A barrel washed down here. I'd better clear it."}
+  ]},
+  "ch9_crush": {"note_ko": "기술이 태어나는 순간 (player.json sk_mega_crash.invent, 임시 대사)", "who": "teo", "lines": [
+      {"who": "teo", "ko": "베는 것보다 그냥 때리는 게 세잖아? …대쉬 크러쉬!", "en": "Just smashing hits harder than slicing! …Dash Crush!"}
+  ]},
+  "bark_bram_north": {"note_ko": "성 밖으로 나온 뒤 (임시 대사)", "who": "bram", "lines": [
+      {"who": "bram", "ko": "산바람이구나. 이제 북쪽 길이다.", "en": "Mountain wind. This is the north road."}
+  ]},
+  "ch9_general_first": {"note_ko": "잡화점 주인 (임시 대사)", "who": "riven_general", "lines": [
+      {"who": "riven_general", "ko": "기름이랑 횃불은 아직 있소. 북문이 닫혀서 다음 짐이 언제 올지는 나도 모르오.", "en": "Still got oil and torches. With the north gate shut, I can't say when the next load comes in."}
+  ]},
+  "ch9_apothecary_first": {"note_ko": "poison_warn.ch9_apothecary", "who": "riven_apothecary", "lines": [
+      {"who": "riven_apothecary", "ko": "수로에 내려간다고? 깊은 데 부풀어 오른 놈이 산다더라. 독을 토한대.", "en": "Going down to the waterways? They say a bloated thing lives deep inside. It spits poison."},
+      {"who": "riven_apothecary", "ko": "해독 포션 몇 병은 꼭 챙겨 가. 독이 오르면 피가 저절로 줄어들거든.", "en": "Take a few cure potions. Once the poison takes hold, your blood drains on its own."}
+  ]},
+  "ch9_church_first": {"note_ko": "교회 일꾼 (임시 대사)", "who": "church_hand", "lines": [
+      {"who": "church_hand", "ko": "성수는 아직 나눠 드릴 만큼 있어요. 목사님이 안 계셔서 새로 축복한 건 없지만요.", "en": "We still have holy water to share. Nothing newly blessed, though, with the pastor away."}
+  ]},
+  "ch9_refugee": {"note_ko": "피난민 (임시 대사)", "who": "refugee", "lines": [
+      {"who": "refugee", "ko": "남쪽 항구 앞에서 이틀을 빌었어. 문을 안 열어 주더라고. 여긴 그래도 들여보내 줬지.", "en": "We begged for two days outside the southern port. They wouldn't open. At least this place let us in."}
+  ]},
+  "ch9_folk1": {"note_ko": "리벤 사람 (임시 대사)", "who": "townsfolk", "lines": [
+      {"who": "townsfolk", "ko": "요새 밤마다 강바닥에서 뭐가 걸어 올라온대. 그래서 강가 쪽 창문은 다 못을 박았어.", "en": "They say things walk up out of the river at night. We've nailed every window on that side."}
+  ]},
+  "ch9_folk2": {"note_ko": "리벤 사람 (임시 대사)", "who": "townsfolk", "lines": [
+      {"who": "townsfolk", "ko": "장터에선 주머니 꼭 쥐고 다녀. 망자만 무서운 게 아니야.", "en": "Keep a hand on your purse in the market. The dead aren't the only thing to fear."}
+  ]},
+  "ch9_folk3": {"note_ko": "리벤 사람 (임시 대사)", "who": "townsfolk", "lines": [
+      {"who": "townsfolk", "ko": "북문은 왜 두드려? 성주님이 열라고 해야 열리지.", "en": "No use knocking at the north gate. It opens when the lord says so."}
   ]}
 }

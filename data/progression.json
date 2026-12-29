@@ -217,7 +217,7 @@
       },
       "gate": {
         "block_ko": "동굴 무기고의 돌문",
-        "opens_ko": "아이 셋을 찾고 청동기 전사를 쓰러뜨리면 — 1부 끝"
+        "opens_ko": "아이 둘을 찾고 청동기 전사를 쓰러뜨리면 — 1부 끝"
       }
     },
     {
@@ -573,13 +573,13 @@
       "name_ko": "수로의 부풀어 오른 망자",
       "chapter": 9,
       "level": 12,
-      "hp": 700,
+      "hp": 620,
       "defense": 0,
       "attack_big": 53,
       "attack_normal": 28,
       "attack_grab": 64,
       "xp": 210,
-      "hits_to_kill_at_rec": 26
+      "hits_to_kill_at_rec": 23
     },
     {
       "id": "boss_black_knight",

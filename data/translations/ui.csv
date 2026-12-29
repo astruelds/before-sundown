@@ -188,7 +188,7 @@ CLUE_MURAL,동굴 벽화,Cave murals
 TOAST_SEAL_OPEN,안쪽 돌문이 열렸다,The inner stone door has opened
 TOAST_FIRST_RELIC,첫 성물: {name},First relic: {name}
 TOAST_RELIC_RULE,이 성물로 쓰러뜨린 망자는 밤에도 다시 일어나지 않는다,"Undead felled by this relic never rise again, even at night"
-GOAL_CHILDREN_GAP,돌 받침이 있는 방으로 돌아가 위쪽 틈을 살펴보시오,Return to the room with the stone stands and look at the gap high in the wall
+GOAL_CHILDREN_GAP,돌 받침이 있는 방으로 돌아가 구석의 무너진 받침 뒤를 살펴보시오,Return to the room with the stone stands and look behind the collapsed one in the corner
 TOAST_CHILDREN_FAR,아이들이 아직 다 오지 않았다,The children haven't all caught up yet
 NAME_CHILD,아이,Child
 PROMPT_GRAB,누르고 있기: 잡기,Hold: Grab
@@ -221,7 +221,7 @@ PROMPT_GATE,쪽문,Side door
 PROMPT_HELP_UP,일으키기 (누르고 있기),Help up (hold)
 GOAL_PIGLETS,새끼 멧돼지들을 막아 내시오,Hold off the piglets
 GOAL_KNOCK,울타리 문을 두드리시오,Knock on the fence gate
-GOAL_BOAR_LURE,멧돼지를 동쪽 폐교회 돌담으로 유인해 박게 하시오 (돌진은 피하기만),Lure the boar to the ruined church in the east and make it ram the stone wall (dodge the charge)
+GOAL_BOAR_LURE,멧돼지를 동쪽 폐교회 옆 돌담 골목으로 유인해 돌담 더미에 박게 하시오 (돌진은 피하기만),"Lure the boar into the walled alley by the ruined church in the east and make it ram the rubble (only dodge, never block)"
 GOAL_BOAR_ALLIES,돌담에 박게 해서 어지러울 때 함께 치시오,Make it ram the wall and strike together while it is dazed
 GOAL_DARK_FOREST,동쪽 어둠숲으로 가서 사냥꾼 둘을 찾으시오,Go east to the Dark Forest and find the two hunters
 PROMPT_READY,준비 끝,Ready
@@ -257,7 +257,7 @@ GOAL_CALL_SAILORS,창고 문으로 가서 선원들을 부르시오,Go to the wa
 PROMPT_CALL_SAILORS,선원 부르기,Call the sailors
 TOAST_GOT_JAR,항아리를 들었다 (T: 던지기),Picked up a jar (T: throw)
 TOAST_JAR_DRY,물가가 아니라 아무도 오지 않는다,Too far from the water; no one comes
-TOAST_STORY_SO_FAR,여기까지 만들었어요. 9장 리벤은 준비 중입니다,That's all for now. Chapter 9: Riven is in the works
+TOAST_STORY_SO_FAR,여기까지 만들었어요. 10장 잿돌 산길은 준비 중입니다,That's all for now. Chapter 10: the Ashstone pass is in the works
 SET_SHAKE,화면 흔들림,Screen shake
 SET_SHAKE_NOTE,때리거나 맞을 때 화면이 흔들리는 세기,How much the screen shakes on hits
 SET_FLASH,번쩍임,Flashes
@@ -266,3 +266,78 @@ SET_OFF,끔,Off
 SET_WEAK,약하게,Low
 SET_NORMAL,보통,Normal
 SET_RESUME,계속하기,Resume
+SET_TEXT_SPEED,대사 글자 속도,Text speed
+SET_TEXT_SPEED_NOTE,대화창과 말풍선의 글자가 찍히는 빠르기,How fast the dialogue text is typed out
+SET_TYPE_VOLUME,타이핑 소리,Typing sound
+SET_TYPE_VOLUME_NOTE,글자가 찍힐 때 나는 톡 소리의 크기,Loudness of the blips while text is typed
+SET_SLOW,느리게,Slow
+SET_FAST,빠르게,Fast
+SET_INSTANT,바로,Instant
+SET_QUIET,작게,Quiet
+QUEST_NEW,새 퀘스트: {t},New quest: {t}
+QUEST_CHANGED,목표 바뀜: {t},Goal changed: {t}
+QUEST_FINISHED,퀘스트 완료: {t},Quest complete: {t}
+QUEST_WINDOW,퀘스트 목록,Quests
+QUEST_TAB_NOW,진행 중,In progress
+QUEST_TAB_DONE,끝남,Finished
+QUEST_CHAPTER,{n}장,Chapter {n}
+QUEST_NONE,아직 없다,Nothing yet
+QUEST_NOW_GOAL,지금 할 일: {t},Now: {t}
+QUEST_GIVER,맡긴 사람: {t},Given by: {t}
+QUEST_GOALS,목표,Goals
+QUEST_READ,읽을거리,Documents
+QUEST_REWARD,보상,Reward
+QUEST_REWARD_UNKNOWN,아직 모른다,Not known yet
+QUEST_FOLLOW,따라가기,Follow
+QUEST_FOLLOWING,따라가는 중,Following
+QUEST_BACK,목록으로,Back to list
+QUEST_CLOSED,이 부가 끝나 닫혔다,Closed when this part ended
+QUEST_HINT,[{key}] 닫기   ·   [A·D] 탭   ·   [W·S] 고르기   ·   [G] 내용 보기,[{key}] Close   ·   [A·D] Tab   ·   [W·S] Select   ·   [G] Details
+QUEST_XP,경험치 {n},{n} XP
+QUEST_SILVER,은화 {n},{n} silver
+PROMPT_BANDAGE,붕대 감기,Bandage
+PROMPT_DISARM,덫 해체하기,Disarm trap
+PROMPT_BURY,이름표 묻기,Bury the tags
+NAME_WARDEN,교회 아주머니,Church warden
+NAME_GRAVEDIGGER,묘지기,Gravedigger
+NAME_TANNER,가죽 장인,Tanner
+NAME_PICKPOCKET,소매치기,Pickpocket
+NAME_INNKEEPER,여관 주인,Innkeeper
+NAME_PORTER,늙은 짐꾼,Old porter
+NAME_SEXTON,교회지기,Sexton
+NAME_PASTOR,목사님,Pastor
+NAME_MARTA,마르타,Marta
+NAME_MALCOLM,말콤,Malcolm
+NAME_GUARD,북문 경비병,North gate guard
+TRAVEL_SKIP,아무 키나 누르면 건너뛰기,Press any key to skip
+PROMPT_RIDE_BACK,나루로 돌아가기,Back to the ferry
+PROMPT_PLACE_CROSS,목걸이 올리기,Place the necklace
+PROMPT_LEVER_RESET,돌 되돌리기,Reset the stones
+TOAST_NECKLACE_GIFT,{name} — 이제 내 것이다,{name} — now yours
+PROMPT_LIGHT_BRAZIER,화로에 불 켜기,Light the brazier
+GOAL_FIND_MARTA,피난민 천막에서 아는 얼굴을 찾으시오,Look for a familiar face among the refugee tents
+GOAL_FIND_MALCOLM,술집 뒷골목으로 말콤을 찾아가시오,Find Malcolm in the alley behind the tavern
+GOAL_NORTH_GATE,북문으로 가시오,Go to the north gate
+GOAL_ASK_WATERWAY,수로 입구를 아는 사람을 찾으시오 ({n}/2),Ask around about the waterway ({n}/2)
+GOAL_IRON_DOOR,교회 옆 쇠문으로 가시오,Go to the iron door by the church
+GOAL_PASTOR,수로에서 목사님을 찾으시오,Find the pastor in the waterway
+GOAL_BLOATED,수로의 부풀어 오른 망자를 쓰러뜨리시오,Defeat the bloated dead
+GOAL_LEVERS,배수 손잡이 둘을 돌려 물을 빼시오 ({n}/2),Turn both drain levers ({n}/2)
+GOAL_LEAVE_RIVEN,끝 문으로 나가시오,Leave through the end door
+QUEST_NOTES,알아낸 것,What you learned
+NOTE_MARTA,교회 옆에 쇠문이 있다. 교회 사람들이 밤마다 지킨다 (마르타),There is an iron door by the church. Church folk guard it every night (Marta)
+NOTE_INNKEEPER,수로 길을 아는 건 교회 목사님뿐이다. 요 며칠 보이지 않는다 (여관 주인),Only the pastor knows the way through. No one has seen the pastor for days (innkeeper)
+CLUE_MALCOLM,말콤의 고백,Malcolm's confession
+BOSS_BLOATED,수로의 부풀어 오른 망자,The Bloated Dead of the Waterway
+PROMPT_LIGHT_LAMP,불 켜기,Light
+PROMPT_TURN_LEVER,누르고 있기: 손잡이 돌리기,Hold: turn the lever
+SHOP_GENERAL,잡화점,General store
+SHOP_APOTHECARY,약방,Apothecary
+SHOP_CHURCH,교회,Church
+NAME_LINA,리나,Lina
+NAME_TOWNSFOLK,리벤 사람,Townsperson
+NAME_REFUGEE,피난민,Refugee
+NAME_RIVEN_APOTHECARY,약방 주인,Apothecary
+NAME_RIVEN_GENERAL,잡화점 주인,Shopkeeper
+NAME_CHURCH_HAND,교회 일꾼,Church helper
+SHOP_CURE,중독 해독,Cures poison

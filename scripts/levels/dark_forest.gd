@@ -20,7 +20,8 @@ var _wait_night: float = -1.0
 func _enter_tree() -> void:
 	GameState.chapter = maxi(GameState.chapter, 7)
 	if not GameState.quests.has(QUEST):
-		GameState.quests[QUEST] = {"goal": 0, "stage": "find", "kills": 0}
+		GameState.quests[QUEST] = {}
+	GameState.quests[QUEST].merge({"goal": 0, "stage": "find", "kills": 0})
 
 
 func state() -> Dictionary:
@@ -43,7 +44,7 @@ func _ready() -> void:
 	fire.enabled = false
 	match str(state()["stage"]):
 		"find":
-			QuestTracker.find(get_tree()).track("M06", "GOAL_FIND_HUNTERS")
+			QuestTracker.find(get_tree()).track(QUEST, "GOAL_FIND_HUNTERS")
 			hunter1.label_key = "PROMPT_TALK"
 			hunter1.interacted.connect(func(_p: Player): _found(), CONNECT_ONE_SHOT)
 			_block_east(true)
@@ -58,6 +59,7 @@ func _ready() -> void:
 					n.queue_free()
 			QuestTracker.find(get_tree()).track("M08", "GOAL_TO_FERRY")
 			_block_east(false)
+	SubQuestPlaces.fill(self, "dark_forest")
 	MapExit.arrive(self)
 
 
@@ -70,7 +72,8 @@ func _found() -> void:
 	add_child(s)
 	s.lock()
 	await s.talk("ch7_hunters")
-	GameState.quests["M06"]["done"] = true
+	if GameState.quests.has("M06"):
+		GameState.quests["M06"]["done"] = true
 	state()["stage"] = "wood"
 	await s.fade(1.0)
 	player.global_position = fire.global_position + Vector2(60, 40)
@@ -92,6 +95,9 @@ func _camp_stage() -> void:
 	pip.place(fire.global_position + Vector2(-60, 36))
 	hunter1.global_position = fire.global_position + Vector2(70, -36)
 	hunter2.global_position = fire.global_position + Vector2(100, 4)
+	if not world.has_node("TrapHunter"):  # 부 퀘스트를 맡기는 사냥꾼
+		hunter2.visible = false
+		world.add_child(QuestGiver.make("B07", "TrapHunter", hunter2.global_position, hunter2.body_color))
 	fire.enabled = true
 	state()["stage"] = "fire" if fire.lit else "wood"
 
@@ -122,6 +128,9 @@ func _process(delta: float) -> void:
 
 
 func begin_night() -> void:
+	hunter2.visible = true
+	if world.has_node("TrapHunter"):
+		world.get_node("TrapHunter").queue_free()
 	var s := NightWatch.new()
 	s.level = self
 	add_child(s)

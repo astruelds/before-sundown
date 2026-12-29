@@ -23,6 +23,9 @@ extends StaticBody2D
 		if _shape:
 			_shape.set_deferred("disabled", v)
 		queue_redraw()
+## 무너진 돌담 더미: 돌무더기처럼 보이지만 단단해서 지나갈 수 없다 (6장 폐교회 골목, 멧돼지가 부딪히는 곳)
+@export var pile: bool = false:
+	set(v): pile = v; queue_redraw()
 @export var stone_color: Color = Color(0.55, 0.53, 0.5):
 	set(v): stone_color = v; queue_redraw()
 
@@ -55,6 +58,19 @@ func _draw() -> void:
 			var at := Vector2(x, -4.0 - (i * 5 % 13))
 			draw_circle(at, r + 1.0, line)
 			draw_circle(at, r, stone_color.darkened(0.08 * (i % 3)))
+		return
+	if pile:  # 바닥 넓이 안을 뒤쪽부터 돌로 채우고, 가운데로 갈수록 높이 쌓는다
+		var rows := maxi(2, int(size.y / 12.0))
+		var cols := maxi(2, int(size.x / 13.0))
+		for j in rows:
+			for i in cols:
+				var k := (i * 7 + j * 11) % 9
+				var up := tall * 0.5 * (0.4 + 0.6 * sin(PI * (i + 0.5) / cols))
+				var at := Vector2(-size.x / 2 + (i + 0.5) * size.x / cols + (k % 3 - 1) * 2.0, -size.y + (j + 0.5) * size.y / rows - up - k)
+				var r := 8.0 + k * 0.6
+				draw_circle(at, r + 1.5, line)
+				draw_circle(at, r, stone_color.darkened(0.07 * (k % 4)))
+				draw_circle(at + Vector2(-2, -2.5), r * 0.45, stone_color.lightened(0.14))
 		return
 	draw_rect(Rect2(-size.x / 2, -size.y - tall, size.x, size.y), stone_color.lightened(0.15))  # 윗면
 	var front := Rect2(-size.x / 2, -tall, size.x, tall)

@@ -140,6 +140,9 @@ func _buy_row(id: String) -> void:
 func _effect(id: String) -> String:
 	if GameData.foods.has(id):
 		return tr("SHOP_FULLNESS").replace("{n}", str(int(GameData.foods[id].get("fullness", 0))))
+	for table: Dictionary in [GameData.medicines, GameData.materials]:
+		if bool(table.get(id, {}).get("effect", {}).get("cure_poison", false)) and int(table[id].get("heal_pct", 0)) == 0:
+			return tr("SHOP_CURE")
 	if GameData.medicines.has(id):
 		return "HP +%d%%" % int(GameData.medicines[id].get("heal_pct", 0))
 	return ""

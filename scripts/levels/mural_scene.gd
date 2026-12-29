@@ -14,6 +14,8 @@ const CLUE := "mural_cross_cave"
 ## 테오가 서서 보는 자리 / 브람이 서는 자리 (벽화 아래 가운데에서 픽셀)
 @export var teo_at: Vector2 = Vector2(60, 86)
 @export var bram_at: Vector2 = Vector2(128, 92)
+## 핍이 서는 자리 (브람 뒤)
+@export var pip_at: Vector2 = Vector2(176, 112)
 @export var walk_mps: float = 2.6
 ## 브람이 말없이 보는 시간 (초, 시험값)
 @export var silence_s: float = 2.2
@@ -23,6 +25,7 @@ const CLUE := "mural_cross_cave"
 var player: Player
 var mural: MuralWall
 var bram: TownPerson
+var pip: TownPerson
 ## 브람이 걸어 들어오는 곳 / 장면 뒤에 가서 서는 곳 (맵 좌표)
 var bram_from: Vector2
 var bram_to: Vector2
@@ -72,6 +75,10 @@ func _run() -> void:
 	_dark(scene_dark)
 	bram.global_position = bram_from
 	bram.visible = true
+	var pip_to := pip.global_position
+	pip.global_position = bram_from + Vector2(-44, 14)
+	pip.visible = true
+	_walk(pip, mural.global_position + pip_at)
 	_walk(player, mural.global_position + teo_at)
 	await _walk(bram, mural.global_position + bram_at).finished
 	for i in MuralWall.PANELS:
@@ -98,6 +105,7 @@ func _run() -> void:
 	await _wait(silence_s)
 	await _talk("ch5_mural_bram")
 	mural.glow(2, 0.35)
+	_walk(pip, pip_to)
 	_walk(bram, bram_to)  # 말없이 등을 돌려 앞서 간다
 	GameState.flags[FLAG] = true
 	if GameState.add_readable(CLUE):

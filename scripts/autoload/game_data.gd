@@ -36,6 +36,7 @@ var quests_all: Dictionary = {}  # data/quests.json 전체 (mission_rating 별 �
 var puzzles_all: Dictionary = {}  # data/puzzles.json 전체 (밀고 당기기 퍼즐)
 var sfx_cues: Dictionary = {}     # data/sfx_cues.json 전체 (효과음 묶음: 순서와 간격)
 var fx: Dictionary = {}           # data/fx.json 전체 (입자 효과: 흙먼지·불꽃·재 …)
+var world_map: Dictionary = {}    # data/world_map.json (대륙 지도, 배·마차 이동 장면)
 var terrain: Dictionary = {}     # data/terrain.json (밀밭·옥수수밭 같은 밭 구간, 2026-12-18)
 
 
@@ -60,6 +61,7 @@ func _ready() -> void:
 	shops = _load_json("shops.json")
 	progression = _load_json("progression.json")
 	terrain = _load_json("terrain.json")
+	world_map = _load_json("world_map.json")
 	readables = _index_by_id(_load_json("readables.json"))
 	hunting = _load_json("hunting.json")
 	quests_all = _load_json("quests.json")
@@ -149,7 +151,7 @@ func holy_pct(power: float) -> float:
 ## 지금 신성 옵션에 곱할 비율: 밤 night_ratio(1.0), 낮 day_ratio(0.3)
 func holy_time_ratio() -> float:
 	var hr: Dictionary = weapons_all.get("holy_rule", {})
-	return float(hr.get("night_ratio", 1.0)) if GameState.is_night else float(hr.get("day_ratio", 0.3))
+	return float(hr.get("night_ratio", 1.0)) if GameState.night_rules_on() else float(hr.get("day_ratio", 0.3))
 
 
 func get_readable(id: String) -> Dictionary:
@@ -159,6 +161,9 @@ func get_readable(id: String) -> Dictionary:
 ## 퀘스트 하나 (quests.json items). 없으면 빈 Dictionary
 func get_quest(id: String) -> Dictionary:
 	for q: Dictionary in quests_all.get("items", []):
+		if q.get("id", "") == id:
+			return q
+	for q: Dictionary in quests_all.get("sub_quests", []):
 		if q.get("id", "") == id:
 			return q
 	var siege: Dictionary = quests_all.get("siege_buddlemok", {})  # 6장 수성전은 따로 적혀 있다
@@ -171,6 +176,11 @@ func localized(entry: Dictionary, field: String) -> String:
 	if TranslationServer.get_locale().begins_with("en") and en != "":
 		return en
 	return str(entry.get(field + "_ko", ""))
+
+
+## 지도에 새기는 땅 이름 (world_map.json places)
+func map_name(place: Dictionary) -> String:
+	return str(place.get("en" if TranslationServer.get_locale().begins_with("en") else "ko", ""))
 
 
 ## 가방에 든 물건의 이름 (음식·약·소모품·재료·던질 것을 차례로 찾는다)
@@ -232,9 +242,17 @@ func stack_max(id: String) -> int:
 	return maxi(1, int(rule.get("stack_max", {}).get(group, 20)))
 
 
+## 바르거나 마시는 약 한 가지. 약초 재료 가운데 바로 쓰는 것(해독 허브)도 약으로 친다. 없으면 {}
+func medicine_of(id: String) -> Dictionary:
+	if medicines.has(id):
+		return medicines[id]
+	var m: Dictionary = materials.get(id, {}) if materials is Dictionary else {}
+	return m if bool(m.get("effect", {}).get("cure_poison", false)) else {}
+
+
 ## 소모품 퀵슬롯 1~4에 넣을 수 있는가: 음식·약·켜고 끄는 것(성수·성유·밤눈 포션) (player.json quickslots.items.accepts)
 func is_quick_item(id: String) -> bool:
-	if foods.has(id) or medicines.has(id):
+	if foods.has(id) or not medicine_of(id).is_empty():
 		return true
 	for c: Dictionary in consumables.values():
 		if str(c.get("uses_item", c.get("id", ""))) == id:

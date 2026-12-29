@@ -1,7 +1,7 @@
 @tool
 class_name MuralWall
 extends Node2D
-## 십자가 동굴의 벽화 네 폭 (임시 그림, docs/script_review.md 5장): 해를 섬기던 부족 · 거울 · 피 흘리는 사람 · 일어나는 망자들.
+## 십자가 동굴의 벽화 네 폭 (임시 그림, docs/script_review.md 5장): 유일신을 섬기던 부족 · 거울 · 피 흘리는 사람 · 일어나는 망자들.
 ## 거친 선과 흙색 (docs/story.md 그림 스타일 "벽화"). 위치 = 벽 아래 가운데. 그림이 생기면 _draw만 바꾼다.
 ## glow(i) = i번째 폭이 환해진다. pattern = 셋째 폭 사람의 팔 무늬가 빛나는 정도.
 
@@ -61,12 +61,8 @@ func _draw() -> void:
 		var a := PAINT.darkened(0.35 * (1.0 - k))
 		var b := OCHRE.darkened(0.35 * (1.0 - k))
 		match i:
-			0:  # 해를 섬기던 부족
-				# 가운데: 네모 칸 사이의 세 해 = 무기고 '해의 자물쇠' 단서 (data/puzzles.json)
-				if Engine.is_editor_hint():
-					draw_pattern(self, o + Vector2(0, -h * 0.6), 20.0, b)
-				else:
-					SunLock.draw_plan(self, "sun_lock_ch5", o + Vector2(-35, -h + 11), 14.0, a, 0.3 * (1.0 - k))
+			0:  # 유일신을 섬기던 부족
+				draw_pattern(self, o + Vector2(0, -h * 0.6), 20.0, b)
 				for x: float in [-62.0, -47.0, 47.0, 62.0]:
 					_man(o + Vector2(x, -8), 38.0, a)
 			1:  # 거울

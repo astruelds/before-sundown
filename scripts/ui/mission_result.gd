@@ -79,6 +79,7 @@ func show_result(quest_id: String, stars: int, opts: Dictionary = {}, on_done: C
 	if quest.is_empty():
 		push_warning("미션 결과: 퀘스트가 없다 " + quest_id)
 		return
+	QuestBook.finish(quest_id)
 	var rating: Array = quest.get("rating") if quest.get("rating") is Array else []
 	_on_done = on_done
 	_begin(str(quest.get("title_ko", "")) if TranslationServer.get_locale().begins_with("ko") else str(quest.get("title_en", quest.get("title_ko", ""))),
@@ -129,6 +130,7 @@ func show_result(quest_id: String, stars: int, opts: Dictionary = {}, on_done: C
 	GameState.add_money(silver * int(GameData.currency.get("copper_per_silver", 10)))
 	if GameState.add_xp(xp + bonus) > 0:
 		_text(tr("TOAST_LEVEL_UP").replace("{n}", str(GameState.level)), GOLD)
+	QuestBook.entry(quest_id).merge({"stars": _stars, "xp": xp + bonus, "silver": silver}, true)
 	_need_choice = not choices.is_empty()
 	if _need_choice:
 		_text(tr("MISSION_CHOOSE"), GOLD, 24)

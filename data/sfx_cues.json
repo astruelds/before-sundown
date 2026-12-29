@@ -12,6 +12,39 @@
     "default": "dirt",
     "volume_db": {"sneak": -20.0, "walk": -12.0, "sprint": -7.0}
   },
+  "typing": {
+    "ko": "대사 글자가 한 자씩 찍히는 빠르기와 '톡' 소리 (docs/script_review.md 공통 규칙 — 대화 표시). 띄어쓰기·문장부호에서는 소리가 안 난다",
+    "chars_per_s": 30,
+    "blip_every": 3,
+    "comma_s": 0.14,
+    "stop_s": 0.28,
+    "dot_s": 0.18,
+    "shout_db": 8,
+    "whisper_db": -8,
+    "bubble_hold_s": 2.5,
+    "trial_ko": "쉬는 시간(comma_s·stop_s·dot_s), 소리 크기, 아래 pitch·speed는 시험값. speed = 말 빠르기 배율, once = 글자마다가 아니라 한 번만",
+    "voices": {
+      "default": {"pitch": 1.0, "speed": 1.0, "volume_db": -14, "wobble": 0.05},
+      "teo": {"ko": "맑고 조금 높게", "pitch": 1.2, "speed": 1.0, "volume_db": -14, "wobble": 0.04},
+      "bram": {"ko": "낮고 느리게", "pitch": 0.68, "speed": 0.8, "volume_db": -11, "wobble": 0.03},
+      "pip": {"ko": "빠르고 가볍게", "pitch": 1.45, "speed": 1.25, "volume_db": -16, "wobble": 0.08},
+      "child": {"ko": "높게", "pitch": 1.75, "speed": 1.05, "volume_db": -15, "wobble": 0.08},
+      "mother": {"pitch": 1.12, "speed": 1.0, "volume_db": -14, "wobble": 0.05},
+      "marta": {"ko": "따뜻하고 조금 낮게", "pitch": 0.98, "speed": 0.95, "volume_db": -14, "wobble": 0.05},
+      "malcolm": {"ko": "낮고 더듬거리듯", "pitch": 0.8, "speed": 0.75, "volume_db": -13, "wobble": 0.08},
+      "chief": {"pitch": 0.6, "speed": 1.0, "volume_db": -10, "wobble": 0.05},
+      "captain": {"pitch": 0.82, "speed": 1.0, "volume_db": -12, "wobble": 0.04},
+      "ferryman": {"pitch": 0.75, "speed": 0.95, "volume_db": -12, "wobble": 0.05},
+      "thief": {"pitch": 0.78, "speed": 1.1, "volume_db": -13, "wobble": 0.05},
+      "ringer": {"pitch": 0.9, "speed": 0.95, "volume_db": -13, "wobble": 0.05},
+      "innkeeper": {"pitch": 1.05, "speed": 1.05, "volume_db": -14, "wobble": 0.05},
+      "porter": {"pitch": 0.72, "speed": 0.85, "volume_db": -13, "wobble": 0.06},
+      "sexton": {"pitch": 0.85, "speed": 0.9, "volume_db": -14, "wobble": 0.04},
+      "pastor": {"pitch": 0.88, "speed": 0.85, "volume_db": -13, "wobble": 0.03},
+      "undead": {"ko": "낮게 울리는 소리", "sfx": "ui/sfx_ui_text_blip.wav", "pitch": 0.38, "speed": 0.7, "volume_db": -8, "wobble": 0.1},
+      "bali": {"ko": "대사 대신 짧은 '멍' 하나", "sfx": "creature/sfx_dog_bark.wav", "pitch": 1.1, "speed": 1.0, "volume_db": -12, "once": true}
+    }
+  },
   "cues": {
     "relic_glow": {
       "ko": "성물·목걸이가 빛날 때 (낮은 울림)",
@@ -219,6 +252,51 @@
     "fire_ignite": {
       "ko": "모닥불에 불을 붙임",
       "steps": [{"sfx": "object/sfx_ignite.wav", "at": 0.0, "volume_db": -3}]
+    },
+    "lock_click": {
+      "steps": [{"sfx": "object/sfx_metal_clang.wav", "at": 0.0, "volume_db": -6, "pitch": 1.5}]
+    },
+    "travel_boat": {
+      "steps": [{"sfx": "footstep/sfx_step_water.wav", "at": 0.0, "volume_db": -10, "pitch": 0.7}]
+    },
+    "travel_carriage": {
+      "steps": [{"sfx": "footstep/sfx_step_gravel.wav", "at": 0.0, "volume_db": -9, "pitch": 0.8}]
+    },
+    "travel_engrave": {
+      "steps": [{"sfx": "object/sfx_metal_clang.wav", "at": 0.0, "volume_db": -12, "pitch": 0.7}]
+    },
+    "iron_gate": {
+      "steps": [{"sfx": "object/sfx_lock_open.wav", "at": 0.0, "volume_db": -6, "pitch": 0.75}, {"sfx": "object/sfx_thud.wav", "at": 0.25, "volume_db": -8, "pitch": 0.8}]
+    },
+    "drain_lever": {
+      "steps": [{"sfx": "object/sfx_lever.wav", "at": 0.0, "volume_db": -4, "pitch": 0.9}]
+    },
+    "water_drain": {
+      "steps": [{"sfx": "object/sfx_splash.wav", "at": 0.0, "volume_db": -3, "pitch": 0.7}, {"sfx": "object/sfx_bubble.wav", "at": 0.3, "volume_db": -5, "pitch": 0.7}]
+    },
+    "crate_break": {
+      "steps": [{"sfx": "object/sfx_crate_break.wav", "at": 0.0, "volume_db": -3, "pitch": 1.0}]
+    },
+    "boss_bloated_spit": {
+      "steps": [{"sfx": "object/sfx_splash.wav", "at": 0.0, "volume_db": -5, "pitch": 1.25}]
+    },
+    "boss_bloated_swell": {
+      "steps": [{"sfx": "object/sfx_bubble.wav", "at": 0.0, "volume_db": -4, "pitch": 0.8}, {"sfx": "object/sfx_bubble.wav", "at": 1.0, "volume_db": -3, "pitch": 1.0}, {"sfx": "object/sfx_bubble.wav", "at": 2.0, "volume_db": -2, "pitch": 1.25}]
+    },
+    "boss_bloated_burst": {
+      "steps": [{"sfx": "object/sfx_splash.wav", "at": 0.0, "volume_db": -1, "pitch": 0.6}, {"sfx": "object/sfx_thud.wav", "at": 0.0, "volume_db": -3, "pitch": 0.7}]
+    },
+    "oil_torch": {
+      "steps": [{"sfx": "object/sfx_ignite.wav", "at": 0.0, "volume_db": -7, "pitch": 1.25}]
+    },
+    "stone_click": {
+      "steps": [{"sfx": "object/sfx_lock_open.wav", "at": 0.0, "volume_db": -4}]
+    },
+    "stone_thud": {
+      "steps": [{"sfx": "object/sfx_thud.wav", "at": 0.0, "volume_db": -5, "pitch": 1.1}]
+    },
+    "stone_crack": {
+      "steps": [{"sfx": "object/sfx_rock_crumble.wav", "at": 0.0, "volume_db": -2, "pitch": 0.8}]
     },
     "quest_new": {
       "ko": "새 퀘스트가 화면에 처음 뜰 때",

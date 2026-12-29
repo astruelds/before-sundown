@@ -88,6 +88,8 @@ func _perform(id: String, dir: Vector2, st: Dictionary, shout: bool) -> void:
 	match id:
 		"sk_rolling_thunder":
 			roll_and_strike(id, dir, st, float(st.get("reach_m", 1.5)), shout)
+		"sk_mega_crash":
+			dash_and_crush(id, dir, st, shout)
 		"sk_shield_rush":
 			shield_rush(id, dir, st, shout)
 		"sk_leap_strike":
@@ -125,6 +127,18 @@ func roll_and_strike(id: String, dir: Vector2, st: Dictionary, reach_m: float, s
 	_player.make_noise("dodge")
 	if shout:
 		# 구르기 시작부터 내려친 뒤 0.2초까지, 짧아도 0.8초 (skill_calls.bubble)
+		SpeechBubble.shout(_player, GameData.localized(SkillRules.info(id), "shout_line"), maxf(0.8, seconds + 0.2))
+
+
+## 대쉬 크러쉬: 몸을 낮춰 미끄러지듯 파고든 뒤 크게 내려친다. 구르는 것이 아니라 무적은 없다
+func dash_and_crush(id: String, dir: Vector2, st: Dictionary, shout: bool) -> void:
+	var px := float(st.get("reach_m", 1.5)) * NoiseBus.METER
+	var seconds := px / (float(SkillRules.info(id).get("dash_mps", 14)) * NoiseBus.METER)
+	_player.attack.reset_combo()
+	_strike = {"dir": dir, "stage": st}
+	_player.dodge.roll(dir, px, seconds, 0.0)
+	_player.make_noise("dodge")
+	if shout:
 		SpeechBubble.shout(_player, GameData.localized(SkillRules.info(id), "shout_line"), maxf(0.8, seconds + 0.2))
 
 

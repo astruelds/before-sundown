@@ -8,6 +8,8 @@ extends Node2D
 @export var radius_m: float = 5.0:
 	set(v): radius_m = v; queue_redraw()
 
+@export var always: bool = false   # 켜면 밤에도 비친다 (해의 자물쇠의 빛줄기)
+
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -17,7 +19,7 @@ func _ready() -> void:
 
 
 func is_lit() -> bool:
-	return not GameState.is_night
+	return radius_m > 0.0 and (always or not GameState.is_night)
 
 
 func lure_kind() -> String:

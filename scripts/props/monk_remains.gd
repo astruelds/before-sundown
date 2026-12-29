@@ -3,7 +3,7 @@ class_name MonkRemains
 extends Interactable
 ## 봉인의 방, 수도사의 유골 (임시 그림, docs/story.md 5장). G = 품에 안은 첫 성물을 얻는다. 한 번뿐.
 ## 무엇이 나오는지는 얻는 순간 손에 든 것과 같은 종류 (data/loot.json caches.ch5_seal_chamber.match_hand).
-## 순서: 설명 한 줄 → 성물이 빛남 → 손에 든다 (들고 있던 것은 등이 비었으면 등, 아니면 가방) → 수도사의 일지.
+## 뒤쪽 벽화(SealMural)를 먼저 읽어야 한다. 순서: 설명 한 줄 → 성물이 빛남 → 손에 든다 (들고 있던 것은 등이 비었으면 등, 아니면 가방) → 수도사의 일지.
 ## 위치 = 유골 발밑 가운데.
 
 signal finished
@@ -48,6 +48,9 @@ func _taken() -> bool:
 
 
 func _on_interact(player: Player) -> void:
+	if not SealMural.is_read():  # 벽화를 읽기 전에는 성물이 빛나지 않는다
+		DialogBox.play(get_tree(), "ch5_seal_not_yet")
+		return
 	enabled = false
 	player.pose = "climb"  # 장면 동안 못 움직이고 공격도 못 한다
 	player.velocity = Vector2.ZERO

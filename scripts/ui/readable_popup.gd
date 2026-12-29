@@ -18,8 +18,12 @@ var _title: Label
 var _look: Label
 var _body: RichTextLabel
 var _hint: Label
-var _picture: Control     # 글 아래 그림 (readables.json picture = puzzles.json의 id)
+var _picture: Control     # 그림 (readables.json picture = res:// 그림 파일, 또는 puzzles.json의 id면 그 벽화)
 var _picture_id: String = ""
+var _picture_tex: Texture2D
+var _picture_box: Array = []   # [x, y, 가로, 세로] 종이 안에서
+var _body_box: Array = []
+var _paper_now: Vector2
 var _opened_frame: int = -1
 var _on_close: Callable
 
@@ -65,8 +69,10 @@ func _ready() -> void:
 	_picture = Control.new()
 	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_picture.draw.connect(func():
-		if _picture_id != "":
-			SunLock.draw_plan(_picture, _picture_id, Vector2.ZERO, 44.0, Color(0.42, 0.3, 0.18), 0.2))
+		if _picture_id.begins_with("res://"):
+			_picture.draw_texture_rect(_picture_tex, Rect2(Vector2.ZERO, _picture.size), false)
+		elif _picture_id != "":
+			SunLock.draw_mural(_picture, _picture_id, _picture.size, ink))
 	_paper.add_child(_picture)
 	_hint = _label(22, ink.lightened(0.2))
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -98,26 +104,40 @@ func open(id: String, on_close: Callable = Callable()) -> void:
 	_body.text = TextUtil.fill(GameData.localized(data, "body"))
 	_body.scroll_to_line(0)
 	_picture_id = str(data.get("picture", ""))
+	_picture_tex = load(_picture_id) if _picture_id.begins_with("res://") else null  # 붙들고 있어야 그려진다
 	_picture.queue_redraw()
+	_paper_now = _vec(data.get("paper", []), paper_size)   # 종이 크기·글자 크기·그림 자리를 따로 정한 읽을거리
+	_picture_box = data.get("picture_box", [])
+	_body_box = data.get("body_box", [])
+	_body.add_theme_font_size_override("normal_font_size", int(data.get("font_size", font_size)))
 	_hint.text = "[%s] %s   ·   %s" % [PlayerInteract.key_text("interact"), tr("READ_CLOSE_HINT"), tr("READ_KEEP_HINT")]
 	_layout()
 	visible = true
 	get_tree().paused = true
 
 
+static func _vec(a: Array, otherwise: Vector2) -> Vector2:
+	return Vector2(a[0], a[1]) if a.size() == 2 else otherwise
+
+
 func _layout() -> void:
 	var view := get_viewport_rect().size
-	_paper.size = paper_size
-	_paper.position = ((view - paper_size) / 2.0).round()
+	_paper.size = _paper_now
+	_paper.position = ((view - _paper_now) / 2.0).round()
 	_title.position = Vector2(40, 34)
-	_title.size = Vector2(paper_size.x - 80, 44)
+	_title.size = Vector2(_paper_now.x - 80, 44)
 	_look.position = Vector2(40, 84)
-	_look.size = Vector2(paper_size.x - 80, 30)
+	_look.size = Vector2(_paper_now.x - 80, 30)
 	_body.position = Vector2(70, 136)
-	_body.size = Vector2(paper_size.x - 140, paper_size.y - 136 - 80)
-	_picture.position = Vector2(paper_size.x / 2 - 110, paper_size.y - 320)
-	_hint.position = Vector2(20, paper_size.y - 56)
-	_hint.size = Vector2(paper_size.x - 40, 30)
+	_body.size = Vector2(_paper_now.x - 140, _paper_now.y - 136 - 80)
+	if _body_box.size() == 4:
+		_body.position = Vector2(_body_box[0], _body_box[1])
+		_body.size = Vector2(_body_box[2], _body_box[3])
+	if _picture_box.size() == 4:
+		_picture.position = Vector2(_picture_box[0], _picture_box[1])
+		_picture.size = Vector2(_picture_box[2], _picture_box[3])
+	_hint.position = Vector2(20, _paper_now.y - 56)
+	_hint.size = Vector2(_paper_now.x - 40, 30)
 
 
 func _process(_delta: float) -> void:

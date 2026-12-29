@@ -105,7 +105,7 @@ func _draw() -> void:
 
 	var bars: Dictionary = _layout.get("bars_inner", {})
 	# HP
-	_draw_bar(bars.get("hp", {}), GameState.energy / maxf(1.0, GameState.energy_max), Color(bars.get("hp", {}).get("fill", "#c82824")))
+	_draw_bar(bars.get("hp", {}), GameState.energy / maxf(1.0, GameState.energy_max), _hp_color(bars))
 	# 빵(공복률): 30% 이하 주황, 10% 이하 빨갛게 깜빡
 	var hud: Dictionary = GameData.player.get("hunger", {}).get("hud", {})
 	var hunger_max := float(GameData.player.get("hunger", {}).get("max", 100))
@@ -131,6 +131,14 @@ func _draw() -> void:
 	_draw_bar(bars.get("xp", {}), float(GameState.xp) / maxf(1.0, float(GameState.xp_to_next())), Color(bars.get("xp", {}).get("fill", "#ecd678")))
 	# SP 선물상자 (경험치 줄 끝 칸). 상자가 날아가는 연출은 경험치를 만들 때(2-x) 붙인다
 	_draw_piece(_gift, "icon_gift")
+
+
+## HP 줄 색: 중독이면 보라 (player.json poison.color)
+func _hp_color(bars: Dictionary) -> Color:
+	var p := get_tree().get_first_node_in_group("player") as Player
+	if p and p.poison and p.poison.is_poisoned():
+		return PlayerPoison.color()
+	return Color(bars.get("hp", {}).get("fill", "#c82824"))
 
 
 func _draw_piece(tex: Texture2D, key: String) -> void:

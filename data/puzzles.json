@@ -1,27 +1,43 @@
 {
-  "note_ko": "밀고 당기기 퍼즐 (docs/game_data.md 13-9). 칸 좌표는 문양 판의 왼쪽 위 칸이 [0, 0], 오른쪽으로 x, 아래로 y",
+  "note_ko": "밀고 당기기 퍼즐 (docs/game_data.md 13-9). 칸 좌표는 판의 왼쪽 위 칸이 [0, 0], 오른쪽으로 x, 아래로 y",
   "rules": {
-    "step_s": {"light": 0.6, "heavy": 1.2},
-    "reset_hold_s": 2.0,
-    "hint_after_resets": 3
+    "step_s": {"light": 0.6, "heavy": 1.2}
   },
   "items": [
     {
       "id": "sun_lock_ch5",
-      "type": "glyph_lock",
+      "type": "creation_order",
       "chapter": 5,
       "name_ko": "해의 자물쇠",
-      "grid": [5, 5],
-      "room": [-3, -2, 11, 9],
-      "weight": "heavy",
-      "ordered": false,
-      "clue": "mural_cross_cave",
+      "source_ko": "docs/script_review.md 5장 (2026-12-29). 그림 돌 여덟 개를 창조의 순서대로, 아홉째 칸에는 십자가 목걸이",
+      "grid": [3, 3],
+      "room": [-4, -3, 11, 9],
+      "weight": "light",
+      "lever": [-4, -2],
+      "light_m": {"base": 1.0, "per_beam": 0.5, "dim": 0.45},
+      "hints": {"stuck_s": 120, "glow_s": 60, "cross_s": 30, "cross_glow_s": 30},
       "stones": [
-        {"glyph": "rise", "start": [4, 5], "slot": [4, 3]},
-        {"glyph": "noon", "start": [4, 1], "slot": [2, 1]},
-        {"glyph": "set", "start": [0, 1], "slot": [0, 3]}
+        {"n": 1, "start": [4, 3]},
+        {"n": 2, "start": [-2, 3]},
+        {"n": 3, "start": [-1, -2]},
+        {"n": 4, "start": [5, 1]},
+        {"n": 5, "start": [4, -1]},
+        {"n": 6, "start": [0, 4]},
+        {"n": 7, "start": [-2, 0]},
+        {"n": 8, "start": [2, 4]}
       ],
-      "trial_ko": "시험값 (2026-12-27): 세 해의 자리와 처음 자리. 문서에는 '벽화 단서대로 3개, 3~6번 밀면 풀림'만 있다. 뜨는 해 = 동쪽(오른쪽), 한낮의 해 = 가운데 위, 지는 해 = 서쪽(왼쪽). 모두 6번 밀면 풀린다"
+      "mural": [
+        {"n": 1, "title_ko": "빛", "title_en": "Light", "stone_ko": "첫째 날: 빛", "stone_en": "Day one: Light", "verse_ko": "빛이 있으라", "verse_en": "Let there be light"},
+        {"n": 2, "title_ko": "하늘과 물", "title_en": "Sky and Water", "stone_ko": "둘째 날: 하늘과 물", "stone_en": "Day two: Sky and water", "verse_ko": "궁창을 만드시고", "verse_en": "He made the expanse"},
+        {"n": 3, "title_ko": "땅과 식물", "title_en": "Land and Plants", "stone_ko": "셋째 날: 땅과 식물", "stone_en": "Day three: Land and plants", "verse_ko": "땅과 바다, 온갖 식물", "verse_en": "Land and sea, plants of every kind"},
+        {"n": 4, "title_ko": "해·달·별", "title_en": "Sun, Moon, Stars", "stone_ko": "넷째 날: 해·달·별", "stone_en": "Day four: Sun, moon and stars", "verse_ko": "낮과 밤을 주관하게 하시니라", "verse_en": "To rule the day and the night"},
+        {"n": 5, "title_ko": "새와 물고기", "title_en": "Birds and Fish", "stone_ko": "다섯째 날: 새와 물고기", "stone_en": "Day five: Birds and fish", "verse_ko": "하늘의 새와 바다의 생물", "verse_en": "Birds of the sky, creatures of the sea"},
+        {"n": 6, "title_ko": "동물과 사람", "title_en": "Animals and People", "stone_ko": "여섯째 날: 동물과 사람", "stone_en": "Day six: Animals and people", "verse_ko": "하나님의 형상대로", "verse_en": "In the image of God"},
+        {"n": 7, "title_ko": "안식", "title_en": "Rest", "stone_ko": "일곱째 날: 안식과 축복", "stone_en": "Day seven: Rest and blessing", "verse_ko": "일곱째 날을 복되게 하사", "verse_en": "He blessed the seventh day"},
+        {"n": 8, "title_ko": "죄와 단절", "title_en": "Sin and Separation", "stone_ko": "죄와 단절", "stone_en": "Sin and separation", "verse_ko": "모든 사람이 죄를 범하였으매", "verse_en": "For all have sinned"},
+        {"n": 9, "title_ko": "구원", "title_en": "Salvation", "stone_ko": "구원의 십자가", "stone_en": "The cross of salvation", "verse_ko": "다 이루었다", "verse_en": "It is finished"}
+      ],
+      "trial_ko": "시험값: light_m(천장 빛의 반지름: 처음, 빛줄기마다 더하기, 여덟째를 놓으면 줄어드는 비율), 돌의 처음 자리와 한 칸 미는 시간(light 0.6초, 돌이 여덟이라 무거운 바위 1.2초는 너무 길다). 어떤 순서로 놓아도 풀리는 것을 계산으로 확인 (3~11칸씩, 모두 40칸쯤). 다만 2·4·6·8번을 다 놓은 뒤에는 가운데 5번을 넣을 수 없어 손잡이로 되돌려야 한다"
     }
   ]
 }

@@ -1611,6 +1611,14 @@
           "sword"
         ],
         "cooldown": 12,
+        "dash_mps": 14,
+        "dash_trial_ko": "파고드는 빠르기는 시험값",
+        "title_ko": "대쉬 크러쉬",
+        "title_en": "Dash Crush",
+        "shout_line_ko": "대쉬 크러쉬!",
+        "shout_line_en": "DASH CRUSH!",
+        "tip_ko": "몸을 낮춰 파고든 뒤 두 손으로 크게 내려쳐 넘어뜨린다",
+        "tip_en": "Slide in low, then smash down with both hands and knock the enemy over",
         "desc_ko": "검 전용 \"붙어서 한 방\": 몸을 낮춰 미끄러지듯 파고든 뒤, 두 손으로 칼을 크게 들어 내려친다(베기보다 두들기기). 확정 넘어뜨림. 단계는 공격력 포인트로 자동 승급(1.5m ×2.0 → 3m ×2.5 → 6m ×3.0)",
         "anim": {
           "uses": [
@@ -1623,18 +1631,21 @@
           {
             "n": 1,
             "reach_m": 1.5,
-            "dmg": 2.0
+            "dmg": 2.0,
+            "unlock": {"stat": "damage", "points": 30}
           },
           {
             "n": 2,
             "reach_m": 3.0,
-            "dmg": 2.5
+            "dmg": 2.5,
+            "unlock": {"stat": "damage", "points": 50}
           },
           {
             "n": 3,
             "reach_m": 6.0,
             "dmg": 3.0,
-            "chapter": 9
+            "chapter": 9,
+            "unlock": {"stat": "damage", "points": 70, "chapter": 9}
           }
         ],
         "name_teo": "대쉬 크러쉬",

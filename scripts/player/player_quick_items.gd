@@ -64,7 +64,7 @@ func wipe_ratio(slot: String) -> float:
 	var e := entry(slot)
 	if bool(e.get("on", false)):
 		return elapsed_ratio(slot)
-	var med: Dictionary = GameData.medicines.get(str(e.get("id", "")), {})
+	var med: Dictionary = GameData.medicine_of(str(e.get("id", "")))
 	if _med_cd_left > 0.0 and bool(med.get("cooldown", false)):
 		var full := float(GameData.medicines_all_cooldown())
 		return clampf(1.0 - _med_cd_left / full, 0.0, 1.0) if full > 0.0 else 0.0
@@ -127,8 +127,8 @@ func use_now(slot: String) -> bool:
 			SpeechBubble.say(_player, "bark_too_full")
 			return false
 		seconds = float(_eat_rules().get("food_use_seconds", 0.5))
-	elif GameData.medicines.has(id):
-		var med: Dictionary = GameData.medicines[id]
+	elif not GameData.medicine_of(id).is_empty():
+		var med := GameData.medicine_of(id)
 		if bool(med.get("cooldown", false)) and _med_cd_left > 0.0:
 			_refused[slot] = float(_eat_rules().get("refused_flash_s", 0.4))
 			print("퀵슬롯 %s: 약 대기시간 %.1f초 남음" % [slot, _med_cd_left])
@@ -152,7 +152,7 @@ func _finish_use() -> void:
 	if GameData.foods.has(id):
 		_eat(GameData.foods[id])
 	else:
-		_drink(GameData.medicines[id])
+		_drink(GameData.medicine_of(id))
 
 
 func _eat(food: Dictionary) -> void:
@@ -179,6 +179,9 @@ func _drink(med: Dictionary) -> void:
 		_heals.append({"per_s": total / over, "left": over})
 	else:
 		_add_hp(total)
+	var fx: Dictionary = med.get("effect", {})
+	if bool(fx.get("cure_poison", false)) and _player:
+		_player.poison.cure(float(fx.get("poison_immune_s", 0)))  # 해독 포션
 	if bool(med.get("cooldown", false)):
 		_med_cd_left = float(GameData.medicines_all_cooldown())
 	var bottle: Dictionary = GameData.medicines_bottle_return()
@@ -259,7 +262,7 @@ func _auto_ready(slot: String, kind: String) -> bool:
 		return false
 	if kind == "food":
 		return GameData.foods.has(id)
-	var med: Dictionary = GameData.medicines.get(id, {})
+	var med: Dictionary = GameData.medicine_of(id)
 	return float(med.get("heal_pct", 0)) > 0.0 and not (bool(med.get("cooldown", false)) and _med_cd_left > 0.0)
 
 

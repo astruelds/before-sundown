@@ -184,6 +184,9 @@
     "roles": [],
     "hp_old": 40,
     "damage_old": 13,
+    "quest_drops": {
+      "B05": "digger_tag"
+    },
     "first_level": 5
   },
   "veil_bronze": {
@@ -678,6 +681,11 @@
     "hp_old": 35,
     "damage_old": 14,
     "first_level": 7,
+    "drops": {
+      "food_raw_meat": 1.0,
+      "boar_hide": 2.0
+    },
+    "drops_trial_ko": "가죽 2장은 시험값: 어둠숲 두 마리로 부 퀘스트 B06(4장)을 채울 수 있게",
     "mutated": true
   },
   "beast_wolf_plain": {
@@ -1655,11 +1663,68 @@
           "swell_and_burst(3s, poison_cloud)"
         ],
         "phase2": "water_rises_slow",
-        "weakness_ko": "터진 뒤 작아진 몸을 친다. 수문 손잡이로 물을 뺀다"
+        "weakness_ko": "터진 뒤 작아진 몸을 친다. 배수 손잡이로 물을 뺀다",
+        "moves": {
+          "trial_ko": "시험값 (2026-12-29): 극본(docs/script_review.md 9장)에 적힌 것은 독 예고 1초·독 4초, 벽에 박힘 2초, 부풀기 HP 70%·40% 3초·독구름 5초·휘청 5초, 손잡이 2초(DrainLever)·미끄러짐 3초, 쥐 3~4마리. 나머지 거리·빠르기·간격·배율은 시험으로 정했다",
+          "speed_mps": 1.5,
+          "wake_s": 1.4,
+          "vomit": {
+            "windup_s": 1.0,
+            "aim_lock_s": 0.3,
+            "spray_s": 0.5,
+            "range_m": 5.0,
+            "cone_deg": 70,
+            "poison_s": 4,
+            "rest_s": 1.6,
+            "damage": "attack_normal",
+            "ko": "막으면 피해는 줄지만 독은 걸린다. 구르기 무적이면 독도 안 걸린다"
+          },
+          "roll": {
+            "windup_s": 0.8,
+            "aim_lock_s": 0.35,
+            "speed_mps": 8.0,
+            "max_m": 20,
+            "min_m": 2.5,
+            "wall_stun_s": 2.0,
+            "rest_s": 1.2,
+            "damage": "attack_big",
+            "ko": "막기·패링 안 됨. 벽이나 기둥에 박히면 때릴 틈"
+          },
+          "swell": {
+            "at": [
+              0.7,
+              0.4
+            ],
+            "swell_s": 3,
+            "cloud_s": 5,
+            "radius_m": 6.5,
+            "poison_s": 4,
+            "dizzy_s": 5,
+            "dizzy_damage_mult": 1.5
+          },
+          "water": {
+            "slam_s": 1.2,
+            "rise_s": 14,
+            "walk_mult": 0.65,
+            "roll_mult": 0.6,
+            "slip_s": 3
+          },
+          "rats": {
+            "first_s": 8,
+            "every_s": 14,
+            "count": [
+              3,
+              4
+            ],
+            "max_alive": 5
+          },
+          "revive_hp": 0.2,
+          "revive_ko": "무릎을 꿇은 뒤 4초(고대 십자가를 차면 6초) 안에 성물로 치지 못하면 이만큼의 HP로 다시 일어난다"
+        }
       },
       "stats": {
         "level": 12,
-        "hp": 590,
+        "hp": 620,
         "defense": 0,
         "attack_big": 39,
         "attack_normal": 21,

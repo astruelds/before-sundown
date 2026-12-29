@@ -13,6 +13,33 @@
       "note_ko": "장보기 돈. 은화 1 = 동화 10. 재료는 되지 않는다"
     },
     {
+      "id": "digger_tag",
+      "name_ko": "발굴꾼의 이름표",
+      "name_en": "Digger's name tag",
+      "weight": 0.0,
+      "note_ko": "왕실 발굴대의 나무 이름표. 부 퀘스트 B05를 하는 동안 발굴꾼 망자가 남긴다. 팔 수 없다"
+    },
+    {
+      "id": "silver_ore",
+      "name_ko": "은 광석",
+      "name_en": "Silver ore",
+      "weight": 0.6,
+      "value": 20,
+      "note_ko": "부 퀘스트 B12(꺼진 등잔) 보상. 은합금 재료",
+      "trial_ko": "값은 시험값"
+    },
+    {
+      "id": "abbey_seal",
+      "name_ko": "수도원 인장",
+      "name_en": "Abbey seal",
+      "weight": 0.0,
+      "note_ko": "부 퀘스트 B14 보상. 다음에 들른 상점에서 한 번 깎아 준다",
+      "effect": {
+        "next_shop_discount": 0.2
+      },
+      "trial_ko": "할인 20%는 시험값"
+    },
+    {
       "id": "plank",
       "name_ko": "나무 판자",
       "weight": 0.8,

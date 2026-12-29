@@ -193,7 +193,7 @@
 - **고대 십자가 효과**: 밤에 넘어진 망자가 6초 뒤 일어남(동작함). 피해 증가 %는 미정이라 아직 0 (`accessories.json` undead_damage_mult를 채우면 바로 적용).
 - **맵 사이 이동**: `MapExit`(걸어 들어가면 어두워지고 다음 맵) + `SceneRouter.go_to(장면, 입구)`. HP·가방·시간은 이어진다. 길의 쓰러뜨린 망자는 맵에 다시 오면 다시 서 있다.
 - **임시 대사** (극본에 없음, 확인 필요): `bark_east_gate`, `ch4_road_guard`, `ch5_mother_wait`.
-- **동굴 안 네 구역** (한 구역씩 만든다): ① 야영지·박쥐 굴 **(끝)** ② 벽화의 방·꺼지는 바닥 **(끝)** ③-1 고대 무기고(해의 자물쇠) **(끝)** ③-2 보스 청동기 전사 **(끝)** ④-1 봉인의 방·첫 성물 **(끝)** ④-2 틈에 숨은 아이 셋·나가는 길·목걸이 돌려주기 **(끝)**
+- **동굴 안 네 구역** (한 구역씩 만든다): ① 야영지·박쥐 굴 **(끝)** ② 벽화의 방·꺼지는 바닥 **(끝)** ③-1 고대 무기고(해의 자물쇠) **(끝)** ③-2 보스 청동기 전사 **(끝)** ④-1 봉인의 방·첫 성물 **(끝)** ④-2 틈에 숨은 아이 둘·나가는 길·목걸이 선물 **(끝)**
 - **① 구역**: `scenes/levels/cross_cave.tscn` + `scripts/levels/cross_cave.gd`. 어두운 던전(`dark_dungeon`). 갈림길 북쪽 = 발굴꾼 야영지(망자 3)와 보급굴(망자 1, 궤짝), 남쪽 = 박쥐 굴(5마리 + 4마리), 두 길이 동쪽 굴(망자 1)에서 만난다. 시험 맵 "동굴 안" 이정표.
 - **변이 박쥐** (`scripts/undead/bat.gd`, `undead.json` beast_bat.swarm, 숫자는 시험값): 천장에서 자다가 **빛이나 소리에 무리가 함께 깨어** 흩어진 뒤 둘레를 돌며 내리꽂는다(노란 몸 = 신호, 막기·패링 됨, 한꺼번에 둘까지). 빛을 끄고 살금 걸으면 안 깬다. 천장에 있을 때는 못 때린다. 4초 못 보면 천장으로 돌아간다. 12장 광산에서도 쓴다.
 - **천장 틈의 햇빛** (`scripts/props/skylight.gd`): 낮에만 둘레가 보인다. 망자를 부르지 않고 박쥐도 깨우지 않는다.
@@ -206,7 +206,8 @@
 - **보스 공통으로 새로 생긴 것**: 체력 막대 `HudBoss`(위 가운데), 짧은 확대 `HitFeel.punch_zoom`, 문 앞 체크포인트(쓰러지면 HP 가득으로 다시), 세 번 지면 귀띔(`bark_boss_bronze_hint`, 임시 대사). 다음 보스도 이것을 쓴다. 시험 맵 "보스" 이정표 = 자물쇠를 푼 채 문 앞에서 시작. **아직 없음**: 마지막 한 방 느리게, 쓰러질 때 동화 20% 잃기, 보스 음악, 보통 적을 쓰러뜨렸을 때의 경험치.
 - **청동 조각** (`materials.json` bronze_scrap): 청동기 전사가 1개씩 떨어뜨린다(시험값, 보스 3개). **미정**: 대장간에서 어디에 쓰는지, 파는 값. 청동 무기 3종은 데이터에만 남아 있고(시험 팻말용) 얻는 곳이 없다.
 - **④-1 봉인의 방** (`bronze_armory.tscn` 동쪽 끝, `scripts/props/monk_remains.gd`): 보스를 쓰러뜨리면 큰 방 동쪽 돌문(`SealDoor`)이 열린다. 수도사의 유골에 G → 성물이 빛남 → 바로 손에 든다(들고 있던 것은 등, 등이 찼으면 가방) → 수도사의 일지(`monk_diary_cave`). `flags.ch5_first_relic` = 얻은 id. 시험 맵 "봉인의 방" 이정표(다시 들어갈 때마다 새로 얻을 수 있음). S07 묵주 퀘스트는 아직 없음.
-- **④-2 아이 셋** (`scripts/companions/lost_children.gd`, 받침 방 오른쪽 위 틈): 첫 성물을 얻으면 목표가 "위쪽 틈을 살펴보시오"로 바뀌고 틈을 볼 수 있다. 찾으면 아이들이 테오가 걸어온 길을 그대로 따라온다(쫓아오는 적이 6m 안이면 멈춤, 시험값. 맞지 않음). 떨어진 곳의 밧줄(브람이 내려 준 것)로 올라가면 위층을 건너뛰고 동굴 입구에서 `scripts/levels/rescue_scene.gd`: 포옹 → 목걸이 돌려주기(목걸이 칸이 빔) → "미션 완료"(별 없음). 그 뒤 십자가 옆 브람에게 G = 신성력 이야기(`ch5_bram_holy`). `flags.ch5_children` = found / home. 시험 맵 "아이 셋" 이정표.
+- **④-2 아이 둘** (`scripts/companions/lost_children.gd`, 받침 방 오른쪽 위 구석, 무너진 받침 뒤): 첫 성물을 얻으면 목표가 "구석의 무너진 받침 뒤를 살펴보시오"로 바뀐다. G를 누르면 핍이 먼저 다가가 무릎을 꿇고 달랜다(2026-12-29). 그 뒤 아이들이 테오가 걸어온 길을 그대로 따라온다(쫓아오는 적이 6m 안이면 멈춤, 시험값. 맞지 않음). 떨어진 곳의 밧줄로 올라가면 위층을 건너뛰고 동굴 입구에서 `scripts/levels/rescue_scene.gd`: 포옹 → 엄마가 목걸이를 선물(2026-12-29, 계속 찬다) → "미션 완료"(별 없음). 그 뒤 십자가 옆 브람에게 G = 신성력 이야기(`ch5_bram_holy`). `flags.ch5_children` = found / home. 시험 맵 "아이 셋" 이정표.
+- **5장 일행 (2026-12-29)**: 테오가 떨어지면 핍과 브람이 밧줄을 타고 차례로 내려와 따라다닌다(`bronze_armory.gd` "일행", `Companion`). 점검판에 내려오는 장면은 없어 이렇게 정했다(**확인 필요**). 싸우지도 맞지도 않는다. 해의 자물쇠 방에서는 서쪽 벽, 보스 방에서는 문밖에서 기다린다. 말풍선 주고받기는 `SpeechBubble.talk([[테오, "id"], [핍, "id"]])`. **확인 필요**: 목걸이가 열쇠라는 것은 테오만 아는 비밀인데, 자물쇠를 풀 때 두 사람이 같은 방에 있다.
 - **④-3 기술 "대쉬 차징"** (`scripts/player/player_rush.gd`, 값은 `player.json` sk_shield_rush): 방패를 들어야 쓸 수 있다. 4m를 달리며 앞의 적을 모두 한 번씩 치고 옆으로 비켜 밀어낸다. 앞에서 온 공격은 방패로 막은 셈, 맞아도 안 끊기지만 무적은 아니다. 정예·보스·벽에서 멈춘다. **4m와 대기 8초 말고는 시험값, 2·3단계 미정.** 배우는 장면은 `scripts/levels/bull_memory.gd`: 아이들을 데려다준 뒤 "미션 완료"를 닫으면 길가에 망자 하나 → 다가가면 황소 기억 → 들이받기(첫 줄 대사는 임시). 시험 맵 "방패" 팻말 = 바로 배우기.
 - **⑤ 5장 끝 = 1부 끝** (`scenes/levels/forest_road.tscn` + `scripts/levels/forest_road.gd`): 아이들을 데려다주고 대쉬 차징을 배우면 공터 동쪽 숲이 열려 "동굴 뒤 숲길"로 나간다. 갈림목 `PartGate`(부 사이 길목, 다음 부에도 쓴다)에 닿으면 `ConfirmWindow`(취소가 기본) "이 길을 지나면 돌아올 수 없다" + 남은 서브 퀘스트 수 → `BridgeFlood`(오크링 다리가 떠내려가는 임시 그림 장면) → `flags.part1_closed`, 6장. 그 뒤 서쪽은 막힌다. 지도에는 봉인의 방 뒤에도 출구가 있으나, 일행이 함께 가야 해서 공터에서 돌아 나가는 길로 만들었다(**확인 필요**). 시험 맵 "숲길" 이정표.
 - **6장 버들목** (`scenes/levels/boar_trail.tscn` 산길 → `buddlemok.tscn`, 2026-12-28): 이야기 단계는 `GameState.quests["M06A"]["stage"]` = trail → village → boar → prep → siege → (retake) → morning → done.
@@ -218,12 +219,18 @@
 - **7장 어둠숲** (`scenes/levels/dark_forest.tscn`, 2026-12-28): `GameState.quests["M07"]["stage"]` = find → wood → fire → night → return → done.
   - 덫에 걸린 사냥꾼 둘 → 야영지 → 장작 10개 → 굽고 함께 먹기 → 불침번(`NightWatch`, 시간표는 quests.json M07 night.watch, 330초 시험값) → 사냥꾼 망자 해리(`HunterUndead` + `Arrow`, 성물로만) → 아침 버들목(`HuntersHome`) → 야영지로 돌아와 동쪽 길 열림
   - 남은 것: 은화 주머니 액수(지금 5은화, 시험값), 멧돼지 사냥터·약초 공터 등은 자리만
-- **8장 강가 나루** (`cornfield.tscn` 옥수수밭 → `river_ferry.tscn` 나루, 2026-12-28): `GameState.quests["M08"]["stage"]` = corn → go → free → done. **지금 만든 이야기는 여기까지** (9장 리벤은 아직)
+- **8장 강가 나루** (`cornfield.tscn` 옥수수밭 → `river_ferry.tscn` 나루, 2026-12-28): `GameState.quests["M08"]["stage"]` = corn → go → free → done. 그다음은 대륙 지도 이동 장면으로 리벤
   - 옥수수밭: 바닥에 밭흙(SOIL)으로 칠한 칸이 모두 밭(`CropField`, look 1 = 갈대), 밭 망자 `FieldUndead`(서기·앉기·눕기), 발리 신호 `BaliScout`, 뒤에서 기습하면 한 번에(`Undead.ambush_kill`)
   - 나루: 선장 대화 → 둑길(물속 손 `WaterHand`, 까마귀 `Crow`: 막으면 떨어짐) → 강도 다섯(`Thief`) → 갈대밭 항아리 G → T로 서쪽 물가에 던지기 → 강도와 물속 망자가 엉킴 → 선원 → 강 건너기(`FerryCrossing`) → 기술 플라잉 메테오(`PlayerLeap`)
   - 들키거나 너무 가까이(5m) 던지면 정면 싸움. 쓰러지면 예배당 앞에서 강도 다섯부터 다시
   - 물(`WaterArea`)은 10번 충돌 층: 걸어서는 못 가고 눈과 던진 것은 지나간다
   - 미정: 별 조건과 경험치(지금 별 없음·120 시험값), 부 퀘스트 "잠든 아이", 다리 끊긴 때, 예배당(정리 표에 있어 십자가 반경만 넣음), 기술 2·3단계(방패는 표에 있음)
-- **5장에서 미정**: M05 별 평가 조건과 경험치, 틈에서의 아이들 대사(임시).
+- **2026-12-29 극본 갱신분**: 퀘스트 목록(L, `QuestBook`·`QuestWindow`·`QuestTracker`), 부 퀘스트 18개(데이터는 모두, 실제로 할 수 있는 것은 맵이 있는 장만), 글자 찍히는 대화(`Typewriter`), 지도 이동 장면(`MapTravel`, `data/world_map.json`), 5장 해의 자물쇠 3×3 판과 봉인의 방 벽화(`SealMural`), 기름 관 횃불(`OilBrazier`·`OilTorch`), 6장 멧돼지 돌담 골목
+- **9장 리벤** (`scenes/levels/riven.tscn` → `waterway.tscn`, 부 퀘스트 `inn_cellar.tscn`, 2026-12-29): `GameState.quests["M09A"]["stage"]` = marta → malcolm → gate → info → door → down, `["M09"]["stage"]` = maze → free → done. **지금 만든 이야기는 여기까지** (10장 잿돌 산길은 아직)
+  - 수로는 땅 밑이라 낮에도 밤 규칙(`GameState.sunless`). 등잔 `WallLamp`(G로 켜면 저장됨), 분필 십자가 `ChalkCross`, 1분 막히면 브람 귀띔
+  - 보스 `BloatedBoss`: 독 토하기·구르기·부풀기, HP 절반에 물 차오름(`DrainPool`)과 손잡이(`DrainLever`). HP 0이면 무릎을 꿇고, 성물로 한 번 더 쳐야 끝. **움직임 숫자는 시험값** (`undead.json` boss_bloated.pattern.moves)
+  - 중독 `PlayerPoison`(player.json poison), 해독 포션·해독 허브는 퀵슬롯에서 씀. 기술 대쉬 크러쉬(sk_mega_crash)는 끝 문 앞 통에서 배움(임시 장면: 원래 설정은 리벤 대장간)
+  - 남은 것: 대장간·가죽 장인은 건물만(무기·갑옷 사고팔기가 상점에 아직 없음), 역마차, 보스 공격력이 undead.json(39/21/47)과 progression.json(53/28/64)이 다름(게임은 undead.json을 씀)
+- **5장에서 미정**: M05 별 평가 조건과 경험치, 받침 뒤 아이가 부르는 말풍선(임시, `bark_children_call`).
 - **첫 성물 고르기**: `GameData.matched_gear("ch5_seal_chamber", 든 무기 id)`가 넷 중 하나를 준다. 다시 담금질 결과(성수 강철 도끼·워해머·방패)도 더해 둠.
 - **남음**: 동굴 음악(`bgm.json` dungeon, 음악 플레이어가 아직 없음), 박쥐가 남기는 것(표에는 가죽, 확률 미정), 장신구 3칸, 1부의 서브 퀘스트(확인 창의 "남은 수"에는 아직 안 만든 것도 세어진다).

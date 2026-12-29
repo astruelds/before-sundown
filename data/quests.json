@@ -1,4 +1,51 @@
 {
+  "log_note_ko": "퀘스트 목록(L)에 보이는 글: 짧은 제목, 맡긴 사람, 줄거리, 보상, 관련 읽을거리. docs/script_review.md '이야기 퀘스트 목록' 표 그대로 (2026-12-29)",
+  "log": {
+    "M01": {"short_ko": "브람을 부축해 교회로 피난", "short_en": "Help Bram to the Church", "giver_ko": "이장 하몬", "giver_en": "Headman Harmon", "story_ko": "보라 달이 뜨고 묘지의 망자가 일어난 밤. 마차에 다리를 다친 브람을 교회까지 데려간다.", "story_en": "The purple moon rose and the dead climbed out of the graveyard. Bram's leg was hurt by the wagon. Get Bram to the church.", "gain_ko": "나무 방패, 경험치 10, 빵", "gain_en": "Wooden shield, 10 XP, bread", "readables": []},
+    "M02": {"short_ko": "우물 속 아이 구출", "short_en": "The Child in the Well", "giver_ko": "마르타", "giver_en": "Marta", "story_ko": "다음 날 아침, 리나가 우물에 숨어 있다. 우물가에는 망자 셋이 서 있다.", "story_en": "The next morning Lina is hiding in the well, and three of the dead stand around it.", "gain_ko": "단서와 하몬의 소식", "gain_en": "News of Harmon", "readables": []},
+    "M02B": {"short_ko": "이장님을 찾아라", "short_en": "Find the Headman", "giver_ko": "마르타", "giver_en": "Marta", "story_ko": "밤새 돌아오지 않은 이장 하몬을 찾는다. 이장 집에서 지도와 발굴 의뢰서를 찾는다.", "story_en": "Headman Harmon never came back last night. Search Harmon's house for the map and the excavation order.", "gain_ko": "지도, 단서 1 (발굴 의뢰서), 대장간 1단계, 기술 '다리 걸기'", "gain_en": "Map, Clue 1 (excavation order), forge level 1, skill 'Leg Trip'", "readables": ["excavation_order"]},
+    "M03": {"short_ko": "방앗간 소녀 구출", "short_en": "The Girl in the Mill", "giver_ko": "(방앗간)", "giver_en": "(The mill)", "story_ko": "밀밭 길을 지나 방앗간에 갇힌 핍을 구한다. 방앗간 뒤에서 발굴꾼의 일지 조각을 줍는다.", "story_en": "Cross the wheat road and free Pip, who is trapped in the mill. A scrap of a digger's diary lies behind it.", "gain_ko": "동료 핍, 발굴꾼 일지 조각, 기술 '토네이도 스핀'", "gain_en": "Pip joins you, the digger's diary, skill 'Tornado Spin'", "readables": ["digger_diary"]},
+    "M04": {"short_ko": "약탈자에게서 교회 지키기", "short_en": "Defend the Church from Raiders", "giver_ko": "오크링 종지기", "giver_en": "Bell-ringer of Oakring", "story_ko": "오크링 교회를 노리는 약탈자들의 사다리를 몰래 눕히고 지붕의 약탈자를 기절시킨다.", "story_en": "Raiders want the church of Oakring. Lay their ladders down in secret and knock out the raiders on the roofs.", "gain_ko": "★ 십자가 동굴 이야기 + 강철 무기 1개 고르기 / ★★ + 은화 3닢 / ★★★ + 회복약 꾸러미", "gain_en": "★ the tale of the Cross Cave + one steel weapon / ★★ + 3 silver / ★★★ + a bundle of remedies", "readables": []},
+    "M05": {"short_ko": "보물 동굴 아이들 구출", "short_en": "Rescue the Children in the Cave", "giver_ko": "아이 엄마", "giver_en": "The children's mother", "story_ko": "보물 이야기를 듣고 동굴에 들어간 오크링 아이 둘을 찾는다. 해의 자물쇠를 풀고 청동기 전사를 쓰러뜨린다.", "story_en": "Two children of Oakring went into the cave after a tale of treasure. Open the Lock of the Sun and defeat the bronze warrior.", "gain_ko": "첫 성물 (든 무기 종류), 고대 십자가 목걸이, 단서 2 (벽화), 기술 '대쉬 차징'", "gain_en": "First relic (matching your weapon), ancient cross necklace, Clue 2 (the mural), skill 'Dash Charging'", "readables": ["mural_cross_cave", "mural_creation", "mural_five_rings", "monk_diary_cave"]},
+    "M06A": {"short_ko": "버들목 지키기", "short_en": "Defend Buddlemok", "giver_ko": "버들목 자경단장", "giver_en": "Watch captain of Buddlemok", "story_ko": "우두머리 멧돼지를 돌담으로 꾀어내고, 밤에는 울타리 틈을 막으며 망자를 막는다. 마을 사람들은 모두 촌장의 집 안으로.", "story_en": "Lure the great boar into a stone wall, then hold the gaps in the fence through the night while the villagers shelter in the headman's house.", "gain_ko": "등불, 멧돼지 가죽, 상점 10% 할인, 소가죽 갑옷, 기술 '지옥의 올가미'", "gain_en": "Lantern, boar hide, 10% off at the shops, cowhide armor, skill 'Snare of Hell'", "readables": []},
+    "M07": {"short_ko": "실종된 사냥꾼 찾기", "short_en": "Find the Missing Hunters", "giver_ko": "버들목 자경단장", "giver_en": "Watch captain of Buddlemok", "story_ko": "이틀 전 숲에 들어간 사냥꾼 둘을 덫에서 구하고, 야영과 불침번으로 밤을 버틴다. 사냥꾼 망자 해리를 성물로 끝낸다.", "story_en": "Two hunters went into the forest two days ago. Free them from the traps, keep watch through the night, and give Harry rest with a relic.", "gain_ko": "은화 주머니 (은화 5), 가죽끈, 멧돼지 가죽 갑옷, 나루로 가는 길", "gain_en": "A purse of 5 silver, a leather strap, boar-hide armor, the way to the ferry", "readables": []},
+    "M08": {"short_ko": "갇힌 선원 구출", "short_en": "Rescue the Trapped Sailors", "giver_ko": "나루의 선장", "giver_en": "The ferry captain", "story_ko": "옥수수밭을 지나 나루에 가고, 갈대숲 강도에게 갇힌 선원 둘을 구해 배를 띄운다.", "story_en": "Cross the cornfield to the ferry and rescue two sailors held by thieves in the reeds, so the boat can sail.", "gain_ko": "리벤으로 가는 배, 기술 '플라잉 메테오', 경험치 120", "gain_en": "Passage to Riven, skill 'Flying Meteor', 120 XP", "readables": []},
+    "M09A": {"short_ko": "북쪽 길 찾기", "short_en": "A Way North", "giver_ko": "늙은 짐꾼", "giver_en": "The old porter", "story_ko": "칼렙이 거울을 들고 왕도로 갔다. 칼렙을 찾아 거울을 멈추려면 북쪽 산길을 넘어야 하는데, 북문은 성주의 명령으로 닫혔다. 옛 장사꾼들이 드나들던 성벽 밑 수로를 찾는다.", "story_en": "Caleb took the mirror to the capital. To find Caleb and stop the mirror you must cross the northern mountains, but the lord has shut the north gate. Find the old waterway the traders once used beneath the wall.", "gain_ko": "단서 3 (말콤의 고백)", "gain_en": "Clue 3 (Malcolm's confession)", "readables": ["malcolm_confession"]},
+    "M09": {"short_ko": "수로의 목사님 구출", "short_en": "The Pastor in the Waterway", "giver_ko": "리벤 교회지기", "giver_en": "The sexton of Riven", "story_ko": "교회 옆 쇠문 아래 지하 수로에 목사님이 갇혀 있다. 수로 끝은 성벽 밖 북쪽으로 이어진다.", "story_en": "The pastor is trapped in the waterway beneath the iron door by the church. Its far end leads north, outside the walls.", "gain_ko": "북쪽 수로 출구, 기술 '대쉬 크러쉬'", "gain_en": "The north exit of the waterway, skill 'Dash Crush'", "readables": []},
+    "M10": {"short_ko": "상인 구출과 망루 탈환", "short_en": "The Merchant and the Watchtower", "giver_ko": "산길의 상인", "giver_en": "A merchant on the pass", "story_ko": "왕도로 가는 산길의 산적을 물리치고 망루를 되찾는다.", "story_en": "Drive the bandits from the mountain road to the capital and take back the watchtower.", "gain_ko": "동료 잉크, 성채로 가는 길", "gain_en": "Ink joins you, the road to the fortress", "readables": ["letter_moon_tower"]},
+    "M11": {"short_ko": "오렐리아 수녀 만나기 → 성채 탈출", "short_en": "Meet Sister Aurelia, then Escape", "giver_ko": "오렐리아 수녀", "giver_en": "Sister Aurelia", "story_ko": "해의 기사단 성채에서 오렐리아에게 {name}의 출생을 듣고, 망자가 된 기사단을 피해 빠져나온다.", "story_en": "At the fortress of the Order of the Sun, hear from Aurelia about {name}'s birth, then flee the knights who have become the dead.", "gain_ko": "동료 세라, 출생의 비밀, 대장간 2단계", "gain_en": "Sera joins you, the secret of your birth, forge level 2", "readables": []},
+    "M12": {"short_ko": "갇힌 광부 구출", "short_en": "Rescue the Trapped Miners", "giver_ko": "광부 반장", "giver_en": "The mine foreman", "story_ko": "무너진 다리 대신 폐광을 지나며 갇힌 광부들을 구한다.", "story_en": "The bridge has fallen. Go through the old mine and rescue the miners trapped there.", "gain_ko": "미스릴 십자검, 옛 용광로 (경험치 50, 등잔 기름 2)", "gain_en": "Mithril cross-sword, the old furnace (50 XP, 2 lamp oil)", "readables": []},
+    "M13": {"short_ko": "마녀 니나의 오두막 찾기", "short_en": "Find Nina's Hut", "giver_ko": "(늪의 표지)", "giver_en": "(A sign in the marsh)", "story_ko": "안개 낀 늪을 건너 니나를 찾는다.", "story_en": "Cross the misty marsh and find Nina.", "gain_ko": "달의 탑 열쇠", "gain_en": "Key to the Moon Tower", "readables": []},
+    "M14": {"short_ko": "수도사들의 기록 찾기", "short_en": "The Monks' Records", "giver_ko": "순례자", "giver_en": "A pilgrim", "story_ko": "무너진 수도원 서고에서 부족의 피가 봉인을 지켰다는 기록을 찾는다.", "story_en": "In the archive of the ruined abbey, find the record of the tribe whose blood guarded the seal.", "gain_ko": "단서 4, 그레이브와 화해 (경험치 60, 성수 1)", "gain_en": "Clue 4, peace with Grave (60 XP, 1 holy water)", "readables": []},
+    "M15": {"short_ko": "지하 묘지 열쇠 모으기", "short_en": "Keys to the Catacombs", "giver_ko": "피난민 마을 대표", "giver_en": "The refugees' elder", "story_ko": "왕도 성벽 밖 피난민 마을에서 부탁을 들어주며 열쇠 조각 셋을 모은다.", "story_en": "Outside the capital walls, help the refugees and gather three pieces of the key.", "gain_ko": "은합금 장비 (상점), 묘지로 가는 길", "gain_en": "Silver-alloy gear (shop), the way to the catacombs", "readables": []},
+    "M16": {"short_ko": "왕도 생존자 구출", "short_en": "Survivors of the Capital", "giver_ko": "(묘지 입구)", "giver_en": "(The cemetery gate)", "story_ko": "왕실 묘지 아래로 왕도에 들어가 숨은 생존자들을 구한다.", "story_en": "Enter the capital beneath the royal cemetery and rescue the survivors in hiding.", "gain_ko": "은화 150, 미스릴 조각 3", "gain_en": "150 silver, 3 mithril shards", "readables": []},
+    "M17": {"short_ko": "탑 꼭대기의 모르베인", "short_en": "Morwein atop the Tower", "giver_ko": "니나", "giver_en": "Nina", "story_ko": "니나의 열쇠로 달의 탑을 오르고 모르베인에게 거울을 다시 잠그는 법을 듣는다.", "story_en": "Climb the Moon Tower with Nina's key and learn from Morwein how to lock the mirror again.", "gain_ko": "모든 진실, 기술 '성스러운 칼날'", "gain_en": "The whole truth, skill 'Holy Blade'", "readables": []},
+    "M18": {"short_ko": "왕에게로", "short_en": "To the King", "giver_ko": "모르베인", "giver_en": "Morwein", "story_ko": "무너지는 왕궁 복도를 뚫고 왕에게 간다.", "story_en": "Break through the crumbling palace halls and reach the king.", "gain_ko": "미스릴 방패, 칼렙 추격", "gain_en": "Mithril shield, the pursuit of Caleb", "readables": []},
+    "M19": {"short_ko": "끌려가는 사람들 구출", "short_en": "Free the Captives", "giver_ko": "모르베인", "giver_en": "Morwein", "story_ko": "남쪽 유적 동굴로 내려가는 칼렙의 행렬을 쫓아 사슬에 묶인 사람들을 구한다.", "story_en": "Chase Caleb's column south toward the ruined cave and free the people in chains.", "gain_ko": "남쪽으로 가는 길", "gain_en": "The road south", "readables": []},
+    "M20": {"short_ko": "대장간 되찾기", "short_en": "Take Back the Forge", "giver_ko": "브람", "giver_en": "Bram", "story_ko": "망자의 진영이 된 고향 하슬에서 대장간을 되찾고 마지막 담금질을 한다.", "story_en": "Hasl has become a camp of the dead. Take back the forge and do the last quenching.", "gain_ko": "성수 미스릴 장비, 부족의 천", "gain_en": "Holy mithril gear, the tribal cloth", "readables": []},
+    "M21": {"short_ko": "해 지기 전에 제단으로", "short_en": "To the Altar before Sundown", "giver_ko": "(유적 동굴)", "giver_en": "(The ruined cave)", "story_ko": "5장의 그 동굴에서 해가 지기 전에 제단에 닿아 칼렙을 멈추고 거울을 잠근다.", "story_en": "In the cave from long ago, reach the altar before sundown, stop Caleb, and lock the mirror.", "gain_ko": "엔딩", "gain_en": "The ending", "readables": []}
+  },
+  "sub_quests_note_ko": "부 퀘스트 18개 (docs/script_review.md '부 퀘스트 목록' 표 그대로, 2026-12-29). playable false = 그 장의 맵이 아직 없어 글만 있다. 아래 items의 S02~S30은 예전 서브 퀘스트 목록으로, 게임은 쓰지 않는다 (지우지 않고 둔다)",
+  "sub_quests": [
+    {"id": "B02", "kind": "sub", "chapter": 2, "title_ko": "교회의 양식", "title_en": "Food for the Church", "short_ko": "교회의 양식", "short_en": "Food for the Church", "giver_ko": "곡물상 오토", "giver_en": "Otto the grain seller", "story_ko": "햇빛 아래 느린 망자를 피해 곡물 창고의 밀 자루 3개를 교회로 나른다.", "story_en": "Slip past the sluggish daylight dead and carry three sacks of wheat from the granary to the church.", "goals": [{"ko": "밀 자루 3개를 교회로 나르시오 ({n}/3)", "en": "Carry 3 sacks of wheat to the church ({n}/3)"}], "reward": {"xp": 20, "silver": 0, "items": {"food_bread": 3}}, "playable": false, "todo_ko": "이 장의 맵이 아직 없다. 맵을 만들 때 붙인다"},
+    {"id": "B03", "kind": "sub", "chapter": 3, "title_ko": "핍의 약초 바구니", "title_en": "Pip's Herb Basket", "short_ko": "핍의 약초 바구니", "short_en": "Pip's Herb Basket", "giver_ko": "핍", "giver_en": "Pip", "story_ko": "밀밭 가장자리에서 약초 5포기를 캔다. 채집을 처음 배운다.", "story_en": "Dig up five herbs at the edge of the wheat field. Your first lesson in gathering.", "goals": [{"ko": "밀밭 가장자리에서 약초를 캐시오 ({n}/5)", "en": "Dig herbs at the edge of the wheat field ({n}/5)"}, {"ko": "핍에게 약초를 가져다주시오", "en": "Bring the herbs to Pip"}], "reward": {"xp": 25, "silver": 0, "items": {"herb_wound": 2}}, "playable": false, "todo_ko": "이 장의 맵이 아직 없다. 맵을 만들 때 붙인다"},
+    {"id": "B04", "kind": "sub", "chapter": 4, "title_ko": "다친 사람들", "title_en": "The Wounded", "short_ko": "다친 사람들", "short_en": "The Wounded", "giver_ko": "오크링 교회 아주머니", "giver_en": "The church warden of Oakring", "story_ko": "교회 안 다친 사람 셋에게 붕대를 감아 준다. 치료를 처음 배운다.", "story_en": "Bandage three wounded people at the church. Your first lesson in healing.", "goals": [{"ko": "다친 사람에게 붕대를 감아 주시오 ({n}/3)", "en": "Bandage the wounded ({n}/3)"}, {"ko": "아주머니에게 알리시오", "en": "Tell the church warden"}], "reward": {"xp": 30, "silver": 1, "items": {}}, "playable": true, "count": 3, "offer": "sub_b04_offer", "wait": "sub_b04_wait", "thanks": "sub_b04_done"},
+    {"id": "B05", "kind": "sub", "chapter": 5, "title_ko": "발굴꾼의 이름표", "title_en": "The Diggers' Name Tags", "short_ko": "발굴꾼의 이름표", "short_en": "The Diggers' Name Tags", "giver_ko": "오크링 묘지기", "giver_en": "The gravedigger of Oakring", "story_ko": "동굴의 발굴꾼 망자에게서 이름표 3개를 찾아 묘지에 묻어 준다. 말콤과 함께 있던 발굴대다.", "story_en": "Take three name tags from the dead diggers in the cave and bury them in the graveyard. They dug together with Malcolm.", "goals": [{"ko": "동굴의 발굴꾼 망자에게서 이름표를 찾으시오 ({n}/3)", "en": "Find name tags on the dead diggers in the cave ({n}/3)"}, {"ko": "오크링 묘지에 이름표를 묻으시오", "en": "Bury the name tags in Oakring's graveyard"}], "reward": {"xp": 40, "silver": 2, "items": {}}, "playable": true, "count": 3, "item": "digger_tag", "offer": "sub_b05_offer", "wait": "sub_b05_wait", "thanks": "sub_b05_done"},
+    {"id": "B06", "kind": "sub", "chapter": 6, "title_ko": "가죽 장인의 부탁", "title_en": "The Tanner's Request", "short_ko": "가죽 장인의 부탁", "short_en": "The Tanner's Request", "giver_ko": "버들목 가죽 장인", "giver_en": "The tanner of Buddlemok", "story_ko": "멧돼지 가죽 4장을 모아 온다.", "story_en": "Bring four boar hides.", "goals": [{"ko": "멧돼지 가죽을 모으시오 ({n}/4)", "en": "Gather boar hides ({n}/4)"}, {"ko": "가죽 장인에게 가죽을 가져다주시오", "en": "Bring the hides to the tanner"}], "reward": {"xp": 35, "silver": 0, "items": {"glove_leather": 1}}, "playable": true, "count": 4, "item": "boar_hide", "take_item": true, "offer": "sub_b06_offer", "wait": "sub_b06_wait", "thanks": "sub_b06_done"},
+    {"id": "B07", "kind": "sub", "chapter": 7, "title_ko": "남은 덫 거두기", "title_en": "Clear the Traps", "short_ko": "남은 덫 거두기", "short_en": "Clear the Traps", "giver_ko": "구한 사냥꾼", "giver_en": "The rescued hunter", "story_ko": "숲에 남은 덫 4개를 해체해 거둔다. 밟으면 다친다.", "story_en": "Disarm the four traps left in the forest. Stepping on one hurts.", "goals": [{"ko": "숲에 남은 덫을 해체하시오 ({n}/4)", "en": "Disarm the traps left in the forest ({n}/4)"}], "reward": {"xp": 35, "silver": 0, "items": {"leather_strap": 2}}, "playable": true, "count": 4, "finish_at_count": true, "offer": "sub_b07_offer", "wait": "sub_b07_wait", "thanks": "sub_b07_done"},
+    {"id": "B08", "kind": "sub", "chapter": 8, "title_ko": "잠든 아이를 깨우지 말고 데려와라", "title_en": "Don't Wake the Child", "short_ko": "잠든 아이를 깨우지 말고 데려와라", "short_en": "Don't Wake the Child", "giver_ko": "피난민 엄마", "giver_en": "A refugee mother", "story_ko": "잔가지 바닥을 조용히 건너 오두막에 숨은 아이를 데려온다. 아이도 걸으면 작은 소리를 낸다.", "story_en": "Cross the floor of dry twigs quietly and bring back the child hidden in the hut. The child makes small noises too.", "goals": [{"ko": "잔가지를 피해 오두막의 아이에게 가시오", "en": "Reach the child in the hut without snapping twigs"}, {"ko": "아이를 엄마에게 데려다주시오", "en": "Lead the child back to the mother"}], "reward": {"xp": 40, "silver": 2, "items": {}}, "playable": true, "offer": "sub_b08_offer", "wait": "sub_b08_wait", "thanks": "sub_b08_done", "readable": "refugee_thanks", "step_noise": {"m": 1.2, "every_s": 0.7, "trial_ko": "아이 발소리: 테오 걸음의 절반쯤, 시험값"}},
+    {"id": "B09", "kind": "sub", "chapter": 9, "title_ko": "리나의 주머니", "title_en": "Lina's Purse", "short_ko": "리나의 주머니", "short_en": "Lina's Purse", "giver_ko": "마르타", "giver_en": "Marta", "story_ko": "장터 소매치기가 훔친 리나의 동전 주머니를 되찾는다.", "story_en": "A pickpocket in the market stole Lina's coin purse. Get it back.", "goals": [{"ko": "장터에서 소매치기를 잡으시오", "en": "Catch the pickpocket in the market"}, {"ko": "마르타에게 주머니를 가져다주시오", "en": "Bring the purse to Marta"}], "reward": {"xp": 35, "silver": 0, "items": {"food_bread": 5}}, "playable": true, "offer": "sub_b09_offer", "wait": "sub_b09_wait", "thanks": "sub_b09_done", "reward_ko": "마르타의 빵 바구니 (빵 5), 리벤 상점 10% 할인", "reward_en": "Marta's bread basket (5 bread), 10% off at the shops of Riven", "thief": {"speed_mps": 4.6, "notice_m": 4.5, "catch_m": 1.0, "trial_ko": "시험값"}},
+    {"id": "B09B", "kind": "sub", "chapter": 9, "title_ko": "수로의 쥐", "title_en": "Rats from the Waterway", "short_ko": "수로의 쥐", "short_en": "Rats from the Waterway", "giver_ko": "리벤 여관 주인", "giver_en": "The innkeeper of Riven", "story_ko": "여관 지하 창고의 변이 쥐 떼를 몰아낸다.", "story_en": "Drive the mutant rats out of the inn's cellar.", "goals": [{"ko": "여관 지하 창고의 쥐를 몰아내시오 ({n}/6)", "en": "Drive the rats out of the inn's cellar ({n}/6)"}, {"ko": "여관 주인에게 알리시오", "en": "Tell the innkeeper"}], "reward": {"xp": 30, "silver": 3, "items": {}}, "playable": true, "count": 6, "offer": "sub_b09b_offer", "wait": "sub_b09b_wait", "thanks": "sub_b09b_done", "trial_ko": "쥐 6마리는 시험값"},
+    {"id": "B10", "kind": "sub", "chapter": 10, "title_ko": "빼앗긴 짐", "title_en": "Stolen Goods", "short_ko": "빼앗긴 짐", "short_en": "Stolen Goods", "giver_ko": "구한 상인", "giver_en": "The rescued merchant", "story_ko": "산적이 숨긴 짐 상자 3개를 찾는다.", "story_en": "Find the three crates the bandits hid.", "goals": [{"ko": "숨긴 짐 상자를 찾으시오 ({n}/3)", "en": "Find the hidden crates ({n}/3)"}], "reward": {"xp": 50, "silver": 5, "items": {}}, "playable": false, "todo_ko": "이 장의 맵이 아직 없다. 맵을 만들 때 붙인다"},
+    {"id": "B11", "kind": "sub", "chapter": 11, "title_ko": "기사의 인장 반지", "title_en": "The Knights' Signet Rings", "short_ko": "기사의 인장 반지", "short_en": "The Knights' Signet Rings", "giver_ko": "세라", "giver_en": "Sera", "story_ko": "기사 망자가 된 옛 동료 3명의 인장 반지를 되찾는다.", "story_en": "Recover the signet rings of three old comrades who are now dead knights.", "goals": [{"ko": "기사 망자에게서 인장 반지를 되찾으시오 ({n}/3)", "en": "Recover signet rings from the dead knights ({n}/3)"}], "reward": {"xp": 60, "silver": 0, "items": {"belt_knight_order": 1}}, "playable": false, "todo_ko": "이 장의 맵이 아직 없다. 맵을 만들 때 붙인다"},
+    {"id": "B12", "kind": "sub", "chapter": 12, "title_ko": "꺼진 등잔", "title_en": "The Dead Lamps", "short_ko": "꺼진 등잔", "short_en": "The Dead Lamps", "giver_ko": "광부 반장", "giver_en": "The mine foreman", "story_ko": "갱도의 꺼진 등잔 5개를 다시 켜서 길을 밝힌다.", "story_en": "Relight the five dead lamps in the mine to mark the way.", "goals": [{"ko": "꺼진 등잔을 다시 켜시오 ({n}/5)", "en": "Relight the lamps ({n}/5)"}], "reward": {"xp": 50, "silver": 0, "items": {"lamp_oil": 2, "silver_ore": 2}}, "playable": false, "todo_ko": "이 장의 맵이 아직 없다. 맵을 만들 때 붙인다"},
+    {"id": "B13", "kind": "sub", "chapter": 13, "title_ko": "니나의 약재료", "title_en": "Nina's Ingredients", "short_ko": "니나의 약재료", "short_en": "Nina's Ingredients", "giver_ko": "니나", "giver_en": "Nina", "story_ko": "독 두꺼비의 독샘 3개와 도깨비불 가루 2개를 모은다.", "story_en": "Gather three toad poison glands and two pinches of will-o'-wisp dust.", "goals": [{"ko": "독샘 3개와 도깨비불 가루 2개를 모으시오 ({n}/5)", "en": "Gather 3 glands and 2 pinches of wisp dust ({n}/5)"}], "reward": {"xp": 70, "silver": 0, "items": {"potion_2": 2}}, "playable": false, "todo_ko": "이 장의 맵이 아직 없다. 맵을 만들 때 붙인다"},
+    {"id": "B14", "kind": "sub", "chapter": 14, "title_ko": "늙은 수사의 약", "title_en": "The Old Monk's Medicine", "short_ko": "늙은 수사의 약", "short_en": "The Old Monk's Medicine", "giver_ko": "성소의 늙은 수사", "giver_en": "The old monk of the sanctuary", "story_ko": "회랑 끝 약초 밭에서 약초를 구해 다친 수사들에게 가져다준다.", "story_en": "Fetch herbs from the garden at the end of the cloister and bring them to the wounded monks.", "goals": [{"ko": "회랑 끝 약초 밭에서 약초를 구하시오", "en": "Fetch herbs from the garden at the end of the cloister"}, {"ko": "다친 수사들에게 가져다주시오", "en": "Bring them to the wounded monks"}], "reward": {"xp": 60, "silver": 0, "items": {"abbey_seal": 1}}, "playable": false, "todo_ko": "이 장의 맵이 아직 없다. 맵을 만들 때 붙인다"},
+    {"id": "B15", "kind": "sub", "chapter": 15, "title_ko": "방벽 보수", "title_en": "Mend the Wall", "short_ko": "방벽 보수", "short_en": "Mend the Wall", "giver_ko": "피난민 목수", "giver_en": "A refugee carpenter", "story_ko": "무너진 방벽을 메울 나무 6단을 나른다. 다 메우면 밤 싸움이 쉬워진다.", "story_en": "Carry six bundles of wood to mend the broken wall. It will make the night fight easier.", "goals": [{"ko": "나무를 방벽으로 나르시오 ({n}/6)", "en": "Carry wood to the wall ({n}/6)"}], "reward": {"xp": 80, "silver": 10, "items": {}}, "playable": false, "todo_ko": "이 장의 맵이 아직 없다. 맵을 만들 때 붙인다"},
+    {"id": "B16", "kind": "sub", "chapter": 16, "title_ko": "왕실 무덤의 이름", "title_en": "Names of the Royal Tomb", "short_ko": "왕실 무덤의 이름", "short_en": "Names of the Royal Tomb", "giver_ko": "묘지에 숨은 노인", "giver_en": "An old one hiding in the tomb", "story_ko": "해골 병사가 된 왕실 근위대의 판 3개를 되찾는다.", "story_en": "Recover three plates of the royal guard who became skeleton soldiers.", "goals": [{"ko": "근위대의 판을 되찾으시오 ({n}/3)", "en": "Recover the guards' plates ({n}/3)"}], "reward": {"xp": 90, "silver": 0, "items": {"mithril_shard": 1}}, "playable": false, "todo_ko": "이 장의 맵이 아직 없다. 맵을 만들 때 붙인다"},
+    {"id": "B17", "kind": "sub", "chapter": 17, "title_ko": "별자리 계단의 상자", "title_en": "The Chest on the Star Stair", "short_ko": "별자리 계단의 상자", "short_en": "The Chest on the Star Stair", "giver_ko": "모르베인", "giver_en": "Morwein", "story_ko": "별자리를 맞춰 숨은 계단을 열고 상자를 연다.", "story_en": "Match the constellation, open the hidden stair, and open the chest.", "goals": [{"ko": "별자리를 맞춰 숨은 계단을 여시오", "en": "Match the constellation to open the hidden stair"}, {"ko": "상자를 여시오", "en": "Open the chest"}], "reward": {"xp": 100, "silver": 0, "items": {"potion_3": 1}}, "playable": false, "todo_ko": "이 장의 맵이 아직 없다. 맵을 만들 때 붙인다"},
+    {"id": "B20", "kind": "sub", "chapter": 20, "title_ko": "이웃들의 유품", "title_en": "What Our Neighbours Left", "short_ko": "이웃들의 유품", "short_en": "What Our Neighbours Left", "giver_ko": "브람", "giver_en": "Bram", "story_ko": "망자가 된 하슬 이웃들의 유품 4개를 찾아 묘지에 묻는다.", "story_en": "Find four keepsakes of the Hasl neighbours who became the dead, and bury them in the graveyard.", "goals": [{"ko": "이웃들의 유품을 찾으시오 ({n}/4)", "en": "Find the neighbours' keepsakes ({n}/4)"}, {"ko": "하슬 묘지에 유품을 묻으시오", "en": "Bury them in the Hasl graveyard"}], "reward": {"xp": 100, "silver": 0, "items": {}}, "note_ko": "에필로그에서 마르타가 이 일을 이야기한다", "playable": false, "todo_ko": "이 장의 맵이 아직 없다. 맵을 만들 때 붙인다"}
+  ],
   "markers": {
     "main_available": {
       "symbol": "!",
@@ -14,12 +61,12 @@
     },
     "sub_available": {
       "symbol": "!",
-      "color": "sky_blue",
+      "color": "gray",
       "size": "small"
     },
     "sub_ready": {
       "symbol": "?",
-      "color": "sky_blue",
+      "color": "gray",
       "size": "small"
     },
     "in_progress": {
@@ -413,25 +460,25 @@
       "kind": "main",
       "chapter": 5,
       "giver_ko": "오크링 아이들의 부모",
-      "title_ko": "보물 동굴에 들어간 아이 셋을 데려와라",
+      "title_ko": "보물 동굴에 들어간 아이 둘을 데려와라",
       "type": "rescue",
       "reward_ko": "첫 성물 하나 (빛바랜 성수 강철 무기, 든 무기 종류에 맞춰), 단서 2, 숲길",
       "unlock_by": "보스",
       "lend_item": {
         "item": "neck_ancient_cross",
         "from_ko": "아이 엄마",
-        "return_ko": "동굴에서 나와 아이 목에 걸어 돌려준다"
+        "return_ko": "동굴에서 나와 돌려주려 하면 엄마가 선물로 준다 (2026-12-29 극본). 그 뒤로 테오의 장신구"
       },
-      "title_en": "Bring back the three children from the treasure cave",
+      "title_en": "Bring back the two children from the treasure cave",
       "todo_ko": "별 평가 조건과 경험치 미정 (지금은 별 없이 '미션 완료'만)",
       "reward_en": "One first relic (Faded Holy Steel, matching the weapon in hand), Clue 2, the forest road",
       "goals_ko": [
-        "십자가 동굴로 들어가 아이 셋을 찾으시오",
-        "아이 셋을 데리고 떨어진 곳의 밧줄로 올라가 동굴 밖으로 나가시오"
+        "십자가 동굴로 들어가 아이 둘을 찾으시오",
+        "아이 둘을 데리고 떨어진 곳의 밧줄로 올라가 동굴 밖으로 나가시오"
       ],
       "goals_en": [
-        "Enter the Cross Cave and find the three children",
-        "Lead the three children to the rope where you fell and leave the cave"
+        "Enter the Cross Cave and find the two children",
+        "Lead the two children to the rope where you fell and leave the cave"
       ]
     },
     {
@@ -550,12 +597,29 @@
       "id": "M09",
       "kind": "main",
       "chapter": 9,
-      "giver_ko": "리벤 교회",
+      "giver_ko": "리벤 교회지기",
       "title_ko": "지하 수로에 갇힌 목사님을 구해라",
+      "title_en": "Rescue the pastor trapped in the waterway",
       "type": "rescue",
-      "reward_ko": "단서 3, 성수, 북문",
+      "reward": {"xp": 130, "trial_ko": "경험치 130은 시험값 (8장 120보다 조금 크게)"},
+      "reward_ko": "북쪽 수로 출구",
+      "reward_en": "The north exit of the waterway",
       "unlock_by": "보스",
-      "todo_ko": "미정: 보상의 성수를 뺄지"
+      "hint_after_s": 60,
+      "note_ko": "2026-12-29 극본: 앞에 '북쪽 길 찾기'(M09A). 정보 2개(마르타·여관 주인) → 쇠문 → 교회지기 → 수로 미로 → 보스"
+    },
+    {
+      "id": "M09A",
+      "kind": "main",
+      "chapter": 9,
+      "giver_ko": "늙은 짐꾼",
+      "title_ko": "북쪽으로 나가는 길 찾기",
+      "title_en": "Find a way out to the north",
+      "type": "investigate",
+      "reward_ko": "단서 3",
+      "unlock_by": "단서",
+      "info_needed": 2,
+      "quiet": {"ko": "술집 뒷골목으로 말콤 찾아가기 (병 바닥, 망자 셋, 돌로 꾀기)", "xp": 30, "items": {"empty_bottle": 3}}
     },
     {
       "id": "M10",

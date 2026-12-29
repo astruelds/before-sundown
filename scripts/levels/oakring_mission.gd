@@ -70,7 +70,9 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	SubQuestPlaces.fill(self, "oakring")
 	if GameState.flags.get("ch4_done", false):
+		SubQuestPlaces.fill(self, "oakring_after")
 		_come_back()
 		return
 	if _start_items.is_empty():

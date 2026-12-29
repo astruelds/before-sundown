@@ -39,7 +39,8 @@
       "sells": [
         "herb_wound",
         "herb_cure",
-        "potion_up_to_local_tier"
+        "potion_up_to_local_tier",
+        "cure_potion"
       ],
       "buys": [
         "herb",

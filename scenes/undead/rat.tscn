@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/undead/rat.gd" id="1_undead"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(16, 8)
+
+[node name="Rat" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 39
+motion_mode = 1
+script = ExtResource("1_undead")
+kind = "beast_rat"
+body_size = Vector2(30, 18)
+body_color = Color(0.4, 0.33, 0.38, 1)
+hp_bar_y = -28.0
+
+[node name="Foot" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -9)
+script = ExtResource("2_hurt")
+radius = 11.0

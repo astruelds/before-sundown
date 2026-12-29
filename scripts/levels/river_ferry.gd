@@ -59,6 +59,7 @@ func _ready() -> void:
 		"done":
 			for n in get_tree().get_nodes_in_group("refugee"):
 				n.queue_free()
+	SubQuestPlaces.fill(self, "river_ferry")
 	MapExit.arrive(self)
 
 
@@ -70,6 +71,12 @@ func east_dock() -> Vector2:
 	return ($EastDock as Node2D).global_position
 
 
+## 배를 타고 리벤으로 (대륙 지도 장면)
+func to_riven() -> void:
+	await MapTravel.play(get_tree(), "ferry_to_riven")
+	SceneRouter.go_to("res://scenes/levels/riven.tscn", "dock")
+
+
 func _captain() -> void:
 	match str(state()["stage"]):
 		"corn":
@@ -79,7 +86,7 @@ func _captain() -> void:
 				state()["stage"] = "go"
 				_start_warehouse())
 		"done":
-			DialogBox.play(get_tree(), "ch8_captain_later")
+			DialogBox.play(get_tree(), "ch8_captain_later", to_riven)
 		_:
 			DialogBox.play(get_tree(), "ch8_captain_wait")
 

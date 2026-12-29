@@ -2,11 +2,14 @@ class_name BoarDay
 extends StoryScene
 ## 6장 낮 — 촌장 집 문 앞 장면과 우두머리 멧돼지 싸움 (docs/script_review.md 6장, quests.json siege_buddlemok.day).
 ##   ① 문을 두드린다 → 멧돼지 떼가 온다 → 브람과 핍을 문 안으로 → 돌을 던져 유인
-##   ② 폐교회 돌담에 박게 해서 잡는다. 돌진을 두 번 피하면 자경단원 넷이 합류 (Militia)
+##   ② 폐교회 옆 돌담 골목(동·서·남쪽 돌담 더미, 북쪽은 교회 벽)으로 꾀어 더미에 박게 해서 잡는다. 돌진을 두 번 피하면 자경단원 넷이 합류 (Militia)
 ##   ③ 쓰러지면 나머지는 숲으로 흩어지고, 자경단장과 이야기 → 금 간 울타리가 무너져 밤에 지킬 틈이 정해진다
 
 ## 멧돼지 떼가 나타나는 자리 (문에서 픽셀)
 @export var herd_from: Vector2 = Vector2(-620, 210)
+
+## 자경단원 넷이 서는 자리: 돌담 골목의 네 귀퉁이 (돌담 더미 옆)
+const ALLEY := Rect2(2500, 856, 232, 250)
 
 var level: Buddlemok
 var _boss: Boar
@@ -101,7 +104,7 @@ func _on_charge(what: String) -> void:
 		_allies()
 
 
-## 자경단원 넷이 달려온다: 돌담 옆 위아래로 흩어져 선다
+## 자경단원 넷이 달려온다: 돌담 더미 옆 네 귀퉁이로 흩어져 선다
 func _allies() -> void:
 	var rule: Dictionary = Buddlemok.rules().get("day", {}).get("allies", {})
 	level.gate.opened = true
@@ -111,7 +114,7 @@ func _allies() -> void:
 	for i in int(rule.get("count", 4)):
 		var m := Militia.make(level.gate.outside_spot() + Vector2(-60 + 34 * i, 20), rule)
 		m.name = "Militia%d" % (i + 1)
-		m.post = Vector2((79.5 + 2.2 * (i / 2)) * 32, (26.4 if i % 2 == 0 else 34.4) * 32)
+		m.post = ALLEY.position + ALLEY.size * Vector2(i / 2, i % 2)
 		world.add_child(m)
 	await wait(1.2)
 	level.gate.opened = false
