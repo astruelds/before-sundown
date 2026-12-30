@@ -1181,6 +1181,7 @@
       "per_skill_toggle_in_skills_tab": true
     },
     "pauses_when": [
+      "move_keys",
       "hiding",
       "sprinting",
       "blocking",
@@ -3301,7 +3302,7 @@
     "ko": "편지·명령서·일지는 줍는 순간 팝업으로 뜨고 게임이 멈춘다. 가방의 읽을거리 탭에서 다시 읽는다. 버리거나 팔 수 없다"
   },
   "click_move": {
-    "note_ko": "2026-12-26 사용자: 클릭으로 이동·공격. 길을 찾지 않고 곧장만. 조건 = 칠해 둔 바닥(ClickFloor) 안 + 직선에 막는 물체 없음. WASD가 늘 우선",
+    "note_ko": "2026-12-26 사용자: 클릭으로 이동·공격. 길을 찾지 않고 곧장만. 조건 = 칠해 둔 바닥(ClickFloor) 안 + 직선에 막는 물체 없음. WASD가 늘 우선: 누르는 순간 대상·추적·이어치기 예약이 풀리고, 다시 공격하려면 새로 클릭 (2026-12-30)",
     "enemy_pick_m": 0.6,
     "enemy_chase_max_m": 8.0,
     "arrive_m": 0.1,

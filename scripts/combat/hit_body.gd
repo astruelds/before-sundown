@@ -39,6 +39,7 @@ var _shoved_mask: int = 0       # 방패 돌진에 밀리는 동안 꺼 둔 충�
 var _lean: float = 0.0          # 젖힌 각도 (라디안)
 var _lean_target: float = 0.0
 var _state_time: float = 0.0
+var _lie_time: float = 0.0   # 완전히 누운 순간부터 센 시간 (맞아서 잠깐 멈춘 동안에도 흐른다)
 var _fly_dir: Vector2 = Vector2.RIGHT
 var _lift: float = 0.0          # 날아갈 때 떠오른 높이 (그림만)
 var _jitter: float = 0.0
@@ -157,6 +158,8 @@ func _physics_process(delta: float) -> void:
 	if _flash_left > 0.0:
 		_flash_left -= delta  # 번쩍은 멈춤 중에도 흐른다
 
+	if state in [State.LIE, State.DEAD]:
+		_lie_time += delta
 	if _hitstop_left > 0.0:
 		_hitstop_left -= delta
 		_jitter = 0.0
@@ -236,6 +239,8 @@ func _side() -> float:
 
 
 func _set_state(s: State) -> void:
+	if state not in [State.LIE, State.DEAD]:
+		_lie_time = 0.0  # 넘어지던 몸이 바닥에 닿았다 (LIE → DEAD로 바뀔 때는 이어서 센다)
 	state = s
 	_end_shove()
 	_state_time = 0.0

@@ -214,6 +214,7 @@
   - 산길 새끼 멧돼지 다섯(`BoarTrail`) → 울타리 문 두드리기 → 멧돼지 떼(`BoarDay`) → 폐교회 돌담에 박게 하기, 두 번 피하면 자경단원 넷(`Militia`, 쓰러지면 G 2초) → 금 간 울타리가 무너짐(틈 1~2곳)
   - 준비(`SiegePrep`, 240초 시험값): `PushProp` 상자·통·수레·마차 밀기, 자경단장에게 "준비 끝" → 밤(`SiegeNight`): 물결 10·16·22, 뚫림 막대(`SiegeUndead`), 화톳불, 물결 사이 30초. 자동 실험: 1.6초에 한 번 치면 막고(약 7분) 2.4초에 한 번이면 뚫림(다시 막지 않을 때)
   - 뚫리면 `SiegeRetake`(다음 날 낮) → `SiegeMorning`(등불·보상·기술 지옥의 올가미 `Snare`, 판자 1개 소모)
+  - 돌담 골목 (2026-12-30): 안쪽 630×630픽셀(멧돼지 몸길이의 약 7배, 900에서 30% 줄임). 맵을 오른쪽 8칸·아래 10칸 늘리고 어둠숲 길은 골목 서쪽·남쪽으로 돌아간다. 줄이고 남은 동쪽·남쪽은 숲. 멧돼지 셋은 시야만 ×1.2(undead.json `sight_mult`: 낮 14.4m·밤 6m). 새끼 둘은 `Boar.follow()`로 어미를 따라다니고(undead.json beast_boar_piglet.follow), 어미가 쓰러지면 10초(시험값) 안에 잡거나 놓아준다
   - 남은 것: 버들목 상점과 가죽 장인(10% 할인 표시 `flags.buddlemok_discount`만 있음), S08·S09, 판자 덧대기, 히든 미션("한 번도 안 뚫림"은 `M06A.unbroken`에 기록만)
   - 지도 그림(map_ch06)에는 살아 있는 예배당이 있지만, 극본대로 폐교회(돌담)만 두었다
 - **7장 어둠숲** (`scenes/levels/dark_forest.tscn`, 2026-12-28): `GameState.quests["M07"]["stage"]` = find → wood → fire → night → return → done.

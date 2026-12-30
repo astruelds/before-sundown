@@ -271,7 +271,7 @@ func _on_hit(info: Dictionary) -> void:
 		return
 	if hp <= 0.0:
 		_kneeling = true
-		_revive_s = maxf(float(_night_rules().get("revive_seconds", 4.0)), float(info.get("revive_s", 0.0)))
+		_revive_s = _revive_seconds()
 		_enter(B.REST, 99.0)
 		HitFeel.punch_zoom(get_tree())
 		return
@@ -307,7 +307,7 @@ func _on_dead_process(delta: float) -> void:
 		if _fade >= 1.0:
 			queue_free()
 		return
-	if _state_time < _revive_s:
+	if _lie_time < _revive_s:
 		return
 	_kneeling = false
 	hp = max_hp * float(_moves.get("revive_hp", 0.2))

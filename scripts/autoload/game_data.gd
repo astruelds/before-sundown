@@ -41,7 +41,8 @@ var world_map: Dictionary = {}    # data/world_map.json (대륙 지도, 배·마
 var terrain: Dictionary = {}     # data/terrain.json (밀밭·옥수수밭 같은 밭 구간, 2026-12-18)
 
 
-func _ready() -> void:
+## 자료를 읽는다. 편집기에서 장면 하나만 실행할 때도 그 장면보다 먼저 끝나도록 _enter_tree에서 한다
+func _enter_tree() -> void:
 	weapons_all = _load_json("weapons.json")
 	weapons = _index_by_id(weapons_all)
 	shields_all = _load_json("shields.json")

@@ -220,3 +220,4 @@ ambient/sfx_anvil_far.wav,먼 대장간 망치 (주변 소리),임시,https://bi
 ambient/sfx_bell_far.wav,먼 종소리 (주변 소리),임시,https://bigsoundbank.com/ (sound 0135)
 ambient/sfx_claw_far.wav,멀리서 긁는 소리 (주변 소리),임시,https://bigsoundbank.com/ (sound 0857)
 ambient/sfx_cart_pass.wav,지나가는 수레 (주변 소리),임시,https://freesound.org/s/363018/
+creature/sfx_piglet_temp.wav,새끼 멧돼지 꽥꽥 (6장),임시,tools/sfx/make_piglet.py

@@ -329,6 +329,11 @@
       "pitch_range": [0.94, 1.06],
       "steps": [{"sfx": "combat/sfx_enemy_hit.wav", "at": 0.0, "volume_db": -9}]
     },
+    "piglet_squeal": {
+      "ko": "새끼 멧돼지 꽥꽥 (임시 소리, 6장)",
+      "pitch_range": [0.9, 1.15],
+      "steps": [{"sfx": "creature/sfx_piglet_temp.wav", "at": 0.0, "volume_db": -14}]
+    },
     "body_hit_beast": {
       "ko": "맞은 몸: 짐승",
       "pitch_range": [0.94, 1.06],

@@ -96,7 +96,7 @@ func is_attacking() -> bool:
 	return _attacking
 
 
-## 지금 막기·패링·구르기로 공격을 끊을 수 있나 (weapons.json combo.cancel)
+## 지금 막기·패링으로 공격을 끊을 수 있나 (구르기는 언제든 끊는다, PlayerDodge) (weapons.json combo.cancel)
 ##   1·2타·반격: 그 타의 타격 프레임이 지난 뒤 / 3타: 두 번째 타격 뒤 / 4타 날아 차기: 착지 뒤(동작이 끝난 뒤)
 func can_cancel() -> bool:
 	if not _attacking:
@@ -107,6 +107,24 @@ func can_cancel() -> bool:
 		return true
 	var last: Array = _hit_windows[_hit_windows.size() - 1]
 	return _time > float(last[1])
+
+
+## 이동키를 눌렀다 (PlayerClickMove가 부름): 이어치기 예약과 달려가 찰 상대를 지운다. 이미 시작한 휘두르기는 그대로 마친다
+func drop_queue() -> void:
+	_queued = false
+	_kick_target = null
+
+
+## 이동키를 누르고 있으면 마지막 타격이 지난 뒤의 후딜레이를 끊는다 (움직이며 새로 클릭해 둔 다음 타가 있으면 그쪽이 먼저).
+## 막기로 끊을 때처럼 연속 공격은 1타부터. 날아 차기 뒤의 쉬는 시간은 그대로 둔다
+func _cut_recovery() -> void:
+	if not _attacking or _queued or _hitstop_left > 0.0 or not _pending.is_empty() or _hit_windows.is_empty():
+		return
+	if _time <= float((_hit_windows[_hit_windows.size() - 1] as Array)[1]) or not _player.click_move.is_key_moving():
+		return
+	if step >= _max_step():
+		_rest_left = float(_combo.get("after_kick_rest_s", 0.5))
+	reset_combo()
 
 
 ## 공격 중이면 그 방향, 아니면 Vector2.ZERO (Player가 바라보는 방향을 고정할 때 쓴다)
@@ -136,6 +154,11 @@ func reset_combo() -> void:
 		_slash.visible = false
 
 
+## 맞힌 순간의 멈춤을 바로 푼다 (구르기가 먼저)
+func end_hitstop() -> void:
+	_hitstop_left = 0.0
+
+
 ## 패링 성공 (PlayerParry가 부름): seconds 안에 좌클릭하면 target에게 반격
 func open_counter(target: HitBody, seconds: float) -> void:
 	_counter_left = seconds
@@ -159,9 +182,9 @@ func _physics_process(delta: float) -> void:
 		show_hit_zone = not show_hit_zone
 		queue_redraw()
 
-	# 막기·패링·구르기로 공격 끊기 (weapons.json combo.cancel): 맞는 순간(마지막 타격 프레임)까지는 못 끊고,
+	# 막기·패링으로 공격 끊기 (weapons.json combo.cancel): 맞는 순간(마지막 타격 프레임)까지는 못 끊고,
 	# 그 뒤(돌아오는 동작)부터 끊을 수 있다. 끊으면 연속 공격은 1타부터. 못 끊을 때 누른 것은 무시된다
-	var wants_cancel := Input.is_action_just_pressed("block") or Input.is_action_just_pressed("dodge") \
+	var wants_cancel := Input.is_action_just_pressed("block") \
 		or Input.is_action_just_pressed("parry") or (_attacking and Input.is_action_pressed("block"))
 	if wants_cancel and can_cancel():
 		if _attacking or step > 0:
@@ -203,12 +226,17 @@ func _physics_process(delta: float) -> void:
 		_update_hit_windows()
 		if _time >= _total:
 			_finish_step()
+		else:
+			_cut_recovery()
 
 
 ## 좌클릭: 망자 몸 위면 그 망자를 대상으로 지정하고 그쪽으로, 빈 곳이면 커서 쪽으로 벤다 (대상은 그대로)
 func _on_click() -> void:
 	if _player.click_move.swing_here:
 		_press(false)  # Shift + 클릭, 또는 다가갈 수 없는 적: 제자리에서 커서 쪽으로
+		return
+	if _player.click_move.is_key_moving():
+		_press(false)  # 이동키를 누른 채: 커서 쪽으로 한 번만. 대상으로 잡지 않아 저절로 이어 치지 않는다
 		return
 	var targeting := _player.targeting
 	var picked: HitBody = targeting.pick_near(_player.click_move.point(), _click_slack()) if targeting else null

@@ -8,6 +8,8 @@ extends Undead
 ##     · 울타리(BoarFence) → 금이 간다
 ##     · 테오 → 우두머리는 막기·패링이 안 통하고 튕겨 나가 다친다. 새끼는 막기·패링 가능(패링하면 나가떨어짐)
 ##   기절이 풀리면 melee_s 동안 가까이서 보통 공격(엄니·들이받기, 막기·패링 가능). far_m보다 멀어지면 다시 돌진
+## 어미(mother)가 있는 새끼: 어미 뒤 2~3m를 꽥꽥거리며 따라다니고, 테오가 가까우면 짧게 들이받기만 한다. 어미가 어지러우면 곁에 바짝 붙고,
+##   어미가 쓰러지면 숲으로 달아난다 (undead.json beast_boar_piglet.follow, flee_path)
 ## 새끼 다섯 가운데 셋이 쓰러지면 남은 둘은 달아난다 (quests.json siege_buddlemok.day.piglets)
 
 ## 돌진이 끝났다: player(테오를 받음) / ally(자경단원을 받음) / wall(돌담) / fence(울타리) / miss(그 밖)
@@ -17,6 +19,8 @@ enum B { NONE, SCRATCH, CHARGE, STUN, REST, FLEE }
 
 ## 새끼 무리 이름 (같은 이름끼리 쓰러진 수를 센다). 비면 무리 없음
 @export var herd: String = ""
+## 돌진할 때 자경단원까지 살피는 거리 (미터). 시야 배율(undead.json sight_mult)이 곱해진다
+@export var ally_notice_m: float = 10.0
 
 ## 이야기 장면 동안 서 있기만 한다
 var hold: bool = false
@@ -30,6 +34,14 @@ var _charged_px: float = 0.0
 var _melee_mult: float = 1.0
 var _big: bool = true
 var _counted: bool = false
+## 따라다니는 어미 (6장 골목의 새끼 둘). 없으면 혼자 싸운다
+var mother: Boar = null
+## 어미 뒤에서 옆으로 벌어지는 쪽 (-1 왼쪽, 1 오른쪽)
+var side_of_mother: float = 1.0
+## 달아날 때 차례로 지나는 자리. 비면 테오 반대쪽으로 달아난다
+var flee_path: PackedVector2Array = PackedVector2Array()
+var _ram_wait: float = 0.0
+var _squeal_wait: float = 0.0
 
 
 func _ready() -> void:
@@ -69,8 +81,27 @@ func _rule() -> Dictionary:
 	return _data.get("charge", {})
 
 
+## 돌진이 테오에게 닿기도 전에 끝났나 (너무 멀리서 달려와 아직 앞에 있다)
+func fell_short() -> bool:
+	return _player != null and _charge_dir.dot(_player.global_position - global_position) > 40.0
+
+
 func is_stunned() -> bool:
 	return boar == B.STUN
+
+
+const UNDEAD_LAYER := 4   # 3번 층(undead)
+
+
+## 어미를 따라다니게 한다. 어미와 새끼는 서로 길을 막지 않는다
+func follow(who: Boar, side: float, path: PackedVector2Array) -> void:
+	mother = who
+	side_of_mother = side
+	flee_path = path
+	_squeal_wait = randf_range(0.2, 1.5)
+	collision_mask &= ~UNDEAD_LAYER
+	add_collision_exception_with(who)
+	who.add_collision_exception_with(self)
 
 
 func _enter(s: B, seconds: float = 0.0) -> void:
@@ -93,6 +124,14 @@ func _act(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 	melee_left = maxf(0.0, melee_left - delta)
+	if mother != null and boar != B.FLEE:
+		_squeal(delta)
+		if not is_instance_valid(mother) or mother.hp <= 0.0:
+			run_away()
+			return
+		if boar == B.NONE:
+			_follow(delta)
+			return
 	match boar:
 		B.STUN:
 			if _b_time <= 0.0:
@@ -117,6 +156,47 @@ func _act(delta: float) -> void:
 				super._act(delta)
 
 
+func _follow_rule() -> Dictionary:
+	return _data.get("follow", {})
+
+
+## 어미 뒤를 졸졸 따라간다. 테오가 가까우면 짧게 들이받는다 (어미가 어지러우면 곁을 지키느라 들이받지 않는다)
+func _follow(delta: float) -> void:
+	var r := _follow_rule()
+	_ram_wait -= delta
+	var m := NoiseBus.METER
+	var near: bool = _player != null and _player.global_position.distance_to(global_position) <= float(r.get("ram_near_m", 1.8)) * m
+	if near and _ram_wait <= 0.0 and not mother.is_stunned() and _can_see_player():
+		_ram_wait = float(r.get("ram_every_s", 3.0))
+		_mark = _player
+		_enter(B.SCRATCH, float(_rule().get("windup_s", 0.7)))
+		return
+	var back := -mother._facing.normalized() if mother._facing != Vector2.ZERO else Vector2.LEFT
+	var goal := mother.global_position + back * float(r.get("behind_m", 2.4)) * m + back.orthogonal() * side_of_mother * float(r.get("apart_m", 0.7)) * m
+	if mother.is_stunned():
+		goal = mother.global_position + mother._charge_dir.orthogonal() * side_of_mother * float(r.get("beside_m", 1.5)) * m  # 박은 돌담을 따라 양옆
+	var to := goal - global_position
+	if to.length() < 8.0:
+		velocity = Vector2.ZERO
+		_facing = mother._facing if not mother.is_stunned() else (mother.global_position - global_position).normalized()
+		return
+	# 어미가 돌진해 멀어지면 부리나케 쫓아간다
+	var fast := float(r.get("catch_up_mps", 8.0)) if to.length() > 1.5 * m else float(r.get("speed_mps", 4.5))
+	velocity = to.normalized() * minf(fast * m, to.length() / maxf(delta, 0.001))
+	_facing = to.normalized()
+	move_and_slide()
+
+
+## 꽥꽥 (sfx_cues.json piglet_squeal): 새끼마다 제멋대로
+func _squeal(delta: float) -> void:
+	_squeal_wait -= delta
+	if _squeal_wait > 0.0:
+		return
+	var every: Array = _follow_rule().get("squeal_every_s", [1.6, 4.0])
+	_squeal_wait = randf_range(float(every[0]), float(every[1]))
+	SfxCue.play(get_parent(), global_position, "piglet_squeal")
+
+
 ## 돌진할 때인가: 테오가 보이고, 우두머리는 (기절 뒤 가까이 싸우는 때가 아니면) 늘, 새끼는 닿지 않는 거리일 때
 func _wants_charge() -> bool:
 	if not _can_see_player() or ShelterCross.find_at(get_tree(), _player.global_position) != null:
@@ -133,7 +213,7 @@ func _pick_mark() -> Node2D:
 		var near: Array[Node2D] = []
 		for n in get_tree().get_nodes_in_group("militia"):
 			var m := n as Militia
-			if m.state == State.STAND and m.global_position.distance_to(global_position) < 10.0 * NoiseBus.METER:
+			if m.state == State.STAND and m.global_position.distance_to(global_position) < ally_notice_m * sight_mult() * NoiseBus.METER:
 				near.append(m)
 		if not near.is_empty():
 			return near.pick_random()
@@ -173,12 +253,15 @@ func _charge(delta: float) -> void:
 		elif body and body.is_in_group("boar_wall"):
 			_crash()
 		else:
-			if body is BoarFence:
+			if body is BoarFence and _big:
 				(body as BoarFence).hit(int(_rule().get("fence_damage_per_hit", 1)))
 			_enter(B.REST, float(_rule().get("rest_s", 1.0)))
 			charge_over.emit("fence" if body is BoarFence else "miss")
 		return
-	if _charged_px >= float(_rule().get("max_m", 14.0)) * NoiseBus.METER:
+	var reach := float(_rule().get("max_m", 14.0))
+	if mother != null:
+		reach = float(_follow_rule().get("ram_max_m", 2.2))  # 짧게 들이받기만
+	if _charged_px >= reach * NoiseBus.METER:
 		_enter(B.REST, float(_rule().get("rest_s", 1.0)))
 		charge_over.emit("miss")
 
@@ -285,7 +368,9 @@ func _on_dead_process(delta: float) -> void:
 func run_away() -> void:
 	if is_dead() or hp <= 0.0 or boar == B.FLEE:
 		return
-	_enter(B.FLEE, 5.0)
+	_enter(B.FLEE, 12.0 if not flee_path.is_empty() else 5.0)
+	collision_mask &= ~UNDEAD_LAYER
+	SfxCue.play(get_parent(), global_position, "piglet_squeal")
 	print("%s: 달아남" % name)
 
 
@@ -293,6 +378,13 @@ func _run(delta: float) -> void:
 	_b_time -= delta
 	if _player:
 		_facing = (global_position - _player.global_position).normalized()
+	if not flee_path.is_empty():
+		var to := flee_path[0] - global_position
+		if to.length() < 14.0:
+			flee_path.remove_at(0)
+			if flee_path.is_empty():
+				_b_time = 0.0  # 숲속으로 사라졌다
+		_facing = to.normalized()
 	velocity = _facing * 5.0 * NoiseBus.METER
 	move_and_slide()
 	if _b_time <= 0.0:
@@ -300,7 +392,7 @@ func _run(delta: float) -> void:
 
 
 func awareness() -> String:
-	return "" if boar in [B.STUN, B.FLEE] else super.awareness()
+	return "" if boar in [B.STUN, B.FLEE] or mother != null else super.awareness()
 
 
 # ---------------------------------------------------------------- 임시 그림

@@ -162,7 +162,12 @@ func _apply_time_rules(_night: bool = false) -> void:
 
 ## 보는 거리 (미터): player.json hiding.detection.vision_m (낮 6·밤 4), 없으면 undead.json perception
 func _vision_m(time_key: String, fallback: float) -> float:
-	return float(GameData.player.get("hiding", {}).get("detection", {}).get("vision_m", {}).get(time_key, fallback))
+	return float(GameData.player.get("hiding", {}).get("detection", {}).get("vision_m", {}).get(time_key, fallback)) * sight_mult()
+
+
+## 이 종류만 더 멀리(가까이) 본다: undead.json의 sight_mult (멧돼지 1.2). 없으면 1
+func sight_mult() -> float:
+	return float(_data.get("sight_mult", 1.0))
 
 
 ## 클릭 상자 = 몸 네모보다 사방 4px 넉넉하게 (머리 위 HP 막대까지는 아님)
@@ -879,12 +884,22 @@ func _can_hit_while_down() -> bool:
 	return _will_revive
 
 
+## 바닥에 완전히 누운 뒤 다시 일어나기 시작할 때까지 (undead.json rules.night.revive_seconds 4초).
+## 테오가 고대 십자가를 차고 있으면 누가 넘어뜨렸든 6초 (accessories.json undead_revive_s)
+func _revive_seconds() -> float:
+	var s := float(_night_rules().get("revive_seconds", 4.0))
+	var p := get_tree().get_first_node_in_group("player") as Player
+	if p and p.attack:
+		s = maxf(s, float(p.attack.holy_state().get("revive_s", 0.0)))
+	return s
+
+
 ## 맞으면: 하던 공격이 끊기고, 때린 쪽을 쫓는다
 func _on_hit(info: Dictionary) -> void:
 	if hp <= 0.0:
 		var was_down := state == State.DEAD
 		if not was_down:
-			_revive_s = maxf(float(_night_rules().get("revive_seconds", 4.0)), float(info.get("revive_s", 0.0)))
+			_revive_s = _revive_seconds()
 		_will_revive = _night_rule_applies() and not (_last_finish if was_down else _last_holy)
 		_show_veil(_will_revive)
 		if was_down and not _will_revive:
@@ -911,9 +926,9 @@ func _on_staggered() -> void:
 # ---------------------------------------------------------------- 쓰러짐 (낮 규칙)
 
 func _on_dead_process(delta: float) -> void:
-	# 밤 규칙: 보통 무기로 넘어졌으면 revive_seconds 뒤 HP 가득 일어나 다시 쫓는다
+	# 밤 규칙: 보통 무기로 넘어졌으면, 완전히 누운 때부터 revive_seconds가 지난 뒤 일어나는 동작을 시작한다 (HP 가득)
 	if _will_revive:
-		if _state_time >= _revive_s:
+		if _lie_time >= _revive_s:
 			_will_revive = false
 			_show_veil(false)
 			hp = max_hp

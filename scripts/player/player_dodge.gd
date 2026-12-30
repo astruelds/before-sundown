@@ -5,7 +5,7 @@ extends Node
 ##   - 움직이는 방향으로, 가만히 있으면 커서 반대쪽으로(뒤로 빠지기) distance_m만큼 seconds 동안 굴러간다
 ##   - 처음 invincible_seconds 동안 무적: 맞아도 피해 0, 밀리지 않음
 ##   - 끝난 뒤 cooldown 동안은 다시 구르지 못한다 (누르고 있어도 연달아 구르지 않음)
-##   - 구르는 동안은 공격·막기·패링을 못 한다. 구르기를 누르면 연속 공격이 끊긴다
+##   - 구르는 동안은 공격·막기·패링을 못 한다. 휘두르는 중 언제든(타격 전에도) 끊고 먼저 구른다 (weapons.json combo.cancel)
 ##   - 쳐내는(패링) 동작 중에는 구르지 못한다 (패링은 한 번 누르면 끝까지 — 마구 누르면 위험하게)
 ## 빵 기운(구르기 10)은 1-9, 구르는 소리(낮 3m·밤 6m)는 1-11에서 붙인다.
 
@@ -81,8 +81,6 @@ func _can_start() -> bool:
 		return false  # 앉아 있거나 숨어 있으면 구르지 않는다 (Space를 누르면 0.2초 만에 일어선 뒤 구른다, PlayerSteps)
 	if _player.stamina and not _player.stamina.can_act():
 		return false  # 숨 고르는 중
-	if _player.attack and not _player.attack.can_cancel():
-		return false  # 공격의 타격 프레임 전에는 끊고 구를 수 없다 (combo.cancel)
 	return true
 
 
@@ -92,6 +90,7 @@ func _start() -> void:
 	_dir = input_dir.normalized() if input_dir != Vector2.ZERO else -_player.get_aim_direction()
 	if _player.attack:
 		_player.attack.reset_combo()
+		_player.attack.end_hitstop()
 	if _player.stamina:
 		_player.stamina.try_spend("dodge")  # 빵 기운 10
 	_begin({"px": _distance_px * DrainPool.roll_mult(get_tree(), _player.global_position), "seconds": _seconds, "safe_s": _invincible_s, "cooldown": _cooldown_s})

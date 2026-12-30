@@ -67,7 +67,8 @@ var repaired_forges: Array = []
 var demo_last_chapter: int = 0     # 0이면 제한 없음
 
 
-func _ready() -> void:
+## 새 게임 준비. 편집기에서 장면 하나만 실행하면 장면이 _enter_tree에서 장과 퀘스트를 적으므로, 그보다 먼저 끝나야 지워지지 않는다
+func _enter_tree() -> void:
 	if OS.has_feature("demo"):
 		demo_last_chapter = DEMO_LAST_CHAPTER
 	new_game()

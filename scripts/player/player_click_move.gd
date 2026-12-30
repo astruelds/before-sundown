@@ -8,6 +8,7 @@ extends Node
 ## 길을 찾아 돌아가지 않는다. 갈 수 있는 조건은 둘 다: ① 칠해 둔 바닥(ClickFloor) 안 ② 직선에 막는 물체가 없음(레이캐스트)
 ## 안 맞으면 ✕만 띄우고 안 움직인다(적이면 제자리에서 휘두른다). 가다가 막히면 멈춘다.
 ## WASD·막기·패링·구르기·앉기·맞음은 클릭 이동을 끊는다.
+## 이동키가 마우스 공격보다 먼저 (극본 점검판 공통 규칙): WASD를 누르는 순간 대상·추적·이어치기 예약이 모두 풀린다. 다시 공격하려면 새로 클릭
 ## 다른 스크립트가 읽는 것: get_input() = 걸을 방향, claimed = 이번 클릭을 이동으로 썼다(공격 아님), swing_here = 커서 쪽으로 휘두르기
 
 enum Mode { NONE, GROUND, ENEMY }
@@ -23,6 +24,7 @@ var _enemy: HitBody = null
 var _holding: bool = false       # 이 이동을 시작한 클릭을 아직 누르고 있다
 var _blocked_cursor: Vector2 = Vector2.INF   # 누른 채 막혀 멈춘 때의 커서 자리 (커서를 옮기면 다시 걷는다)
 var _was_locked: bool = false
+var _key_moved: bool = false     # 지난 프레임에도 이동키를 누르고 있었다
 var _player: Player
 var _fx: ClickMoveFx
 
@@ -65,6 +67,22 @@ static func _wasd() -> Vector2:
 	return Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
 
+## 이동키(WASD·방향키·스틱)를 누르고 있나
+func is_key_moving() -> bool:
+	return _wasd() != Vector2.ZERO
+
+
+## 이동키를 누르면 마우스 공격을 모두 푼다: 대상, 쫓아가기, 이어치기 예약
+func _release_attack() -> void:
+	stop()
+	_holding = false
+	if _player.targeting and _player.targeting.target != null:
+		_player.targeting.clear_target()
+	var fresh := ["move_left", "move_right", "move_up", "move_down"].any(func(a: String) -> bool: return Input.is_action_just_pressed(a))
+	if _player.attack and (fresh or not _key_moved):
+		_player.attack.drop_queue()
+
+
 ## 지금 클릭으로 걸을 수 있는 상태인가
 func _can_walk() -> bool:
 	var p := _player
@@ -84,6 +102,9 @@ func _physics_process(_delta: float) -> void:
 		pressed = false  # 일어서며 대신 눌러 준 공격이지 새 클릭이 아니다
 	if not Input.is_action_pressed("attack"):
 		_holding = false
+	if is_key_moving() and _player.pose == "":
+		_release_attack()
+	_key_moved = is_key_moving()
 	var walk := _can_walk()
 	var cut := Input.is_action_just_pressed("crouch") or Input.is_action_just_pressed("dodge") \
 		or Input.is_action_just_pressed("block") or Input.is_action_just_pressed("parry")

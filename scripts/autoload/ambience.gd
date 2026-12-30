@@ -34,6 +34,8 @@ static func bus() -> StringName:
 
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
+	for n in get_tree().root.get_children():  # 편집기에서 장면 하나만 실행하면 맵이 먼저 들어와 있다
+		_on_node_added(n)
 
 
 ## 새 맵이 나무에 들어오는 순간 (자식들의 _ready보다 먼저라 모닥불·폭포 소리도 맞는 버스를 고른다)

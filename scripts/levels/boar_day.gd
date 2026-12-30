@@ -2,18 +2,26 @@ class_name BoarDay
 extends StoryScene
 ## 6장 낮 — 촌장 집 문 앞 장면과 우두머리 멧돼지 싸움 (docs/script_review.md 6장, quests.json siege_buddlemok.day).
 ##   ① 문을 두드린다 → 멧돼지 떼가 온다 → 브람과 핍을 문 안으로 → 돌을 던져 유인
-##   ② 폐교회 옆 돌담 골목(동·서·남쪽 돌담 더미, 북쪽은 교회 벽)으로 꾀어 더미에 박게 해서 잡는다. 돌진을 두 번 피하면 자경단원 넷이 합류 (Militia)
+##   ② 폐교회 옆 돌담 골목(동·서·남쪽 돌담 더미, 북쪽은 교회 벽)으로 꾀어 더미에 박게 해서 잡는다. 새끼 두 마리가 어미를 따라온다. 돌진을 두 번 피하면 자경단원 넷이 합류 (Militia)
 ##   ③ 쓰러지면 나머지는 숲으로 흩어지고, 자경단장과 이야기 → 금 간 울타리가 무너져 밤에 지킬 틈이 정해진다
 
 ## 멧돼지 떼가 나타나는 자리 (문에서 픽셀)
 @export var herd_from: Vector2 = Vector2(-620, 210)
 
 ## 자경단원 넷이 서는 자리: 돌담 골목의 네 귀퉁이 (돌담 더미 옆)
-const ALLEY := Rect2(2500, 856, 232, 250)
+const ALLEY := Rect2(2430, 712, 526, 520)
+
+## 새끼 두 마리가 달아나는 길: 돌담 골목 서쪽 트인 곳 → 마을 북쪽 숲
+const PIG_ESCAPE: PackedVector2Array = [Vector2(2420, 924), Vector2(2290, 920), Vector2(2280, 420)]
+## 어미가 쓰러진 뒤 새끼를 잡거나 놓아줄 시간 (초, 시험값). 둘 다 사라지면 바로 넘어간다
+@export var piglet_time_s: float = 10.0
+## 우두머리가 헤매다가 테오를 다시 찾아내는 거리 (미터). 멧돼지 시야 배율(undead.json sight_mult)이 곱해진다
+@export var find_again_m: float = 14.0
 
 var level: Buddlemok
 var _boss: Boar
 var _herd: Array[Boar] = []
+var _pigs: Array[Boar] = []
 var _dodged: int = 0
 var _joined: bool = false
 var _won: bool = false
@@ -59,7 +67,7 @@ func _run() -> void:
 	for i in 4:
 		_herd.append(_boar("Herd%d" % i, "beast_boar_elite", at + Vector2(-110 - 50 * (i % 2), -70 + 48 * i), false))
 	for i in 2:
-		_herd.append(_boar("HerdPig%d" % i, "beast_boar_piglet", at + Vector2(-50, -36 + 70 * i), false))
+		_pigs.append(_boar("HerdPig%d" % i, "beast_boar_piglet", at + Vector2(-70, -24 + 48 * i), true))
 	await wait(0.6)
 	HitFeel.shake_camera(get_tree(), HitFeel.grade("heavy"))
 	player.aim_override = (at - player.global_position).normalized()
@@ -88,13 +96,17 @@ func _run() -> void:
 	GameState.quests[Buddlemok.QUEST]["stage"] = "boar"
 	QuestTracker.find(get_tree()).set_special("GOAL_BOAR_LURE")
 	_boss.hold = false
+	for i in _pigs.size():  # 새끼 둘은 어미 뒤를 졸졸 따라온다
+		_pigs[i].herd = "alley"
+		_pigs[i].hold = false
+		_pigs[i].follow(_boss, -1.0 if i == 0 else 1.0, PIG_ESCAPE)
 	_boss.charge_over.connect(_on_charge)
 	_boss.alert_to(player.global_position)
 
 
 ## 돌진이 끝날 때마다: 테오가 피했으면 센다
 func _on_charge(what: String) -> void:
-	if what != "player":
+	if what != "player" and not (what == "miss" and _boss.fell_short()):
 		_dodged += 1
 	if what == "wall":
 		SpeechBubble.say(player, "bark_boar_stunned")
@@ -129,7 +141,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	# 테오를 놓치고 헤매면(쓰러졌다 일어났을 때) 다시 찾아온다
 	if _boss.boar == Boar.B.NONE and not _boss.hold and _boss.ai == Undead.AI.WANDER and not player.health.is_down() \
-			and _boss.global_position.distance_to(player.global_position) < 14.0 * NoiseBus.METER and not player.is_hidden():
+			and _boss.global_position.distance_to(player.global_position) < find_again_m * _boss.sight_mult() * NoiseBus.METER and not player.is_hidden():
 		_boss.alert_to(player.global_position)
 
 
@@ -140,6 +152,14 @@ func _after() -> void:
 			b.run_away()
 	QuestTracker.find(get_tree()).untrack()
 	await wait(1.4)
+	# 새끼들이 숲으로 달아난다: 잡아도 되고 놓아줘도 된다
+	var left := piglet_time_s
+	while left > 0.0 and _pigs.any(func(p: Variant) -> bool: return is_instance_valid(p) and not p.is_dead()):
+		await wait(0.25)
+		left -= 0.25
+	for p: Variant in _pigs:
+		if is_instance_valid(p) and not p.is_dead():
+			p.queue_free()
 	while player.health.is_down():
 		await wait(0.5)
 	lock()
@@ -159,7 +179,7 @@ func _after() -> void:
 	var st: Dictionary = GameState.quests[Buddlemok.QUEST]
 	st["fence_hits"] = BoarFence.total_hits(get_tree())
 	st["gaps"] = BoarFence.gaps(get_tree())
-	st["boars"] = int(st["boars"]) + 1
+	st["boars"] = int(st["boars"]) + 1 + int(world.get_meta("herd_kills_alley", 0))
 	for m in folk:
 		(m as Node).queue_free()
 	level.break_fence()

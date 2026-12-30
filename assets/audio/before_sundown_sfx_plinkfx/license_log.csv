@@ -223,3 +223,4 @@ ambient/sfx_cart_pass.wav,https://freesound.org/s/363018/,CC0 (사용자 확인 
 ../music/bgm/combat_randommind_medieval_battle.mp3,https://opengameart.org/content/medieval-battle,CC0 (페이지 확인 2026-12-29),RandomMind,아니요(CC0),전투 음악: 보통 싸움
 ../music/bgm/combat_eldritch_grim_massive_hunt.ogg,https://opengameart.org/content/massive-battle,CC0 (페이지 확인 2026-12-29),Eldritch Grim,아니요(CC0),전투 음악: 수가 많거나 쫓기는 싸움
 ../music/bgm/combat_peastman_battle.ogg,https://opengameart.org/content/battle-music-0,CC BY 3.0 (페이지 확인 2026-12-29),Peter Eastman,"예: ""Music: Peter Eastman""",전투 음악: 엘리트 적. 0:04.6~1:28.6 되풀이 (작가가 안내한 구간)
+creature/sfx_piglet_temp.wav,직접 만듦 (tools/sfx/make_piglet.py),자체 제작,프로젝트,아니요,2026-12-30 임시 소리. 녹음을 찾으면 바꿔 끼운다

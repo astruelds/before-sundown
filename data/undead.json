@@ -661,6 +661,8 @@
   },
   "beast_boar": {
     "tier": "beast",
+    "sight_mult": 1.2,
+    "sight_mult_note": {"note_ko": "2026-12-30 사용자: 멧돼지가 테오와 사람을 알아채는 거리만 20% 늘림. 공통 시야(sight_day_m 12 · sight_night_m 5)에 곱한다: 낮 12 → 14.4m, 밤 5 → 6m. 자경단원을 살피는 거리 10 → 12m, 6장 우두머리가 다시 찾아내는 거리 14 → 16.8m"},
     "name_ko": "변이 멧돼지",
     "hp": 36,
     "damage": 14,
@@ -1895,6 +1897,7 @@
     "night": {
       "normal_weapon": "knockdown_then_revive_full_hp",
       "revive_seconds": 4.0,
+      "revive_ko": "바닥에 완전히 누운 순간부터 4초(고대 십자가를 차고 있으면 누가 넘어뜨렸든 6초)를 센다. 그 뒤에 일어나는 동작(0.36초)을 시작한다",
       "holy_weapon": "attack_x_holy_pct_and_dies",
       "non_holy_armor_defense_mult": 0.5,
       "non_holy_shield_block_mult": 0.5,
@@ -2125,6 +2128,8 @@
   },
   "beast_boar_elite": {
     "tier": "beast",
+    "sight_mult": 1.2,
+    "sight_mult_note": {"note_ko": "2026-12-30 사용자: 멧돼지가 테오와 사람을 알아채는 거리만 20% 늘림. 공통 시야(sight_day_m 12 · sight_night_m 5)에 곱한다: 낮 12 → 14.4m, 밤 5 → 6m. 자경단원을 살피는 거리 10 → 12m, 6장 우두머리가 다시 찾아내는 거리 14 → 16.8m"},
     "name_ko": "우두머리 멧돼지",
     "hp": 140,
     "damage": 22,
@@ -2182,6 +2187,8 @@
   },
   "beast_boar_piglet": {
     "tier": "beast",
+    "sight_mult": 1.2,
+    "sight_mult_note": {"note_ko": "2026-12-30 사용자: 멧돼지가 테오와 사람을 알아채는 거리만 20% 늘림. 공통 시야(sight_day_m 12 · sight_night_m 5)에 곱한다: 낮 12 → 14.4m, 밤 5 → 6m. 자경단원을 살피는 거리 10 → 12m, 6장 우두머리가 다시 찾아내는 거리 14 → 16.8m"},
     "name_ko": "새끼 멧돼지",
     "mutated": false,
     "hp": 12,
@@ -2211,6 +2218,19 @@
       "unparryable": false,
       "rest_s": 1.0,
       "wall_hit_stun_s": 1.0
+    },
+    "follow": {
+      "ko": "6장 골목: 새끼 두 마리가 어미 뒤 2~3m를 꽥꽥거리며 따라다닌다. 테오가 ram_near_m 안에 오면 ram_max_m만 짧게 들이받는다. 어미가 어지러우면 곁(beside_m)에 바짝 붙고 들이받지 않는다. 어미가 쓰러지면 숲으로 달아난다(잡아도, 놓아줘도 됨)",
+      "behind_m": 2.4,
+      "apart_m": 0.7,
+      "beside_m": 1.5,
+      "speed_mps": 4.5,
+      "catch_up_mps": 8.0,
+      "ram_near_m": 1.8,
+      "ram_max_m": 2.2,
+      "ram_every_s": 3.0,
+      "squeal_every_s": [1.6, 4.0],
+      "trial_ko": "apart_m·beside_m·speed_mps·catch_up_mps·ram_*·squeal_every_s는 시험값"
     },
     "flee_ko": "다섯 가운데 셋이 쓰러지면 남은 둘은 달아난다",
     "trial_ko": "hp·damage·속도는 시험값",

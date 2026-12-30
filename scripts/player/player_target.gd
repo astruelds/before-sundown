@@ -2,7 +2,7 @@ class_name PlayerTarget
 extends Node
 ## 대상 지정 (1-6). Player 장면의 자식 "Target"으로 붙는다.
 ## 좌클릭을 망자 몸 위에서 하면 그 망자가 "대상"이 된다 → 발밑에 붉은 원.
-## 대상이 무기가 닿는 거리에 들어오면 PlayerAttack이 알아서 그쪽으로 친다 (이동은 WASD로 자유롭게).
+## 대상이 무기가 닿는 거리에 들어오면 PlayerAttack이 알아서 그쪽으로 친다 (이동키를 누르면 대상이 풀린다, PlayerClickMove).
 ## 대상이 쓰러지거나 사라지면, 또는 Esc(cancel)를 누르면 풀린다.
 ##
 ## 망자를 클릭했는지 알아내는 법: 마우스 위치를 맵 좌표로 바꾸고(get_global_mouse_position),
